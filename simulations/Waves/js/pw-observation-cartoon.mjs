@@ -7,10 +7,22 @@ const TROUSERS = '#aab7ff';
 
 const POSES = {
   dribble: { hands: [[-29, 24], [33, 36]], feet: [[-22, 65], [24, 64]] },
-  read: { hands: [[-19, 44], [19, 44]], feet: [[-27, 53], [25, 53]] },
+  toy: { hands: [[-17, 42], [21, 47]], feet: [[-24, 53], [25, 53]] },
   leap: { hands: [[-27, 0], [27, 4]], feet: [[-27, 63], [29, 49]] },
   study: { hands: [[16, 41], [31, 38]], feet: [[-22, 64], [19, 66]] },
 };
+
+const PLAY_ROUTE = [
+  { time: 0, x: 112, y: 226, pose: 'dribble' },
+  { time: 1.45, x: 112, y: 226, pose: 'dribble' },
+  { time: 3.2, x: 271, y: 220, pose: 'run' },
+  { time: 4.25, x: 406, y: 221, pose: 'run', jump: true },
+  { time: 6.1, x: 582, y: 247, pose: 'toy' },
+  { time: 7.6, x: 582, y: 247, pose: 'toy' },
+  { time: 10.8, x: 208, y: 226, pose: 'run' },
+  { time: 12, x: 112, y: 226, pose: 'dribble' },
+];
+const PLAY_DURATION = PLAY_ROUTE.at(-1).time;
 
 function box(ctx, x, y, w, h, radius, fill, outline) {
   ctx.beginPath();
@@ -42,17 +54,21 @@ function line(ctx, width, color, ...points) {
   ctx.stroke();
 }
 
-function drawParent(ctx, x, shirt, skin, hair) {
-  box(ctx, x - 23, 117, 46, 34, 14, shirt);
-  oval(ctx, x, 97, 19, 22, hair);
-  oval(ctx, x, 104, 16, 17, skin);
-  oval(ctx, x - 6, 103, 2, 2.5, HAIR);
-  oval(ctx, x + 6, 103, 2, 2.5, HAIR);
-  line(ctx, 1.6, '#844d63', [x - 3, 111], [x, 112], [x + 3, 111]);
-  line(ctx, 3, shirt, [x - 8, 121], [x + 8, 121]);
+function drawEyes(ctx, x, y, time, color) {
+  const blink = Math.max(0, 1 - Math.abs(time % 3.8 - 3.4) / .13);
+  const height = 9 - 8 * blink;
+  for (const dx of [-12, 12]) {
+    const center = x + dx;
+    oval(ctx, center, y, 10, height, '#fff3d7');
+    if (height > 2.5) {
+      oval(ctx, center + 3, y + height * .18, 4.2, height * .68, color);
+      oval(ctx, center + 3.8, y + height * .23, 2.4, height * .47, '#15182c');
+      oval(ctx, center + 2, y - height * .12, 1.25, Math.min(height * .23, 1.5), '#fff');
+    }
+  }
 }
 
-function drawWindow(ctx, looking) {
+function drawWindow(ctx, looking, time) {
   box(ctx, 42, 31, 178, 130, 12, '#506d85');
   box(ctx, 50, 39, 162, 114, 6, '#132750');
   oval(ctx, 85, 68, 14, 14, '#fbe9a6');
@@ -62,14 +78,14 @@ function drawWindow(ctx, looking) {
   }
   line(ctx, 3, '#294267', [51, 130], [85, 112], [113, 132], [157, 108], [211, 135]);
   if (looking) {
-    drawParent(ctx, 94, '#6eb8db', '#eab38d', '#38364d');
-    drawParent(ctx, 165, '#ba96ec', '#bd8068', '#2d2439');
+    drawEyes(ctx, 93, 103, time, '#639cd1');
+    drawEyes(ctx, 167, 108, time + 1.04, '#b07b69');
   }
   line(ctx, 4, '#57748d', [130, 41], [130, 151]);
   box(ctx, 36, 151, 189, 13, 4, '#86a8bd');
 }
 
-function drawRoom(ctx, looking) {
+function drawRoom(ctx, looking, time) {
   const wall = ctx.createLinearGradient(0, 0, 0, 258);
   wall.addColorStop(0, '#203653');
   wall.addColorStop(1, '#122338');
@@ -85,7 +101,7 @@ function drawRoom(ctx, looking) {
   oval(ctx, 306, 286, 170, 29, '#56618f');
   oval(ctx, 306, 284, 154, 24, '#455780');
 
-  drawWindow(ctx, looking);
+  drawWindow(ctx, looking, time);
   box(ctx, 294, 47, 67, 79, 6, '#15283f', '#7c95b3');
   oval(ctx, 326, 84, 13, 13, '#c5b1f6');
   line(ctx, 3, '#f6d799', [307, 91], [322, 91], [345, 75]);
@@ -121,11 +137,9 @@ function drawDesk(ctx) {
   oval(ctx, 628, 225, 15, 4, '#e9959e');
 }
 
-function drawChild(ctx, x, y, pose, opacity) {
-  const { hands, feet } = POSES[pose];
+function drawChild(ctx, x, y, { hands, feet }) {
   ctx.save();
   ctx.translate(x, y);
-  ctx.globalAlpha = opacity;
   const [leftFoot, rightFoot] = feet;
   line(ctx, 10, TROUSERS, [-6, 38], leftFoot);
   line(ctx, 10, TROUSERS, [6, 38], rightFoot);
@@ -147,33 +161,72 @@ function drawChild(ctx, x, y, pose, opacity) {
   ctx.restore();
 }
 
-function drawWriting(ctx, x, time, opacity) {
+function drawWriting(ctx, x, time) {
   const tip = x + Math.sin(time * 8) * 5;
-  ctx.save();
-  ctx.globalAlpha = opacity;
   line(ctx, 4.5, SKIN, [526, 216], [tip - 2, 219]);
   line(ctx, 2.8, '#ffdf80', [tip + 4, 211], [tip - 2, 223]);
   oval(ctx, tip - 2, 223, 1.3, 1.3, HAIR);
-  ctx.restore();
+}
+
+function mix(a, b, fraction) {
+  return a + (b - a) * fraction;
+}
+
+function mixPoses(from, to, fraction) {
+  const points = (start, end) => start.map(([x, y], i) =>
+    [mix(x, end[i][0], fraction), mix(y, end[i][1], fraction)]);
+  return { hands: points(from.hands, to.hands), feet: points(from.feet, to.feet) };
+}
+
+function getPlayMoment(time) {
+  const phase = time % PLAY_DURATION;
+  const next = PLAY_ROUTE.findIndex(step => phase < step.time);
+  const from = PLAY_ROUTE[next - 1];
+  const to = PLAY_ROUTE[next];
+  const progress = (phase - from.time) / (to.time - from.time);
+  const ease = progress * progress * (3 - 2 * progress);
+  const stride = 22 * Math.sin(phase * 17);
+  const run = {
+    hands: [[-17 - .55 * stride, 33], [17 + .55 * stride, 31]],
+    feet: [[stride - 9, 63 - Math.max(0, stride * .32)],
+      [9 - stride, 63 - Math.max(0, -stride * .32)]],
+  };
+  const stance = mixPoses(POSES[from.pose] ?? run, POSES[to.pose] ?? run, ease);
+  const jump = to.jump ? Math.sin(Math.PI * progress) ** 2 : 0;
+  return {
+    phase,
+    x: mix(from.x, to.x, ease),
+    y: mix(from.y, to.y, ease) - 44 * jump,
+    pose: mixPoses(stance, POSES.leap, jump),
+  };
+}
+
+function drawPlayThings(ctx, phase) {
+  const bounce = phase >= 0 && phase < 1.55 ? Math.sin(phase * Math.PI / 1.55 * 2) ** 2 : 0;
+  const ballY = 285 - 32 * bounce;
+  oval(ctx, 149, ballY, 10, 10, '#ffb77d');
+  line(ctx, 1.3, '#a35c5a', [140, ballY], [158, ballY]);
+  const playingWithCar = Math.max(0, 1 - Math.abs(phase - 6.85) / .75);
+  const carX = 599 + 11 * Math.sin(phase * 11) * playingWithCar;
+  box(ctx, carX - 16, 290, 32, 10, 4, '#e9b0ff');
+  box(ctx, carX - 8, 284, 16, 10, 3, '#e9b0ff');
+  oval(ctx, carX - 9, 300, 4, 4, '#0f1825');
+  oval(ctx, carX + 9, 300, 4, 4, '#0f1825');
 }
 
 function drawScene(ctx, looking, time) {
-  drawRoom(ctx, looking);
-  if (!looking) {
-    const bounce = Math.abs(Math.sin(time * 3));
-    drawChild(ctx, 112, 226, 'dribble', .78);
-    oval(ctx, 149, 279 - 32 * bounce, 10, 10, '#ffb77d');
-    line(ctx, 1.3, '#a35c5a', [140, 279 - 32 * bounce], [158, 279 - 32 * bounce]);
-    drawChild(ctx, 257, 229 + Math.sin(time * 2) * 1.5, 'read', .73);
-    box(ctx, 240, 271, 34, 10, 2, '#f9d595');
-    line(ctx, 1.5, '#b08269', [257, 273], [257, 280]);
-    drawChild(ctx, 378, 211 - 16 * bounce, 'leap', .81);
-    line(ctx, 2, '#bad1fa', [409, 195], [417, 188]);
-    line(ctx, 2, '#bad1fa', [415, 198], [424, 196]);
+  drawRoom(ctx, looking, time);
+  if (looking) {
+    drawChild(ctx, 523, 181, POSES.study);
+    drawDesk(ctx);
+    drawPlayThings(ctx, -1);
+    drawWriting(ctx, 557, time);
+    return;
   }
-  drawChild(ctx, 523, 181, 'study', looking ? 1 : .67);
+  const { phase, x, y, pose } = getPlayMoment(time);
   drawDesk(ctx);
-  drawWriting(ctx, 557, time, looking ? 1 : .67);
+  drawChild(ctx, x, y, pose);
+  drawPlayThings(ctx, phase);
 }
 
 export function mountObservationCartoon(root) {
@@ -189,7 +242,7 @@ export function mountObservationCartoon(root) {
       </div>
       <figure>
         <canvas width="${WIDTH}" height="${HEIGHT}" role="img" aria-label="A cartoon of a child's room with a window and a study desk.">
-          Look away to see the child in several places. Look through the window to see the child at the study desk.
+          Look away to watch the child run and play. Look through the window to see two pairs of eyes and the child writing.
         </canvas>
         <figcaption>
           <span class="observation-cartoon-caption" role="status"></span>
@@ -205,7 +258,8 @@ export function mountObservationCartoon(root) {
   let looking = false;
   let visible = !('IntersectionObserver' in window);
   let frame = 0;
-  let startedAt = 0;
+  let previousFrame = null;
+  const sceneTime = { looking: .24, away: .24 };
 
   if (ctx) {
     const scale = Math.min(window.devicePixelRatio || 1, 2);
@@ -215,17 +269,19 @@ export function mountObservationCartoon(root) {
   }
 
   function animate(now) {
-    if (!startedAt) startedAt = now;
-    drawScene(ctx, looking, (now - startedAt) / 1000);
+    const scene = looking ? 'looking' : 'away';
+    if (previousFrame !== null) sceneTime[scene] += Math.min((now - previousFrame) / 1000, .05);
+    previousFrame = now;
+    drawScene(ctx, looking, sceneTime[scene]);
     frame = requestAnimationFrame(animate);
   }
 
   function updateAnimation() {
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
-    startedAt = 0;
+    previousFrame = null;
     if (!ctx) return;
-    drawScene(ctx, looking, .24);
+    drawScene(ctx, looking, sceneTime[looking ? 'looking' : 'away']);
     if (visible && !document.hidden && !motionPreference.matches) {
       frame = requestAnimationFrame(animate);
     }
@@ -236,8 +292,8 @@ export function mountObservationCartoon(root) {
       button.setAttribute('aria-pressed', String((button.dataset.look === 'in') === looking));
     });
     const state = looking
-      ? 'The parents peek in. One child is writing at the desk.'
-      : 'The parents look away. The same child appears in four places around the room.';
+      ? 'Two pairs of eyes peek in. The child writes at the desk.'
+      : 'The parents look away. The child runs and plays around the room.';
     caption.textContent = state;
     canvas.setAttribute('aria-label', state);
     updateAnimation();
