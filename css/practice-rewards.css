@@ -1,3 +1,11 @@
+@font-face {
+  font-family: Bangers;
+  src: url("../assets/fonts/bangers-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 [data-practice-result] {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -34,29 +42,13 @@
 
 .practice-completion-meme img { display: block; width: 100%; height: auto; }
 .practice-completion-meme figcaption {
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  padding: 8px 12px 12px;
-  font-size: 1rem;
-  font-weight: 800;
+  padding: 10px 12px 12px;
+  font-family: Bangers, "Arial Black", sans-serif;
+  font-size: clamp(1.5rem, 1.15rem + 1.3vw, 2rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: .04em;
 }
-
-.practice-meme-dialogue {
-  min-height: 36px;
-  padding: 4px 12px;
-  border: 1px solid #ffdf9a;
-  border-radius: 7px;
-  background: #ffdf9a;
-  color: #2b191f;
-  font: inherit;
-  font-size: 0.85rem;
-  cursor: pointer;
-}
-
-.practice-meme-dialogue:hover:not(:disabled) { background: #ffeabb; }
-.practice-meme-dialogue:focus-visible { outline: 2px solid #fff4dc; outline-offset: 3px; }
-.practice-meme-dialogue:disabled { opacity: 0.7; cursor: default; }
 
 .practice-reward-unlocks {
   display: flex;
