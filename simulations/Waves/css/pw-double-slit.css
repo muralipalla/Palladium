@@ -153,6 +153,7 @@
   font-size: .9rem;
 }
 .slit-legend li { display: inline-flex; align-items: center; gap: .4rem; }
+.slit-legend li[hidden] { display: none; }
 .slit-key { display: inline-block; width: 1.2rem; }
 .slit-key.wave { border-top: 3px solid var(--slit-wave); }
 .slit-key.independent { border-top: 2px dashed var(--slit-independent); }

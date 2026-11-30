@@ -5,6 +5,7 @@ import { mountQuantum } from './pw-quantum.mjs';
 import { mountEM3D } from './pw-em-3d.mjs';
 import { mountUncertainty } from './pw-uncertainty.mjs';
 import { mountDoubleSlit } from './pw-double-slit.mjs';
+import { mountObservationCartoon } from './pw-observation-cartoon.mjs';
 import { mountLightInterference } from './pw-light-interference.mjs';
 import { mountPhotoelectric } from './pw-photoelectric.mjs';
 
@@ -15,5 +16,6 @@ mountQuantum(document.getElementById('quantum-lab'));
 mountEM3D(document.getElementById('em-lab'));
 mountUncertainty(document.getElementById('uncertainty-lab'));
 mountDoubleSlit(document.getElementById('double-slit-lab'));
+mountObservationCartoon(document.getElementById('observation-cartoon'));
 mountLightInterference(document.getElementById('light-interference-lab'));
 mountPhotoelectric(document.getElementById('photoelectric-lab'));

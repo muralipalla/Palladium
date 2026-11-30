@@ -32,7 +32,7 @@ export function mountDoubleSlit(container) {
       </div>
       <div class="slit-motion-pair" role="group" aria-label="Two predictions for the slit experiment">
         <div class="slit-motion-panel slit-motion-wave">
-          <h3>Wave prediction</h3>
+          <h3>Wave prediction with slit detectors off</h3>
           <div class="slit-wave-view"></div>
         </div>
         <div class="slit-motion-panel slit-motion-particle">
@@ -43,6 +43,7 @@ export function mountDoubleSlit(container) {
       </div>
       <h3 class="slit-experiment-heading">Compare with simulated electron detections</h3>
       <label class="slit-path-toggle"><input class="slit-path-input" type="checkbox"> Place slit detectors</label>
+      <p class="slit-note slit-mode-note" role="status"></p>
       <div class="slit-controls">
         <button type="button" class="slit-one">Send one electron</button>
         <button type="button" class="slit-hundred">Add 100</button>
@@ -88,11 +89,10 @@ export function mountDoubleSlit(container) {
         <figcaption>Each dot lands on the vertical screen. Dashed guides show the possible routes to the latest hit. With slit detectors in place, the guide shows the recorded route. Read across from a screen height to compare the densities.</figcaption>
       </figure>
       <ul class="slit-legend">
-        <li><span class="slit-key wave" aria-hidden="true"></span><span class="slit-wave-legend">Wave prediction</span></li>
-        <li><span class="slit-key independent" aria-hidden="true"></span>Independent particle prediction</li>
+        <li class="slit-wave-legend"><span class="slit-key wave" aria-hidden="true"></span>Wave prediction</li>
+        <li><span class="slit-key independent" aria-hidden="true"></span><span class="slit-independent-legend">Independent particle prediction</span></li>
         <li><span class="slit-key measured" aria-hidden="true"></span>Simulated detection density</li>
       </ul>
-      <p class="slit-note slit-mode-note"></p>
       <p class="slit-note slit-sample-note">Dots appear immediately. The detection density appears after 25 detections.</p>
       <details class="slit-detail"><summary>What are the two predictions?</summary>
         <p>The wave prediction adds the amplitudes from both slits before squaring their magnitude. The independent-particle prediction adds the arrival probabilities from each slit. Its animation treats the solid mask as an ideal reflecting wall and uses the same broad one-slit spread for particles that make it through a slit.</p>
@@ -112,6 +112,7 @@ export function mountDoubleSlit(container) {
   const pathInput = container.querySelector('.slit-path-input');
   const pathStatus = container.querySelector('.slit-path-status');
   const waveLegend = container.querySelector('.slit-wave-legend');
+  const independentLegend = container.querySelector('.slit-independent-legend');
   const countLabel = container.querySelector('.slit-count');
   const modeNote = container.querySelector('.slit-mode-note');
   const sampleNote = container.querySelector('.slit-sample-note');
@@ -137,7 +138,7 @@ export function mountDoubleSlit(container) {
   let width = stage.clientWidth || 650;
   let wave;
   let independent;
-  let probability;
+  let waveProbability;
   let independentProbability;
   let total = 0;
   let hitPath = '';
@@ -158,9 +159,11 @@ export function mountDoubleSlit(container) {
     const lower = middle + 18;
     const oneSlit = apertures.value === 'one';
     const tracking = pathInput.checked;
+    const showWavePrediction = !tracking && !oneSlit;
     const showHistogram = total >= HISTOGRAM_MINIMUM;
     const empirical = showHistogram ? counts.map(count => count / (total * BIN_WIDTH)) : [];
-    const maxDensity = Math.ceil(Math.max(0.2, ...probability, ...independentProbability, ...empirical) * 10) / 10;
+    const wavePeak = showWavePrediction ? Math.max(...waveProbability) : 0;
+    const maxDensity = Math.ceil(Math.max(0.2, wavePeak, ...independentProbability, ...empirical) * 10) / 10;
     const densityX = value => plotStart + value / maxDensity * (plotEnd - plotStart);
     const numberAt = (element, x, y) => {
       element.setAttribute('x', x);
@@ -168,7 +171,10 @@ export function mountDoubleSlit(container) {
     };
 
     stage.setAttribute('viewBox', `0 0 ${width} ${HEIGHT}`);
-    stage.setAttribute('aria-label', `Electron source, ${oneSlit ? 'one open slit' : 'two open slits'} and a vertical screen. ${total.toLocaleString()} simulated detections on the screen. ${tracking ? 'Slit detectors are in place. ' : ''}${latestSlit === null ? '' : `The latest hit passed through slit ${latestSlit + 1}. `}The adjacent density plot compares the wave and independent particle predictions at each screen height.`);
+    const plotDescription = showWavePrediction
+      ? 'The density plot compares the wave and independent particle predictions.'
+      : `The density plot shows ${oneSlit ? 'the single-slit diffraction prediction' : 'the prediction with slit detectors'}.`;
+    stage.setAttribute('aria-label', `Electron source, ${oneSlit ? 'one open slit' : 'two open slits'} and a vertical screen. ${total.toLocaleString()} simulated detections on the screen. ${tracking ? 'Slit detectors are in place. ' : ''}${latestSlit === null ? '' : `The latest hit passed through slit ${latestSlit + 1}. `}${plotDescription}${showHistogram ? ' The histogram shows the density of simulated hits.' : ''}`);
     layout.style.setProperty('--slit-source-position', `${100 * sourceX / width}%`);
     layout.style.setProperty('--slit-aperture-position', `${100 * barrierX / width}%`);
     layout.style.setProperty('--slit-screen-position', `${100 * screenX / width}%`);
@@ -207,7 +213,9 @@ export function mountDoubleSlit(container) {
     const pathFor = values => values.map((value, index) =>
       `${index ? 'L' : 'M'}${pixel(densityX(value))},${pixel(detectorY(SAMPLES[index]))}`).join('');
     independentTrace.setAttribute('d', pathFor(independentProbability));
-    waveTrace.setAttribute('d', pathFor(probability));
+    waveLegend.hidden = !showWavePrediction;
+    if (showWavePrediction) waveTrace.setAttribute('d', pathFor(waveProbability));
+    else waveTrace.removeAttribute('d');
     if (showHistogram) {
       const steps = empirical.map((value, i) => {
         const y0 = pixel(detectorY(SLIT_MIN + i * BIN_WIDTH));
@@ -257,7 +265,14 @@ export function mountDoubleSlit(container) {
     latest.setAttribute('visibility', 'hidden');
     countLabel.textContent = '0 detections';
     sampleNote.hidden = false;
-    waveLegend.textContent = pathInput.checked ? 'Wave prediction (detectors off)' : 'Wave prediction';
+    const oneSlit = apertures.value === 'one';
+    const tracking = pathInput.checked;
+    independentLegend.textContent = oneSlit ? 'Single-slit diffraction' : tracking ? 'Prediction with slit detectors' : 'Independent particle prediction';
+    modeNote.textContent = oneSlit
+      ? 'With one slit open, the screen shows a single-slit diffraction pattern.'
+      : tracking
+        ? 'Slit detectors record which path each electron takes. The two single-slit probabilities add, leaving a broad spread without double-slit fringes.'
+        : 'With the slit detectors off, the screen hits follow the wave prediction and form interference fringes.';
     updatePathStatus();
     render();
   }
@@ -268,11 +283,6 @@ export function mountDoubleSlit(container) {
     pathStatus.textContent = tracking
       ? `Paths for screen hits. Slit 1 (upper) recorded ${pathCounts[0].toLocaleString()}. Slit 2 (lower) recorded ${pathCounts[1].toLocaleString()}.${latestSlit === null ? '' : ` The latest hit passed through slit ${latestSlit + 1}.`}`
       : '';
-    modeNote.textContent = apertures.value === 'one'
-      ? 'With one slit open, the two predictions give the same spread.'
-      : tracking
-        ? 'Slit detectors distinguish the two routes, so the screen hits follow the independent prediction.'
-        : 'With the slit detectors off, the screen hits follow the wave prediction and form interference fringes.';
   }
 
   function setConditions() {
@@ -284,7 +294,7 @@ export function mountDoubleSlit(container) {
     independent = createSlitDistribution(ratio, 'independent');
     wave = oneSlit ? independent : createSlitDistribution(ratio);
     independentProbability = SAMPLES.map(independent.density);
-    probability = SAMPLES.map(wave.density);
+    waveProbability = SAMPLES.map(wave.density);
     reset();
   }
 

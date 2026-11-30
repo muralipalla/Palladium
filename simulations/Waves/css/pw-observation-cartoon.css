@@ -1,0 +1,83 @@
+.observation-cartoon {
+  max-width: 960px;
+  margin: 1.15rem auto 0;
+  padding: clamp(.7rem, 2vw, 1rem);
+  color: #f2f7ff;
+  background: #050a12;
+  border: 1px solid #3d5870;
+  border-radius: 14px;
+}
+
+.observation-cartoon-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem 1rem;
+  margin-bottom: .65rem;
+}
+
+.observation-cartoon-bar h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+.observation-cartoon-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+}
+
+.observation-cartoon-controls button {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: .4rem .65rem;
+  color: #e6f1fc;
+  background: #15263a;
+  border: 1px solid #7593ad;
+  border-radius: 7px;
+  font-size: .9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.observation-cartoon-controls button:hover { background: #244158; }
+.observation-cartoon-controls button[aria-pressed="true"] {
+  color: #081821;
+  background: #91f4e8;
+  border-color: #91f4e8;
+}
+
+.observation-cartoon-controls button:focus-visible {
+  outline: 3px solid #ffd58e;
+  outline-offset: 3px;
+}
+
+.observation-cartoon figure { margin: 0; }
+.observation-cartoon canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #0d1727;
+  border: 1px solid #3d5870;
+  border-radius: 10px;
+}
+
+.observation-cartoon figcaption {
+  margin-top: .55rem;
+  color: #c8d9ec;
+  font-size: .9rem;
+  line-height: 1.45;
+}
+
+.observation-cartoon-caption {
+  display: block;
+  margin-bottom: .2rem;
+  color: #f2f7ff;
+  font-weight: 700;
+}
+
+@media (max-width: 475px) {
+  .observation-cartoon-controls { width: 100%; }
+}
