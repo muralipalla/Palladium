@@ -205,6 +205,22 @@
     const title = solved ? (solved === 1 ? "Challenge solved!" : `${solved} challenge problems solved!`) : "Practice complete!";
     renderResult(result, title, "Checking your rewards…");
 
+    if (attempt.details?.mode !== "Review") {
+      const meme = document.createElement("figure");
+      meme.className = "practice-completion-meme";
+      const image = document.createElement("img");
+      image.src = "../assets/images/mugambo-quiz-reward.webp";
+      image.alt = "Amrish Puri as Mogambo in Mr. India";
+      image.width = 900;
+      image.height = 600;
+      image.decoding = "async";
+      image.addEventListener("error", () => image.remove(), { once: true });
+      const caption = document.createElement("figcaption");
+      caption.textContent = "Mugambo Kush Hua";
+      meme.append(image, caption);
+      mount.append(meme);
+    }
+
     try {
       const saved = await saving;
       const today = calendarDay();

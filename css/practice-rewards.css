@@ -20,6 +20,21 @@
 [data-practice-result] a { color: #44318d; font-weight: 750; text-decoration: underline; }
 [data-practice-result].has-reward { border-color: #b6a6e8; background: #f3edff; }
 
+.practice-completion-meme {
+  grid-column: 1 / -1;
+  width: min(100%, 18rem);
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #59447f;
+  border-radius: 10px;
+  background: #221537;
+  color: #fff4dc;
+  text-align: center;
+}
+
+.practice-completion-meme img { display: block; width: 100%; height: auto; }
+.practice-completion-meme figcaption { padding: 8px 12px; font-size: 1rem; font-weight: 800; }
+
 .practice-reward-unlocks {
   display: flex;
   flex-wrap: wrap;
