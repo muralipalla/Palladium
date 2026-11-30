@@ -12,6 +12,8 @@
   <link rel="stylesheet" href="css/pw-quantum.css">
   <link rel="stylesheet" href="css/pw-uncertainty.css">
   <link rel="stylesheet" href="css/pw-double-slit.css">
+  <link rel="stylesheet" href="css/pw-light-interference.css">
+  <link rel="stylesheet" href="css/pw-photoelectric.css">
   <link rel="stylesheet" href="css/pw-em-3d.css">
   <script type="module" src="js/pw-lesson.mjs"></script>
 </head>
@@ -19,7 +21,7 @@
   <a class="skip-link" href="#particle">Skip to lesson</a>
   <header class="site-header">
     <a href="../../index.html" class="brand">Palladium</a>
-    <nav aria-label="Lesson sections"><a href="#particle">Particle</a><a href="#collisions">Collision</a><a href="#particle-description">Particle energy</a><a href="#sound">Sound</a><a href="#interference">Interference</a><a href="#packet">Wave packet</a><a href="#light">Light</a><a href="#quantum">Quantum</a><a href="#uncertainty">Uncertainty</a><a href="#double-slit">Double slit</a></nav>
+    <nav aria-label="Lesson sections"><a href="#particle">Particle</a><a href="#collisions">Collision</a><a href="#particle-description">Particle energy</a><a href="#sound">Sound</a><a href="#interference">Interference</a><a href="#packet">Wave packet</a><a href="#light">EM waves</a><a href="#quantum">Quantum</a><a href="#uncertainty">Uncertainty</a><a href="#double-slit">Double slit</a><a href="#light-interference">Light interference</a><a href="#photoelectric">Photoelectric effect</a></nav>
   </header>
   <main>
     <header class="hero">
@@ -88,9 +90,19 @@
       <details><summary>What do the uncertainties mean?</summary><p>For an ensemble of identically prepared particles, Δx and Δp are the standard deviations of the position and momentum distributions. Every state obeys Δx Δp ≥ ħ/2; the Gaussian illustrated here reaches equality. This is a property of the quantum state, not merely a limitation of a measuring instrument.</p><p>A wave with wave number k has momentum p = ħk = h/λ. For a nonrelativistic free electron, p = mv. The central wavelength sets the mean momentum; the spread of wave numbers sets the momentum uncertainty. A narrow packet requires many wave numbers, not just one wavelength. <a href="https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/7a86f546565e2180f8f00e86c2ed9982_MIT8_03SCF16_Text_Ch10.pdf">MIT: waves and the uncertainty relation</a></p></details>
     </section>
     <section id="double-slit" class="lesson-section">
-      <div class="section-title"><p class="eyebrow">Quantum interference</p><h2>The double-slit experiment</h2><p>One electron gives one detection; many identically prepared electrons reveal a pattern.</p></div>
+      <div class="section-title"><p class="eyebrow">Quantum interference</p><h2>The double-slit experiment</h2><p>Watch the wave and particle predictions, then send electrons toward the slits. Which prediction accounts for the pattern of hits?</p></div>
       <div id="double-slit-lab" class="interactive"></div>
-      <details><summary>What is interfering?</summary><p>For coherent alternatives, the probability is calculated from the squared magnitude of the sum of the two amplitudes. Individual detections are localized, while their accumulated distribution shows interference. The model is an idealized far-field calculation; the graphic is schematic. <a href="https://arxiv.org/abs/1210.6243">Controlled electron double-slit experiment</a></p></details>
+      <details><summary>What did the real electron experiment find?</summary><p>Bach and colleagues recorded individual electron detections with a movable mask that could open either slit or both. With both slits open, the interference pattern built up one hit at a time. <a href="https://arxiv.org/abs/1210.6243">See the experiment and its recordings</a>.</p></details>
+    </section>
+    <section id="light-interference" class="lesson-section">
+      <div class="section-title"><p class="eyebrow">Optical experiments</p><h2>Interference with light</h2><p>Shine laser light through the same slit arrangement. The bright and dark bands appear directly on the screen.</p></div>
+      <div id="light-interference-lab" class="interactive"></div>
+      <details><summary>Why do some parts of the screen go dark?</summary><p>At a given height, light from the two slits can arrive in step or out of step. If equal fields arrive half a cycle out of step, their sum vanishes there. The screen records intensity, which is proportional to the square of the combined field amplitude.</p><p>Watch two real experiments from MIT OpenCourseWare. <a href="https://ocw.mit.edu/courses/res-6-006-video-demonstrations-in-lasers-and-optics-spring-2008/resources/fraunhofer-diffraction-2014-two-slits/">Compare laser diffraction through one and two slits</a>, or <a href="https://ocw.mit.edu/courses/res-6-006-video-demonstrations-in-lasers-and-optics-spring-2008/resources/destructive-interference-2014-where-does-the-light-go/">see destructive interference in a Michelson interferometer</a>.</p></details>
+    </section>
+    <section id="photoelectric" class="lesson-section">
+      <div class="section-title"><p class="eyebrow">Light transfers energy in quanta</p><h2>The photoelectric effect</h2><p>Can bright red light eject electrons from a metal that responds to dim violet light? Compare the two beams, then increase the retarding voltage.</p></div>
+      <div id="photoelectric-lab" class="interactive"></div>
+      <details><summary>What does this tell us about light?</summary><p>In the single-photon regime, an electron absorbs one quantum of energy, <i>hf</i>. It takes at least the work function φ to escape the metal. Above the threshold <i>f</i>₀ = φ/<i>h</i>, the fastest electrons leave with <i>K</i><sub>max</sub> = <i>hf</i> − φ. At a fixed frequency, a brighter beam delivers more photons per second, each carrying the same energy.</p><p>Make the collector negative relative to the metal. The retarding field sends slower electrons back first. Collection vanishes when <i>eV</i><sub>stop</sub> = <i>K</i><sub>max</sub>. The animation is schematic. It assumes a fixed emission probability above threshold, a uniform spread of forward kinetic energies, and a uniform retarding field. <a href="https://ocw.mit.edu/courses/8-13-14-experimental-physics-i-ii-junior-lab-fall-2016-spring-2017/34f0a474943e7e0497460d228cbefd7e_MIT8_13-14F16-S17expI.pdf">See how MIT measures the effect in the lab</a>.</p></details>
     </section>
     <section id="questions" class="lesson-section questions">
       <div class="section-title"><p class="eyebrow">Keep thinking</p><h2>What is light?</h2><p>Use the clues to build your own explanation.</p></div>
