@@ -33,7 +33,30 @@
 }
 
 .practice-completion-meme img { display: block; width: 100%; height: auto; }
-.practice-completion-meme figcaption { padding: 8px 12px; font-size: 1rem; font-weight: 800; }
+.practice-completion-meme figcaption {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 8px 12px 12px;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.practice-meme-dialogue {
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid #ffdf9a;
+  border-radius: 7px;
+  background: #ffdf9a;
+  color: #2b191f;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.practice-meme-dialogue:hover:not(:disabled) { background: #ffeabb; }
+.practice-meme-dialogue:focus-visible { outline: 2px solid #fff4dc; outline-offset: 3px; }
+.practice-meme-dialogue:disabled { opacity: 0.7; cursor: default; }
 
 .practice-reward-unlocks {
   display: flex;

@@ -177,6 +177,58 @@
     }
   }
 
+  function showCompletionMeme(mount) {
+    const meme = document.createElement("figure");
+    meme.className = "practice-completion-meme";
+    const image = document.createElement("img");
+    image.src = "../assets/images/mugambo-quiz-reward.webp";
+    image.alt = "Amrish Puri as Mogambo in Mr. India";
+    image.width = 900;
+    image.height = 600;
+    image.decoding = "async";
+    image.addEventListener("error", () => image.remove(), { once: true });
+
+    const caption = document.createElement("figcaption");
+    const quote = document.createElement("span");
+    quote.className = "practice-meme-quote";
+    quote.textContent = "Mugambo Kush Hua";
+    const soundButton = document.createElement("button");
+    soundButton.type = "button";
+    soundButton.className = "practice-meme-dialogue";
+    soundButton.textContent = "Play dialogue";
+
+    const dialogue = document.createElement("audio");
+    dialogue.preload = "none";
+    dialogue.src = "../assets/audio/mugambo-quiz-reward.mp3";
+    const playDialogue = () => {
+      dialogue.currentTime = 0;
+      // If autoplay is blocked, the same action is available on the button.
+      void dialogue.play().catch(() => {});
+    };
+    soundButton.addEventListener("click", () => {
+      if (dialogue.paused || dialogue.ended) playDialogue();
+      else dialogue.pause();
+    });
+    const offerReplay = () => {
+      if (!soundButton.disabled) soundButton.textContent = "Replay dialogue";
+    };
+    dialogue.addEventListener("play", () => {
+      if (!soundButton.disabled) soundButton.textContent = "Stop dialogue";
+    });
+    dialogue.addEventListener("pause", offerReplay);
+    dialogue.addEventListener("ended", offerReplay);
+    dialogue.addEventListener("error", () => {
+      soundButton.disabled = true;
+      soundButton.textContent = "Dialogue unavailable";
+    });
+
+    caption.append(quote, soundButton);
+    meme.append(image, dialogue, caption);
+    mount.append(meme);
+    if (!document.hidden) playDialogue();
+    return dialogue;
+  }
+
   let activeResult = null;
 
   async function showResult(attempt, saving) {
@@ -188,6 +240,7 @@
     link.href = "../rewards.html";
     link.textContent = "My rewards";
     link.hidden = true;
+    activeResult?.dialogue?.pause();
     mount.replaceChildren(announcement, link);
     mount.hidden = false;
 
@@ -205,21 +258,7 @@
     const title = solved ? (solved === 1 ? "Challenge solved!" : `${solved} challenge problems solved!`) : "Practice complete!";
     renderResult(result, title, "Checking your rewards…");
 
-    if (attempt.details?.mode !== "Review") {
-      const meme = document.createElement("figure");
-      meme.className = "practice-completion-meme";
-      const image = document.createElement("img");
-      image.src = "../assets/images/mugambo-quiz-reward.webp";
-      image.alt = "Amrish Puri as Mogambo in Mr. India";
-      image.width = 900;
-      image.height = 600;
-      image.decoding = "async";
-      image.addEventListener("error", () => image.remove(), { once: true });
-      const caption = document.createElement("figcaption");
-      caption.textContent = "Mugambo Kush Hua";
-      meme.append(image, caption);
-      mount.append(meme);
-    }
+    if (attempt.details?.mode !== "Review") result.dialogue = showCompletionMeme(mount);
 
     try {
       const saved = await saving;
@@ -262,11 +301,14 @@
 
   window.ProgressStore?.subscribeToOwnerChanges(ownerId => {
     if (activeResult && activeResult.ownerId !== ownerId) {
+      activeResult.dialogue?.pause();
       activeResult.mount.replaceChildren();
       activeResult.mount.hidden = true;
       activeResult = null;
     }
   });
+
+  window.addEventListener("pagehide", () => activeResult?.dialogue?.pause());
 
   window.PracticeRewards = Object.freeze({ calendarDay, load, showResult, guestPrefix, weeklyGoal });
 })();
