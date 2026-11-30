@@ -1,0 +1,23 @@
+.quantum-demo { color: #f1f7ff; background: #050a12; border: 1px solid #385268; border-radius: 14px; padding: 1rem; }
+.quantum-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-bottom: 1rem; }
+.quantum-controls button { min-height: 44px; border: 1px solid #6c9aac; border-radius: 8px; padding: .55rem .85rem; background: #18344a; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.quantum-controls .quantum-find { background: #70e9f1; border-color: #70e9f1; color: #071723; }
+.quantum-controls button:focus-visible, .quantum-detail summary:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.quantum-result { color: #f8e2b6; font-variant-numeric: tabular-nums; }
+.quantum-figures { display: grid; grid-template-columns: 1fr; gap: .65rem; }
+.quantum-figure { margin: 0; background: #0a1422; border: 1px solid #40586f; border-radius: 10px; overflow: hidden; }
+.quantum-figure svg { display: block; width: 100%; height: auto; }
+.quantum-figure figcaption { padding: .45rem .9rem .6rem; color: #d5e3f3; font-size: .9rem; }
+.quantum-key { display: inline-block; width: 1.2rem; border-top: 3px solid #55eeff; margin-right: .45rem; vertical-align: middle; }
+.quantum-key.coral { border-color: #ffad78; }
+.quantum-key.theory { border-color: #55eeff; border-top-style: dashed; }
+.quantum-detections { padding: 0 0 .6rem; }
+.quantum-detections figcaption { padding: .65rem .9rem .4rem; }
+.quantum-dots { display: block; width: 100%; height: 60px; border-block: 1px solid #40586f; }
+.quantum-bin-axis { display: flex; justify-content: space-between; color: #d5e3f3; font-size: .85rem; padding-top: .25rem; }
+.quantum-screen-note { margin: .35rem .9rem 0; color: #d5e3f3; font-size: .9rem; }
+.quantum-note { margin: .8rem 0 0; color: #d5e3f3; }
+.quantum-detail { color: #d5e3f3; margin-top: .75rem; }
+.quantum-detail summary { color: #8af2f5; cursor: pointer; font-weight: 700; }
+.quantum-detail p { margin: .7rem 0 0; }
+.quantum-detail a { color: #9eebff; }

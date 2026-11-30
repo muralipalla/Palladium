@@ -1,0 +1,25 @@
+.pw-lab { background: #050b13; border: 1px solid #60758a; border-radius: 14px; overflow: hidden; color: #f0f6ff; }
+.pw-chart { display: block; width: 100%; height: auto; }
+.pw-note { margin: 0; padding: .7rem 1rem; color: #d4e3f2; line-height: 1.5; font-size: .95rem; }
+.pw-controls { display: flex; flex-wrap: wrap; gap: .7rem; align-items: end; padding: .8rem 1rem 1rem; border-top: 1px solid #50677e; }
+.pw-controls button { background: #263a50; border: 1px solid #8aa4ba; color: white; min-height: 42px; border-radius: 7px; font: inherit; font-weight: 700; padding: .45rem .85rem; cursor: pointer; }
+.pw-controls .pw-play { color: #041b25; background: #8df3e7; border-color: #8df3e7; }
+.pw-controls button:focus-visible, .pw-controls input:focus-visible { outline: 3px solid #ffcf80; outline-offset: 2px; }
+.pw-control { flex: 1 1 170px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .1rem .8rem; font-size: .92rem; color: #ecf4ff; }
+.pw-control output { font-variant-numeric: tabular-nums; color: #9bfff3; }
+.pw-control input { grid-column: 1 / -1; width: 100%; min-height: 20px; accent-color: #83f8e4; margin: 0; }
+.pw-medium { border-top: 1px solid #50677e; }
+.pw-medium svg { display: block; width: 100%; height: auto; background: #02080e; }
+.pw-medium .pw-note { padding-top: .25rem; }
+.pw-plane-toggle { display: inline-flex; align-items: center; gap: .55rem; margin: .6rem 1rem .25rem; color: #f0f6ff; cursor: pointer; }
+.pw-plane-toggle input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: #83f8e4; }
+.pw-plane-toggle input:focus-visible { outline: 3px solid #ffcf80; outline-offset: 3px; }
+.pw-clock { display: flex; align-items: center; gap: .65rem; flex: 1 1 200px; }
+.pw-clock-face { display: block; width: 74px; height: 74px; flex: 0 0 74px; }
+.pw-clock-rim { fill: #091521; stroke: #a2f7f3; stroke-width: 2; }
+.pw-clock-digit { fill: #f1f8ff; font-size: 12px; text-anchor: middle; dominant-baseline: central; }
+.pw-clock-hand { stroke: #ffbd81; stroke-width: 3; stroke-linecap: round; }
+.pw-clock-center { fill: #fff2de; }
+.pw-clock-label { display: grid; gap: .1rem; color: #d4e3f2; }
+.pw-clock-time { color: #fff; font-variant-numeric: tabular-nums; font-weight: 700; }
+.pw-clock-units { font-size: .85rem; line-height: 1.3; }

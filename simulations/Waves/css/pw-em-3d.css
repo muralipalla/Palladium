@@ -1,0 +1,16 @@
+.em3d-lab { background:#050a12; border:1px solid #60758a; border-radius:14px; overflow:hidden; color:#f0f6ff; }
+.em3d-scene { width:100%; height:clamp(290px,42vw,460px); background:#05080f; }
+.em3d-scene canvas { display:block; width:100%; height:100%; cursor:grab; touch-action:none; }
+.em3d-scene canvas:active { cursor:grabbing; }
+.em3d-fallback { display:block; width:100%; height:100%; }
+.em3d-legend { display:flex; flex-wrap:wrap; gap:.5rem 1.4rem; padding:.7rem 1rem 0; }
+.em3d-legend span { display:inline-flex; align-items:center; gap:.4rem; }
+.em3d-legend i { display:inline-block; width:1.1rem; border-top:3px solid var(--swatch); }
+.em3d-legend .em3d-white { border-color:#cdd9e7; }
+.em3d-note,.em3d-formula { margin:0; padding:.55rem 1rem; color:#d4e3f2; font-size:.95rem; }
+.em3d-controls { display:flex; flex-wrap:wrap; align-items:end; gap:.65rem; padding:.6rem 1rem; border-top:1px solid #50677e; }
+.em3d-controls button { min-height:42px; padding:.45rem .85rem; border:1px solid #8aa4ba; border-radius:7px; background:#263a50; color:white; font:inherit; font-weight:700; cursor:pointer; }
+.em3d-controls .em3d-play { background:#8df3e7; color:#041b25; border-color:#8df3e7; }
+.em3d-controls label { flex:1 1 180px; display:grid; grid-template-columns:1fr auto; gap:.1rem .8rem; }
+.em3d-controls label output { color:#9bfff3; font-variant-numeric:tabular-nums; }
+.em3d-controls input { grid-column:1/-1; width:100%; min-height:20px; accent-color:#83f8e4; }

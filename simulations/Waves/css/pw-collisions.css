@@ -1,0 +1,19 @@
+.comparison-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.comparison-card { min-width: 0; padding: 1rem; border-radius: 14px; background: #0c111a; border: 1px solid #3b5267; color: #f3f7ff; }
+.comparison-card h3 { margin: 0 0 .25rem; color: #fff; }
+.comparison-card p { margin: .35rem 0 .75rem; color: #c9d7e5; line-height: 1.45; }
+.comparison-transport { display: flex; flex-wrap: wrap; gap: .45rem; }
+.comparison-transport button { min-height: 40px; padding: .4rem .7rem; border: 1px solid #91d9e6; border-radius: 6px; background: #102f3f; color: #f3ffff; font-weight: 650; cursor: pointer; }
+.comparison-transport button:hover { background: #1a5260; }
+.comparison-slider, .comparison-select { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .65rem 0; color: #e5f5ff; }
+.comparison-slider output { margin-left: auto; color: #84f0eb; font-variant-numeric: tabular-nums; }
+.comparison-slider input { width: 100%; accent-color: #84f0eb; }
+.comparison-select select { max-width: 100%; padding: .35rem; color: #f1f9ff; background: #142332; border: 1px solid #8daac0; border-radius: 5px; }
+.comparison-figure { background: #050b12; border: 1px solid #41596f; border-radius: 10px; overflow: hidden; }
+.comparison-plot, .comparison-energy, .comparison-disks { display: block; width: 100%; height: auto; }
+.comparison-disks { border-top: 1px solid #344b5d; }
+.comparison-caption { font-size: .9rem; }
+.comparison-potential { border-top: 1px solid #41596f; padding-top: .5rem; }
+.comparison-potential summary { color: #97edf2; cursor: pointer; font-weight: 650; }
+.comparison-potential p { font-size: .9rem; }
+@media (max-width: 850px) { .comparison-grid { grid-template-columns: 1fr; } }

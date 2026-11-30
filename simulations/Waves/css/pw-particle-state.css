@@ -1,0 +1,108 @@
+.pw-state-controls {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  align-items: stretch;
+  border-top: 0;
+  padding-top: 0;
+}
+.pw-state-snapshots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .7rem;
+}
+.pw-state-snapshots button {
+  display: grid;
+  gap: .1rem;
+  text-align: left;
+}
+.pw-state-snapshots button span { font-size: .84rem; font-weight: 500; }
+.pw-state-snapshots button[aria-pressed="true"] {
+  color: #041b25;
+  background: #8df3e7;
+  border-color: #8df3e7;
+}
+.pw-state-instruments {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: .85rem;
+  padding: 0 1rem;
+}
+.pw-state-motion, .pw-state-energies {
+  background: #0b1621;
+  border: 1px solid #40556a;
+  border-radius: 10px;
+}
+.pw-state-diagram {
+  display: block;
+  width: 100%;
+  max-width: 620px;
+  height: auto;
+  margin-inline: auto;
+}
+.pw-state-diagram path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+.pw-state-diagram text { fill: #d4e3f2; text-anchor: middle; font-size: 14px; }
+.pw-state-axis, .pw-state-wall { stroke: #829ab2; }
+.pw-state-diagram .pw-state-axis-guide { stroke: #61788c; stroke-dasharray: 4 5; }
+.pw-state-spring { stroke: #b8cada; }
+.pw-state-particle { fill: #78e9fa; stroke: #e6fcff; stroke-width: 1.5; }
+.pw-state-diagram .pw-state-velocity { stroke: #ffd275; stroke-width: 3; }
+.pw-state-values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .45rem;
+  padding: 0 .7rem .7rem;
+  margin: 0;
+}
+.pw-state-values div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .1rem .5rem;
+  background: #152839;
+  padding: .35rem .55rem;
+  border-radius: 6px;
+}
+.pw-state-values dt, .pw-state-energies dt { font-size: .86rem; color: #d4e3f2; }
+.pw-state-values dd, .pw-state-energies dd {
+  margin: 0;
+  color: #f3f9ff;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.pw-state-energies {
+  display: grid;
+  align-content: center;
+  gap: .45rem;
+  padding: .65rem .85rem;
+  margin: 0;
+}
+.pw-state-energy dd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4ch;
+  align-items: center;
+  gap: .6rem;
+  text-align: right;
+}
+.pw-state-energy-track {
+  display: block;
+  height: .65rem;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #2c4559;
+}
+.pw-state-energy-track span { display: block; height: 100%; border-radius: inherit; }
+.pw-state-energy-kinetic .pw-state-energy-track span { background: #78e9fa; }
+.pw-state-energy-potential .pw-state-energy-track span { background: #ffb68c; }
+.pw-state-energy-total .pw-state-energy-track span { background: #c6c7ff; }
+.particle-state-questions { margin-top: 1rem; }
+@media (max-width: 650px) {
+  .pw-state-snapshots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pw-state-controls, .pw-state-instruments { grid-template-columns: minmax(0, 1fr); }
+  .pw-state-controls .pw-play { justify-self: start; min-width: 6rem; }
+}

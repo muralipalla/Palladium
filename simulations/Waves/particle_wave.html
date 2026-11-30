@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore particles, waves, interference, sound, light, and quantum measurement through interactive models.">
+  <title>Particles and waves · Palladium</title>
+  <link rel="stylesheet" href="css/pw-lesson.css">
+  <link rel="stylesheet" href="css/pw-classical.css">
+  <link rel="stylesheet" href="css/pw-collisions.css">
+  <link rel="stylesheet" href="css/pw-particle-state.css">
+  <link rel="stylesheet" href="css/pw-quantum.css">
+  <link rel="stylesheet" href="css/pw-uncertainty.css">
+  <link rel="stylesheet" href="css/pw-double-slit.css">
+  <link rel="stylesheet" href="css/pw-em-3d.css">
+  <script type="module" src="js/pw-lesson.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#particle">Skip to lesson</a>
+  <header class="site-header">
+    <a href="../../index.html" class="brand">Palladium</a>
+    <nav aria-label="Lesson sections"><a href="#particle">Particle</a><a href="#collisions">Collision</a><a href="#particle-description">Particle energy</a><a href="#sound">Sound</a><a href="#interference">Interference</a><a href="#packet">Wave packet</a><a href="#light">Light</a><a href="#quantum">Quantum</a><a href="#uncertainty">Uncertainty</a><a href="#double-slit">Double slit</a></nav>
+  </header>
+  <main>
+    <header class="hero">
+      <p class="eyebrow">An interactive exploration</p>
+      <h1>Particles <span>&amp;</span> waves</h1>
+      <p>
+        Is an electron a wave or a particle?<br>
+        Is light a wave or a particle?<br>
+        How do we describe a particle, and how do we describe a wave?
+      </p>
+      <a class="start-link" href="#particle">Let’s explore</a>
+    </header>
+    <section id="particle" class="lesson-section">
+      <div class="section-title"><p class="eyebrow">Particle</p><h2>A particle in space</h2><p>A top-hat density is uniform inside the particle and zero outside. Its midpoint is the mean position.</p></div>
+      <div id="particle-lab" class="interactive"></div>
+      <details><summary>A closer look</summary><p>A particle of mass m and width w has density m/w between X − w/2 and X + w/2. The area under the graph is its mass. The mean position is ⟨x⟩ = ∫xρ(x)dx / ∫ρ(x)dx = X, and its velocity is dX/dt.</p><p>As the width tends to zero at fixed mass, the top hat approaches the ideal point particle ρ(x,t) = mδ(x − X(t)), with all its mass concentrated at X.</p></details>
+    </section>
+    <section id="collisions" class="lesson-section">
+      <div class="section-title"><p class="eyebrow">Interaction</p><h2>When particles meet</h2><p>Compare a rigid collision with a compressible, diffuse model. Start both animations and watch their densities and bodies.</p></div>
+      <div id="collision-lab" class="comparison-grid"></div>
+      <details><summary>Models and assumptions</summary><p>The rigid top hats represent uniform rods, with schematic spheres beneath. Equal masses exchange velocities at instantaneous elastic contact. The soft centers move under the selected pair potential. Gaussian widths and diffuse disks compress according to the prescribed stretch s = min(1,r/d), with d = 2¹⁄⁶σ. The area under each density profile stays constant. The deformation is a visualization model coupled to the separation. The potential determines the center motion.</p><p>The Lennard–Jones potential is U(r) = 4ε[(σ/r)¹² − (σ/r)⁶], with a minimum at 2¹⁄⁶σ. The harmonic contact potential is U = ½k max(0,d − r)². <a href="https://docs.lammps.org/pair_lj.html">Lennard–Jones reference</a> · <a href="https://docs.lammps.org/pair_harmonic_cut.html">Harmonic contact reference</a></p></details>
+    </section>
+    <section id="particle-description" class="lesson-section">
+      <div class="section-title">
+        <p class="eyebrow">Motion and energy</p>
+        <h2>Energy of a particle</h2>
+        <p>A classical particle is described by its position and velocity at each instant. Both can change over time.</p>
+      </div>
+      <p><strong>Make a prediction.</strong> A particle on a frictionless track is attached to an ideal spring and released from rest at its rightmost position. Where will it move fastest? Play the animation or compare the snapshots to check.</p>
+      <div id="particle-state-lab" class="interactive"></div>
+      <div class="question-grid particle-state-questions">
+        <details><summary>Where does it move fastest?</summary><p>At the center, where the spring is at its natural length. The spring’s potential energy is zero there, so all the mechanical energy is kinetic. At either end, the particle momentarily stops and the spring stores all the mechanical energy.</p></details>
+        <details><summary>Can it have different velocities at the same position?</summary><p>Yes. Velocity, <i>v</i> = d<i>x</i>/d<i>t</i>, tells us how position changes. On the first pass through the center, the particle moves left. On the second pass, it moves right at the same speed.</p></details>
+        <details><summary>What energy is conserved?</summary><p>The particle’s kinetic energy <i>K</i> = ½<i>mv</i>² depends on its speed. Potential energy depends on the arrangement of interacting objects. Here the spring stores <i>U</i> = ½<i>kx</i>², where <i>x</i> is measured from equilibrium. The spring force is conservative, and the track is frictionless, so <i>K</i> + <i>U</i> stays constant. With friction, some mechanical energy would become thermal energy.</p></details>
+        <details><summary>How much space does a particle occupy?</summary><p>A classical particle is localized in a small region compared with the scale of the problem. When its size is negligible, we model it as a point with zero spatial extent and a single position at each instant.</p></details>
+      </div>
+    </section>
+    <section id="sound" class="lesson-section">
+      <div class="section-title"><p class="eyebrow">Density waves</p><h2>Sound: Density waves in a collection of particles (air molecules)</h2><p>Air molecules move in random directions. Sound travels through them as a pattern of compression and rarefaction.</p></div>
+      <div id="sound-lab" class="interactive"></div>
+      <details><summary>What moves?</summary><p>The dots take short flights in random directions to approximate thermal motion. The vertical planes trace the average motion of the gas. They oscillate horizontally, and the region where they bunch together travels to the right.</p><p>The sketch uses an exaggerated sinusoidal density variation and slows the thermal motion so you can see the compression. On average, the dots bunch together near the gold markers, where the density curve peaks.</p></details>
+    </section>
+    <section id="interference" class="lesson-section">
+      <div class="section-title"><p class="eyebrow">Superposition</p><h2>Two waves meet</h2><p>Waves begin at opposite ends and travel toward each other. Their amplitudes add wherever they meet.</p></div>
+      <div id="interference-lab" class="interactive"></div>
+      <details><summary>Where does the energy go?</summary><p>A point with zero displacement at one instant can still be moving and carry kinetic energy. Once both fronts have passed, the equal waves form a standing pattern with nodes that stay at rest. In a vibrating string, energy can also be stored in its stretch.</p></details>
+    </section>
+    <section id="packet" class="lesson-section">
+      <div class="section-title"><p class="eyebrow">Many waves</p><h2>A localized wave packet</h2><p>Waves with neighboring wavelengths reinforce near the packet and cancel farther away.</p></div>
+      <div id="packet-lab" class="interactive"></div>
+      <details><summary>Why does bandwidth matter?</summary><p>A range of wave numbers permits stronger spatial localization. The simulation uses a finite sample of wave numbers. The result illustrates Fourier superposition.</p></details>
+    </section>
+    <section id="light" class="lesson-section">
+      <div class="section-title"><p class="eyebrow">Fields</p><h2>Electro Magnetic Waves</h2><p>Electric and magnetic fields can carry a wave through vacuum. Their oscillations are transverse to the direction of travel.</p></div>
+      <div id="em-lab" class="interactive"></div>
+      <details><summary>Is light a density wave?</summary><p>Density is a field too. Sound in a gas involves changing material density. A vacuum electromagnetic wave involves electric and magnetic fields and carries electromagnetic energy density. For the right-moving plane wave shown, E<sub>y</sub> and cB<sub>z</sub> are in phase. <a href="https://openstax.org/books/university-physics-volume-2/pages/16-2-plane-electromagnetic-waves">Plane waves from Maxwell’s equations</a></p></details>
+    </section>
+    <section id="quantum" class="lesson-section">
+      <div class="section-title"><p class="eyebrow">Quantum physics</p><h2>Where is the electron?</h2><p>Prepare the same standing wave and find a position. Repeat to build a pattern of outcomes.</p></div>
+      <div id="quantum-lab" class="interactive"></div>
+      <details><summary>What does a position measurement show?</summary><p>For one particle in one dimension, |ψ(x)|² is a probability density. Its integral over a region gives the probability of detection there. The exact position eigenstate is a Dirac delta distribution. A realistic position measurement has finite resolution, represented here by a narrow normalized packet. Each new trial starts with the same prepared standing wave. <a href="https://ocw.mit.edu/courses/8-321-quantum-theory-i-fall-2017/2ecc07c095d8ae56600f7145c6fb4a6a_MIT8_321F17_lec5.pdf">MIT notes on position measurement</a></p></details>
+    </section>
+    <section id="uncertainty" class="lesson-section">
+      <div class="section-title"><p class="eyebrow">Position and momentum</p><h2>Uncertainty principle</h2><p>A more localized wave packet requires a wider spread of wave numbers and momenta.</p></div>
+      <div id="uncertainty-lab" class="interactive"></div>
+      <details><summary>What do the uncertainties mean?</summary><p>For an ensemble of identically prepared particles, Δx and Δp are the standard deviations of the position and momentum distributions. Every state obeys Δx Δp ≥ ħ/2; the Gaussian illustrated here reaches equality. This is a property of the quantum state, not merely a limitation of a measuring instrument.</p><p>A wave with wave number k has momentum p = ħk = h/λ. For a nonrelativistic free electron, p = mv. The central wavelength sets the mean momentum; the spread of wave numbers sets the momentum uncertainty. A narrow packet requires many wave numbers, not just one wavelength. <a href="https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/7a86f546565e2180f8f00e86c2ed9982_MIT8_03SCF16_Text_Ch10.pdf">MIT: waves and the uncertainty relation</a></p></details>
+    </section>
+    <section id="double-slit" class="lesson-section">
+      <div class="section-title"><p class="eyebrow">Quantum interference</p><h2>The double-slit experiment</h2><p>One electron gives one detection; many identically prepared electrons reveal a pattern.</p></div>
+      <div id="double-slit-lab" class="interactive"></div>
+      <details><summary>What is interfering?</summary><p>For coherent alternatives, the probability is calculated from the squared magnitude of the sum of the two amplitudes. Individual detections are localized, while their accumulated distribution shows interference. The model is an idealized far-field calculation; the graphic is schematic. <a href="https://arxiv.org/abs/1210.6243">Controlled electron double-slit experiment</a></p></details>
+    </section>
+    <section id="questions" class="lesson-section questions">
+      <div class="section-title"><p class="eyebrow">Keep thinking</p><h2>What is light?</h2><p>Use the clues to build your own explanation.</p></div>
+      <div class="question-grid">
+        <details><summary>Is light an electromagnetic wave or a quantum wave?</summary><p>Classical Maxwell fields describe many experiments. Quantum electrodynamics describes the electromagnetic field in quantum states. Ask what is measured and which predictions each description provides.</p></details>
+        <details><summary>Does one photon have to occupy a single, perfectly localized packet?</summary><p>A one-photon state can occupy an extended wave-packet mode and still produce a localized detection. Probability amplitudes for indistinguishable alternatives can interfere, changing the distribution of detection positions.</p></details>
+        <details><summary>Is a beam a stream of photons?</summary><p>Some sources produce approximately one photon at a time. Other light states have a distribution of photon numbers. A coherent state often approximates a classical laser field.</p></details>
+        <details><summary>Why can one electron form an interference pattern?</summary><p>Each preparation gives one localized detection. The distribution of many detections reflects interference between amplitudes when the alternatives remain coherent.</p></details>
+        <details><summary>Where does quantum electrodynamics take us?</summary><p>Quantum electrodynamics (QED) is the quantum field theory of light and electrically charged matter. A photon is an excitation of the electromagnetic field; an electron is an excitation of the electron field. QED predicts interactions such as emission and absorption of photons. Classical electromagnetic waves emerge as an approximation for suitable quantum states.</p><p>Can light interact with light? QED predicts that photons can scatter from each other through quantum processes; CERN has observed evidence for this effect. <a href="https://home.cern/atlas-observes-direct-evidence-light-light-scattering">Explore light-by-light scattering at CERN</a>.</p></details>
+      </div>
+      <p class="source-line">Explore further with <a href="https://www.polytechnique.edu/teaching-learning/en/catalog/online-course/quantum-optics-single-photon">Quantum Optics: Single Photons</a> and <a href="https://arxiv.org/abs/1210.6243">an electron double-slit experiment</a>.</p>
+    </section>
+    <noscript><p>Enable JavaScript to use the interactive models.</p></noscript>
+  </main>
+  <footer><a href="../../index.html">Back to Palladium</a><a href="#particle">Back to the beginning</a></footer>
+</body>
+</html>
