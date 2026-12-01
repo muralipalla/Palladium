@@ -23,7 +23,7 @@
     const centre = new THREE.Vector3(16, 16, 16);
     let azimuth = .82;
     let elevation = .52;
-    let distance = 160;
+    let distance = 145;
     let shellVisible = true;
     let points = null;
     let shells = [];
@@ -41,7 +41,7 @@
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
-      if (camera.aspect < 1) distance = Math.max(distance, 160 / camera.aspect);
+      if (camera.aspect < 1) distance = Math.max(distance, 145 / camera.aspect);
       positionCamera();
       render();
     }
@@ -129,7 +129,7 @@
       const geometry = new THREE.BufferGeometry();
       geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
       geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-      const material = new THREE.PointsMaterial({ size: 1.1, vertexColors: true, transparent: true, opacity: .92, depthWrite: false });
+      const material = new THREE.PointsMaterial({ size: 1.8, vertexColors: true, transparent: true, opacity: .92, depthWrite: false });
       points = new THREE.Points(geometry, material);
       scene.add(points);
       const [low, high] = modeData.bands[index];
@@ -143,7 +143,7 @@
     document.getElementById('countBand').addEventListener('change', renderBand);
     document.getElementById('densityBand').addEventListener('change', renderBand);
     document.getElementById('latticeDensity').addEventListener('change', renderBand);
-    document.getElementById('latticeReset').addEventListener('click', () => { azimuth = .82; elevation = .52; distance = 160; resize(); });
+    document.getElementById('latticeReset').addEventListener('click', () => { azimuth = .82; elevation = .52; distance = 145; resize(); });
     document.getElementById('latticeLeft').addEventListener('click', () => { azimuth -= .3; positionCamera(); render(); });
     document.getElementById('latticeRight').addEventListener('click', () => { azimuth += .3; positionCamera(); render(); });
     document.getElementById('latticeZoomIn').addEventListener('click', () => { distance = Math.max(75, distance * .82); positionCamera(); render(); });
