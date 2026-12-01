@@ -33,6 +33,9 @@
 .pw-harmonic-super-label { fill: #ff8f9f !important; font-size: 12px !important; }
 .pw-harmonic-probability { fill: none; stroke: #ffd275; stroke-width: 3; }
 .pw-harmonic-probability-label { fill: #ffd275 !important; font-size: 12px !important; }
+.pw-harmonic-classical-guide { fill: none; stroke: #ff8f9f; stroke-width: 2; stroke-dasharray: 4 4; }
+.pw-harmonic-classical-marker { fill: #ff8f9f; stroke: #fff0f3; stroke-width: 1.5; }
+.pw-harmonic-classical-label { fill: #ff8f9f !important; font-size: 12px !important; }
 .pw-harmonic-x-label { text-anchor: end; fill: #97edf2 !important; }
 .pw-harmonic-status { min-height: 1.3rem; }
 @media (max-width: 650px) {
