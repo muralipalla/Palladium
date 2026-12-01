@@ -66,7 +66,7 @@ function signed(value) {
   return rounded > 0 ? `+${rounded}` : String(rounded).replace('-', '−');
 }
 const energies = [
-  ['kinetic', 'Kinetic energy K'],
+  ['kinetic', 'K.E. = ½mv²'],
   ['potential', 'Potential energy U'],
   ['total', 'Total energy E'],
 ];
@@ -114,7 +114,7 @@ export function mountParticleState(container) {
             <text x="399" y="108">x</text><text x="255" y="20">U</text>
             <text x="135" y="126">−1</text><text x="246" y="126">0</text><text x="357" y="126">+1</text>
             <text class="pw-state-potential-caption" x="112" y="14">U = ½kx²</text>
-            <text class="pw-state-kinetic-caption" x="275" y="14">K = E − U</text>
+            <text class="pw-state-kinetic-caption" x="275" y="14">K.E. = ½mv²</text>
           </svg>
         </div>
         <dl class="pw-state-energies">
@@ -128,7 +128,7 @@ export function mountParticleState(container) {
             </div>`).join('')}
         </dl>
       </div>
-      <p class="pw-note">Ideal horizontal spring in model units, with m = k = A = 1. The graph shows spring potential U and kinetic energy K; their sum stays constant. The pink arrow shows the spring force on the particle, always pointing toward equilibrium.</p>
+      <p class="pw-note">Ideal horizontal spring in model units, with m = k = A = 1. The graph shows spring potential U and kinetic energy K.E.; their sum stays constant. The pink arrow shows the spring force on the particle, always pointing toward equilibrium.</p>
     </div>`;
 
   const playButton = container.querySelector('.pw-state-controls .pw-play');
