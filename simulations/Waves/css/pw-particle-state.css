@@ -90,11 +90,14 @@
 }
 .pw-state-potential text { fill: #d4e3f2; text-anchor: middle; font-size: 13px; }
 .pw-state-potential-caption { text-anchor: start; fill: #ffb68c; font-size: 12px; }
+.pw-state-kinetic-caption { text-anchor: start; fill: #78e9fa; font-size: 12px; }
 .pw-state-potential-axis { stroke: #829ab2; stroke-width: 1.5; }
 .pw-state-potential-guide { stroke: #61788c; stroke-width: 1; }
 .pw-state-potential-curve { stroke: #ffb68c; stroke-width: 3; }
+.pw-state-kinetic-curve { stroke: #78e9fa; stroke-width: 3; }
 .pw-state-potential-total { stroke: #c6c7ff; stroke-width: 1.5; stroke-dasharray: 5 5; }
 .pw-state-potential-marker { fill: #ffb68c; stroke: #fff5e8; stroke-width: 1.5; }
+.pw-state-kinetic-marker { fill: #78e9fa; stroke: #e6fcff; stroke-width: 1.5; }
 .pw-state-energies {
   display: grid;
   align-content: center;

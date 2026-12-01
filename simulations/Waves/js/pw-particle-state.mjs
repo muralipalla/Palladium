@@ -47,6 +47,20 @@ function potentialPath() {
   return points.join(' ');
 }
 
+function kineticPath() {
+  const left = 135;
+  const width = 222;
+  const baseline = 104;
+  const height = 72;
+  const points = Array.from({ length: 33 }, (_, i) => {
+    const x = -1 + 2 * i / 32;
+    const px = left + width * (x + 1) / 2;
+    const py = baseline - height * (1 - x ** 2);
+    return `${i === 0 ? 'M' : 'L'} ${px.toFixed(2)} ${py.toFixed(2)}`;
+  });
+  return points.join(' ');
+}
+
 function signed(value) {
   const rounded = Number(value.toFixed(2));
   return rounded > 0 ? `+${rounded}` : String(rounded).replace('-', '−');
@@ -89,15 +103,18 @@ export function mountParticleState(container) {
             <div><dt>Velocity v</dt><dd class="pw-state-v"></dd></div>
             <div><dt>Force F</dt><dd class="pw-state-force-value"></dd></div>
           </dl>
-          <svg class="pw-state-potential" viewBox="0 0 440 132" role="img" aria-label="Parabolic spring potential energy curve with a marker at the particle position.">
+          <svg class="pw-state-potential" viewBox="0 0 440 132" role="img" aria-label="Spring potential and kinetic energy curves plotted against particle position, with markers at the current position.">
             <path class="pw-state-potential-axis" d="M 112 104 H 396 M 246 22 V 111"/>
             <path class="pw-state-potential-guide" d="M 135 104 V 110 M 246 104 V 110 M 357 104 V 110"/>
             <path class="pw-state-potential-curve" d="${potentialPath()}"/>
+            <path class="pw-state-kinetic-curve" d="${kineticPath()}"/>
             <path class="pw-state-potential-total" d="M 112 32 H 396"/>
             <circle class="pw-state-potential-marker" cy="104" r="5"/>
+            <circle class="pw-state-kinetic-marker" cy="104" r="5"/>
             <text x="399" y="108">x</text><text x="255" y="20">U</text>
             <text x="135" y="126">−1</text><text x="246" y="126">0</text><text x="357" y="126">+1</text>
-            <text class="pw-state-potential-caption" x="112" y="14">Spring potential energy U = ½kx²</text>
+            <text class="pw-state-potential-caption" x="112" y="14">U = ½kx²</text>
+            <text class="pw-state-kinetic-caption" x="275" y="14">K = E − U</text>
           </svg>
         </div>
         <dl class="pw-state-energies">
@@ -111,7 +128,7 @@ export function mountParticleState(container) {
             </div>`).join('')}
         </dl>
       </div>
-      <p class="pw-note">Ideal horizontal spring in model units, with m = k = A = 1. T is one full period. The gold arrow shows the spring force on the particle, always pointing toward equilibrium.</p>
+      <p class="pw-note">Ideal horizontal spring in model units, with m = k = A = 1. The graph shows spring potential U and kinetic energy K; their sum stays constant. The pink arrow shows the spring force on the particle, always pointing toward equilibrium.</p>
     </div>`;
 
   const playButton = container.querySelector('.pw-state-controls .pw-play');
@@ -125,6 +142,7 @@ export function mountParticleState(container) {
   const velocityValue = container.querySelector('.pw-state-v');
   const forceValue = container.querySelector('.pw-state-force-value');
   const potentialMarker = container.querySelector('.pw-state-potential-marker');
+  const kineticMarker = container.querySelector('.pw-state-kinetic-marker');
   const energyRows = energies.map(([key]) => {
     const row = container.querySelector(`.pw-state-energy-${key}`);
     return { key, value: row.querySelector('.pw-state-energy-number'), bar: row.querySelector('.pw-state-energy-track span') };
@@ -158,6 +176,9 @@ export function mountParticleState(container) {
     const potentialY = 104 - 72 * state.potential / TOTAL_ENERGY;
     potentialMarker.setAttribute('cx', center);
     potentialMarker.setAttribute('cy', potentialY);
+    const kineticY = 104 - 72 * state.kinetic / TOTAL_ENERGY;
+    kineticMarker.setAttribute('cx', center);
+    kineticMarker.setAttribute('cy', kineticY);
     const amounts = { kinetic: state.kinetic, potential: state.potential, total: state.kinetic + state.potential };
     for (const { key, value, bar } of energyRows) {
       value.textContent = amounts[key].toFixed(2);
