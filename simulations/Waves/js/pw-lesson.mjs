@@ -8,7 +8,7 @@ import { mountDoubleSlit } from './pw-double-slit.mjs';
 import { mountObservationCartoon } from './pw-observation-cartoon.mjs';
 import { mountLightInterference } from './pw-light-interference.mjs';
 import { mountPhotoelectric } from './pw-photoelectric.mjs';
-import { mountHarmonicOscillator } from './pw-harmonic-oscillator.mjs';
+import { mountHarmonicOscillator } from './pw-harmonic-oscillator.mjs?v=probability-density-1';
 
 mountClassical(document);
 mountCollisions(document);
