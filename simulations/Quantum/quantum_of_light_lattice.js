@@ -23,7 +23,7 @@
     const centre = new THREE.Vector3(16, 16, 16);
     let azimuth = .82;
     let elevation = .52;
-    let distance = 120;
+    let distance = 160;
     let shellVisible = true;
     let points = null;
     let shells = [];
@@ -41,6 +41,7 @@
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
+      if (camera.aspect < 1) distance = Math.max(distance, 160 / camera.aspect);
       positionCamera();
       render();
     }
@@ -101,37 +102,52 @@
       const index = Number(document.getElementById('countBand').value);
       const entry = modeData.lattice[index];
       const totalTriples = entry.bulk + entry.boundary;
+      const stride = Number(document.getElementById('latticeDensity').value);
+      const visiblePoints = [];
+      entry.slices.forEach((slice, nz) => slice.forEach(point => {
+        let hash = (Math.imul(point.nx, 73856093) ^ Math.imul(point.ny, 19349663) ^ Math.imul(nz, 83492791)) >>> 0;
+        hash = Math.imul(hash ^ (hash >>> 16), 0x7feb352d);
+        hash = Math.imul(hash ^ (hash >>> 15), 0x846ca68b);
+        hash = (hash ^ (hash >>> 16)) >>> 0;
+        if (stride === 1 || hash % stride === 0) visiblePoints.push({ ...point, nz });
+      }));
       renderer.domElement.dataset.band = String(index);
       renderer.domElement.dataset.triples = String(totalTriples);
-      const positions = new Float32Array(totalTriples * 3);
-      const colors = new Float32Array(totalTriples * 3);
+      renderer.domElement.dataset.displayed = String(visiblePoints.length);
+      const positions = new Float32Array(visiblePoints.length * 3);
+      const colors = new Float32Array(visiblePoints.length * 3);
       const two = new THREE.Color(0x78e9fa);
       const one = new THREE.Color(0xffd275);
       let offset = 0;
-      entry.slices.forEach((slice, nz) => slice.forEach(point => {
+      visiblePoints.forEach(point => {
+        const nz = point.nz;
         positions.set([point.nx, point.ny, nz], offset);
         const color = point.polarizations === 2 ? two : one;
         colors.set([color.r, color.g, color.b], offset);
         offset += 3;
-      }));
+      });
       const geometry = new THREE.BufferGeometry();
       geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
       geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-      const material = new THREE.PointsMaterial({ size: 1.6, vertexColors: true, transparent: true, opacity: .92, depthWrite: false });
+      const material = new THREE.PointsMaterial({ size: 1.1, vertexColors: true, transparent: true, opacity: .92, depthWrite: false });
       points = new THREE.Points(geometry, material);
       scene.add(points);
       const [low, high] = modeData.bands[index];
       shells = [makeShell(2 / high), makeShell(2 / low)];
+      document.getElementById('latticeViewSummary').textContent = stride === 1
+        ? `Showing all ${totalTriples.toLocaleString('en-US')} triples.`
+        : `Showing ${visiblePoints.length.toLocaleString('en-US')} of ${totalTriples.toLocaleString('en-US')} triples for clarity; the mode count below includes every triple.`;
       render();
     }
 
     document.getElementById('countBand').addEventListener('change', renderBand);
     document.getElementById('densityBand').addEventListener('change', renderBand);
-    document.getElementById('latticeReset').addEventListener('click', () => { azimuth = .82; elevation = .52; distance = 120; positionCamera(); render(); });
+    document.getElementById('latticeDensity').addEventListener('change', renderBand);
+    document.getElementById('latticeReset').addEventListener('click', () => { azimuth = .82; elevation = .52; distance = 160; resize(); });
     document.getElementById('latticeLeft').addEventListener('click', () => { azimuth -= .3; positionCamera(); render(); });
     document.getElementById('latticeRight').addEventListener('click', () => { azimuth += .3; positionCamera(); render(); });
-    document.getElementById('latticeZoomIn').addEventListener('click', () => { distance = Math.max(65, distance * .82); positionCamera(); render(); });
-    document.getElementById('latticeZoomOut').addEventListener('click', () => { distance = Math.min(240, distance / .82); positionCamera(); render(); });
+    document.getElementById('latticeZoomIn').addEventListener('click', () => { distance = Math.max(75, distance * .82); positionCamera(); render(); });
+    document.getElementById('latticeZoomOut').addEventListener('click', () => { distance = Math.min(320, distance / .82); positionCamera(); render(); });
     document.getElementById('latticeShell').addEventListener('click', event => {
       shellVisible = !shellVisible;
       shells.forEach(shell => { shell.visible = shellVisible; });
