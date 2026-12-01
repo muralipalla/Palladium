@@ -27,9 +27,24 @@ function springState(phase) {
   return {
     position,
     velocity,
+    force: -SPRING_CONSTANT * position,
     kinetic: MASS * velocity ** 2 / 2,
     potential: SPRING_CONSTANT * position ** 2 / 2,
   };
+}
+
+function potentialPath() {
+  const left = 135;
+  const width = 222;
+  const baseline = 104;
+  const height = 72;
+  const points = Array.from({ length: 33 }, (_, i) => {
+    const x = -1 + 2 * i / 32;
+    const px = left + width * (x + 1) / 2;
+    const py = baseline - height * x ** 2;
+    return `${i === 0 ? 'M' : 'L'} ${px.toFixed(2)} ${py.toFixed(2)}`;
+  });
+  return points.join(' ');
 }
 
 function signed(value) {
@@ -67,12 +82,23 @@ export function mountParticleState(container) {
             <text x="399" y="88">x</text>
             <path class="pw-state-spring"/>
             <circle class="pw-state-particle" cy="54" r="12"/>
-            <path class="pw-state-velocity"/>
+            <path class="pw-state-force"/>
           </svg>
           <dl class="pw-state-values" aria-live="polite" aria-atomic="true">
             <div><dt>Position x</dt><dd class="pw-state-x"></dd></div>
             <div><dt>Velocity v</dt><dd class="pw-state-v"></dd></div>
+            <div><dt>Force F</dt><dd class="pw-state-force-value"></dd></div>
           </dl>
+          <svg class="pw-state-potential" viewBox="0 0 440 132" role="img" aria-label="Parabolic spring potential energy curve with a marker at the particle position.">
+            <path class="pw-state-potential-axis" d="M 112 104 H 396 M 246 22 V 111"/>
+            <path class="pw-state-potential-guide" d="M 135 104 V 110 M 246 104 V 110 M 357 104 V 110"/>
+            <path class="pw-state-potential-curve" d="${potentialPath()}"/>
+            <path class="pw-state-potential-total" d="M 112 32 H 396"/>
+            <circle class="pw-state-potential-marker" cy="104" r="5"/>
+            <text x="399" y="108">x</text><text x="255" y="20">U</text>
+            <text x="135" y="126">−1</text><text x="246" y="126">0</text><text x="357" y="126">+1</text>
+            <text class="pw-state-potential-caption" x="112" y="14">Spring potential energy U = ½kx²</text>
+          </svg>
         </div>
         <dl class="pw-state-energies">
           ${energies.map(([key, label]) => `
@@ -85,7 +111,7 @@ export function mountParticleState(container) {
             </div>`).join('')}
         </dl>
       </div>
-      <p class="pw-note">Ideal horizontal spring in model units, with m = k = A = 1. T is one full period. The gold arrow shows velocity.</p>
+      <p class="pw-note">Ideal horizontal spring in model units, with m = k = A = 1. T is one full period. The gold arrow shows the spring force on the particle, always pointing toward equilibrium.</p>
     </div>`;
 
   const playButton = container.querySelector('.pw-state-controls .pw-play');
@@ -93,10 +119,12 @@ export function mountParticleState(container) {
   const diagram = container.querySelector('.pw-state-diagram');
   const spring = diagram.querySelector('.pw-state-spring');
   const particle = diagram.querySelector('.pw-state-particle');
-  const velocityArrow = diagram.querySelector('.pw-state-velocity');
+  const forceArrow = diagram.querySelector('.pw-state-force');
   const motionValues = container.querySelector('.pw-state-values');
   const positionValue = container.querySelector('.pw-state-x');
   const velocityValue = container.querySelector('.pw-state-v');
+  const forceValue = container.querySelector('.pw-state-force-value');
+  const potentialMarker = container.querySelector('.pw-state-potential-marker');
   const energyRows = energies.map(([key]) => {
     const row = container.querySelector(`.pw-state-energy-${key}`);
     return { key, value: row.querySelector('.pw-state-energy-number'), bar: row.querySelector('.pw-state-energy-track span') };
@@ -111,14 +139,14 @@ export function mountParticleState(container) {
     const center = 246 + 111 * state.position / AMPLITUDE;
     spring.setAttribute('d', springPath(center - 12));
     particle.setAttribute('cx', center);
-    const arrowLength = 55 * state.velocity / (AMPLITUDE * ANGULAR_FREQUENCY);
+    const arrowLength = 55 * state.force / (SPRING_CONSTANT * AMPLITUDE);
     if (Math.abs(arrowLength) < 0.75) {
-      velocityArrow.removeAttribute('d');
+      forceArrow.removeAttribute('d');
     } else {
       const end = center + arrowLength;
       const head = end - Math.sign(arrowLength) * Math.min(9, Math.abs(arrowLength) * 0.4);
       const headHeight = Math.min(6, Math.abs(arrowLength) * 0.25);
-      velocityArrow.setAttribute('d', `M ${center} 23 H ${end} M ${head} ${23 - headHeight} L ${end} 23 L ${head} ${23 + headHeight}`);
+      forceArrow.setAttribute('d', `M ${center} 23 H ${end} M ${head} ${23 - headHeight} L ${end} 23 L ${head} ${23 + headHeight}`);
     }
     if (animation === null) {
       const motion = state.velocity === 0 ? 'at rest' : state.velocity < 0 ? 'moving left' : 'moving right';
@@ -126,6 +154,10 @@ export function mountParticleState(container) {
     }
     positionValue.textContent = signed(state.position);
     velocityValue.textContent = signed(state.velocity);
+    forceValue.textContent = signed(state.force);
+    const potentialY = 104 - 72 * state.potential / TOTAL_ENERGY;
+    potentialMarker.setAttribute('cx', center);
+    potentialMarker.setAttribute('cy', potentialY);
     const amounts = { kinetic: state.kinetic, potential: state.potential, total: state.kinetic + state.potential };
     for (const { key, value, bar } of energyRows) {
       value.textContent = amounts[key].toFixed(2);

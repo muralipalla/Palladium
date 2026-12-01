@@ -50,7 +50,7 @@
 .pw-state-diagram .pw-state-axis-guide { stroke: #61788c; stroke-dasharray: 4 5; }
 .pw-state-spring { stroke: #b8cada; }
 .pw-state-particle { fill: #78e9fa; stroke: #e6fcff; stroke-width: 1.5; }
-.pw-state-diagram .pw-state-velocity { stroke: #ffd275; stroke-width: 3; }
+.pw-state-diagram .pw-state-force { stroke: #ff8f9f; stroke-width: 3; }
 .pw-state-values {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -75,6 +75,26 @@
   font-variant-numeric: tabular-nums;
   font-weight: 700;
 }
+.pw-state-potential {
+  display: block;
+  width: 100%;
+  max-width: 620px;
+  height: auto;
+  margin: .1rem auto .7rem;
+  border-top: 1px solid #253c50;
+}
+.pw-state-potential path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pw-state-potential text { fill: #d4e3f2; text-anchor: middle; font-size: 13px; }
+.pw-state-potential-caption { text-anchor: start; fill: #ffb68c; font-size: 12px; }
+.pw-state-potential-axis { stroke: #829ab2; stroke-width: 1.5; }
+.pw-state-potential-guide { stroke: #61788c; stroke-width: 1; }
+.pw-state-potential-curve { stroke: #ffb68c; stroke-width: 3; }
+.pw-state-potential-total { stroke: #c6c7ff; stroke-width: 1.5; stroke-dasharray: 5 5; }
+.pw-state-potential-marker { fill: #ffb68c; stroke: #fff5e8; stroke-width: 1.5; }
 .pw-state-energies {
   display: grid;
   align-content: center;

@@ -7,7 +7,7 @@ const length = 12;
 const count = 25;
 const wavelength = 6;
 const speed = 2;
-const duration = 6;
+const period = wavelength / speed;
 const waveAt = (x, t) => Math.cos(2 * Math.PI * (x - speed * t) / wavelength);
 
 export function mountEM3D(container) {
@@ -16,15 +16,15 @@ export function mountEM3D(container) {
       <div class="em3d-scene" role="img" aria-label="Three-dimensional plane wave traveling in positive x. Cyan arrows show the electric field along y. Orange arrows show c times the magnetic field along z. The two fields are in phase."></div>
       <div class="em3d-legend"><span><i style="--swatch:${colorE}"></i>Electric field Eᵧ/E₀</span><span><i style="--swatch:${colorB}"></i>Magnetic field cB𝓏/E₀</span><span><i class="em3d-white"></i>Propagation +x</span></div>
       <p class="em3d-note">Arrow lengths show field magnitude, and directions show the sign. Drag to rotate the view. Both fields reverse together at each zero crossing.</p>
-      <div class="em3d-controls"><button type="button" class="em3d-play">Play</button><button type="button" class="em3d-reset">Reset</button><label>Time <output aria-hidden="true">0.00</output><input type="range" min="0" max="6" step="0.01" value="0" aria-label="Electromagnetic wave time"></label></div>
-      <p class="em3d-formula">Eᵧ/E₀ = cB𝓏/E₀ = cos[2π(x − ct)/λ]. The view samples a plane wave in vacuum, with scaled λ = 6 and c = 2.</p>
+      <div class="em3d-controls"><button type="button" class="em3d-play">Play</button><button type="button" class="em3d-reset">Reset</button><label>Time within one wave period <output aria-hidden="true">0.00</output><input type="range" min="0" max="${period}" step="0.01" value="0" aria-label="Time within one electromagnetic wave period"></label></div>
+      <p class="em3d-formula">Eᵧ/E₀ = cB𝓏/E₀ = cos[2π(x − ct)/λ]. In model units, λ = ${wavelength}, c = ${speed}, and one period takes ${period} time units.</p>
     </div>`;
 
   const sceneHolder = container.querySelector('.em3d-scene');
   const play = container.querySelector('.em3d-play');
   const reset = container.querySelector('.em3d-reset');
   const slider = container.querySelector('input');
-  const clock = container.querySelector('output');
+  const timeReadout = container.querySelector('output');
   const note = container.querySelector('.em3d-note');
   let time = 0;
   let request = 0;
@@ -166,7 +166,7 @@ export function mountEM3D(container) {
 
   function draw() {
     slider.value = time;
-    clock.value = time.toFixed(2);
+    timeReadout.value = time.toFixed(2);
     render();
   }
   function pause() {
@@ -176,20 +176,17 @@ export function mountEM3D(container) {
     play.textContent = 'Play';
   }
   function animate(now) {
-    if (last !== undefined) time = Math.min(duration, time + Math.min((now - last) / 1000, 0.08));
+    if (last !== undefined) time = (time + Math.min((now - last) / 1000, 0.08)) % period;
     last = now;
     draw();
-    if (time >= duration) pause();
-    else request = requestAnimationFrame(animate);
+    request = requestAnimationFrame(animate);
   }
   play.addEventListener('click', () => {
     if (request) return pause();
-    if (time >= duration) time = 0;
     play.textContent = 'Pause';
     request = requestAnimationFrame(animate);
   });
   reset.addEventListener('click', () => { pause(); time = 0; draw(); });
-  slider.addEventListener('input', () => { pause(); time = Number(slider.value); draw(); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  slider.addEventListener('input', () => { time = Number(slider.value); draw(); });
   draw();
 }

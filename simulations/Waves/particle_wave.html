@@ -22,7 +22,7 @@
   <a class="skip-link" href="#particle">Skip to lesson</a>
   <header class="site-header">
     <a href="../../index.html" class="brand">Palladium</a>
-    <nav aria-label="Lesson sections"><a href="#particle">Particle</a><a href="#collisions">Collision</a><a href="#particle-description">Particle energy</a><a href="#sound">Sound</a><a href="#interference">Interference</a><a href="#packet">Wave packet</a><a href="#light">EM waves</a><a href="#quantum">Quantum</a><a href="#uncertainty">Uncertainty</a><a href="#double-slit">Double slit</a><a href="#light-interference">Light interference</a><a href="#photoelectric">Photoelectric effect</a></nav>
+    <nav aria-label="Lesson sections"><a href="#particle">Particle</a><a href="#collisions">Collision</a><a href="#particle-description">Particle energy</a><a href="#sound">Sound</a><a href="#interference">Interference</a><a href="#light">EM waves</a><a href="#light-interference">Light interference</a><a href="#double-slit">Double slit</a><a href="#packet">Wave packet</a><a href="#uncertainty">Uncertainty</a><a href="#quantum">Electron position</a><a href="#photoelectric">Photoelectric effect</a></nav>
   </header>
   <main>
     <header class="hero">
@@ -70,25 +70,15 @@
       <div id="interference-lab" class="interactive"></div>
       <details><summary>Where does the energy go?</summary><p>A point with zero displacement at one instant can still be moving and carry kinetic energy. Once both fronts have passed, the equal waves form a standing pattern with nodes that stay at rest. In a vibrating string, energy can also be stored in its stretch.</p></details>
     </section>
-    <section id="packet" class="lesson-section">
-      <div class="section-title"><p class="eyebrow">Many waves</p><h2>A localized wave packet</h2><p>Waves with neighboring wavelengths reinforce near the packet and cancel farther away.</p></div>
-      <div id="packet-lab" class="interactive"></div>
-      <details><summary>Why does bandwidth matter?</summary><p>A range of wave numbers permits stronger spatial localization. The simulation uses a finite sample of wave numbers. The result illustrates Fourier superposition.</p></details>
-    </section>
     <section id="light" class="lesson-section">
       <div class="section-title"><p class="eyebrow">Fields</p><h2>Electro Magnetic Waves</h2><p>Electric and magnetic fields can carry a wave through vacuum. Their oscillations are transverse to the direction of travel.</p></div>
       <div id="em-lab" class="interactive"></div>
       <details><summary>Is light a density wave?</summary><p>Density is a field too. Sound in a gas involves changing material density. A vacuum electromagnetic wave involves electric and magnetic fields and carries electromagnetic energy density. For the right-moving plane wave shown, E<sub>y</sub> and cB<sub>z</sub> are in phase. <a href="https://openstax.org/books/university-physics-volume-2/pages/16-2-plane-electromagnetic-waves">Plane waves from Maxwell’s equations</a></p></details>
     </section>
-    <section id="quantum" class="lesson-section">
-      <div class="section-title"><p class="eyebrow">Quantum physics</p><h2>Where is the electron?</h2><p>Prepare the same standing wave and find a position. Repeat to build a pattern of outcomes.</p></div>
-      <div id="quantum-lab" class="interactive"></div>
-      <details><summary>What does a position measurement show?</summary><p>For one particle in one dimension, |ψ(x)|² is a probability density. Its integral over a region gives the probability of detection there. The exact position eigenstate is a Dirac delta distribution. A realistic position measurement has finite resolution, represented here by a narrow normalized packet. Each new trial starts with the same prepared standing wave. <a href="https://ocw.mit.edu/courses/8-321-quantum-theory-i-fall-2017/2ecc07c095d8ae56600f7145c6fb4a6a_MIT8_321F17_lec5.pdf">MIT notes on position measurement</a></p></details>
-    </section>
-    <section id="uncertainty" class="lesson-section">
-      <div class="section-title"><p class="eyebrow">Position and momentum</p><h2>Uncertainty principle</h2><p>A more localized wave packet requires a wider spread of wave numbers and momenta.</p></div>
-      <div id="uncertainty-lab" class="interactive"></div>
-      <details><summary>What do the uncertainties mean?</summary><p>For an ensemble of identically prepared particles, Δx and Δp are the standard deviations of the position and momentum distributions. Every state obeys Δx Δp ≥ ħ/2; the Gaussian illustrated here reaches equality. This is a property of the quantum state, not merely a limitation of a measuring instrument.</p><p>A wave with wave number k has momentum p = ħk = h/λ. For a nonrelativistic free electron, p = mv. The central wavelength sets the mean momentum; the spread of wave numbers sets the momentum uncertainty. A narrow packet requires many wave numbers, not just one wavelength. <a href="https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/7a86f546565e2180f8f00e86c2ed9982_MIT8_03SCF16_Text_Ch10.pdf">MIT: waves and the uncertainty relation</a></p></details>
+    <section id="light-interference" class="lesson-section">
+      <div class="section-title"><p class="eyebrow">Optical experiments</p><h2>Interference with light</h2><p>Shine laser light through two narrow slits to see bright and dark bands on the screen.</p></div>
+      <div id="light-interference-lab" class="interactive"></div>
+      <details><summary>Why do some parts of the screen go dark?</summary><p>At a given height, light from the two slits can arrive in step or out of step. If equal fields arrive half a cycle out of step, their sum vanishes there. The screen records intensity, which is proportional to the square of the combined field amplitude.</p><p>Watch two real experiments from MIT OpenCourseWare. <a href="https://ocw.mit.edu/courses/res-6-006-video-demonstrations-in-lasers-and-optics-spring-2008/resources/fraunhofer-diffraction-2014-two-slits/">Compare laser diffraction through one and two slits</a>, or <a href="https://ocw.mit.edu/courses/res-6-006-video-demonstrations-in-lasers-and-optics-spring-2008/resources/destructive-interference-2014-where-does-the-light-go/">see destructive interference in a Michelson interferometer</a>.</p></details>
     </section>
     <section id="double-slit" class="lesson-section">
       <div class="section-title"><p class="eyebrow">Quantum interference</p><h2>The double-slit experiment</h2><p>Watch the wave and particle predictions, then send electrons toward the slits. Which prediction accounts for the pattern of hits?</p></div>
@@ -96,10 +86,20 @@
       <details><summary>What did the real electron experiment find?</summary><p>Bach and colleagues recorded individual electron detections with a movable mask that could open either slit or both. With both slits open, the interference pattern built up one hit at a time. <a href="https://arxiv.org/abs/1210.6243">See the experiment and its recordings</a>.</p></details>
       <div id="observation-cartoon" class="interactive"></div>
     </section>
-    <section id="light-interference" class="lesson-section">
-      <div class="section-title"><p class="eyebrow">Optical experiments</p><h2>Interference with light</h2><p>Shine laser light through the same slit arrangement. The bright and dark bands appear directly on the screen.</p></div>
-      <div id="light-interference-lab" class="interactive"></div>
-      <details><summary>Why do some parts of the screen go dark?</summary><p>At a given height, light from the two slits can arrive in step or out of step. If equal fields arrive half a cycle out of step, their sum vanishes there. The screen records intensity, which is proportional to the square of the combined field amplitude.</p><p>Watch two real experiments from MIT OpenCourseWare. <a href="https://ocw.mit.edu/courses/res-6-006-video-demonstrations-in-lasers-and-optics-spring-2008/resources/fraunhofer-diffraction-2014-two-slits/">Compare laser diffraction through one and two slits</a>, or <a href="https://ocw.mit.edu/courses/res-6-006-video-demonstrations-in-lasers-and-optics-spring-2008/resources/destructive-interference-2014-where-does-the-light-go/">see destructive interference in a Michelson interferometer</a>.</p></details>
+    <section id="packet" class="lesson-section">
+      <div class="section-title"><p class="eyebrow">Many waves</p><h2>A localized wave packet</h2><p>Waves with neighboring wavelengths reinforce near the packet and cancel farther away.</p></div>
+      <div id="packet-lab" class="interactive"></div>
+      <details><summary>Why does bandwidth matter?</summary><p>A range of wave numbers permits stronger spatial localization. The simulation uses a finite sample of wave numbers. The result illustrates Fourier superposition.</p></details>
+    </section>
+    <section id="uncertainty" class="lesson-section">
+      <div class="section-title"><p class="eyebrow">Position and momentum</p><h2>Uncertainty principle</h2><p>A narrower wave packet requires a wider spread of wave numbers. For an electron, each wave number <i>k</i> corresponds to momentum <i>p</i> = ħ<i>k</i>. What happens to the momentum distribution as the packet narrows?</p></div>
+      <div id="uncertainty-lab" class="interactive"></div>
+      <details><summary>What do the uncertainties mean?</summary><p>For an ensemble of identically prepared particles, Δx and Δp are the standard deviations of the position and momentum distributions. Every state obeys Δx Δp ≥ ħ/2; the Gaussian illustrated here reaches equality. This is a property of the quantum state, not merely a limitation of a measuring instrument.</p><p>A wave with wave number k has momentum p = ħk = h/λ. For a nonrelativistic free electron, p = mv. The central wavelength sets the mean momentum; the spread of wave numbers sets the momentum uncertainty. A narrow packet requires many wave numbers, not just one wavelength. <a href="https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/7a86f546565e2180f8f00e86c2ed9982_MIT8_03SCF16_Text_Ch10.pdf">MIT: waves and the uncertainty relation</a></p></details>
+    </section>
+    <section id="quantum" class="lesson-section">
+      <div class="section-title"><p class="eyebrow">Quantum physics</p><h2>Where is the electron?</h2><p>Prepare the same standing wave for each trial. Measure one position at a time and compare the pattern of hits with |ψ(x)|².</p></div>
+      <div id="quantum-lab" class="interactive"></div>
+      <details><summary>What does a position measurement show?</summary><p>For one particle in one dimension, |ψ(x)|² is a probability density. Its integral over a region gives the probability of detection there. The exact position eigenstate is a Dirac delta distribution. A realistic position measurement has finite resolution, represented here by a narrow normalized packet. Each new trial starts with the same prepared standing wave. <a href="https://ocw.mit.edu/courses/8-321-quantum-theory-i-fall-2017/2ecc07c095d8ae56600f7145c6fb4a6a_MIT8_321F17_lec5.pdf">MIT notes on position measurement</a></p></details>
     </section>
     <section id="photoelectric" class="lesson-section">
       <div class="section-title"><p class="eyebrow">Light transfers energy in quanta</p><h2>The photoelectric effect</h2><p>Can bright red light eject electrons from a metal that responds to dim violet light? Compare the two beams, then increase the retarding voltage.</p></div>
