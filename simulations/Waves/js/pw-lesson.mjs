@@ -8,6 +8,7 @@ import { mountDoubleSlit } from './pw-double-slit.mjs';
 import { mountObservationCartoon } from './pw-observation-cartoon.mjs';
 import { mountLightInterference } from './pw-light-interference.mjs';
 import { mountPhotoelectric } from './pw-photoelectric.mjs';
+import { mountHarmonicOscillator } from './pw-harmonic-oscillator.mjs';
 
 mountClassical(document);
 mountCollisions(document);
@@ -19,3 +20,4 @@ mountDoubleSlit(document.getElementById('double-slit-lab'));
 mountObservationCartoon(document.getElementById('observation-cartoon'));
 mountLightInterference(document.getElementById('light-interference-lab'));
 mountPhotoelectric(document.getElementById('photoelectric-lab'));
+mountHarmonicOscillator(document.getElementById('harmonic-oscillator-lab'));

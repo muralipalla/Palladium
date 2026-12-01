@@ -1,0 +1,35 @@
+.pw-harmonic-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  border-top: 1px solid #2a4257;
+  padding-top: .75rem;
+}
+.pw-harmonic-control-label { color: #d4e3f2; font-size: .9rem; margin-right: .25rem; }
+.pw-harmonic-level { min-width: 3.2rem; }
+.pw-harmonic-level[aria-pressed="true"] { color: #041b25; background: #8df3e7; border-color: #8df3e7; }
+.pw-harmonic-diagram {
+  display: block;
+  width: 100%;
+  max-width: 840px;
+  height: auto;
+  margin: .7rem auto 0;
+  background: #0b1621;
+  border: 1px solid #40556a;
+  border-radius: 10px;
+}
+.pw-harmonic-diagram text { fill: #d4e3f2; font-size: 12px; }
+.pw-harmonic-heading { fill: #f3f9ff !important; font-size: 14px !important; font-weight: 700; }
+.pw-harmonic-axis, .pw-harmonic-level-line, .pw-harmonic-wave-axis, .pw-harmonic-super-axis { fill: none; stroke: #526b80; stroke-width: 1.2; }
+.pw-harmonic-level-line { stroke: #ffb68c; stroke-width: 2.5; }
+.pw-harmonic-wave { fill: none; stroke: #6c8297; stroke-width: 1.6; opacity: .72; }
+.pw-harmonic-wave.is-active { stroke: #78e9fa; stroke-width: 2.6; opacity: 1; }
+.pw-harmonic-energy-label { fill: #ffb68c !important; text-anchor: end; font-size: 11px !important; }
+.pw-harmonic-super-wave { fill: none; stroke: #ff8f9f; stroke-width: 3; }
+.pw-harmonic-super-label { fill: #ff8f9f !important; font-size: 12px !important; }
+.pw-harmonic-x-label { text-anchor: end; fill: #97edf2 !important; }
+.pw-harmonic-status { min-height: 1.3rem; }
+@media (max-width: 650px) {
+  .pw-harmonic-control-label { width: 100%; }
+}

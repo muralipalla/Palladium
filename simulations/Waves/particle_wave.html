@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="css/pw-observation-cartoon.css">
   <link rel="stylesheet" href="css/pw-light-interference.css">
   <link rel="stylesheet" href="css/pw-photoelectric.css">
+  <link rel="stylesheet" href="css/pw-harmonic-oscillator.css">
   <link rel="stylesheet" href="css/pw-em-3d.css">
   <script type="module" src="js/pw-lesson.mjs"></script>
 </head>
@@ -22,7 +23,7 @@
   <a class="skip-link" href="#particle">Skip to lesson</a>
   <header class="site-header">
     <a href="../../index.html" class="brand">Palladium</a>
-    <nav aria-label="Lesson sections"><a href="#particle">Particle</a><a href="#collisions">Collision</a><a href="#particle-description">Particle energy</a><a href="#sound">Sound</a><a href="#interference">Interference</a><a href="#light">EM waves</a><a href="#light-interference">Light interference</a><a href="#double-slit">Double slit</a><a href="#packet">Wave packet</a><a href="#uncertainty">Uncertainty</a><a href="#quantum">Electron position</a><a href="#photoelectric">Photoelectric effect</a></nav>
+    <nav aria-label="Lesson sections"><a href="#particle">Particle</a><a href="#collisions">Collision</a><a href="#particle-description">Particle energy</a><a href="#sound">Sound</a><a href="#interference">Interference</a><a href="#light">EM waves</a><a href="#light-interference">Light interference</a><a href="#double-slit">Double slit</a><a href="#packet">Wave packet</a><a href="#uncertainty">Uncertainty</a><a href="#quantum">Electron position</a><a href="#harmonic-oscillator">Harmonic oscillator</a><a href="#photoelectric">Photoelectric effect</a></nav>
   </header>
   <main>
     <header class="hero">
@@ -100,6 +101,11 @@
       <div class="section-title"><p class="eyebrow">Quantum physics</p><h2>Where is the electron?</h2><p>Prepare the same standing wave for each trial. Measure one position at a time and compare the pattern of hits with |ψ(x)|².</p></div>
       <div id="quantum-lab" class="interactive"></div>
       <details><summary>What does a position measurement show?</summary><p>For one particle in one dimension, |ψ(x)|² is a probability density. Its integral over a region gives the probability of detection there. The exact position eigenstate is a Dirac delta distribution. A realistic position measurement has finite resolution, represented here by a narrow normalized packet. Each new trial starts with the same prepared standing wave. <a href="https://ocw.mit.edu/courses/8-321-quantum-theory-i-fall-2017/2ecc07c095d8ae56600f7145c6fb4a6a_MIT8_321F17_lec5.pdf">MIT notes on position measurement</a></p></details>
+    </section>
+    <section id="harmonic-oscillator" class="lesson-section">
+      <div class="section-title"><p class="eyebrow">Quantum states</p><h2>The quantum harmonic oscillator</h2><p>Its allowed energies are discrete. Compare each stationary wavefunction with a superposition of several energy levels.</p></div>
+      <div id="harmonic-oscillator-lab" class="interactive"></div>
+      <details><summary>What is being plotted?</summary><p>In oscillator units, the stationary states are Hermite–Gaussian functions ψ<sub>n</sub>(x) ∝ H<sub>n</sub>(x)e<sup>−x²/2</sup>, with energies E<sub>n</sub> = (n + ½)ℏω. The lower trace adds the selected states with fixed real coefficients. A mixture of different energies is not stationary: its shape changes in time as the relative phases evolve.</p></details>
     </section>
     <section id="photoelectric" class="lesson-section">
       <div class="section-title"><p class="eyebrow">Light transfers energy in quanta</p><h2>The photoelectric effect</h2><p>Can bright red light eject electrons from a metal that responds to dim violet light? Compare the two beams, then increase the retarding voltage.</p></div>
