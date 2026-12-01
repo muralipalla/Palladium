@@ -63,7 +63,7 @@ export function mountHarmonicOscillator(container) {
         <span class="pw-harmonic-control-label">Superposition components</span>
         ${Array.from({ length: LEVELS }, (_, n) => `<button type="button" class="pw-harmonic-level" data-level="${n}" aria-pressed="${n < 3}">n = ${n}</button>`).join('')}
       </div>
-      <svg class="pw-harmonic-diagram" viewBox="0 0 800 390" role="img" aria-label="Quantum harmonic oscillator energy levels and their Hermite-Gaussian wavefunctions, with a superposition below.">
+      <svg class="pw-harmonic-diagram" viewBox="0 0 800 510" role="img" aria-label="Quantum harmonic oscillator energy levels, stationary wavefunctions, evolving real wavefunction, and probability density.">
         <text class="pw-harmonic-heading" x="54" y="22">Potential and energy</text>
         <text class="pw-harmonic-heading" x="230" y="22">Stationary wavefunctions ψn(x)</text>
         <path class="pw-harmonic-axis" d="M 42 280 H 190 M 230 280 H 750"/>
@@ -78,6 +78,11 @@ export function mountHarmonicOscillator(container) {
         <path class="pw-harmonic-super-wave" d=""/>
         <text class="pw-harmonic-super-label" x="48" y="345">Re ψ(x,t)</text>
         <text class="pw-harmonic-super-label" x="48" y="362">evolving mix</text>
+        <path class="pw-harmonic-probability-axis" d="M 230 455 H 740"/>
+        <path class="pw-harmonic-probability" d=""/>
+        <text class="pw-harmonic-probability-label" x="48" y="450">|ψ(x,t)|²</text>
+        <text class="pw-harmonic-probability-label" x="48" y="467">probability density</text>
+        <text class="pw-harmonic-x-label" x="735" y="471">x / x₀</text>
       </svg>
       <p class="pw-note pw-harmonic-status" aria-live="polite"></p>
     </div>`;
@@ -86,6 +91,7 @@ export function mountHarmonicOscillator(container) {
   const playButton = container.querySelector('.pw-harmonic-play');
   const wavePaths = [...container.querySelectorAll('.pw-harmonic-wave')];
   const superPath = container.querySelector('.pw-harmonic-super-wave');
+  const probabilityPathElement = container.querySelector('.pw-harmonic-probability');
   const status = container.querySelector('.pw-harmonic-status');
   let phase = 0;
   let animation = null;
@@ -100,7 +106,10 @@ export function mountHarmonicOscillator(container) {
     });
     const total = active.reduce((sum, isActive, n) => sum + (isActive ? COMPONENTS[n] : 0), 0);
     const normalization = total === 0 ? 1 : total;
-    superPath.setAttribute('d', pathFor(x => active.reduce((sum, isActive, n) => sum + (isActive ? COMPONENTS[n] * Math.cos((n + 0.5) * phase) * eigenfunction(n, x) : 0), 0) / normalization, 330, 54));
+    const realPart = x => active.reduce((sum, isActive, n) => sum + (isActive ? COMPONENTS[n] * Math.cos((n + 0.5) * phase) * eigenfunction(n, x) : 0), 0) / normalization;
+    const imaginaryPart = x => active.reduce((sum, isActive, n) => sum - (isActive ? COMPONENTS[n] * Math.sin((n + 0.5) * phase) * eigenfunction(n, x) : 0), 0) / normalization;
+    superPath.setAttribute('d', pathFor(realPart, 330, 54));
+    probabilityPathElement.setAttribute('d', pathFor(x => realPart(x) ** 2 + imaginaryPart(x) ** 2, 455, 100));
     const selected = active.map((isActive, n) => isActive ? `n = ${n}` : '').filter(Boolean);
     status.textContent = selected.length
       ? `Shown below: ${selected.join(' + ')}. ${selected.length === 1 ? 'A single energy eigenstate has a stationary probability density.' : `Different energies make the superposition change in time. τ = ${phase.toFixed(2)}`}`

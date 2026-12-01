@@ -22,7 +22,7 @@
 }
 .pw-harmonic-diagram text { fill: #d4e3f2; font-size: 12px; }
 .pw-harmonic-heading { fill: #f3f9ff !important; font-size: 14px !important; font-weight: 700; }
-.pw-harmonic-axis, .pw-harmonic-level-line, .pw-harmonic-wave-axis, .pw-harmonic-super-axis { fill: none; stroke: #526b80; stroke-width: 1.2; }
+.pw-harmonic-axis, .pw-harmonic-level-line, .pw-harmonic-wave-axis, .pw-harmonic-super-axis, .pw-harmonic-probability-axis { fill: none; stroke: #526b80; stroke-width: 1.2; }
 .pw-harmonic-potential { fill: none; stroke: #c6c7ff; stroke-width: 2.5; }
 .pw-harmonic-potential-label { fill: #c6c7ff !important; font-size: 10px !important; text-anchor: middle; }
 .pw-harmonic-level-line { stroke: #ffb68c; stroke-width: 2.5; }
@@ -31,6 +31,8 @@
 .pw-harmonic-energy-label { fill: #ffb68c !important; text-anchor: end; font-size: 11px !important; }
 .pw-harmonic-super-wave { fill: none; stroke: #ff8f9f; stroke-width: 3; }
 .pw-harmonic-super-label { fill: #ff8f9f !important; font-size: 12px !important; }
+.pw-harmonic-probability { fill: none; stroke: #ffd275; stroke-width: 3; }
+.pw-harmonic-probability-label { fill: #ffd275 !important; font-size: 12px !important; }
 .pw-harmonic-x-label { text-anchor: end; fill: #97edf2 !important; }
 .pw-harmonic-status { min-height: 1.3rem; }
 @media (max-width: 650px) {
