@@ -7,6 +7,7 @@
   padding-top: .75rem;
 }
 .pw-harmonic-control-label { color: #d4e3f2; font-size: .9rem; margin-right: .25rem; }
+.pw-harmonic-play { margin-right: .3rem; }
 .pw-harmonic-level { min-width: 3.2rem; }
 .pw-harmonic-level[aria-pressed="true"] { color: #041b25; background: #8df3e7; border-color: #8df3e7; }
 .pw-harmonic-diagram {
@@ -22,6 +23,8 @@
 .pw-harmonic-diagram text { fill: #d4e3f2; font-size: 12px; }
 .pw-harmonic-heading { fill: #f3f9ff !important; font-size: 14px !important; font-weight: 700; }
 .pw-harmonic-axis, .pw-harmonic-level-line, .pw-harmonic-wave-axis, .pw-harmonic-super-axis { fill: none; stroke: #526b80; stroke-width: 1.2; }
+.pw-harmonic-potential { fill: none; stroke: #c6c7ff; stroke-width: 2.5; }
+.pw-harmonic-potential-label { fill: #c6c7ff !important; font-size: 10px !important; text-anchor: middle; }
 .pw-harmonic-level-line { stroke: #ffb68c; stroke-width: 2.5; }
 .pw-harmonic-wave { fill: none; stroke: #6c8297; stroke-width: 1.6; opacity: .72; }
 .pw-harmonic-wave.is-active { stroke: #78e9fa; stroke-width: 2.6; opacity: 1; }

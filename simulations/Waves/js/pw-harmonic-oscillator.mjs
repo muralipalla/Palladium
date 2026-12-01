@@ -38,6 +38,16 @@ function pathFor(fn, baseline, scale) {
   return points.join(' ');
 }
 
+function potentialPath() {
+  const points = Array.from({ length: 61 }, (_, index) => {
+    const x = -2.2 + 4.4 * index / 60;
+    const px = 55 + 120 * (x + 2.2) / 4.4;
+    const py = 280 - 40 * x * x;
+    return `${index === 0 ? 'M' : 'L'} ${px.toFixed(2)} ${Math.max(72, py).toFixed(2)}`;
+  });
+  return points.join(' ');
+}
+
 function energyLabel(n) {
   return `E${n} = ${n + 0.5} ħω`;
 }
@@ -48,14 +58,17 @@ export function mountHarmonicOscillator(container) {
   container.innerHTML = `
     <div class="pw-lab pw-harmonic-lab">
       <p class="pw-note">The one-dimensional quantum harmonic oscillator has discrete energies <i>E</i><sub>n</sub> = (n + ½)ℏω. Each level has a stationary wavefunction ψ<sub>n</sub>(x).</p>
-      <div class="pw-harmonic-controls" role="group" aria-label="Energy levels included in the superposition">
+      <div class="pw-harmonic-controls" role="group" aria-label="Quantum harmonic oscillator controls">
+        <button type="button" class="pw-harmonic-play">Play evolution</button>
         <span class="pw-harmonic-control-label">Superposition components</span>
         ${Array.from({ length: LEVELS }, (_, n) => `<button type="button" class="pw-harmonic-level" data-level="${n}" aria-pressed="${n < 3}">n = ${n}</button>`).join('')}
       </div>
       <svg class="pw-harmonic-diagram" viewBox="0 0 800 390" role="img" aria-label="Quantum harmonic oscillator energy levels and their Hermite-Gaussian wavefunctions, with a superposition below.">
-        <text class="pw-harmonic-heading" x="54" y="22">Energy</text>
+        <text class="pw-harmonic-heading" x="54" y="22">Potential and energy</text>
         <text class="pw-harmonic-heading" x="230" y="22">Stationary wavefunctions ψn(x)</text>
         <path class="pw-harmonic-axis" d="M 42 280 H 190 M 230 280 H 750"/>
+        <path class="pw-harmonic-potential" d="${potentialPath()}"/>
+        <text class="pw-harmonic-potential-label" x="112" y="70">U(x) = ½mω²x²</text>
         ${Array.from({ length: LEVELS }, (_, n) => {
           const y = 250 - n * 42;
           return `<path class="pw-harmonic-level-line" data-level-line="${n}" d="M 55 ${y} H 175"/><text class="pw-harmonic-energy-label" data-level-label="${n}" x="48" y="${y + 5}">${energyLabel(n)}</text><path class="pw-harmonic-wave-axis" d="M 230 ${y} H 740"/><path class="pw-harmonic-wave" data-wave="${n}" d=""/>`;
@@ -63,16 +76,20 @@ export function mountHarmonicOscillator(container) {
         <text class="pw-harmonic-x-label" x="735" y="296">x / x₀</text>
         <path class="pw-harmonic-super-axis" d="M 230 340 H 740"/>
         <path class="pw-harmonic-super-wave" d=""/>
-        <text class="pw-harmonic-super-label" x="48" y="345">Superposition</text>
-        <text class="pw-harmonic-super-label" x="48" y="362">Σ cₙψₙ(x)</text>
+        <text class="pw-harmonic-super-label" x="48" y="345">Re ψ(x,t)</text>
+        <text class="pw-harmonic-super-label" x="48" y="362">evolving mix</text>
       </svg>
       <p class="pw-note pw-harmonic-status" aria-live="polite"></p>
     </div>`;
 
   const buttons = [...container.querySelectorAll('.pw-harmonic-level')];
+  const playButton = container.querySelector('.pw-harmonic-play');
   const wavePaths = [...container.querySelectorAll('.pw-harmonic-wave')];
   const superPath = container.querySelector('.pw-harmonic-super-wave');
   const status = container.querySelector('.pw-harmonic-status');
+  let phase = 0;
+  let animation = null;
+  let lastTime = null;
 
   function render() {
     const active = buttons.map(button => button.getAttribute('aria-pressed') === 'true');
@@ -83,11 +100,26 @@ export function mountHarmonicOscillator(container) {
     });
     const total = active.reduce((sum, isActive, n) => sum + (isActive ? COMPONENTS[n] : 0), 0);
     const normalization = total === 0 ? 1 : total;
-    superPath.setAttribute('d', pathFor(x => active.reduce((sum, isActive, n) => sum + (isActive ? COMPONENTS[n] * eigenfunction(n, x) : 0), 0) / normalization, 330, 54));
+    superPath.setAttribute('d', pathFor(x => active.reduce((sum, isActive, n) => sum + (isActive ? COMPONENTS[n] * Math.cos((n + 0.5) * phase) * eigenfunction(n, x) : 0), 0) / normalization, 330, 54));
     const selected = active.map((isActive, n) => isActive ? `n = ${n}` : '').filter(Boolean);
     status.textContent = selected.length
-      ? `Shown below: ${selected.join(' + ')}. ${selected.length === 1 ? 'A single energy eigenstate is stationary.' : 'Different energies make the superposition change in time.'}`
+      ? `Shown below: ${selected.join(' + ')}. ${selected.length === 1 ? 'A single energy eigenstate has a stationary probability density.' : `Different energies make the superposition change in time. τ = ${phase.toFixed(2)}`}`
       : 'Select one or more levels to build a superposition.';
+  }
+
+  function pause() {
+    if (animation === null) return;
+    cancelAnimationFrame(animation);
+    animation = null;
+    lastTime = null;
+    playButton.textContent = 'Play evolution';
+  }
+
+  function advance(now) {
+    if (lastTime !== null) phase = (phase + (now - lastTime) / 1000) % (2 * Math.PI);
+    lastTime = now;
+    render();
+    animation = requestAnimationFrame(advance);
   }
 
   buttons.forEach(button => button.addEventListener('click', () => {
@@ -95,5 +127,20 @@ export function mountHarmonicOscillator(container) {
     button.setAttribute('aria-pressed', String(!isPressed));
     render();
   }));
+  playButton.addEventListener('click', () => {
+    if (animation !== null) {
+      pause();
+      render();
+      return;
+    }
+    playButton.textContent = 'Pause evolution';
+    animation = requestAnimationFrame(advance);
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && animation !== null) {
+      pause();
+      render();
+    }
+  });
   render();
 }
