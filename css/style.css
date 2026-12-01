@@ -559,10 +559,6 @@ a {
   --accent: var(--physics);
 }
 
-.subject-card.quantum-mechanics {
-  --accent: #a78bfa;
-}
-
 .subject-card.chemistry {
   --accent: var(--chemistry);
 }
@@ -790,11 +786,6 @@ a {
 .home-page .subject-card.physics {
   --accent: #60a5fa;
   --accent-deep: #2563eb;
-}
-
-.home-page .subject-card.quantum-mechanics {
-  --accent: #c084fc;
-  --accent-deep: #7e22ce;
 }
 
 .home-page .subject-card.chemistry {
