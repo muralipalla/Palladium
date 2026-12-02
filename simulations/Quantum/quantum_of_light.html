@@ -102,12 +102,17 @@
     .photoelectric-stage svg { margin: 0; border: 0; border-radius: 0; background: transparent; }
     #photoelectric details { margin-top: 1rem; }
     #photoelectric > h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; }
-    .cavity-wall { fill: none; stroke: #c4d8e6; stroke-width: 4; stroke-linejoin: round; }
-    .cavity-guide { fill: none; stroke: #284055; stroke-width: 1; stroke-dasharray: 4 6; }
-    .cavity-wave { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-    .cavity-return { stroke-dasharray: 8 5; opacity: .55; }
-    .cavity-graphic .cavity-label { fill: #e9f6ff; font-size: 14px; font-weight: 650; }
-    .cavity-graphic .cavity-small { fill: #b8c9dd; font-size: 12px; }
+    .cavity-aperture { display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .65rem; cursor: pointer; }
+    .cavity-aperture input { accent-color: var(--cyan); }
+    .cavity-figure { max-width: 45rem; margin: 1rem auto; }
+    .cavity-labels { display: grid; grid-template-columns: 64% 36%; text-align: center; color: var(--muted); font-size: .9rem; }
+    .cavity-figure canvas { display: block; width: 100%; height: auto; margin-top: .35rem; background: #050d18; border: 1px solid #30475f; border-radius: 10px; }
+    .cavity-figure .legend { justify-content: center; gap: .3rem 1rem; }
+    .cavity-key { display: inline-block; width: .7rem; height: .7rem; margin-right: .35rem; background: #ffd275; border-radius: 3px; }
+    .cavity-key.negative { background: #56c9f6; }
+    .cavity-key.node { background: #050d18; border: 2px solid #a5f6d7; border-radius: 50%; }
+    #blackbody-cavity summary { cursor: pointer; color: var(--cyan); }
+    #blackbody-cavity :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
     .history-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .8rem; margin: 1rem 0; }
     .history-card { padding: 1rem 1.1rem; border: 1px solid #405a73; border-top: 3px solid var(--cyan); border-radius: 10px; background: #102637; }
     .history-card.einstein { border-top-color: var(--gold); }
@@ -144,28 +149,24 @@
       <p class="model-intro">Inside a blackbody</p>
       <h2>A cavity with a small opening</h2>
       <p>Radiation interacts repeatedly with the warm cavity walls. When the walls and radiation are in thermal equilibrium, light escaping a small opening approximates blackbody radiation.</p>
-      <button type="button" id="cavityMotion">Pause animation</button>
-      <div class="graph-scroll"><svg id="cavityGraphic" class="cavity-graphic" viewBox="0 0 840 320" role="img" aria-labelledby="cavityTitle cavityDescription">
-        <title id="cavityTitle">Example cavity waves and radiation escaping through a small hole</title>
-        <desc id="cavityDescription">Three example wavelength modes have waves travelling in opposite directions inside a cavity. A small opening lets a schematic mixture of wavelengths emerge to the right.</desc>
-        <rect x="80" y="50" width="460" height="220" fill="#050d17"/>
-        <path class="cavity-wall" d="M 540 140 V 50 H 80 V 270 H 540 V 180"/>
-        <path class="cavity-guide" d="M 80 95 H 540 M 80 160 H 540 M 80 225 H 540"/>
-        <text class="cavity-label" x="310" y="29" text-anchor="middle">cavity with warm walls</text>
-        <text class="cavity-label" x="685" y="86" text-anchor="middle">mixed wavelengths</text>
-        <text class="cavity-small" x="685" y="104" text-anchor="middle">escaping through the hole →</text>
-        <text class="cavity-small" x="66" y="100" text-anchor="end">n = 2</text>
-        <text class="cavity-small" x="66" y="165" text-anchor="end">n = 3</text>
-        <text class="cavity-small" x="66" y="230" text-anchor="end">n = 4</text>
-        <text class="cavity-small" x="310" y="296" text-anchor="middle">right-moving →   and   ← left-moving</text>
-        <path id="cavityRight2" class="cavity-wave" stroke="#78e9fa"/><path id="cavityLeft2" class="cavity-wave cavity-return" stroke="#78e9fa"/>
-        <path id="cavityRight3" class="cavity-wave" stroke="#ffd275"/><path id="cavityLeft3" class="cavity-wave cavity-return" stroke="#ffd275"/>
-        <path id="cavityRight4" class="cavity-wave" stroke="#c6c7ff"/><path id="cavityLeft4" class="cavity-wave cavity-return" stroke="#c6c7ff"/>
-        <path id="cavityOut2" class="cavity-wave" stroke="#78e9fa"/><path id="cavityOut3" class="cavity-wave" stroke="#ffd275"/><path id="cavityOut4" class="cavity-wave" stroke="#c6c7ff"/>
-      </svg></div>
-      <div class="legend"><span><i class="swatch mode-key" style="--mode-color:#78e9fa"></i>λ = L</span><span><i class="swatch mode-key" style="--mode-color:#ffd275"></i>λ = 2L / 3</span><span><i class="swatch mode-key" style="--mode-color:#c6c7ff"></i>λ = L / 2</span></div>
-      <p class="graph-note">Solid and dashed curves show opposite travelling components of three example one-dimensional modes, with λ<sub>n</sub> = 2L / n. Their sum forms a standing wave. Colors identify modes; they are not literal colors of the radiation.</p>
-      <p class="graph-note">The fundamental period is six animation seconds; mode n oscillates n times faster, with the same wave speed. Amplitudes are held fixed. Leakage is schematic; a real cavity has three-dimensional modes and exchanges energy with its walls. <a href="https://nvlpubs.nist.gov/nistpubs/jres/104/3/html/j43nav.htm">NIST: cavity blackbodies</a></p>
+      <div class="control-row">
+        <button type="button" id="cavityMotion" aria-controls="cavityGraphic">Pause animation</button>
+        <button type="button" id="cavityReplay" aria-controls="cavityGraphic">Replay wave packets</button>
+        <label class="cavity-aperture"><input id="cavityAperture" type="checkbox" aria-controls="cavityGraphic" checked> Open aperture</label>
+      </div>
+      <figure class="cavity-figure">
+        <div class="cavity-labels" aria-hidden="true"><span>Inside the square cavity</span><span>Outside</span></div>
+        <canvas id="cavityGraphic" width="732" height="507" role="img" aria-label="Animated electric field in a square cavity with a controllable opening in the right wall" aria-describedby="cavityCaption">Short wave packets reflect at the solid walls and can spread through the opening.</canvas>
+        <figcaption id="cavityCaption">
+          <div class="legend"><span><i class="cavity-key" aria-hidden="true"></i>Positive field</span><span><i class="cavity-key negative" aria-hidden="true"></i>Negative field</span><span><i class="cavity-key node" aria-hidden="true"></i>Wall node: field = 0</span></div>
+          <p>Short waves reflect from different walls. The marked nodes stay fixed along the solid boundary. Watch the waves spread on the right after they reach the opening.</p>
+        </figcaption>
+      </figure>
+      <details>
+        <summary>How the wave model works</summary>
+        <p>The animation solves the two-dimensional wave equation for the electric field perpendicular to the screen. This component is parallel to the walls, so it stays zero on the ideal conducting boundary. The opening shares the grid with the exterior. A damping layer near the edges approximates open space.</p>
+        <p>Each replay launches packets with carrier wavelengths L/8, L/10 and L/12, where L is the side of the square. The model uses a common wave speed and slows the motion for display. In a real blackbody, the warm walls also absorb and emit radiation, which maintains the thermal spectrum shown below. <a href="https://ocw.mit.edu/courses/res-6-002-electromagnetic-field-theory-a-problem-solving-approach-spring-2008/a351c693a668be056fefd2ffff0dc068_MITRES_6_002S08_chp07_text.pdf#page=35">MIT: reflection at a conductor</a> · <a href="https://nvlpubs.nist.gov/nistpubs/jres/104/3/html/j43nav.htm">NIST: cavity blackbodies</a></p>
+      </details>
     </section>
 
     <section class="panel" id="section-1">
@@ -580,72 +581,6 @@
       return 2 * c * kB * T / lambda ** 4;
     }
     function path(points) { return points.map((p, i) => `${i ? 'L' : 'M'} ${p[0].toFixed(2)} ${p[1].toFixed(2)}`).join(' '); }
-
-    // Separate right- and left-travelling components of three 1D cavity modes.
-    // The outgoing traces are a schematic projection through the small opening.
-    const cavityGraphic = document.getElementById('cavityGraphic');
-    const cavityMotion = document.getElementById('cavityMotion');
-    const cavityModes = [{ n: 2, y: 95, spread: -35 }, { n: 3, y: 160, spread: 0 }, { n: 4, y: 225, spread: 35 }];
-    const cavityReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let cavityPlaying = !cavityReducedMotion;
-    let cavityVisible = false;
-    let cavityFrame = null;
-    let cavityPrevious = null;
-    let cavityElapsed = 0.4;
-
-    function drawCavityWaves(elapsed) {
-      const phase = 2 * Math.PI * elapsed / 6; // fundamental period: six animation seconds
-      cavityModes.forEach(({ n, y, spread }) => {
-        const right = [], left = [], outgoing = [];
-        for (let i = 0; i <= 140; i++) {
-          const u = i / 140;
-          const x = 80 + 460 * u;
-          right.push([x, y - 12 * Math.sin(n * Math.PI * u - n * phase)]);
-          left.push([x, y - 12 * Math.sin(n * Math.PI * u + n * phase)]);
-          const distance = 260 * u;
-          outgoing.push([540 + distance, 160 + spread * u - 9 * Math.sin(n * Math.PI * (1 + distance / 460) - n * phase)]);
-        }
-        document.getElementById(`cavityRight${n}`).setAttribute('d', path(right));
-        document.getElementById(`cavityLeft${n}`).setAttribute('d', path(left));
-        document.getElementById(`cavityOut${n}`).setAttribute('d', path(outgoing));
-      });
-    }
-
-    function stopCavityAnimation() {
-      if (cavityFrame !== null) cancelAnimationFrame(cavityFrame);
-      cavityFrame = null;
-      cavityPrevious = null;
-    }
-
-    function animateCavity(timestamp) {
-      cavityFrame = null;
-      if (!cavityPlaying || !cavityVisible) return;
-      if (cavityPrevious !== null) cavityElapsed += Math.min((timestamp - cavityPrevious) / 1000, 0.05);
-      cavityPrevious = timestamp;
-      drawCavityWaves(cavityElapsed);
-      cavityFrame = requestAnimationFrame(animateCavity);
-    }
-
-    function startCavityAnimation() {
-      if (cavityPlaying && cavityVisible && cavityFrame === null) cavityFrame = requestAnimationFrame(animateCavity);
-    }
-
-    cavityMotion.textContent = cavityPlaying ? 'Pause animation' : 'Play animation';
-    cavityMotion.addEventListener('click', () => {
-      cavityPlaying = !cavityPlaying;
-      cavityMotion.textContent = cavityPlaying ? 'Pause animation' : 'Play animation';
-      if (cavityPlaying) startCavityAnimation(); else stopCavityAnimation();
-    });
-    drawCavityWaves(cavityElapsed);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(entries => {
-        cavityVisible = entries.some(entry => entry.isIntersecting);
-        if (cavityVisible) startCavityAnimation(); else stopCavityAnimation();
-      }).observe(cavityGraphic);
-    } else {
-      cavityVisible = true;
-      startCavityAnimation();
-    }
 
     function render() {
       const T = Number(temperature.value);
@@ -1243,6 +1178,10 @@
     renderModeDensity();
     renderClassicalDerivation();
     renderPlanckSolution();
+  </script>
+  <script type="module">
+    import { mountCavity } from './js/blackbody-cavity.mjs';
+    mountCavity(document.getElementById('blackbody-cavity'));
   </script>
   <script type="module">
     import { mountPhotoelectric } from '../Waves/js/pw-photoelectric.mjs';
