@@ -70,8 +70,8 @@
     .one-d-dot.selected { fill: var(--cyan); stroke: #ecfdff; }
     .one-d-bin-count { fill: #eefaff; font-weight: 700; }
     .one-d-bin-count.selected { fill: var(--cyan); }
-    .one-d-hist-bar { fill: #21475b; stroke: #78e9fa; stroke-width: 1; }
-    .one-d-hist-bar.selected { fill: #4c6260; stroke: #ffd275; stroke-width: 2; }
+    .one-d-hist-bar { fill: #ce4351; stroke: #ff929a; stroke-width: 1; }
+    .one-d-hist-bar.selected { fill: #ce4351; stroke: #fff; stroke-width: 2; }
     .one-d-trend { fill: none; stroke: #ffd275; stroke-width: 3; stroke-linejoin: round; }
     .density-curve { fill: none; stroke: var(--gold); stroke-width: 4; stroke-linejoin: round; }
     .density-classical { fill: none; stroke: var(--pink); stroke-width: 2.5; stroke-dasharray: 7 5; stroke-linejoin: round; }
@@ -192,7 +192,7 @@
         </div>
         <p class="graph-note">Hover over either graph to highlight an interval; on a touch screen, tap it or use the interval menu.</p>
         <p class="graph-note" id="oneDModeSummaryTop" aria-live="polite"></p>
-        <div class="legend"><span><i class="swatch mode-key" style="--mode-color:#78e9fa"></i>Mode count per bin</span><span><i class="swatch"></i>Monotonic trend of bin counts</span></div>
+        <div class="legend"><span><i class="swatch mode-key" style="--mode-color:#ce4351"></i>Mode count per bin</span><span><i class="swatch"></i>Monotonic trend of bin counts</span></div>
         <div class="graph-scroll"><svg id="oneDCountGraph" viewBox="0 0 820 365" role="img" aria-labelledby="oneDCountTitle oneDCountDescription">
           <title id="oneDCountTitle">Histogram and trend of one-dimensional modes</title>
           <desc id="oneDCountDescription">Bars show the exact displayed mode counts in each wavelength interval. The gold line is a non-increasing fit to counts between the first and last occupied bins; it is a visual trend, not an exact mode density.</desc>
