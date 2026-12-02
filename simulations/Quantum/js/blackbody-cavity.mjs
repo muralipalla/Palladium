@@ -4,8 +4,8 @@ const top = 12;
 const right = left + side;
 const bottom = top + side;
 const apertureMiddle = top + side / 2;
-const apertureTop = apertureMiddle - 10;
-const apertureBottom = apertureMiddle + 10;
+const apertureTop = apertureMiddle - 3;
+const apertureBottom = apertureMiddle + 3;
 const width = 244;
 const height = 169;
 
