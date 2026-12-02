@@ -317,18 +317,15 @@
 
       <div class="model-graph" id="section-3-1">
         <a class="section-ref" href="#section-3-1">Section 3.1</a><h3>One mode: why k<sub>B</sub>T?</h3>
-        <p>In classical thermal equilibrium, one standing-wave mode behaves like an oscillator. Its energy has two quadratic terms:</p>
-        <div class="formula">H<sub>mode</sub> = p² / 2 + ω²q² / 2</div>
-        <p class="graph-note">Here q and p are suitably normalized mode coordinates. Equipartition gives each quadratic term an average of ½k<sub>B</sub>T.</p>
+        <p><strong>Classical assumption (equipartition):</strong> At temperature T, the electric and magnetic fields each contribute an average energy of ½k<sub>B</sub>T to one electromagnetic mode.</p>
         <div class="energy-terms" role="group" aria-label="Classical average electric and magnetic energy per mode">
-          <div class="quantity electric"><span class="quantity-name">Electric term ⟨p² / 2⟩</span><strong>½k<sub>B</sub>T</strong><output id="exampleElectric">3.45 × 10⁻²⁰ J</output></div>
+          <div class="quantity electric"><span class="quantity-name">Average electric energy</span><strong>½k<sub>B</sub>T</strong><output id="exampleElectric">3.45 × 10⁻²⁰ J</output></div>
           <span class="operator" aria-hidden="true">+</span>
-          <div class="quantity magnetic"><span class="quantity-name">Magnetic term ⟨ω²q² / 2⟩</span><strong>½k<sub>B</sub>T</strong><output id="exampleMagnetic">3.45 × 10⁻²⁰ J</output></div>
+          <div class="quantity magnetic"><span class="quantity-name">Average magnetic energy</span><strong>½k<sub>B</sub>T</strong><output id="exampleMagnetic">3.45 × 10⁻²⁰ J</output></div>
           <span class="operator" aria-hidden="true">=</span>
           <div class="quantity total"><span class="quantity-name">Total average per mode</span><strong>k<sub>B</sub>T</strong><output id="exampleModeEnergy">6.90 × 10⁻²⁰ J</output></div>
         </div>
-        <p class="graph-note">The instantaneous electric and magnetic energies of a standing mode exchange with time; these are thermal averages. The two terms belong to one mode, not two polarizations.</p>
-        <details><summary>Where does ½k<sub>B</sub>T come from?</summary><p>For a quadratic term ax² / 2, the equilibrium distribution is P(x) ∝ exp[−ax² / (2k<sub>B</sub>T)]. Its variance is ⟨x²⟩ = k<sub>B</sub>T / a, so ⟨ax² / 2⟩ = ½k<sub>B</sub>T. The p and q terms each have this form.</p></details>
+        <p class="graph-note">These are thermal averages; the electric and magnetic energies can change with time. Both contributions belong to the same mode. The mode count in the next step already includes both polarizations.</p>
       </div>
 
       <div class="model-graph" id="section-3-2">
