@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore cavity modes, the classical ultraviolet catastrophe, and Planck's quantum explanation of blackbody radiation.">
+  <meta name="description" content="Explore blackbody radiation, the measured spectrum of hot objects, and the classical Rayleigh–Jeans prediction.">
   <title>Quantum of Light · Palladium</title>
   <style>
     :root { color-scheme: dark; font-family: "Segoe UI", system-ui, sans-serif; --bg:#07101a; --panel:#0d1b2a; --line:#405a73; --text:#f2f7ff; --muted:#b8c9dd; --cyan:#78e9fa; --gold:#ffd275; --pink:#ff8f9f; --violet:#c6c7ff; }
@@ -73,29 +73,6 @@
     .density-band { fill: rgba(120, 233, 250, .08); stroke: none; }
     .density-area { fill: rgba(120, 233, 250, .24); stroke: none; }
     .density-guide { fill: none; stroke: var(--cyan); stroke-width: 1; stroke-opacity: .55; stroke-dasharray: 5 4; }
-    .reference-curve { fill: none; stroke: var(--violet); stroke-width: 2.5; stroke-dasharray: 7 5; }
-    .jump-links { display:flex; flex-wrap:wrap; gap:.55rem 1rem; margin-top:1.5rem; font-size:.95rem; }
-    .jump-links a { color:var(--cyan); }
-    .small-controls { display:grid; gap:.5rem; margin:.8rem 0; }
-    .small-controls input[type="range"] { max-width:600px; }
-    .graphic-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:1rem; }
-    .metric { background:#102a3c; border:1px solid #34556c; border-radius:9px; padding:.8rem 1rem; }
-    .metric strong { color:var(--cyan); font-size:1.2rem; }
-    .formula { overflow-x:auto; text-align:center; color:var(--violet); font-size:clamp(1.1rem,2.5vw,1.5rem); padding:.7rem; }
-    .sample-bars { fill:#78e9fa; stroke:#d7fcff; stroke-width:1; }
-    .probability-bar { fill:#78e9fa; stroke:#c7faff; stroke-width:1; }
-    .quantum-line { fill:none; stroke:#78e9fa; stroke-width:3; stroke-linejoin:round; }
-    .quantum-area { fill:rgba(120,233,250,.16); stroke:none; }
-    .level-line { stroke:#78e9fa; stroke-width:2.4; }
-    .lattice-point { fill:#78e9fa; }
-    .lattice-boundary { fill:#ffd275; }
-    .lattice-scene { height:clamp(320px,52vw,540px); margin-top:1rem; background:#08131f; border:1px solid #30475f; border-radius:10px; overflow:hidden; }
-    .lattice-scene canvas { display:block; width:100%; height:100%; cursor:grab; touch-action:none; }
-    .lattice-scene canvas:active { cursor:grabbing; }
-    .lattice-status { margin:1rem; color:var(--muted); }
-    .cavity-ray { fill:none; stroke:#78e9fa; stroke-width:3; stroke-dasharray:8 5; }
-    details { margin:.8rem 0; }
-    summary { color:var(--cyan); cursor:pointer; font-weight:600; }
     @media (max-width: 700px) { .graph-scroll svg { min-width: 680px; } }
     footer { padding: 2rem 0 3rem; color: var(--muted); }
   </style>
@@ -105,14 +82,13 @@
     <a class="brand" href="../../index.html">← Palladium</a>
     <p class="eyebrow">Quantum mechanics · Radiation</p>
     <h1>Quantum of <span>Light</span></h1>
-    <p class="lede">A hot cavity reveals a puzzle: classical waves predict too much short-wavelength radiation. Follow the modes, their energy and Planck’s quantum idea.</p>
-    <nav class="jump-links" aria-label="Lesson sections"><a href="#section-1">1 · Spectrum</a><a href="#classical-model">2 · Count modes</a><a href="#section-3">3 · Classical energy</a><a href="#section-4">4 · Energy quanta</a><a href="#section-5">5 · Thermal average</a><a href="#section-6">6 · The spectrum explained</a></nav>
+    <p class="lede">Blackbody radiation was one of the clues that classical physics was incomplete. First look at the measured spectrum of a hot object. Then compare it with the classical prediction.</p>
   </header>
   <main class="wrap">
     <section class="panel" id="section-1">
       <a class="section-ref" href="#section-1">Section 1</a>
-      <h2>Blackbody spectrum: the observed trend</h2>
-      <p>Hot objects emit a broad spectrum. The curve below is calculated from Planck’s law to represent the observed trend; it is not a plot of individual measurements.</p>
+      <h2>Experimental observation: blackbody spectrum</h2>
+      <p>Changing temperature moves the peak. The smooth curve is the ideal blackbody law, representing the measured trend. Each curve is scaled to its own peak; this view therefore does not show the change in total emitted intensity.</p>
       <div class="controls">
         <div class="control-row"><label for="temperature">Temperature: <output id="temperatureValue">5000 K</output></label></div>
         <input id="temperature" type="range" min="1800" max="9000" step="50" value="5000">
@@ -121,39 +97,20 @@
           <button type="button" class="axis-mode" data-mode="wavelength" aria-pressed="true">Wavelength</button>
           <button type="button" class="axis-mode" data-mode="frequency" aria-pressed="false">Frequency</button>
         </div>
-        <div class="control-row" role="group" aria-label="Spectrum scaling">
-          <span>View:</span>
-          <button type="button" class="spectrum-scale" data-scale="peak" aria-pressed="true">Scale to current peak</button>
-          <button type="button" class="spectrum-scale" data-scale="compare" aria-pressed="false">Compare with 5000 K</button>
-        </div>
       </div>
-      <svg id="spectrum" viewBox="0 0 820 390" role="img" aria-label="Calculated ideal blackbody spectrum representing the experimental trend, not individual measured data.">
+      <svg id="spectrum" viewBox="0 0 820 390" role="img" aria-label="Measured blackbody spectral intensity curve.">
         <path class="grid" d="M 88 310 H 770 M 88 185 H 770 M 88 60 H 770 M 225 42 V 310 M 362 42 V 310 M 499 42 V 310 M 636 42 V 310"/>
         <path class="axis" d="M 88 310 H 770 M 88 42 V 310"/>
         <path class="experimental" id="experimentalCurve" d=""/>
-        <path class="reference-curve" id="referenceCurve" d="" style="display:none"/>
         <circle class="marker" id="peakMarker" r="7"/>
         <text id="xLabel" x="430" y="365" text-anchor="middle">wavelength λ (nm)</text>
-        <text x="24" y="180" text-anchor="middle" transform="rotate(-90 24 180)">spectral intensity / plot scale</text>
+        <text x="24" y="180" text-anchor="middle" transform="rotate(-90 24 180)">spectral intensity / peak</text>
         <text id="xTick1" x="88" y="332" text-anchor="middle">200</text><text id="xTick2" x="430" y="332" text-anchor="middle">1400</text><text id="xTick3" x="770" y="332" text-anchor="middle">2600</text>
         <text x="76" y="314" text-anchor="end">0</text><text x="76" y="189" text-anchor="end">0.5</text><text x="76" y="64" text-anchor="end">1</text>
       </svg>
-      <div class="legend"><span><i class="swatch"></i>Calculated blackbody spectrum</span><span id="referenceLegend" hidden><i class="swatch" style="border-top-color:#c6c7ff;border-top-style:dashed"></i>5000 K reference</span><span>Peak marker</span></div>
-      <p class="graph-note" id="spectrumScaleNote">The curve is scaled to its own peak, so this view shows shape rather than total emitted intensity.</p>
+      <div class="legend"><span><i class="swatch"></i>Ideal blackbody spectrum (matches the measured trend)</span><span>Peak marker follows Wien’s displacement law</span></div>
       <p class="callout" id="peakReading" aria-live="polite">Peak near 580 nm</p>
-      <p class="graph-note">The frequency and wavelength peaks do not simply convert into one another: the graphs count intensity per different spectral interval, with B<sub>λ</sub> dλ = B<sub>ν</sub> |dν|.</p>
-      <div class="model-graph" id="section-1-1">
-        <a class="section-ref" href="#section-1-1">Section 1.1</a><h3>A heated cavity</h3>
-        <p>Walls at temperature T absorb and emit radiation. A small opening lets us examine radiation close to thermal equilibrium.</p>
-        <svg viewBox="0 0 820 220" role="img" aria-label="Schematic of a heated cavity whose walls exchange radiation with the field and whose small opening lets radiation escape.">
-          <defs><marker id="cavityArrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#78e9fa"/></marker></defs>
-          <rect x="90" y="35" width="470" height="150" rx="8" fill="#1d3040" stroke="#ffb879" stroke-width="8"/>
-          <rect x="556" y="90" width="9" height="40" fill="#08131f"/>
-          <path class="cavity-ray" d="M 155 145 L 270 55 M 360 55 L 450 160 M 430 115 L 590 110 M 590 110 L 745 110" marker-end="url(#cavityArrow)"/>
-          <text x="325" y="210" text-anchor="middle">warm walls: absorption and emission</text><text x="665" y="87" text-anchor="middle">small opening</text>
-        </svg>
-        <p class="graph-note">Schematic arrows show energy exchange; they are not a timed simulation. Ideal reflecting modes approximate a cavity whose walls can also thermalize the radiation.</p>
-      </div>
+      <p class="graph-note">The frequency and wavelength peaks are not related by simply converting the peak's wavelength to frequency: the two views use different spectral intervals.</p>
     </section>
 
     <section class="panel" id="classical-model">
@@ -259,14 +216,6 @@
           </select>
           <span class="graph-note">λ / L</span>
         </div>
-        <p class="graph-note">The strip extends the first-12-mode sketch in Section 2.1a to the shorter wavelengths of modes n = 29–50. Select an interval to see which dots are counted.</p>
-        <div class="graph-scroll"><svg id="oneDZoom" viewBox="0 0 820 155" role="img" aria-label="A zoomed linear wavelength axis showing the one-dimensional modes from n equals 29 to n equals 50, with a highlighted interval.">
-          <rect id="oneDZoomBand" y="35" height="70" fill="rgba(120,233,250,.16)"/>
-          <path class="axis" d="M 95 100 H 770"/>
-          <g id="oneDZoomDots"></g>
-          <text x="95" y="123" text-anchor="middle">0.040</text><text x="208" y="123" text-anchor="middle">0.045</text><text x="320" y="123" text-anchor="middle">0.050</text><text x="433" y="123" text-anchor="middle">0.055</text><text x="545" y="123" text-anchor="middle">0.060</text><text x="658" y="123" text-anchor="middle">0.065</text><text x="770" y="123" text-anchor="middle">0.070</text>
-          <text x="433" y="149" text-anchor="middle">wavelength λ / L</text>
-        </svg></div>
         <h4>One-dimensional standing waves</h4>
         <div class="graph-scroll"><svg id="oneDHistogram" viewBox="0 0 820 390" role="img" aria-labelledby="oneDHistogramTitle oneDHistogramDescription">
           <title id="oneDHistogramTitle">One-dimensional mode count versus wavelength divided by cavity length</title>
@@ -294,24 +243,10 @@
         <p class="graph-note" id="modeCountSummary" aria-live="polite"></p>
       </div>
 
-      <div class="model-graph" id="section-2-2a">
-        <a class="section-ref" href="#section-2-2a">Section 2.2a</a><h3>Where do the three-dimensional modes come from?</h3>
-        <p>Each dot is an allowed (n<sub>x</sub>, n<sub>y</sub>, n<sub>z</sub>) triple in the interval selected in Section 2.2. Drag or use the buttons to rotate the lattice; the wireframe marks the two wavelength boundaries.</p>
-        <div class="control-row"><button type="button" id="latticeReset">Reset view</button><button type="button" id="latticeLeft">Rotate left</button><button type="button" id="latticeRight">Rotate right</button><button type="button" id="latticeZoomIn">Zoom in</button><button type="button" id="latticeZoomOut">Zoom out</button><button type="button" id="latticeShell" aria-pressed="true">Hide shell</button><label for="latticeDensity">Points shown:</label><select id="latticeDensity"><option value="1">All triples</option><option value="4">About 1 in 4</option><option value="8" selected>About 1 in 8</option><option value="16">About 1 in 16</option></select></div>
-        <div id="latticeScene" class="lattice-scene" role="img" aria-label="Interactive three-dimensional positive-octant cavity-mode lattice. Cyan points represent two polarizations; gold boundary points represent one. Drag to rotate and use the zoom buttons."><p id="latticeStatus" class="lattice-status">Loading the 3D mode lattice…</p></div>
-        <div class="legend"><span><i class="swatch" style="border-top-color:#78e9fa"></i>two polarizations</span><span><i class="swatch"></i>one polarization at a boundary</span></div>
-        <p class="graph-note">Axes: n<sub>x</sub> red, n<sub>y</sub> green, n<sub>z</sub> blue; grid spacing is 5 index units. One dot represents one triple, although some may be hidden behind others. Its color indicates how many independent polarizations it contributes.</p>
-        <p class="graph-note" id="latticeSummary" aria-live="polite"></p>
-        <p class="graph-note" id="latticeViewSummary"></p>
-        <p class="graph-note" id="latticeTotal"></p>
-        <p class="graph-note">The lattice is an ideal perfectly conducting cube. The histogram uses a smooth approximation; the exact total counts permitted triples and polarizations for the selected interval.</p>
-        <details><summary>Why does the smooth 3D count contain 8π?</summary><p>In wave-vector space, allowed modes fill a spherical shell. Counting the shell volume and two transverse polarizations gives dN / V ≈ 8π dλ / λ<sup>4</sup>. Boundary corrections matter when few modes fit.</p></details>
-      </div>
-
       <div class="model-graph" id="section-2-3">
         <a class="section-ref" href="#section-2-3">Section 2.3</a>
         <h3>Density of modes</h3>
-        <p>The continuous curve shows how many modes are available <em>per nanometre</em> near each wavelength. This absolute-wavelength example uses a fixed 10 µm cube: 400–700 nm corresponds to λ / L = 0.040–0.070 in Section 2.2.</p>
+        <p>The continuous curve shows how many modes are available <em>per nanometre</em> near each wavelength. This absolute-wavelength example uses a fixed 10 µm cube: 400–700 nm corresponds to λ / L = 0.040–0.070 in Section 2.2. Compare the curve with <a href="#section-3">Section 3</a>.</p>
         <div class="control-row">
           <label for="densityBand">Highlight interval:</label>
           <select id="densityBand">
@@ -322,26 +257,24 @@
             <option value="4">600–650 nm</option>
             <option value="5">650–700 nm</option>
           </select>
-          <button type="button" id="densityReveal" aria-pressed="false">Reveal classical comparison</button>
         </div>
         <div class="graph-scroll"><svg id="modeDensity" viewBox="0 0 820 390" role="img" aria-labelledby="densityTitle densityDescription">
           <title id="densityTitle">Continuous density of electromagnetic modes versus wavelength</title>
-          <desc id="densityDescription">A continuous curve shows the number of modes per nanometre from 200 to 2600 nanometres. A rescaled classical prediction can be revealed for comparison. The area under the curve in the selected interval represents the approximate mode count.</desc>
+          <desc id="densityDescription">A continuous curve shows the number of modes per nanometre from 200 to 2600 nanometres. The dashed classical prediction is rescaled to match it and lies on the same curve. The area under the curve in the selected interval represents the approximate mode count.</desc>
           <path class="grid" d="M 105 320 H 770 M 105 231.67 H 770 M 105 143.33 H 770 M 105 55 H 770"/>
           <path class="axis" d="M 105 55 V 320 H 770"/>
           <rect id="densityBandHighlight" class="density-band" y="55" height="265"/>
           <path id="densityArea" class="density-area"/>
           <path id="densityGuides" class="density-guide"/>
           <path id="densityCurve" class="density-curve"/>
-          <path id="densityClassical" class="density-classical" style="display:none"/>
+          <path id="densityClassical" class="density-classical"/>
           <text x="92" y="324" text-anchor="end">0</text><text x="92" y="236" text-anchor="end">10,000</text><text x="92" y="148" text-anchor="end">20,000</text><text x="92" y="59" text-anchor="end">30,000</text>
           <text x="105" y="344" text-anchor="middle">200</text><text x="216" y="344" text-anchor="middle">600</text><text x="327" y="344" text-anchor="middle">1000</text><text x="438" y="344" text-anchor="middle">1400</text><text x="548" y="344" text-anchor="middle">1800</text><text x="659" y="344" text-anchor="middle">2200</text><text x="770" y="344" text-anchor="middle">2600</text>
           <text x="438" y="378" text-anchor="middle">wavelength λ (nm)</text>
           <text x="23" y="190" text-anchor="middle" transform="rotate(-90 23 190)">density of modes (modes / nm)</text>
         </svg></div>
-        <div class="legend"><span><i class="swatch"></i>Mode density</span><span id="densityClassicalLegend" hidden><i class="swatch classical"></i>Classical prediction, rescaled</span></div>
-        <p class="graph-note" id="densityComparison" hidden></p>
-        <p class="graph-note">Predict: if every mode had the same average energy, what shape would the intensity have? Explore equipartition in <a href="#section-3">Section 3</a>, then reveal the comparison.</p>
+        <div class="legend"><span><i class="swatch"></i>Mode density</span><span><i class="swatch classical"></i>Classical prediction, rescaled</span></div>
+        <p class="graph-note" id="densityComparison"></p>
         <p class="graph-note" id="densityReading" aria-live="polite"></p>
         <p class="graph-note">The faint column marks the selected interval. Only the area beneath the curve represents its estimated mode count; on this wider scale the area is very small. For a narrow interval, dN ≈ (dN / dλ) dλ.</p>
         <p class="graph-note">In the large-cavity approximation, dN / dλ ≈ 8πV / λ<sup>4</sup> (λ in metres), where V = L<sup>3</sup>. The graph converts this density to modes per nanometre.</p>
@@ -354,28 +287,9 @@
     <section class="panel" id="section-3">
       <a class="section-ref" href="#section-3">Section 3</a>
       <h2>Classical theory: equal energy in every mode</h2>
-      <div class="equation">⟨E⟩<sub>classical</sub> = k<sub>B</sub>T</div>
-      <p>Each mode behaves like an oscillator with two quadratic energy terms. Equipartition gives each term an average of ½k<sub>B</sub>T, so the total average is k<sub>B</sub>T regardless of frequency.</p>
-      <div class="small-controls"><label for="temperatureClassical">Temperature: <output id="temperatureClassicalValue">5000 K</output></label><input type="range" id="temperatureClassical" min="1800" max="9000" step="50" value="5000"></div>
-      <div class="model-graph" id="section-3-1">
-        <a class="section-ref" href="#section-3-1">Section 3.1</a><h3>One mode at a time</h3>
-        <p>Draw independent thermal samples for a long- and a short-wavelength mode. Their energies vary; their averages approach the same k<sub>B</sub>T.</p>
-        <div class="control-row"><button type="button" id="sampleOne">Sample once</button><button type="button" id="sampleHundred">Sample 100</button><button type="button" id="sampleReset">Reset samples</button></div>
-        <div class="graph-scroll"><svg viewBox="0 0 820 330" role="img" aria-label="Thermal sample energy of a long-wavelength and short-wavelength classical mode. A dashed line indicates the running average and a horizontal reference marks kBT.">
-          <path class="grid" d="M 88 270 H 770 M 88 226 H 770 M 88 182 H 770 M 88 138 H 770 M 88 94 H 770 M 88 50 H 770"/>
-          <path class="axis" d="M 88 50 V 270 H 770"/><g id="classicalSampleBars"></g>
-          <text x="76" y="274" text-anchor="end">0</text><text x="76" y="230" text-anchor="end">1</text><text x="76" y="186" text-anchor="end">2</text><text x="76" y="142" text-anchor="end">3</text><text x="76" y="98" text-anchor="end">4</text><text x="76" y="54" text-anchor="end">5</text>
-          <text x="260" y="294" text-anchor="middle">long: 5000 nm</text><text x="590" y="294" text-anchor="middle">short: 500 nm</text>
-          <text x="24" y="160" text-anchor="middle" transform="rotate(-90 24 160)">energy / kBT</text>
-        </svg></div>
-        <div class="legend"><span><i class="swatch" style="border-top-color:#78e9fa"></i>latest sampled energy</span><span><i class="swatch classical"></i>running sample mean</span></div>
-        <p class="graph-note" id="classicalSampleSummary" aria-live="polite">No samples yet. The classical expected mean is 1 kBT for each mode.</p>
-        <p class="graph-note">These are independent equilibrium samples from the classical energy distribution, not a real-time collision model. Bars above 5kBT are clipped; their full values are included in the average.</p>
-      </div>
-      <div class="model-graph" id="section-3-2">
-      <a class="section-ref" href="#section-3-2">Section 3.2</a><h3>Mode count × average energy</h3>
-      <p>Counting modes and multiplying by k<sub>B</sub>T gives the Rayleigh–Jeans prediction. At fixed temperature, its wavelength dependence matches the <a href="#section-2-3">mode density in Section 2.3</a>.</p>
-      <svg id="classicalSpectrum" viewBox="0 0 820 300" role="img" aria-label="Comparison of a calculated blackbody model curve and the classical Rayleigh–Jeans prediction; both are theoretical curves.">
+      <div class="equation">Each mode gets about k<sub>B</sub>T</div>
+      <p>Classical equipartition assigns the same average energy to every standing-wave mode of the electromagnetic field. Counting the available modes gives the Rayleigh–Jeans prediction. At fixed temperature, its wavelength dependence matches the <a href="#section-2-3">mode density in Section 2.3</a>.</p>
+      <svg id="classicalSpectrum" viewBox="0 0 820 300" role="img" aria-label="Comparison of the measured blackbody spectrum and the classical Rayleigh–Jeans prediction.">
         <defs><clipPath id="comparisonClip"><rect x="88" y="42" width="682" height="188"/></clipPath></defs>
         <path class="grid" d="M 88 230 H 770 M 88 150 H 770 M 88 70 H 770"/>
         <path class="axis" d="M 88 230 H 770 M 88 42 V 230"/>
@@ -387,105 +301,10 @@
         <text x="88" y="251" text-anchor="middle">200</text><text x="429" y="251" text-anchor="middle">1400</text><text x="770" y="251" text-anchor="middle">2600</text>
         <text x="24" y="145" text-anchor="middle" transform="rotate(-90 24 145)">intensity / blackbody peak</text>
       </svg>
-      <div class="legend"><span><i class="swatch"></i>Calculated blackbody curve</span><span><i class="swatch classical"></i>Rayleigh–Jeans prediction</span></div>
+      <div class="legend"><span><i class="swatch"></i>Finite measured spectrum</span><span><i class="swatch classical"></i>Rayleigh–Jeans extrapolation</span></div>
       <p class="graph-note">Both curves use the same scale. The classical curve continues above the graph at short wavelengths.</p>
-      <details><summary>See the approach at much longer wavelengths</summary>
-        <p class="graph-note">This is the ratio of classical to Planck radiance. The horizontal wavelength axis is logarithmic; values above 3 are outside the graph.</p>
-        <div class="graph-scroll"><svg viewBox="0 0 820 310" role="img" aria-label="The ratio of classical to Planck spectral radiance approaches one as wavelength increases, on a logarithmic wavelength axis.">
-          <defs><clipPath id="convergenceClip"><rect x="90" y="45" width="680" height="200"/></clipPath></defs>
-          <path class="grid" d="M90 245 H770 M90 145 H770 M90 45 H770"/><path class="axis" d="M90 45 V245 H770"/>
-          <path id="convergenceCurve" class="classical" clip-path="url(#convergenceClip)"/>
-          <text x="80" y="249" text-anchor="end">1</text><text x="80" y="149" text-anchor="end">2</text><text x="80" y="49" text-anchor="end">3</text>
-          <text x="90" y="267" text-anchor="middle">2,000</text><text x="284" y="267" text-anchor="middle">5,000</text><text x="430" y="267" text-anchor="middle">10,000</text><text x="770" y="267" text-anchor="middle">50,000</text>
-          <text x="430" y="295" text-anchor="middle">wavelength (nm), logarithmic scale</text><text x="24" y="145" text-anchor="middle" transform="rotate(-90 24 145)">classical / Planck</text>
-        </svg></div>
-      </details>
-      <p>At short wavelengths the classical prediction rises without bound: the <strong>ultraviolet catastrophe</strong>. What changes if energy can be exchanged only in quanta?</p>
-      </div>
-    </section>
-
-    <section class="panel" id="section-4">
-      <a class="section-ref" href="#section-4">Section 4</a>
-      <h2>Planck’s idea: energy in steps</h2>
-      <p>For one mode, energy above the ground state comes in steps. The step size depends on that mode’s frequency.</p>
-      <div class="equation">ΔE = hν = hc / λ</div>
-      <div class="control-row"><label for="quantumLambda">Mode wavelength:</label><select id="quantumLambda"><option value="200">200 nm</option><option value="500" selected>500 nm</option><option value="1000">1000 nm</option><option value="2600">2600 nm</option><option value="5000">5000 nm</option><option value="10000">10000 nm</option></select></div>
-      <div class="small-controls"><label for="temperatureQuantum">Temperature: <output id="temperatureQuantumValue">5000 K</output></label><input type="range" id="temperatureQuantum" min="1800" max="9000" step="50" value="5000"></div>
-      <div class="graph-scroll"><svg viewBox="0 0 820 365" role="img" aria-label="Classical continuous energy compared with discrete quantum excitation levels. Level spacing is h nu and a dashed line indicates the thermal energy scale kBT.">
-        <defs><linearGradient id="continuousEnergy" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1c5064"/><stop offset="1" stop-color="#4a8492"/></linearGradient><marker id="gapArrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto-start-reverse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#ffd275"/></marker></defs>
-        <path class="grid" d="M 90 305 H 750 M 90 235 H 750 M 90 165 H 750 M 90 95 H 750"/><path class="axis" d="M 90 60 V 305 H 750"/>
-        <rect x="150" y="60" width="140" height="245" rx="4" fill="url(#continuousEnergy)"/><g id="quantumLevels"></g>
-        <path id="thermalEnergyLine" fill="none" stroke="#ff8f9f" stroke-width="2" stroke-dasharray="6 5"/><text id="thermalEnergyLabel" x="745" text-anchor="end"></text>
-        <path id="quantumGap" fill="none" stroke="#ffd275" stroke-width="2" marker-start="url(#gapArrow)" marker-end="url(#gapArrow)"/>
-        <text x="79" y="309" text-anchor="end">0</text><text x="79" y="239" text-anchor="end">2</text><text x="79" y="169" text-anchor="end">4</text><text x="79" y="99" text-anchor="end">6</text>
-        <text x="220" y="332" text-anchor="middle">classical: continuous</text><text x="540" y="332" text-anchor="middle">quantum: discrete levels</text>
-        <text x="24" y="185" text-anchor="middle" transform="rotate(-90 24 185)">excitation energy (eV)</text>
-      </svg></div>
-      <p class="callout" id="quantumReadout" aria-live="polite"></p>
-      <p class="graph-note">Only the first 20 levels and the visible energy range are drawn; the ladder continues. Here j counts quanta in one mode, whereas n in Section 2 labels a spatial pattern. The quantum zero-point energy is omitted because the graph shows energy above the ground state.</p>
-    </section>
-
-    <section class="panel" id="section-5">
-      <a class="section-ref" href="#section-5">Section 5</a>
-      <h2>From energy steps to a thermal average</h2>
-      <p>At temperature T, high rungs are less likely. Change the same mode and temperature controls here to watch the probabilities and average change.</p>
-      <div class="control-row"><label for="quantumLambdaAverage">Mode wavelength:</label><select id="quantumLambdaAverage"><option value="200">200 nm</option><option value="500" selected>500 nm</option><option value="1000">1000 nm</option><option value="2600">2600 nm</option><option value="5000">5000 nm</option><option value="10000">10000 nm</option></select></div>
-      <div class="small-controls"><label for="temperatureAverage">Temperature: <output id="temperatureAverageValue">5000 K</output></label><input type="range" id="temperatureAverage" min="1800" max="9000" step="50" value="5000"></div>
-      <div class="graph-scroll"><svg viewBox="0 0 820 330" role="img" aria-label="Thermal probability distribution of the number of energy quanta in one electromagnetic mode.">
-        <path class="grid" d="M 90 270 H 770 M 90 160 H 770 M 90 50 H 770"/><path class="axis" d="M 90 50 V 270 H 770"/><g id="probabilityBars"></g>
-        <text x="78" y="274" text-anchor="end">0</text><text x="78" y="164" text-anchor="end">0.5</text><text x="78" y="54" text-anchor="end">1</text>
-        <text x="430" y="315" text-anchor="middle">quanta in this mode</text><text x="23" y="160" text-anchor="middle" transform="rotate(-90 23 160)">probability</text>
-      </svg></div>
-      <p class="callout" id="probabilitySummary" aria-live="polite"></p>
-      <p class="graph-note">The final bar combines all occupations j ≥ 6. A high-frequency mode is not forbidden; it is simply unlikely to be thermally excited when hν is large compared with k<sub>B</sub>T.</p>
-      <div class="formula">⟨E⟩<sub>quantum</sub> = hν / (e<sup>hν / k<sub>B</sub>T</sup> − 1)</div>
-      <div class="graph-scroll"><svg viewBox="0 0 820 330" role="img" aria-label="Average thermal energy per mode divided by kBT versus frequency: classical theory is flat and the quantum average falls at high frequency.">
-        <path class="grid" d="M 95 280 H 770 M 95 167.5 H 770 M 95 55 H 770"/><path class="axis" d="M 95 55 V 280 H 770"/>
-        <path class="classical" d="M 95 55 H 770"/><path id="meanEnergyCurve" class="quantum-line"/><circle id="meanEnergyMarker" class="marker" r="6"/>
-        <text x="82" y="284" text-anchor="end">0</text><text x="82" y="171" text-anchor="end">0.5</text><text x="82" y="59" text-anchor="end">1</text>
-        <text x="95" y="301" text-anchor="middle">0</text><text x="320" y="301" text-anchor="middle">500</text><text x="545" y="301" text-anchor="middle">1000</text><text x="770" y="301" text-anchor="middle">1500</text>
-        <text x="430" y="325" text-anchor="middle">frequency ν (THz)</text><text x="23" y="170" text-anchor="middle" transform="rotate(-90 23 170)">average energy / kBT</text>
-      </svg></div>
-      <div class="legend"><span><i class="swatch" style="border-top-color:#78e9fa"></i>quantum average</span><span><i class="swatch classical"></i>classical average</span></div>
-      <p class="graph-note" id="meanEnergySummary"></p>
-      <details><summary>Derive the average energy</summary><p>Let x = hν / k<sub>B</sub>T. The normalized thermal probability is P(j) = (1 − e<sup>−x</sup>)e<sup>−jx</sup>. Summing jhν P(j) over j = 0, 1, 2, … gives ⟨E⟩ = hν / (e<sup>x</sup> − 1). As x → 0, this tends to k<sub>B</sub>T.</p></details>
-    </section>
-
-    <section class="panel" id="section-6">
-      <a class="section-ref" href="#section-6">Section 6</a>
-      <h2>Build the spectrum—and resolve the catastrophe</h2>
-      <p>The available modes are the same as before. Replace the classical average energy by the quantum thermal average and multiply.</p>
-      <div class="small-controls"><label for="temperatureSpectrum">Temperature: <output id="temperatureSpectrumValue">5000 K</output></label><input type="range" id="temperatureSpectrum" min="1800" max="9000" step="50" value="5000"></div>
-      <div class="formula">mode density × average energy per mode = energy spectrum</div>
-      <div class="control-row" role="group" aria-label="Curves to show"><button type="button" id="showQuantumCurve" aria-pressed="true">Quantum curve</button><button type="button" id="showClassicalCurve" aria-pressed="true">Classical curve</button></div>
-      <div class="graph-scroll"><svg viewBox="0 0 820 350" role="img" aria-label="Classical and quantum blackbody model spectra on the same vertical scale, with the classical curve clipped above the plotting area.">
-        <defs><clipPath id="rebuiltClip"><rect x="90" y="45" width="680" height="225"/></clipPath></defs>
-        <path class="grid" d="M90 270 H770 M90 170 H770 M90 70 H770"/><path class="axis" d="M90 45 V270 H770"/>
-        <g clip-path="url(#rebuiltClip)"><path id="rebuiltQuantum" class="quantum-line"/><path id="rebuiltClassical" class="classical"/></g>
-        <text x="78" y="274" text-anchor="end">0</text><text x="78" y="174" text-anchor="end">0.5</text><text x="78" y="74" text-anchor="end">1</text>
-        <text x="90" y="294" text-anchor="middle">200</text><text x="430" y="294" text-anchor="middle">1400</text><text x="770" y="294" text-anchor="middle">2600</text>
-        <text x="430" y="333" text-anchor="middle">wavelength λ (nm)</text><text x="23" y="160" text-anchor="middle" transform="rotate(-90 23 160)">radiance / quantum peak</text>
-      </svg></div>
-      <div class="legend"><span><i class="swatch" style="border-top-color:#78e9fa"></i>quantum model (Planck law)</span><span><i class="swatch classical"></i>classical model (Rayleigh–Jeans)</span></div>
-      <p class="graph-note">Both model curves share one scale. The classical curve continues above the plot. The quantum curve reproduces the observed trend but is not raw experimental data.</p>
-      <div class="formula">u<sub>λ</sub> = (8π / λ<sup>4</sup>) × [hc / λ] / (e<sup>hc/(λk<sub>B</sub>T)</sup> − 1)</div>
-      <p class="graph-note">Here u<sub>λ</sub> is energy per volume per wavelength. The plotted spectral radiance is B<sub>λ</sub> = (c / 4π)u<sub>λ</sub> for isotropic equilibrium radiation.</p>
-      <div class="model-graph" id="section-6-1">
-        <a class="section-ref" href="#section-6-1">Section 6.1</a><h3>What happens as the cutoff moves?</h3>
-        <p>Include all wavelengths longer than λ<sub>min</sub>. Both totals are divided by the complete Planck energy density, so they use the same dimensionless scale.</p>
-        <div class="small-controls"><label for="cutoffSlider">Shortest included wavelength: <output id="cutoffValue">500 nm</output></label><input id="cutoffSlider" type="range" min="200" max="1000" step="10" value="500"></div>
-        <div class="graph-scroll"><svg viewBox="0 0 820 370" role="img" aria-label="Classical and quantum energy included above a wavelength cutoff, divided by the full Planck energy density, on a logarithmic vertical scale.">
-          <path class="grid" d="M105 300 H770 M105 260 H770 M105 220 H770 M105 180 H770 M105 140 H770 M105 100 H770 M105 60 H770"/><path class="axis" d="M105 60 V300 H770"/>
-          <path id="cutoffQuantumCurve" class="quantum-line"/><path id="cutoffClassicalCurve" class="classical"/><circle id="cutoffQuantumMarker" class="marker" r="5"/><circle id="cutoffClassicalMarker" r="5" fill="#ff8f9f" stroke="#fff"/>
-          <text x="92" y="304" text-anchor="end">0.01</text><text x="92" y="264" text-anchor="end">0.1</text><text x="92" y="224" text-anchor="end">1</text><text x="92" y="184" text-anchor="end">10</text><text x="92" y="144" text-anchor="end">100</text><text x="92" y="104" text-anchor="end">1k</text><text x="92" y="64" text-anchor="end">10k</text>
-          <text x="105" y="324" text-anchor="middle">200</text><text x="271" y="324" text-anchor="middle">400</text><text x="438" y="324" text-anchor="middle">600</text><text x="604" y="324" text-anchor="middle">800</text><text x="770" y="324" text-anchor="middle">1000</text>
-          <text x="438" y="359" text-anchor="middle">shortest included wavelength λmin (nm)</text><text x="22" y="180" text-anchor="middle" transform="rotate(-90 22 180)">energy density / Planck total (log scale)</text>
-        </svg></div>
-        <div class="legend"><span><i class="swatch" style="border-top-color:#78e9fa"></i>quantum total above cutoff</span><span><i class="swatch classical"></i>classical total above cutoff</span></div>
-        <p class="callout" id="cutoffSummary" aria-live="polite"></p>
-        <p class="graph-note">The integrals extend from the cutoff to infinite wavelength, beyond the spectrum window above. As λ<sub>min</sub> → 0, the classical total diverges; the quantum total approaches its finite complete value.</p>
-      </div>
-      <details><summary>A note on the history</summary><p>In his original argument Planck counted energy elements hν among material resonators. Einstein later proposed light quanta. The mode-energy calculation here is a modern formulation of the result. Read <a href="https://www.ub.edu/hcub/hfq/sites/default/files/planck_1900_deduccio%281%29.pdf">Planck’s 1900 lecture in translation</a> and <a href="https://sites.pitt.edu/~jdnorton/lectures/Rotman_Summer_School_2013/Einstein_1905_docs/Einstein_Light_Quantum_WikiSource.pdf">Einstein’s 1905 paper in translation</a>.</p></details>
+      <p>In the long-wavelength limit the classical curve approaches the observed spectrum. At short wavelengths it rises without bound: the <strong>ultraviolet catastrophe</strong>. The failure suggested that light exchanges energy in discrete quanta rather than in arbitrarily divisible amounts.</p>
+      <p>Next question: what rule gives the correct spectrum? Planck’s answer introduces <strong>E = hν</strong>.</p>
     </section>
   </main>
   <footer class="wrap">Constants used in the model: h = 6.62607015 × 10<sup>−34</sup> J·s, c = 2.99792458 × 10<sup>8</sup> m/s, k<sub>B</sub> = 1.380649 × 10<sup>−23</sup> J/K.</footer>
@@ -496,17 +315,12 @@
     const temperature = document.getElementById('temperature');
     const temperatureValue = document.getElementById('temperatureValue');
     const experimentalCurve = document.getElementById('experimentalCurve');
-    const referenceCurve = document.getElementById('referenceCurve');
-    const referenceLegend = document.getElementById('referenceLegend');
-    const spectrumScaleNote = document.getElementById('spectrumScaleNote');
     const comparisonPlanck = document.getElementById('comparisonPlanck');
     const rayleighJeans = document.getElementById('rayleighJeans');
     const peakMarker = document.getElementById('peakMarker');
     const peakReading = document.getElementById('peakReading');
     const modeButtons = [...document.querySelectorAll('.axis-mode')];
-    const scaleButtons = [...document.querySelectorAll('.spectrum-scale')];
     let mode = 'wavelength';
-    let spectrumScale = 'peak';
     const samples = 220;
     function planckWavelength(lambda, T) {
       const exponent = h * c / (lambda * kB * T);
@@ -524,21 +338,12 @@
       const T = Number(temperature.value);
       const config = mode === 'wavelength'
         ? { min: 200e-9, max: 2600e-9, label: 'wavelength λ (nm)', ticks: ['200', '1400', '2600'], fn: x => planckWavelength(x, T), unit: x => x * 1e9 }
-        : { min: 5e12, max: 2200e12, label: 'frequency ν (THz)', ticks: ['5', '1103', '2200'], fn: x => planckFrequency(x, T), unit: x => x / 1e12 };
-      const positions = Array.from({ length: samples + 1 }, (_, i) => config.min + (config.max - config.min) * i / samples);
-      const values = positions.map(config.fn);
-      const currentPeak = Math.max(...values);
-      const referenceValues = positions.map(x => mode === 'wavelength' ? planckWavelength(x, 5000) : planckFrequency(x, 5000));
-      const plotScale = spectrumScale === 'compare' ? Math.max(currentPeak, ...referenceValues) : currentPeak;
-      const points = values.map((value, i) => [88 + 682 * i / samples, 310 - 250 * value / plotScale]);
+        : { min: 5e12, max: 2200e12, label: 'frequency ν (THz)', ticks: ['5', '1100', '2200'], fn: x => planckFrequency(x, T), unit: x => x / 1e12 };
+      const values = Array.from({ length: samples + 1 }, (_, i) => config.min + (config.max - config.min) * i / samples).map(config.fn);
+      const maxValue = Math.max(...values);
+      const points = values.map((value, i) => [88 + 682 * i / samples, 310 - 250 * value / maxValue]);
       experimentalCurve.setAttribute('d', path(points));
-      referenceCurve.setAttribute('d', path(referenceValues.map((value, i) => [88 + 682 * i / samples, 310 - 250 * value / plotScale])));
-      referenceCurve.style.display = spectrumScale === 'compare' ? '' : 'none';
-      referenceLegend.hidden = spectrumScale !== 'compare';
-      spectrumScaleNote.textContent = spectrumScale === 'compare'
-        ? 'Both curves use the same scale, set by the taller peak. The visible window does not include all wavelengths or frequencies.'
-        : 'The curve is scaled to its own peak, so this view shows shape rather than total emitted intensity.';
-      const peakIndex = values.indexOf(currentPeak);
+      const peakIndex = values.indexOf(maxValue);
       peakMarker.setAttribute('cx', points[peakIndex][0]);
       peakMarker.setAttribute('cy', points[peakIndex][1]);
       document.getElementById('xLabel').textContent = config.label;
@@ -562,11 +367,9 @@
       });
       rayleighJeans.setAttribute('d', path(classical));
       modeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
-      scaleButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.scale === spectrumScale)));
     }
     temperature.addEventListener('input', render);
     modeButtons.forEach(button => button.addEventListener('click', () => { mode = button.dataset.mode; render(); }));
-    scaleButtons.forEach(button => button.addEventListener('click', () => { spectrumScale = button.dataset.scale; render(); }));
     render();
 
     // A one-dimensional standing-wave illustration. The displayed time is
@@ -630,8 +433,6 @@
     // approximation for identical dimensionless wavelength intervals.
     const countBand = document.getElementById('countBand');
     const oneDHistogramBars = document.getElementById('oneDHistogramBars');
-    const oneDZoomBand = document.getElementById('oneDZoomBand');
-    const oneDZoomDots = document.getElementById('oneDZoomDots');
     const modeCountBars = document.getElementById('modeCountBars');
     const modeCountSummary = document.getElementById('modeCountSummary');
     const densityBand = document.getElementById('densityBand');
@@ -761,17 +562,6 @@
       drawNormalizedHistogram(modeCountBars, threeDCounts, 45000, 2000, selectedBand);
       const [low, high] = normalizedBands[selectedBand];
       const modes = oneDModes[selectedBand];
-      const xZoom = r => 95 + (r - .04) / .03 * 675;
-      oneDZoomBand.setAttribute('x', xZoom(low));
-      oneDZoomBand.setAttribute('width', xZoom(high) - xZoom(low));
-      oneDZoomDots.replaceChildren();
-      for (let n = 29; n <= 50; n++) {
-        const ratio = 2 / n;
-        const selected = modes.includes(n);
-        const x = xZoom(ratio);
-        oneDZoomDots.appendChild(svgElement('circle', { cx: x, cy: 77, r: 4, class: `one-d-dot${selected ? ' selected' : ''}` }));
-        if (selected) oneDZoomDots.appendChild(svgElement('text', { x, y: 61, 'text-anchor': 'middle' }, String(n)));
-      }
       modeCountSummary.textContent = `For λ / L = ${low.toFixed(3)}–${high.toFixed(3)}: ${modes.length} one-dimensional patterns (n = ${modes.join(', ')}); approximately ${formatModeCount(threeDCounts[selectedBand])} three-dimensional modes.`;
     }
 
@@ -813,7 +603,5 @@
     renderModeCounts();
     renderModeDensity();
   </script>
-  <script src="quantum_of_light_extras.js?v=20261202a"></script>
-  <script src="quantum_of_light_lattice.js?v=20261202c"></script>
 </body>
 </html>
