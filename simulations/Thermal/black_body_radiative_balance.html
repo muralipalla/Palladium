@@ -93,7 +93,15 @@
       .canvas-wrap { min-height:520px; } canvas { height:520px; }
       .hud { grid-template-columns:1fr; padding:10px; }
     }
+    html.embedded body { min-height:0; background:transparent; }
+    html.embedded header { display:none; }
+    html.embedded main { max-width:none; padding:0; }
   </style>
+  <script>
+    if (new URLSearchParams(window.location.search).get('embed') === '1') {
+      document.documentElement.classList.add('embedded');
+    }
+  </script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-97Q24MY5MH"></script>
   <script>
@@ -109,9 +117,8 @@
     <a class="back-link" href="../../index.html">← Back to Palladium</a>
     <h1>Black Body Radiation and Radiative Balance</h1>
     <p class="subtitle">
-      A pedagogical animation: atoms vibrate thermally, energetic atoms emit expanding wavefronts,
-      emission cools them, and incoming solar plane waves supply energy. The aim is to visualize
-      radiative balance, not to calculate an exact Planck spectrum.
+      Follow an ideal black sphere as absorbed sunlight competes with thermal emission.
+      The temperature evolves from the energy balance; atoms and wavefronts are schematic.
     </p>
   </header>
 
@@ -122,10 +129,10 @@
       </div>
 
       <div class="hud">
-          <div class="hud-item"><strong id="hudTemp">Temperature: 300 K</strong><span>Higher temperature → stronger vibration</span></div>
-          <div class="hud-item"><strong id="hudEmission">Emissions: 0</strong><span>Atoms emit after crossing threshold</span></div>
-          <div class="hud-item"><strong id="hudBalance">Radiative state</strong><span id="balanceText">Cooling and heating are self-adjusting</span></div>
-          <div class="hud-item"><strong id="hudSun">Sun: off</strong><span>Plane wavefronts can heat atoms</span></div>
+          <div class="hud-item"><strong id="hudTemp">Temperature: 300 K</strong><span>Uniform model temperature</span></div>
+          <div class="hud-item"><strong id="hudEmission">Emitted: 459.3 W/m²</strong><span>Thermal radiation: σT⁴</span></div>
+          <div class="hud-item"><strong id="hudBalance">Cooling</strong><span id="balanceText">Net power per unit area</span></div>
+          <div class="hud-item"><strong id="hudSun">Absorbed: 0.0 W/m²</strong><span id="hudSunDetail">Sun off</span></div>
         </div>
 
     </section>
@@ -134,12 +141,12 @@
       <section class="control-card">
         <h2>Controls</h2>
         <div class="control-group">
-          <label for="temperature">Temperature <span id="temperatureValue">300 K</span></label>
-          <input id="temperature" type="range" min="100" max="1200" value="300" step="10">
+          <label for="temperature">Set temperature <span id="temperatureValue">300 K</span></label>
+          <input id="temperature" type="range" min="0" max="1200" value="300" step="1">
         </div>
         <div class="control-group">
-          <label for="threshold">Emission threshold <span id="thresholdValue">4.2</span></label>
-          <input id="threshold" type="range" min="1.5" max="8.0" value="4.2" step="0.1">
+          <label for="waveDensity">Visible wavefronts <span id="waveDensityValue">50%</span></label>
+          <input id="waveDensity" type="range" min="0" max="100" value="50" step="1">
         </div>
         <div class="switch-row">
           <div><strong>Incoming sunlight</strong><small>Show plane wavefronts coming from the left.</small></div>
@@ -156,27 +163,31 @@
           <button id="pauseBtn">Pause</button>
           <button id="resetBtn" class="secondary">Reset atoms</button>
         </div>
+        <p id="equilibriumInfo">Sun off: the ideal equilibrium temperature is 0 K.</p>
+        <p><small>One animation second represents one simulated day. Adjusting the temperature slider sets the current temperature; the balance then changes it.</small></p>
       </section>
 
       <section class="note-card">
         <h2>What this demonstrates</h2>
         <p>
-          A warm body does not store energy indefinitely. As atoms vibrate more strongly,
-          the body emits radiation. Emission removes energy. If sunlight supplies energy
-          at about the same rate as radiation removes it, the average temperature remains
-          approximately steady.
+          A uniform black sphere absorbs sunlight over its projected area and radiates over its
+          entire surface. Its temperature changes when the absorbed and emitted powers differ:
         </p>
+        <p><strong>C<sub>A</sub> dT/dt = S/4 − σT⁴</strong></p>
+        <p>S is the incoming solar flux, and C<sub>A</sub> = 10<sup>7</sup> J m<sup>−2</sup> K<sup>−1</sup> is the assumed heat capacity per unit surface area. The factor ¼ comes from the ratio of the sphere’s projected area to its surface area.</p>
         <div class="legend">
           <div class="legend-item"><span class="dot atom"></span> Vibrating atoms in a triangular lattice</div>
           <div class="legend-item"><span class="dot wave"></span> Emitted circular wavefronts</div>
           <div class="legend-item"><span class="dot sun"></span> Incoming solar plane wavefronts</div>
         </div>
         <ul>
-          <li>The hexagonal cluster is a 2D symbolic “Earth”.</li>
+          <li>The hexagonal cluster is a 2D symbolic body, not a realistic Earth model.</li>
           <li>Wavefronts are drawn in 2D, but represent radiation spreading outward.</li>
-          <li>Higher temperature increases vibration amplitude and frequency.</li>
-          <li>Emission cools atoms; solar input drives them again.</li>
+          <li>Assumptions: perfect absorption and emission, constant heat capacity, a uniform temperature, no atmosphere, and no other heat transfer.</li>
+          <li>At 100% sunlight, S = 1361 W/m². With sunlight off, the ideal equilibrium of 0 K is approached over time.</li>
+          <li>Colors and microscopic motion are illustrative; visible wavefront density does not change the calculated energy balance.</li>
         </ul>
+        <p><a href="https://physics.nist.gov/cgi-bin/cuu/Value?sigma">NIST: Stefan–Boltzmann constant</a> · <a href="https://science.nasa.gov/earth/earth-observatory/climate-and-earths-energy-budget/">NASA: radiation and energy balance</a></p>
       </section>
     </aside>
   </main>
@@ -186,12 +197,12 @@
     const ctx = canvas.getContext("2d");
 
     const temperatureSlider = document.getElementById("temperature");
-    const thresholdSlider = document.getElementById("threshold");
+    const waveDensitySlider = document.getElementById("waveDensity");
     const sunToggle = document.getElementById("sunToggle");
     const solarStrengthSlider = document.getElementById("solarStrength");
 
     const temperatureValue = document.getElementById("temperatureValue");
-    const thresholdValue = document.getElementById("thresholdValue");
+    const waveDensityValue = document.getElementById("waveDensityValue");
     const solarStrengthValue = document.getElementById("solarStrengthValue");
 
     const pauseBtn = document.getElementById("pauseBtn");
@@ -202,6 +213,13 @@
     const hudBalance = document.getElementById("hudBalance");
     const balanceText = document.getElementById("balanceText");
     const hudSun = document.getElementById("hudSun");
+    const hudSunDetail = document.getElementById("hudSunDetail");
+    const equilibriumInfo = document.getElementById("equilibriumInfo");
+
+    const STEFAN_BOLTZMANN = 5.670374419e-8; // W m^-2 K^-4
+    const SOLAR_FLUX = 1361; // W m^-2 at full sunlight, normal to the rays
+    const HEAT_CAPACITY = 1e7; // J m^-2 K^-1, per unit surface area
+    const SIMULATED_SECONDS_PER_SECOND = 86400;
 
     const LAYERS = 10;
     const atoms = [];
@@ -218,9 +236,8 @@
     let time = 0;
     let lastTime = 0;
     let paused = false;
-    let totalEmissions = 0;
-    let recentEmissionMeter = 0;
-    let recentSolarMeter = 0;
+    let adjustingTemperature = false;
+    let bodyTemperature = Number(temperatureSlider.value);
 
     function rand(min, max) {
       return min + Math.random() * (max - min);
@@ -309,8 +326,33 @@
     }
 
     function temperatureNorm() {
-      const t = Number(temperatureSlider.value);
-      return (t - 100) / 1100;
+      return clamp(bodyTemperature / 1200, 0, 1);
+    }
+
+    function absorbedFlux() {
+      const fraction = sunToggle.checked ? Number(solarStrengthSlider.value) / 100 : 0;
+      return SOLAR_FLUX * fraction / 4;
+    }
+
+    function emittedFlux(temperature = bodyTemperature) {
+      return STEFAN_BOLTZMANN * temperature ** 4;
+    }
+
+    function advanceTemperature(dt) {
+      if (adjustingTemperature) return;
+      const absorbed = absorbedFlux();
+      const derivative = temperature => (absorbed - emittedFlux(Math.max(0, temperature))) / HEAT_CAPACITY;
+      let remaining = dt * SIMULATED_SECONDS_PER_SECOND;
+      // RK4 substeps retain accuracy even at the highest selectable temperature.
+      while (remaining > 0) {
+        const step = Math.min(remaining, 600);
+        const k1 = derivative(bodyTemperature);
+        const k2 = derivative(bodyTemperature + step * k1 / 2);
+        const k3 = derivative(bodyTemperature + step * k2 / 2);
+        const k4 = derivative(bodyTemperature + step * k3);
+        bodyTemperature = Math.max(0, bodyTemperature + step * (k1 + 2 * k2 + 2 * k3 + k4) / 6);
+        remaining -= step;
+      }
     }
 
     function blackBodyColor(norm, alpha = 1) {
@@ -477,7 +519,7 @@
     }
 
     function drawSunAndPlaneWaves() {
-      if (!sunToggle.checked) return;
+      if (!sunToggle.checked || Number(solarStrengthSlider.value) <= 0) return;
 
       const wavelength = 58;
       const speed = 120;
@@ -536,32 +578,25 @@
       ctx.restore();
     }
 
-    function maybeEmitWave(atom, norm, threshold) {
-      if (atom.cooldown > 0) return;
-
-      if (atom.currentAmplitude > threshold) {
-        const probability = 0.28 + norm * 0.58;
-
-        if (Math.random() < probability) {
-          const localNorm = clamp(norm + atom.energy * 0.12, 0, 1);
-
-          waves.push({
-            x: atom.x,
-            y: atom.y,
-            r: 4,
-            speed: 90 + norm * 230 + rand(-20, 35),
-            maxR: 90 + norm * 170 + rand(0, 80),
-            alpha: 0.52 + norm * 0.28,
-            color: (alpha) => blackBodyColor(localNorm, alpha)
-          });
-
-          // Emission removes vibrational energy. This is the cooling-off step.
-          atom.energy *= 0.52;
-          atom.cooldown = rand(0.45, 1.3);
-          totalEmissions++;
-          recentEmissionMeter += 1.0;
-        }
-      }
+    function maybeEmitWave(atom, norm, dt) {
+      if (atom.cooldown > 0 || waves.length >= 200) return;
+      // Event rate is illustrative; at low rates it scales with the emitted T⁴ flux.
+      const visualDensity = Number(waveDensitySlider.value) / 50;
+      const rate = Math.min(0.35, 0.025 * visualDensity * (bodyTemperature / 300) ** 4);
+      const probability = -Math.expm1(-rate * dt);
+      if (Math.random() >= probability) return;
+      const localNorm = clamp(norm + atom.energy * 0.12, 0, 1);
+      waves.push({
+        x: atom.x,
+        y: atom.y,
+        r: 4,
+        speed: 120,
+        maxR: 90 + norm * 170 + rand(0, 80),
+        alpha: 0.52 + norm * 0.28,
+        color: alpha => blackBodyColor(localNorm, alpha)
+      });
+      atom.energy *= 0.8;
+      atom.cooldown = rand(0.1, 0.5);
     }
 
     function solarKickForAtom(atom, dt) {
@@ -589,7 +624,6 @@
       if (nearCrest > 0.12) {
         const kick = strength * nearCrest * dt * 3.2;
         atom.energy += kick;
-        recentSolarMeter += kick * 0.04;
         return kick;
       }
 
@@ -598,16 +632,16 @@
 
     function updateAtoms(dt) {
       const norm = temperatureNorm();
-      const threshold = Number(thresholdSlider.value);
 
       const thermalTarget = 0.62 + norm * 1.55;
-      const frequency = 1.4 + norm * 8.5;
-      const baseAmplitude = 1.0 + norm * 7.2;
+      // Visual oscillation rates are fixed; temperature changes the amplitude.
+      const frequency = 4.5;
+      const baseAmplitude = 7.2 * Math.sqrt(norm);
 
       for (const atom of atoms) {
         atom.cooldown = Math.max(0, atom.cooldown - dt);
 
-        // Atoms relax toward the temperature set by the slider.
+        // Visual motion follows the separately calculated body temperature.
         atom.energy += (thermalTarget - atom.energy) * dt * 0.85;
 
         // Incoming solar plane waves give energy kicks near crests.
@@ -623,7 +657,7 @@
         atom.x = atom.x0 + atom.dx * amplitude * oscillation;
         atom.y = atom.y0 + atom.dy * amplitude * oscillation;
 
-        maybeEmitWave(atom, norm, threshold);
+        maybeEmitWave(atom, norm, dt);
       }
     }
 
@@ -635,39 +669,28 @@
       }
     }
 
-    function updateMeters(dt) {
-      recentEmissionMeter *= Math.exp(-dt * 1.8);
-      recentSolarMeter *= Math.exp(-dt * 1.2);
-
-      const temp = Number(temperatureSlider.value);
+    function updateMeters() {
       const solarOn = sunToggle.checked;
       const solarStrength = Number(solarStrengthSlider.value);
+      const absorbed = absorbedFlux();
+      const emitted = emittedFlux();
+      const net = absorbed - emitted;
+      const equilibrium = (absorbed / STEFAN_BOLTZMANN) ** 0.25;
 
-      temperatureValue.textContent = `${temp} K`;
-      thresholdValue.textContent = Number(thresholdSlider.value).toFixed(1);
+      if (!adjustingTemperature) temperatureSlider.value = String(Math.round(bodyTemperature));
+      temperatureValue.textContent = `${bodyTemperature.toFixed(1)} K`;
+      waveDensityValue.textContent = `${waveDensitySlider.value}%`;
       solarStrengthValue.textContent = `${solarStrength}%`;
 
-      hudTemp.textContent = `Temperature: ${temp} K`;
-      hudEmission.textContent = `Emissions: ${totalEmissions}`;
-      hudSun.textContent = solarOn ? `Sun: on (${solarStrength}%)` : "Sun: off";
-
-      if (solarOn) {
-        const balance = recentSolarMeter - recentEmissionMeter * 0.04;
-
-        if (Math.abs(balance) < 0.20) {
-          hudBalance.textContent = "Near balance";
-          balanceText.textContent = "Solar input and radiative cooling are comparable";
-        } else if (balance > 0) {
-          hudBalance.textContent = "Net heating tendency";
-          balanceText.textContent = "More solar input: atoms vibrate more strongly";
-        } else {
-          hudBalance.textContent = "Net cooling tendency";
-          balanceText.textContent = "More emission: radiation removes energy";
-        }
-      } else {
-        hudBalance.textContent = "Thermal emission";
-        balanceText.textContent = "Atoms radiate when vibrations exceed threshold";
-      }
+      hudTemp.textContent = `Temperature: ${bodyTemperature.toFixed(1)} K`;
+      hudEmission.textContent = `Emitted: ${emitted.toFixed(1)} W/m²`;
+      hudSun.textContent = `Absorbed: ${absorbed.toFixed(1)} W/m²`;
+      hudSunDetail.textContent = solarOn ? `Sun on (${solarStrength}%)` : "Sun off";
+      hudBalance.textContent = Math.abs(net) < 0.1 ? "Near balance" : net > 0 ? "Heating" : "Cooling";
+      balanceText.textContent = `Net: ${net < 0 ? "−" : "+"}${Math.abs(net).toFixed(1)} W/m²`;
+      equilibriumInfo.textContent = absorbed > 0
+        ? `Equilibrium for this sunlight: ${equilibrium.toFixed(1)} K.`
+        : "Sun off or zero strength: 0 K is approached in the ideal long-time limit.";
     }
 
     function drawLabels() {
@@ -679,7 +702,7 @@
 
       ctx.fillStyle = "rgba(148, 163, 184, 0.95)";
       ctx.font = "13px system-ui, Arial";
-      ctx.fillText("emission cools energetic atoms", centerX - 85, centerY + hexRadius + 72);
+      ctx.fillText("wavefronts show radiation leaving the body", centerX - 125, centerY + hexRadius + 72);
 
       ctx.restore();
     }
@@ -704,12 +727,13 @@
 
       if (!paused) {
         time += dt;
+        advanceTemperature(dt);
         updateAtoms(dt);
         updateWaves(dt);
-        updateMeters(dt);
+        updateMeters();
+        draw();
       }
 
-      draw();
       requestAnimationFrame(loop);
     }
 
@@ -719,16 +743,27 @@
     });
 
     resetBtn.addEventListener("click", () => {
-      totalEmissions = 0;
-      recentEmissionMeter = 0;
-      recentSolarMeter = 0;
       waves.length = 0;
 
       for (const atom of atoms) {
         atom.energy = rand(0.65, 1.15);
         atom.cooldown = rand(0, 0.75);
       }
+      updateMeters();
+      draw();
     });
+
+    temperatureSlider.addEventListener("pointerdown", () => { adjustingTemperature = true; });
+    window.addEventListener("pointerup", () => { adjustingTemperature = false; });
+    window.addEventListener("pointercancel", () => { adjustingTemperature = false; });
+    window.addEventListener("blur", () => { adjustingTemperature = false; });
+    temperatureSlider.addEventListener("input", () => { bodyTemperature = Number(temperatureSlider.value); });
+    for (const control of [temperatureSlider, waveDensitySlider, sunToggle, solarStrengthSlider]) {
+      control.addEventListener("input", () => {
+        updateMeters();
+        if (paused) draw();
+      });
+    }
 
     window.addEventListener("resize", resizeCanvas);
 

@@ -101,10 +101,12 @@
     .planck-result h3 { color: var(--gold); font-size: 1.7rem; margin: 0 0 .4rem; }
     .photoelectric-stage svg { margin: 0; border: 0; border-radius: 0; background: transparent; }
     #photoelectric details { margin-top: 1rem; }
+    .balance-frame { display: block; width: 100%; height: 1100px; border: 0; border-radius: 12px; background: #030712; }
     @media (max-width: 700px) {
       .graph-scroll svg { min-width: 680px; }
       .energy-terms, .calculation { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem; }
       .calculation .operator, .energy-terms .operator { justify-self: center; line-height: 1; }
+      .balance-frame { height: 1800px; }
     }
     footer { padding: 2rem 0 3rem; color: var(--muted); }
   </style>
@@ -129,7 +131,7 @@
           <button type="button" class="axis-mode" data-mode="frequency" aria-pressed="false">Frequency</button>
         </div>
       </div>
-      <svg id="spectrum" viewBox="0 0 820 390" role="img" aria-label="Measured blackbody spectral intensity curve.">
+      <svg id="spectrum" viewBox="0 0 820 390" role="img" aria-label="Calculated blackbody spectral intensity curve representing the measured trend.">
         <path class="grid" d="M 88 310 H 770 M 88 185 H 770 M 88 60 H 770 M 225 42 V 310 M 362 42 V 310 M 499 42 V 310 M 636 42 V 310"/>
         <path class="axis" d="M 88 310 H 770 M 88 42 V 310"/>
         <path class="experimental" id="experimentalCurve" d=""/>
@@ -142,6 +144,15 @@
       <div class="legend"><span><i class="swatch"></i>Ideal blackbody spectrum (matches the measured trend)</span><span>Peak marker follows Wien’s displacement law</span></div>
       <p class="callout" id="peakReading" aria-live="polite">Peak near 580 nm</p>
       <p class="graph-note">The frequency and wavelength peaks are not related by simply converting the peak's wavelength to frequency: the two views use different spectral intervals.</p>
+    </section>
+
+    <section class="panel" id="radiation-balance">
+      <p class="model-intro">Radiation in and out</p>
+      <h2>Blackbody radiation: Radiative balance model</h2>
+      <p>Explore how an ideal black sphere warms or cools as absorbed sunlight competes with emitted radiation. Turn the sunlight on and change its strength.</p>
+      <p class="graph-note">The temperature follows the calculated energy balance and is independent of the spectrum above. The model assumes a uniform sphere with no atmosphere; the atoms and wavefronts are schematic.</p>
+      <iframe class="balance-frame" id="balanceFrame" title="Interactive radiation balance of an ideal black sphere" src="../Thermal/black_body_radiative_balance.html?embed=1&amp;v=energy-balance-1" loading="lazy"></iframe>
+      <p class="graph-note">Here matter exchanges radiation; next we count radiation modes inside a reflecting cavity. <a href="../Thermal/black_body_radiative_balance.html">Open the radiation-balance model on its own</a>.</p>
     </section>
 
     <section class="panel" id="classical-model">
@@ -486,6 +497,21 @@
     const modeButtons = [...document.querySelectorAll('.axis-mode')];
     let mode = 'wavelength';
     const samples = 220;
+    const balanceFrame = document.getElementById('balanceFrame');
+    balanceFrame.addEventListener('load', () => {
+      try {
+        const body = balanceFrame.contentDocument.body;
+        const fitFrame = () => {
+          const height = Math.ceil(body.getBoundingClientRect().height);
+          if (height > 0 && balanceFrame.style.height !== `${height}px`) balanceFrame.style.height = `${height}px`;
+        };
+        fitFrame();
+        if ('ResizeObserver' in window) new ResizeObserver(fitFrame).observe(body);
+        window.addEventListener('resize', fitFrame);
+      } catch (error) {
+        // The fixed frame height remains usable if the embedded page is unavailable.
+      }
+    });
     function planckWavelength(lambda, T) {
       const exponent = h * c / (lambda * kB * T);
       return 2 * h * c ** 2 / (lambda ** 5 * Math.expm1(exponent));
