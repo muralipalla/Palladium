@@ -118,6 +118,12 @@
     .history-card.einstein { border-top-color: var(--gold); }
     .history-card h3 { margin: 0 0 .4rem; }
     .history-card p { margin: 0; }
+    .light-questions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); align-items: start; gap: .8rem; }
+    .light-questions details { padding: .75rem 1rem; background: #102637; border: 1px solid #405a73; border-radius: 10px; }
+    .light-questions details:last-child { grid-column: 1 / -1; }
+    .light-questions summary { cursor: pointer; font-weight: 650; }
+    .light-questions summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+    .light-questions details p { margin: .65rem 0 0; color: var(--muted); }
     .balance-frame { display: block; width: 100%; height: 1100px; border: 0; border-radius: 12px; background: #030712; }
     @media (max-width: 700px) {
       .graph-scroll svg { min-width: 680px; }
@@ -163,7 +169,7 @@
             <span><i class="cavity-key negative" aria-hidden="true"></i>Negative field</span>
             <span><i class="cavity-key node" aria-hidden="true"></i>Wall node: field = 0</span>
           </div>
-          <p>The opening is about 4% of the cavity width. Watch the wavefronts spread beyond it.</p>
+          <p>The opening is about 4% of the cavity width. The display brightens the field outside to make the escaping wavefronts easier to see.</p>
         </figcaption>
       </figure>
       <details>
@@ -541,6 +547,19 @@
         <p>These were early clues, not a complete theory. Bohr’s quantized atom in 1913 explained features of the hydrogen spectrum. Heisenberg’s matrix mechanics in 1925 and Schrödinger’s wave mechanics in 1926 developed a broader quantum mechanics. The quantum description of the electromagnetic field developed further into quantum electrodynamics.</p>
         <p class="graph-note">The photoelectric effect was one important clue; the evidence for quantum light also includes later experiments. See <a href="https://www.nobelprize.org/uploads/2018/06/born-lecture.pdf#page=6">Max Born’s Nobel lecture</a> for an account of matrix and wave mechanics.</p>
       </div>
+    </section>
+    <section class="panel" id="what-is-light">
+      <p class="model-intro">Keep thinking</p>
+      <h2>What is light?</h2>
+      <p>Use the clues to build your own explanation.</p>
+      <div class="light-questions">
+        <details><summary>Is light an electromagnetic wave or a quantum wave?</summary><p>Classical Maxwell fields describe many experiments. Quantum electrodynamics describes the electromagnetic field in quantum states. Ask what is measured and which predictions each description provides.</p></details>
+        <details><summary>Does one photon have to occupy a single, perfectly localized packet?</summary><p>A one-photon state can occupy an extended wave-packet mode and still produce a localized detection. Probability amplitudes for indistinguishable alternatives can interfere, changing the distribution of detection positions.</p></details>
+        <details><summary>Is a beam a stream of photons?</summary><p>Some sources produce approximately one photon at a time. Other light states have a distribution of photon numbers. A coherent state often approximates a classical laser field.</p></details>
+        <details><summary>Why can one electron form an interference pattern?</summary><p>Each preparation gives one localized detection. The distribution of many detections reflects interference between amplitudes when the alternatives remain coherent.</p></details>
+        <details><summary>Where does quantum electrodynamics take us?</summary><p>Quantum electrodynamics (QED) is the quantum field theory of light and electrically charged matter. A photon is an excitation of the electromagnetic field; an electron is an excitation of the electron field. QED predicts interactions such as emission and absorption of photons. Classical electromagnetic waves emerge as an approximation for suitable quantum states.</p><p>Can light interact with light? QED predicts that photons can scatter from each other through quantum processes; CERN has observed evidence for this effect. <a href="https://home.cern/atlas-observes-direct-evidence-light-light-scattering">Explore light-by-light scattering at CERN</a>.</p></details>
+      </div>
+      <p class="graph-note">Explore further with <a href="https://www.polytechnique.edu/teaching-learning/en/catalog/online-course/quantum-optics-single-photon">Quantum Optics: Single Photons</a> and <a href="https://arxiv.org/abs/1210.6243">an electron double-slit experiment</a>.</p>
     </section>
   </main>
   <footer class="wrap">Constants used in the model: h = 6.62607015 × 10<sup>−34</sup> J·s, c = 2.99792458 × 10<sup>8</sup> m/s, k<sub>B</sub> = 1.380649 × 10<sup>−23</sup> J/K.</footer>
@@ -1184,7 +1203,7 @@
     renderPlanckSolution();
   </script>
   <script type="module">
-    import { mountCavity } from './js/blackbody-cavity.mjs?v=3';
+    import { mountCavity } from './js/blackbody-cavity.mjs?v=4';
     mountCavity(document.getElementById('blackbody-cavity'));
   </script>
   <script type="module">

@@ -199,6 +199,12 @@ export function mountCavity(section) {
   const pixels = bufferCtx.createImageData(width, height);
   const positive = createPalette([255, 210, 117]);
   const negative = createPalette([86, 201, 246]);
+  // Fade in a fixed display gain beyond the right wall so faint transmitted waves remain visible.
+  const exteriorDisplayGain = 5;
+  const paletteScale = Float32Array.from({ length: width }, (_, x) => {
+    const transition = Math.min(1, Math.max(0, (x - right) / 8));
+    return 128 * (1 + (exteriorDisplayGain - 1) * transition);
+  });
   const simulation = createCavitySimulation(aperture.checked);
   const visibilityObserver = 'IntersectionObserver' in window;
   let visible = !visibilityObserver;
@@ -212,7 +218,8 @@ export function mountCavity(section) {
     for (let i = 0; i < field.length; i++) {
       const value = field[i];
       const palette = value < 0 ? negative : positive;
-      const color = 3 * Math.min(255, Math.round(Math.abs(value) * 128));
+      const level = Math.round(Math.abs(value) * paletteScale[i % width]);
+      const color = 3 * Math.min(255, level);
       const pixel = 4 * i;
       pixels.data[pixel] = palette[color];
       pixels.data[pixel + 1] = palette[color + 1];
