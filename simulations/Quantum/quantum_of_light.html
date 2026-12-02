@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore blackbody radiation, the measured spectrum of hot objects, and the classical Rayleigh–Jeans prediction.">
   <title>Quantum of Light · Palladium</title>
+  <link rel="stylesheet" href="../Waves/css/pw-photoelectric.css">
   <style>
     :root { color-scheme: dark; font-family: "Segoe UI", system-ui, sans-serif; --bg:#07101a; --panel:#0d1b2a; --line:#405a73; --text:#f2f7ff; --muted:#b8c9dd; --cyan:#78e9fa; --gold:#ffd275; --pink:#ff8f9f; --violet:#c6c7ff; }
     * { box-sizing: border-box; }
@@ -30,7 +31,7 @@
     select { background: #152b40; border: 1px solid #8aa5bc; border-radius: 7px; color: var(--text); padding: .45rem .7rem; font: inherit; }
     button[aria-pressed="true"] { background: var(--cyan); color: #041b25; border-color: var(--cyan); }
     svg { display: block; width: 100%; height: auto; background: #08131f; border: 1px solid #30475f; border-radius: 10px; margin-top: 1rem; }
-    svg text { fill: var(--muted); font-size: 12px; }
+    svg:not(.photoelectric-svg) text { fill: var(--muted); font-size: 12px; }
     .axis { fill: none; stroke: #7189a0; stroke-width: 1.5; }
     .grid { fill: none; stroke: #294158; stroke-width: 1; stroke-dasharray: 3 5; }
     .experimental { fill: none; stroke: var(--gold); stroke-width: 3; }
@@ -42,8 +43,6 @@
     .equation { color: var(--violet); font-size: clamp(1.5rem, 4vw, 2.7rem); font-weight: 700; text-align: center; padding: .4rem; }
     .callout { color: var(--gold); font-weight: 700; }
     .model-intro { color: var(--cyan); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; }
-    .section-ref { display: inline-block; padding: .2rem .55rem; border-radius: 5px; background: var(--cyan); color: #071522; font-size: .8rem; font-weight: 700; letter-spacing: .03em; text-decoration: none; }
-    .section-ref:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
     .model-graph { margin-top: 2rem; }
     .panel, .model-graph { scroll-margin-top: 1rem; }
     .model-graph h3 { margin-top: .3rem; margin-bottom: .3rem; }
@@ -92,6 +91,16 @@
     .formula { overflow-x: auto; white-space: nowrap; text-align: center; color: var(--violet); font-size: clamp(1.1rem, 2.4vw, 1.5rem); padding: .7rem .2rem; }
     .classical-cursor { stroke: var(--cyan); stroke-width: 1.5; stroke-dasharray: 4 5; }
     .swatch.cursor { border-top-color: var(--cyan); border-top-style: dashed; }
+    .probability-chart { display: grid; gap: .45rem; margin: .8rem 0; padding: 1rem; border: 1px solid #34556c; border-radius: 10px; background: #102637; }
+    .probability-row { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) 5.4rem; align-items: center; gap: .65rem; }
+    .probability-row > span { color: var(--text); font-variant-numeric: tabular-nums; }
+    .probability-track { height: 1rem; overflow: hidden; border: 1px solid #46677b; border-radius: 5px; background: #071522; }
+    .probability-fill { height: 100%; width: 0; background: var(--gold); }
+    .probability-row output { text-align: right; }
+    .planck-result { border: 1px solid #927a42; background: #211f1a; border-radius: 12px; padding: 1rem 1.2rem; margin-top: 1.5rem; }
+    .planck-result h3 { color: var(--gold); font-size: 1.7rem; margin: 0 0 .4rem; }
+    .photoelectric-stage svg { margin: 0; border: 0; border-radius: 0; background: transparent; }
+    #photoelectric details { margin-top: 1rem; }
     @media (max-width: 700px) {
       .graph-scroll svg { min-width: 680px; }
       .energy-terms, .calculation { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem; }
@@ -109,7 +118,6 @@
   </header>
   <main class="wrap">
     <section class="panel" id="section-1">
-      <a class="section-ref" href="#section-1">Section 1</a>
       <h2>Experimental observation: blackbody spectrum</h2>
       <p>Changing temperature moves the peak. The smooth curve is the ideal blackbody law, representing the measured trend. Each curve is scaled to its own peak; this view therefore does not show the change in total emitted intensity.</p>
       <div class="controls">
@@ -137,13 +145,11 @@
     </section>
 
     <section class="panel" id="classical-model">
-      <a class="section-ref" href="#classical-model">Section 2</a>
       <p class="model-intro">Inside a reflecting cavity</p>
       <h2>Let's understand the classical model</h2>
       <p>Reflections allow particular standing-wave patterns, called <strong>modes</strong>. How many fit at different wavelengths?</p>
 
       <div class="model-graph" id="section-2-1">
-        <a class="section-ref" href="#section-2-1">Section 2.1</a>
         <h3>Different waves that fit</h3>
         <p>A one-dimensional sketch: each wave has nodes at the walls. Choose a mode to see it on its own.</p>
         <div class="control-row mode-controls" role="group" aria-label="Standing wave selection">
@@ -182,7 +188,6 @@
       </div>
 
       <div class="model-graph" id="section-2-1a">
-        <a class="section-ref" href="#section-2-1a">Section 2.1a</a>
         <h3>Count the one-dimensional modes</h3>
         <p>Each dot is one allowed standing-wave pattern, so every dot has height 1. The horizontal axis uses a linear scale of λ / L.</p>
         <div class="control-row">
@@ -240,11 +245,10 @@
         <p class="graph-note" id="oneDModeSummary"></p>
         <p class="graph-note">Allowed wavelengths are λ<sub>n</sub> = 2L / n: 2L, L, 2L/3, L/2, 2L/5, L/3, … . The dots bunch together at shorter wavelengths. Only the selected number of modes is shown.</p>
         <p class="graph-note">The dots are flat at height 1, but the number in an equal-width interval is not flat. Each interval includes its left edge and excludes its right edge, except the final interval, which includes 2L.</p>
-        <div class="insight"><strong>From 1D to Section 2.2:</strong> In a cubic cavity, patterns are labelled by allowed triples (n<sub>x</sub>, n<sub>y</sub>, n<sub>z</sub>), with λ = 2L / √(n<sub>x</sub>² + n<sub>y</sub>² + n<sub>z</sub>²). Count the permitted patterns and polarizations in each interval. For many modes, Section 2.2 estimates that 3D count using ΔN ≈ (8πL<sup>3</sup> / 3)(1 / λ<sub>1</sub><sup>3</sup> − 1 / λ<sub>2</sub><sup>3</sup>), the large-cavity approximation.</div>
+        <div class="insight"><strong>From one dimension to three:</strong> In a cubic cavity, patterns are labelled by allowed triples (n<sub>x</sub>, n<sub>y</sub>, n<sub>z</sub>), with λ = 2L / √(n<sub>x</sub>² + n<sub>y</sub>² + n<sub>z</sub>²). Count the permitted patterns and polarizations in each interval. For many modes, the next graph estimates that 3D count using ΔN ≈ (8πL<sup>3</sup> / 3)(1 / λ<sub>1</sub><sup>3</sup> − 1 / λ<sub>2</sub><sup>3</sup>), the large-cavity approximation.</div>
       </div>
 
       <div class="model-graph" id="section-2-2">
-        <a class="section-ref" href="#section-2-2">Section 2.2</a>
         <h3>Count modes in a three-dimensional cavity</h3>
         <p>Now count modes in a cubic cavity. These intervals cover λ / L from 0.040 to 0.200.</p>
         <div class="control-row">
@@ -274,9 +278,8 @@
       </div>
 
       <div class="model-graph" id="section-2-3">
-        <a class="section-ref" href="#section-2-3">Section 2.3</a>
         <h3>Density of modes</h3>
-        <p>The continuous curve shows how many modes are available <em>per nanometre</em> near each wavelength, for a fixed 10 µm cube. Set the wavelength range and compare the curve with <a href="#section-3">Section 3</a>.</p>
+        <p>The continuous curve shows how many modes are available <em>per nanometre</em> near each wavelength, for a fixed 10 µm cube. Set the wavelength range and compare the curve with <a href="#section-3">the classical prediction</a>.</p>
         <div class="control-row">
           <label for="densityMin">λ<sub>min</sub> (nm):</label>
           <input id="densityMin" type="number" min="10" max="10000" step="1" value="200" aria-describedby="densityRangeFeedback">
@@ -306,17 +309,16 @@
     </section>
 
     <section class="panel" id="section-3">
-      <a class="section-ref" href="#section-3">Section 3</a>
       <h2>Classical theory: from modes to intensity</h2>
       <p>Follow one example from the modes in a 10 µm cube to the classical spectrum.</p>
       <div class="example-controls">
         <div><label for="classicalTemperature">Temperature: <output id="classicalTemperatureValue" for="classicalTemperature">5000 K</output></label><input id="classicalTemperature" type="range" min="1800" max="9000" step="50" value="5000"></div>
         <div><label for="classicalWavelength">Example wavelength: <output id="classicalWavelengthValue" for="classicalWavelength">500 nm</output></label><input id="classicalWavelength" type="range" min="200" max="2600" step="10" value="500"></div>
       </div>
-      <p class="graph-note">Temperature is shared with Section 1. The example uses the wavelength range shown in the comparison graph below.</p>
+      <p class="graph-note">Temperature is shared with the blackbody spectrum above and Planck’s model below. The example uses the wavelength range shown in the comparison graph.</p>
 
       <div class="model-graph" id="section-3-1">
-        <a class="section-ref" href="#section-3-1">Section 3.1</a><h3>One mode: why k<sub>B</sub>T?</h3>
+        <h3>One mode: why k<sub>B</sub>T?</h3>
         <p><strong>Classical assumption (equipartition):</strong> At temperature T, the electric and magnetic fields each contribute an average energy of ½k<sub>B</sub>T to one electromagnetic mode.</p>
         <div class="energy-terms" role="group" aria-label="Classical average electric and magnetic energy per mode">
           <div class="quantity electric"><span class="quantity-name">Average electric energy</span><strong>½k<sub>B</sub>T</strong><output id="exampleElectric">3.45 × 10⁻²⁰ J</output></div>
@@ -329,8 +331,8 @@
       </div>
 
       <div class="model-graph" id="section-3-2">
-        <a class="section-ref" href="#section-3-2">Section 3.2</a><h3>Mode density × energy per mode</h3>
-        <p>The mode density G<sub>λ</sub> counts modes per wavelength interval in the whole cavity, as in <a href="#section-2-3">Section 2.3</a>. It already includes both polarizations.</p>
+        <h3>Mode density × energy per mode</h3>
+        <p>The mode density G<sub>λ</sub> counts modes per wavelength interval in the whole cavity, as in <a href="#section-2-3">the mode-density graph above</a>. It already includes both polarizations.</p>
         <div class="formula">G<sub>λ</sub> = dN / dλ ≈ 8πV / λ⁴ &nbsp; → &nbsp; dE<sub>cavity</sub> / dλ = G<sub>λ</sub> k<sub>B</sub>T</div>
         <p class="graph-note">In this formula λ is in metres and G<sub>λ</sub> is per metre. The example converts to per nanometre.</p>
         <div class="calculation" role="group" aria-label="Mode density multiplied by classical energy per mode">
@@ -344,7 +346,7 @@
       </div>
 
       <div class="model-graph" id="section-3-3">
-        <a class="section-ref" href="#section-3-3">Section 3.3</a><h3>Divide by volume: energy density</h3>
+        <h3>Divide by volume: energy density</h3>
         <div class="formula">u<sub>λ</sub> = (1 / V) dE<sub>cavity</sub> / dλ ≈ 8πk<sub>B</sub>T / λ⁴</div>
         <div class="calculation" role="group" aria-label="Cavity energy divided by volume">
           <div class="quantity"><span class="quantity-name">Cavity energy per wavelength</span><output id="exampleCavityEnergyAgain">2.78 × 10⁻¹⁷ J/nm</output></div>
@@ -357,7 +359,7 @@
       </div>
 
       <div class="model-graph" id="section-3-4">
-        <a class="section-ref" href="#section-3-4">Section 3.4</a><h3>From energy density to radiance</h3>
+        <h3>From energy density to radiance</h3>
         <p>For isotropic radiation in the cavity, spectral radiance B<sub>λ</sub> is power per projected area, per solid angle and per wavelength interval:</p>
         <div class="formula">B<sub>λ</sub> = (c / 4π) u<sub>λ</sub> ≈ 2ck<sub>B</sub>T / λ⁴</div>
         <div class="calculation" role="group" aria-label="Energy density converted to spectral radiance">
@@ -370,7 +372,7 @@
       </div>
 
       <div class="model-graph" id="section-3-5">
-      <a class="section-ref" href="#section-3-5">Section 3.5</a><h3>Compare with the observed trend</h3>
+      <h3>Compare with the observed trend</h3>
       <div class="graph-scroll"><svg id="classicalSpectrum" viewBox="0 0 820 300" role="img" aria-label="Comparison of a calculated blackbody spectrum representing the observed trend and the classical Rayleigh–Jeans prediction. A cyan guide marks the selected example wavelength.">
         <defs><clipPath id="comparisonClip"><rect x="88" y="42" width="682" height="188"/></clipPath></defs>
         <path class="grid" d="M 88 230 H 770 M 88 150 H 770 M 88 70 H 770"/>
@@ -389,6 +391,84 @@
       <p>In the long-wavelength limit the classical curve approaches the observed spectrum. At short wavelengths it rises without bound: the <strong>ultraviolet catastrophe</strong>. The failure suggested that light exchanges energy in discrete quanta rather than in arbitrarily divisible amounts.</p>
       <p>Next question: what rule gives the correct spectrum? Planck’s answer introduces <strong>E = hν</strong>.</p>
       </div>
+    </section>
+
+    <section class="panel" id="planck-solution">
+      <p class="model-intro">A new rule for light</p>
+      <h2>How does E = hν solve the problem?</h2>
+      <p>Keep the same cavity modes, but let their energy change in packets. Explore a single mode before putting the modes together.</p>
+      <div class="example-controls">
+        <div><label for="planckTemperature">Temperature: <output id="planckTemperatureValue" for="planckTemperature">5000 K</output></label><input id="planckTemperature" type="range" min="1800" max="9000" step="50" value="5000"></div>
+        <div><label for="planckWavelength">Mode wavelength: <output id="planckWavelengthValue" for="planckWavelength">500 nm</output></label><input id="planckWavelength" type="range" min="200" max="2600" step="10" value="500"></div>
+      </div>
+      <p class="graph-note">These controls are linked to the classical example above. Wavelength is measured in vacuum.</p>
+
+      <div class="model-graph">
+        <h3>One quantum costs hν</h3>
+        <p>Light of frequency ν has energy hν per photon. A mode can have 0, 1, 2, … quanta, with energy E<sub>n</sub> = nhν above its ground state. Shorter wavelengths mean higher frequency and larger energy steps.</p>
+        <div class="formula">E<sub>quantum</sub> = hν = hc / λ</div>
+        <div class="calculation" role="group" aria-label="Energy of one quantum compared with the thermal scale">
+          <div class="quantity electric"><span class="quantity-name">One quantum hν</span><output id="planckQuantumEnergy">—</output></div>
+          <div class="quantity magnetic"><span class="quantity-name">Thermal scale k<sub>B</sub>T</span><output id="planckThermalEnergy">—</output></div>
+          <div class="quantity total"><span class="quantity-name">Ratio x = hν / k<sub>B</sub>T</span><output id="planckEnergyRatio">—</output></div>
+        </div>
+      </div>
+
+      <div class="model-graph">
+        <h3>How often is the mode excited?</h3>
+        <p>At thermal equilibrium, higher energy states are less likely. When hν is much larger than k<sub>B</sub>T, the mode is usually empty.</p>
+        <div class="probability-chart" role="group" aria-label="Thermal probability of the number of quanta in the selected mode">
+          <div class="probability-row"><span>n = 0</span><div class="probability-track" aria-hidden="true"><div class="probability-fill" id="probFill0"></div></div><output id="probValue0">—</output></div>
+          <div class="probability-row"><span>n = 1</span><div class="probability-track" aria-hidden="true"><div class="probability-fill" id="probFill1"></div></div><output id="probValue1">—</output></div>
+          <div class="probability-row"><span>n = 2</span><div class="probability-track" aria-hidden="true"><div class="probability-fill" id="probFill2"></div></div><output id="probValue2">—</output></div>
+          <div class="probability-row"><span>n = 3</span><div class="probability-track" aria-hidden="true"><div class="probability-fill" id="probFill3"></div></div><output id="probValue3">—</output></div>
+          <div class="probability-row"><span>n ≥ 4</span><div class="probability-track" aria-hidden="true"><div class="probability-fill" id="probFill4"></div></div><output id="probValue4">—</output></div>
+        </div>
+        <p class="graph-note">n is the number of quanta in this one mode. The final bar includes all states with four or more. These are equilibrium probabilities, not a time sequence.</p>
+        <details><summary>How are the probabilities calculated?</summary><p>Let x = hν / k<sub>B</sub>T. The thermal probability of the state with n quanta is P<sub>n</sub> = (1 − e<sup>−x</sup>)e<sup>−nx</sup>. Averaging n over all states gives ⟨n⟩ = 1 / (e<sup>x</sup> − 1). Here energy is measured above the ground state; the temperature-independent zero-point energy is not included in thermal radiation.</p></details>
+      </div>
+
+      <div class="model-graph">
+        <h3>The average energy is less than k<sub>B</sub>T</h3>
+        <p>Multiply the energy per quantum by the average number of quanta. This is the <em>average energy of a mode</em>, not the energy of one photon:</p>
+        <div class="formula">⟨E<sub>mode</sub>⟩ = hν ⟨n⟩ = hν / (e<sup>hν / k<sub>B</sub>T</sup> − 1)</div>
+        <div class="calculation" role="group" aria-label="Planck and classical average mode energies">
+          <div class="quantity"><span class="quantity-name">Average quanta ⟨n⟩</span><output id="planckMeanCount">—</output></div>
+          <div class="quantity electric"><span class="quantity-name">Planck average per mode</span><output id="planckMeanEnergy">—</output></div>
+          <div class="quantity total"><span class="quantity-name">Classical average per mode</span><output id="planckClassicalEnergy">—</output></div>
+        </div>
+        <div class="graph-scroll"><svg id="planckEnergyGraph" viewBox="0 0 820 310" role="img" aria-labelledby="planckEnergyTitle planckEnergyDescription">
+          <title id="planckEnergyTitle">Average mode energy compared with the classical prediction</title>
+          <desc id="planckEnergyDescription">At the selected temperature, the Planck average mode energy falls below the classical k B T value at shorter wavelengths. A cyan guide marks the selected wavelength.</desc>
+          <path class="grid" d="M 88 240 H 770 M 88 140 H 770 M 88 40 H 770"/>
+          <path class="axis" d="M 88 40 V 240 H 770"/>
+          <path class="classical" d="M 88 40 H 770"/>
+          <path class="experimental" id="planckEnergyCurve"/>
+          <line id="planckEnergyCursor" class="classical-cursor" x1="173" x2="173" y1="40" y2="240"/>
+          <text x="76" y="244" text-anchor="end">0</text><text x="76" y="144" text-anchor="end">0.5</text><text x="76" y="44" text-anchor="end">1</text>
+          <text x="88" y="262" text-anchor="middle">200</text><text x="429" y="262" text-anchor="middle">1400</text><text x="770" y="262" text-anchor="middle">2600</text>
+          <text x="430" y="294" text-anchor="middle">wavelength λ (nm)</text>
+          <text x="23" y="140" text-anchor="middle" transform="rotate(-90 23 140)">average mode energy / k<tspan baseline-shift="sub">B</tspan>T</text>
+        </svg></div>
+        <div class="legend"><span><i class="swatch"></i>Planck average</span><span><i class="swatch classical"></i>Classical k<sub>B</sub>T</span><span><i class="swatch cursor"></i>Selected wavelength</span></div>
+        <p class="graph-note" id="planckSuppression" aria-live="polite"></p>
+      </div>
+
+      <div class="planck-result">
+        <h3>Voilà! A spectrum with a peak</h3>
+        <p>Use the <strong>same density of modes</strong> as before, but multiply by Planck’s average energy instead of k<sub>B</sub>T. Converting energy density to radiance gives:</p>
+        <div class="formula">B<sub>λ</sub> = (2hc² / λ⁵) / (e<sup>hc / (λk<sub>B</sub>T)</sup> − 1)</div>
+        <p>At long wavelengths the classical result is recovered. At short wavelengths, excitation becomes rare and the spectrum falls to zero: no ultraviolet catastrophe. This is the golden blackbody curve in <a href="#section-3-5">the comparison above</a>.</p>
+        <p class="graph-note">The curve represents the measured trend, not individual experimental points. See <a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1018e6.pdf#page=139">NIST’s expression for blackbody spectral radiance</a>.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="photoelectric">
+      <p class="model-intro">Light transfers energy in quanta</p>
+      <h2>The photoelectric effect</h2>
+      <p>Can bright red light eject electrons from a metal that responds to dim violet light? Compare the two beams, then increase the retarding voltage.</p>
+      <div id="photoelectric-lab"></div>
+      <details><summary>What does this tell us about light?</summary><p>In the single-photon regime, an electron absorbs one quantum of energy, <i>hf</i>. It takes at least the work function φ to escape the metal. Above the threshold <i>f</i>₀ = φ/<i>h</i>, the fastest electrons leave with <i>K</i><sub>max</sub> = <i>hf</i> − φ. At a fixed frequency, a brighter beam delivers more photons per second, each carrying the same energy.</p><p>Make the collector negative relative to the metal. The retarding field sends slower electrons back first. Collection vanishes when <i>eV</i><sub>stop</sub> = <i>K</i><sub>max</sub>. The animation is schematic. It assumes a fixed emission probability above threshold, a uniform spread of forward kinetic energies, and a uniform retarding field. <a href="https://ocw.mit.edu/courses/8-13-14-experimental-physics-i-ii-junior-lab-fall-2016-spring-2017/34f0a474943e7e0497460d228cbefd7e_MIT8_13-14F16-S17expI.pdf">See how MIT measures the effect in the lab</a>.</p></details>
     </section>
   </main>
   <footer class="wrap">Constants used in the model: h = 6.62607015 × 10<sup>−34</sup> J·s, c = 2.99792458 × 10<sup>8</sup> m/s, k<sub>B</sub> = 1.380649 × 10<sup>−23</sup> J/K.</footer>
@@ -548,7 +628,7 @@
     let selectedCountBand = 0;
     let countThreeDModes = [];
     let countColumns = [];
-    // Section 2.3 retains an absolute-wavelength example without a size control.
+    // The mode-density graph retains an absolute-wavelength example without a size control.
     const densityExampleSideMicrometres = 10;
     const classicalTemperature = document.getElementById('classicalTemperature');
     const classicalWavelength = document.getElementById('classicalWavelength');
@@ -751,6 +831,54 @@
       cursor.setAttribute('x2', cursorX);
     }
 
+    const planckTemperature = document.getElementById('planckTemperature');
+    const planckWavelengthControl = document.getElementById('planckWavelength');
+    function percentage(value) {
+      if (value > 0 && value < 0.0001) return '<0.01%';
+      return `${(value * 100).toFixed(2)}%`;
+    }
+
+    function renderPlanckSolution() {
+      const T = Number(temperature.value);
+      const wavelengthNm = Number(classicalWavelength.value);
+      const lambda = wavelengthNm * 1e-9;
+      const quantumEnergy = h * c / lambda;
+      const thermalEnergy = kB * T;
+      const x = quantumEnergy / thermalEnergy;
+      const meanQuanta = 1 / Math.expm1(x);
+      const energyFraction = x / Math.expm1(x);
+      const modeEnergy = quantumEnergy * meanQuanta;
+      const probabilityOfGroundState = -Math.expm1(-x);
+      const probabilities = [0, 1, 2, 3].map(n => probabilityOfGroundState * Math.exp(-n * x));
+      probabilities.push(Math.exp(-4 * x));
+
+      planckTemperature.value = String(T);
+      planckWavelengthControl.value = String(wavelengthNm);
+      document.getElementById('planckTemperatureValue').textContent = `${T} K`;
+      document.getElementById('planckWavelengthValue').textContent = `${wavelengthNm} nm`;
+      document.getElementById('planckQuantumEnergy').textContent = `${formatExample(quantumEnergy)} J`;
+      document.getElementById('planckThermalEnergy').textContent = `${formatExample(thermalEnergy)} J`;
+      document.getElementById('planckEnergyRatio').textContent = x.toFixed(2);
+      document.getElementById('planckMeanCount').textContent = formatExample(meanQuanta);
+      document.getElementById('planckMeanEnergy').textContent = `${formatExample(modeEnergy)} J`;
+      document.getElementById('planckClassicalEnergy').textContent = `${formatExample(thermalEnergy)} J`;
+      probabilities.forEach((probability, index) => {
+        document.getElementById(`probFill${index}`).style.width = `${probability * 100}%`;
+        document.getElementById(`probValue${index}`).textContent = percentage(probability);
+      });
+      const points = Array.from({ length: samples + 1 }, (_, i) => {
+        const nm = 200 + 2400 * i / samples;
+        const exponent = h * c / (nm * 1e-9 * kB * T);
+        return [88 + 682 * i / samples, 240 - 200 * exponent / Math.expm1(exponent)];
+      });
+      document.getElementById('planckEnergyCurve').setAttribute('d', path(points));
+      const cursorX = 88 + 682 * (wavelengthNm - 200) / 2400;
+      const cursor = document.getElementById('planckEnergyCursor');
+      cursor.setAttribute('x1', cursorX);
+      cursor.setAttribute('x2', cursorX);
+      document.getElementById('planckSuppression').textContent = `At ${wavelengthNm} nm, Planck’s average is ${percentage(energyFraction)} of the classical value.`;
+    }
+
     function formatModeCount(count) {
       return Number(count.toPrecision(2)).toLocaleString('en-US');
     }
@@ -921,7 +1049,7 @@
       const yClassical = wavelengthNm => yForDensity(rayleighJeansWavelength(wavelengthNm * 1e-9, T) * scale);
       densityClassical.setAttribute('d', path(pointsBetween(480, yClassical)));
       document.getElementById('densityDescription').textContent = `Mode density per nanometre from ${low} to ${high} nanometres. The dashed classical prediction is rescaled to compare its wavelength dependence.`;
-      densityComparison.textContent = `The dashed Section 3 prediction at ${T} K is rescaled to match the density at ${low} nm. The curves overlap because both follow 1 / λ⁴; their original units and magnitudes differ.`;
+      densityComparison.textContent = `The dashed classical prediction at ${T} K is rescaled to match the density at ${low} nm. The curves overlap because both follow 1 / λ⁴; their original units and magnitudes differ.`;
     }
 
     [oneDCountGraph, oneDModeGraph].forEach(graph => {
@@ -944,17 +1072,32 @@
     densityMax.addEventListener('input', renderModeDensity);
     temperature.addEventListener('input', renderModeDensity);
     temperature.addEventListener('input', renderClassicalDerivation);
+    temperature.addEventListener('input', renderPlanckSolution);
     classicalTemperature.addEventListener('input', () => {
       temperature.value = classicalTemperature.value;
       temperature.dispatchEvent(new Event('input', { bubbles: true }));
     });
     classicalWavelength.addEventListener('input', renderClassicalDerivation);
+    classicalWavelength.addEventListener('input', renderPlanckSolution);
+    planckTemperature.addEventListener('input', () => {
+      temperature.value = planckTemperature.value;
+      temperature.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    planckWavelengthControl.addEventListener('input', () => {
+      classicalWavelength.value = planckWavelengthControl.value;
+      classicalWavelength.dispatchEvent(new Event('input', { bubbles: true }));
+    });
     configureOneDBins(0.25);
     renderOneDModes();
     configureCountBands(0.05);
     renderModeCounts();
     renderModeDensity();
     renderClassicalDerivation();
+    renderPlanckSolution();
+  </script>
+  <script type="module">
+    import { mountPhotoelectric } from '../Waves/js/pw-photoelectric.mjs';
+    mountPhotoelectric(document.getElementById('photoelectric-lab'));
   </script>
 </body>
 </html>

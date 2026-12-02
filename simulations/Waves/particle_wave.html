@@ -14,16 +14,15 @@
   <link rel="stylesheet" href="css/pw-double-slit.css">
   <link rel="stylesheet" href="css/pw-observation-cartoon.css">
   <link rel="stylesheet" href="css/pw-light-interference.css">
-  <link rel="stylesheet" href="css/pw-photoelectric.css">
   <link rel="stylesheet" href="css/pw-harmonic-oscillator.css?v=classical-compare-1">
   <link rel="stylesheet" href="css/pw-em-3d.css">
-  <script type="module" src="js/pw-lesson.mjs?v=classical-compare-1"></script>
+  <script type="module" src="js/pw-lesson.mjs?v=without-photoelectric-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#particle">Skip to lesson</a>
   <header class="site-header">
     <a href="../../index.html" class="brand">Palladium</a>
-    <nav aria-label="Lesson sections"><a href="#particle">Particle</a><a href="#collisions">Collision</a><a href="#particle-description">Particle energy</a><a href="#sound">Sound</a><a href="#interference">Interference</a><a href="#light">EM waves</a><a href="#light-interference">Light interference</a><a href="#double-slit">Double slit</a><a href="#packet">Wave packet</a><a href="#uncertainty">Uncertainty</a><a href="#quantum">Electron position</a><a href="#harmonic-oscillator">Harmonic oscillator</a><a href="#photoelectric">Photoelectric effect</a></nav>
+    <nav aria-label="Lesson sections"><a href="#particle">Particle</a><a href="#collisions">Collision</a><a href="#particle-description">Particle energy</a><a href="#sound">Sound</a><a href="#interference">Interference</a><a href="#light">EM waves</a><a href="#light-interference">Light interference</a><a href="#double-slit">Double slit</a><a href="#packet">Wave packet</a><a href="#uncertainty">Uncertainty</a><a href="#quantum">Electron position</a><a href="#harmonic-oscillator">Harmonic oscillator</a></nav>
   </header>
   <main>
     <header class="hero">
@@ -80,6 +79,7 @@
       <div class="section-title"><p class="eyebrow">Optical experiments</p><h2>Interference with light</h2><p>Shine laser light through two narrow slits to see bright and dark bands on the screen.</p></div>
       <div id="light-interference-lab" class="interactive"></div>
       <details><summary>Why do some parts of the screen go dark?</summary><p>At a given height, light from the two slits can arrive in step or out of step. If equal fields arrive half a cycle out of step, their sum vanishes there. The screen records intensity, which is proportional to the square of the combined field amplitude.</p><p>Watch two real experiments from MIT OpenCourseWare. <a href="https://ocw.mit.edu/courses/res-6-006-video-demonstrations-in-lasers-and-optics-spring-2008/resources/fraunhofer-diffraction-2014-two-slits/">Compare laser diffraction through one and two slits</a>, or <a href="https://ocw.mit.edu/courses/res-6-006-video-demonstrations-in-lasers-and-optics-spring-2008/resources/destructive-interference-2014-where-does-the-light-go/">see destructive interference in a Michelson interferometer</a>.</p></details>
+      <p id="photoelectric" class="source-line"><a href="../Quantum/quantum_of_light.html#photoelectric">Explore the photoelectric effect in Quantum of Light →</a></p>
     </section>
     <section id="double-slit" class="lesson-section">
       <div class="section-title"><p class="eyebrow">Quantum interference</p><h2>The double-slit experiment</h2><p>Watch the wave and particle predictions, then send electrons toward the slits. Which prediction accounts for the pattern of hits?</p></div>
@@ -106,11 +106,6 @@
       <div class="section-title"><p class="eyebrow">Quantum states</p><h2>The quantum harmonic oscillator</h2><p>Its allowed energies are discrete. Compare each stationary wavefunction with a superposition of several energy levels.</p></div>
       <div id="harmonic-oscillator-lab" class="interactive"></div>
       <details><summary>What is being plotted?</summary><p>In oscillator units, the stationary states are Hermite–Gaussian functions ψ<sub>n</sub>(x) ∝ H<sub>n</sub>(x)e<sup>−x²/2</sup>, with energies E<sub>n</sub> = (n + ½)ℏω. The left panel sketches the parabolic potential U(x) = ½mω²x² and its allowed levels. The first lower trace shows the real part of the selected superposition ψ(x,t) = Σc<sub>n</sub>ψ<sub>n</sub>(x)e<sup>−iE<sub>n</sub>t/ℏ</sup>; the taller TDPD trace below it shows the physically relevant probability density |ψ(x,t)|². The orange marker shows where a classical spring with x<sub>cl</sub>(τ) = cos τ would be. Different energies acquire different phases, so the wave shape evolves while the energy eigenfunctions remain stationary.</p></details>
-    </section>
-    <section id="photoelectric" class="lesson-section">
-      <div class="section-title"><p class="eyebrow">Light transfers energy in quanta</p><h2>The photoelectric effect</h2><p>Can bright red light eject electrons from a metal that responds to dim violet light? Compare the two beams, then increase the retarding voltage.</p></div>
-      <div id="photoelectric-lab" class="interactive"></div>
-      <details><summary>What does this tell us about light?</summary><p>In the single-photon regime, an electron absorbs one quantum of energy, <i>hf</i>. It takes at least the work function φ to escape the metal. Above the threshold <i>f</i>₀ = φ/<i>h</i>, the fastest electrons leave with <i>K</i><sub>max</sub> = <i>hf</i> − φ. At a fixed frequency, a brighter beam delivers more photons per second, each carrying the same energy.</p><p>Make the collector negative relative to the metal. The retarding field sends slower electrons back first. Collection vanishes when <i>eV</i><sub>stop</sub> = <i>K</i><sub>max</sub>. The animation is schematic. It assumes a fixed emission probability above threshold, a uniform spread of forward kinetic energies, and a uniform retarding field. <a href="https://ocw.mit.edu/courses/8-13-14-experimental-physics-i-ii-junior-lab-fall-2016-spring-2017/34f0a474943e7e0497460d228cbefd7e_MIT8_13-14F16-S17expI.pdf">See how MIT measures the effect in the lab</a>.</p></details>
     </section>
     <section id="questions" class="lesson-section questions">
       <div class="section-title"><p class="eyebrow">Keep thinking</p><h2>What is light?</h2><p>Use the clues to build your own explanation.</p></div>
