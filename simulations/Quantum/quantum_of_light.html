@@ -23,6 +23,8 @@
     .control-row { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
     label { color: var(--muted); }
     input[type="range"] { width: 100%; accent-color: var(--cyan); }
+    input[type="number"] { width: 8rem; background: #152b40; border: 1px solid #8aa5bc; border-radius: 7px; color: var(--text); padding: .45rem .55rem; font: inherit; }
+    input[type="number"][aria-invalid="true"] { border-color: var(--pink); }
     output { color: var(--cyan); font-variant-numeric: tabular-nums; font-weight: 700; }
     button { background: #152b40; border: 1px solid #8aa5bc; border-radius: 7px; color: var(--text); padding: .45rem .8rem; font: inherit; cursor: pointer; }
     select { background: #152b40; border: 1px solid #8aa5bc; border-radius: 7px; color: var(--text); padding: .45rem .7rem; font: inherit; }
@@ -70,14 +72,12 @@
     .one-d-dot.selected { fill: var(--cyan); stroke: #ecfdff; }
     .one-d-bin-count { fill: #eefaff; font-weight: 700; }
     .one-d-bin-count.selected { fill: var(--cyan); }
-    .one-d-hist-bar { fill: #ce4351; stroke: #ff929a; stroke-width: 1; }
-    .one-d-hist-bar.selected { fill: #ce4351; stroke: #fff; stroke-width: 2; }
-    .one-d-trend { fill: none; stroke: #ffd275; stroke-width: 3; stroke-linejoin: round; }
+    .one-d-hist-bar { fill: #e6bd6a; stroke: #f7d996; stroke-width: 1; }
+    .one-d-hist-bar.selected { fill: #e6bd6a; stroke: #06121d; stroke-width: 2; }
+    .one-d-trend-outline { fill: none; stroke: #06121d; stroke-width: 6; stroke-linejoin: round; }
+    .one-d-trend { fill: none; stroke: #8bd6ff; stroke-width: 3; stroke-linejoin: round; }
     .density-curve { fill: none; stroke: var(--gold); stroke-width: 4; stroke-linejoin: round; }
     .density-classical { fill: none; stroke: var(--pink); stroke-width: 2.5; stroke-dasharray: 7 5; stroke-linejoin: round; }
-    .density-band { fill: rgba(120, 233, 250, .08); stroke: none; }
-    .density-area { fill: rgba(120, 233, 250, .24); stroke: none; }
-    .density-guide { fill: none; stroke: var(--cyan); stroke-width: 1; stroke-opacity: .55; stroke-dasharray: 5 4; }
     @media (max-width: 700px) { .graph-scroll svg { min-width: 680px; } }
     footer { padding: 2rem 0 3rem; color: var(--muted); }
   </style>
@@ -192,13 +192,14 @@
         </div>
         <p class="graph-note">Hover over either graph to highlight an interval; on a touch screen, tap it or use the interval menu.</p>
         <p class="graph-note" id="oneDModeSummaryTop" aria-live="polite"></p>
-        <div class="legend"><span><i class="swatch mode-key" style="--mode-color:#ce4351"></i>Mode count per bin</span><span><i class="swatch"></i>Monotonic trend of bin counts</span></div>
+        <div class="legend"><span><i class="swatch mode-key" style="--mode-color:#e6bd6a"></i>Mode count per bin</span><span><i class="swatch mode-key" style="--mode-color:#8bd6ff"></i>Monotonic trend of bin counts</span></div>
         <div class="graph-scroll"><svg id="oneDCountGraph" viewBox="0 0 820 365" role="img" aria-labelledby="oneDCountTitle oneDCountDescription">
           <title id="oneDCountTitle">Histogram and trend of one-dimensional modes</title>
-          <desc id="oneDCountDescription">Bars show the exact displayed mode counts in each wavelength interval. The gold line is a non-increasing fit to counts between the first and last occupied bins; it is a visual trend, not an exact mode density.</desc>
+          <desc id="oneDCountDescription">Bars show the exact displayed mode counts in each wavelength interval. The light-blue line is a non-increasing fit to counts between the first and last occupied bins; it is a visual trend, not an exact mode density.</desc>
           <g id="oneDCountGrid"></g>
           <path class="axis" d="M 95 45 V 285 H 770"/>
           <g id="oneDCountBars"></g>
+          <path id="oneDCountTrendOutline" class="one-d-trend-outline"/>
           <path id="oneDCountTrend" class="one-d-trend"/>
           <g id="oneDCountLabels"></g>
           <g id="oneDCountTicks"></g>
@@ -257,37 +258,28 @@
       <div class="model-graph" id="section-2-3">
         <a class="section-ref" href="#section-2-3">Section 2.3</a>
         <h3>Density of modes</h3>
-        <p>The continuous curve shows how many modes are available <em>per nanometre</em> near each wavelength. This absolute-wavelength example uses a fixed 10 µm cube: 400–2000 nm corresponds to λ / L = 0.040–0.200 in Section 2.2. Its intervals follow the bin width selected above. Compare the curve with <a href="#section-3">Section 3</a>.</p>
+        <p>The continuous curve shows how many modes are available <em>per nanometre</em> near each wavelength, for a fixed 10 µm cube. Set the wavelength range and compare the curve with <a href="#section-3">Section 3</a>.</p>
         <div class="control-row">
-          <label for="densityBand">Highlight interval:</label>
-          <select id="densityBand">
-            <option value="0">400–450 nm</option>
-            <option value="1">450–500 nm</option>
-            <option value="2" selected>500–550 nm</option>
-            <option value="3">550–600 nm</option>
-            <option value="4">600–650 nm</option>
-            <option value="5">650–700 nm</option>
-          </select>
+          <label for="densityMin">λ<sub>min</sub> (nm):</label>
+          <input id="densityMin" type="number" min="10" max="10000" step="1" value="200" aria-describedby="densityRangeFeedback">
+          <label for="densityMax">λ<sub>max</sub> (nm):</label>
+          <input id="densityMax" type="number" min="10" max="10000" step="1" value="2600" aria-describedby="densityRangeFeedback">
         </div>
+        <p class="graph-note" id="densityRangeFeedback" aria-live="polite">Enter whole wavelengths between 10 and 10,000 nm; the minimum must be less than the maximum.</p>
         <div class="graph-scroll"><svg id="modeDensity" viewBox="0 0 820 390" role="img" aria-labelledby="densityTitle densityDescription">
           <title id="densityTitle">Continuous density of electromagnetic modes versus wavelength</title>
-          <desc id="densityDescription">A continuous curve shows the number of modes per nanometre from 200 to 2600 nanometres. The dashed classical prediction is rescaled to match it and lies on the same curve. The area under the curve in the selected interval represents the approximate mode count.</desc>
-          <path class="grid" d="M 105 320 H 770 M 105 231.67 H 770 M 105 143.33 H 770 M 105 55 H 770"/>
+          <desc id="densityDescription">A continuous curve shows the density of modes per nanometre across the chosen wavelength range. The dashed classical prediction is rescaled to compare their wavelength dependence.</desc>
+          <g id="densityGrid"></g>
           <path class="axis" d="M 105 55 V 320 H 770"/>
-          <rect id="densityBandHighlight" class="density-band" y="55" height="265"/>
-          <path id="densityArea" class="density-area"/>
-          <path id="densityGuides" class="density-guide"/>
           <path id="densityCurve" class="density-curve"/>
           <path id="densityClassical" class="density-classical"/>
-          <text x="92" y="324" text-anchor="end">0</text><text x="92" y="236" text-anchor="end">10,000</text><text x="92" y="148" text-anchor="end">20,000</text><text x="92" y="59" text-anchor="end">30,000</text>
-          <text x="105" y="344" text-anchor="middle">200</text><text x="216" y="344" text-anchor="middle">600</text><text x="327" y="344" text-anchor="middle">1000</text><text x="438" y="344" text-anchor="middle">1400</text><text x="548" y="344" text-anchor="middle">1800</text><text x="659" y="344" text-anchor="middle">2200</text><text x="770" y="344" text-anchor="middle">2600</text>
+          <g id="densityYTicks"></g>
+          <g id="densityXTicks"></g>
           <text x="438" y="378" text-anchor="middle">wavelength λ (nm)</text>
           <text x="23" y="190" text-anchor="middle" transform="rotate(-90 23 190)">density of modes (modes / nm)</text>
         </svg></div>
         <div class="legend"><span><i class="swatch"></i>Mode density</span><span><i class="swatch classical"></i>Classical prediction, rescaled</span></div>
         <p class="graph-note" id="densityComparison"></p>
-        <p class="graph-note" id="densityReading" aria-live="polite"></p>
-        <p class="graph-note">The faint column marks the selected interval. Only the area beneath the curve represents its estimated mode count; on this wider scale the area is very small. For a narrow interval, dN ≈ (dN / dλ) dλ.</p>
         <p class="graph-note">In the large-cavity approximation, dN / dλ ≈ 8πV / λ<sup>4</sup> (λ in metres), where V = L<sup>3</sup>. The graph converts this density to modes per nanometre.</p>
         <p class="graph-note">At wavelengths approaching the cavity size, the actual finite-cavity modes are sparse; the smooth density is an approximation.</p>
         <div class="insight"><strong>Modes are not energy steps.</strong> In classical physics, a mode can have any nonnegative energy. At temperature T, its thermal <em>average</em> is k<sub>B</sub>T. The lines in the preceding graph count modes; they are not quantized energy levels.</div>
@@ -446,13 +438,14 @@
     const modeCountGrid = document.getElementById('modeCountGrid');
     const modeCountTicks = document.getElementById('modeCountTicks');
     const modeCountSummary = document.getElementById('modeCountSummary');
-    const densityBand = document.getElementById('densityBand');
+    const densityMin = document.getElementById('densityMin');
+    const densityMax = document.getElementById('densityMax');
+    const densityRangeFeedback = document.getElementById('densityRangeFeedback');
+    const densityGrid = document.getElementById('densityGrid');
+    const densityYTicks = document.getElementById('densityYTicks');
+    const densityXTicks = document.getElementById('densityXTicks');
     const densityCurve = document.getElementById('densityCurve');
     const densityClassical = document.getElementById('densityClassical');
-    const densityBandHighlight = document.getElementById('densityBandHighlight');
-    const densityArea = document.getElementById('densityArea');
-    const densityGuides = document.getElementById('densityGuides');
-    const densityReading = document.getElementById('densityReading');
     const densityComparison = document.getElementById('densityComparison');
     const oneDModeLimit = document.getElementById('oneDModeLimit');
     const oneDBinWidth = document.getElementById('oneDBinWidth');
@@ -461,6 +454,7 @@
     const oneDCountGraph = document.getElementById('oneDCountGraph');
     const oneDCountGrid = document.getElementById('oneDCountGrid');
     const oneDCountBars = document.getElementById('oneDCountBars');
+    const oneDCountTrendOutline = document.getElementById('oneDCountTrendOutline');
     const oneDCountTrend = document.getElementById('oneDCountTrend');
     const oneDCountLabels = document.getElementById('oneDCountLabels');
     const oneDCountTicks = document.getElementById('oneDCountTicks');
@@ -475,7 +469,6 @@
     let countColumns = [];
     // Section 2.3 retains an absolute-wavelength example without a size control.
     const densityExampleSideMicrometres = 10;
-    let bands = [];
 
     function svgElement(tag, attributes, content) {
       const element = document.createElementNS(svgNamespace, tag);
@@ -563,7 +556,9 @@
         oneDCountBars.appendChild(svgElement('rect', { x: left + 1, y: top, width: Math.max(0, pixelWidth - 2), height: 285 - top, class: `one-d-hist-bar${selected}` }));
         oneDCountLabels.appendChild(svgElement('text', { x: left + pixelWidth / 2, y: top - 7, 'text-anchor': 'middle', class: `one-d-bin-count${selected}`, style: `font-size:${bins.length > 16 ? 10 : 14}px` }, members.length));
       });
-      oneDCountTrend.setAttribute('d', path(points.map(([x, count]) => [95 + 675 * x / 2, yAt(count)])));
+      const trendPath = path(points.map(([x, count]) => [95 + 675 * x / 2, yAt(count)]));
+      oneDCountTrendOutline.setAttribute('d', trendPath);
+      oneDCountTrend.setAttribute('d', trendPath);
     }
 
     function renderOneDModes() {
@@ -629,13 +624,6 @@
       renderOneDModes();
     }
 
-    function estimatedModeCount(lowNm, highNm, sideMicrometres) {
-      const volume = (sideMicrometres * 1e-6) ** 3;
-      const low = lowNm * 1e-9;
-      const high = highNm * 1e-9;
-      return 8 * Math.PI * volume / 3 * (1 / low ** 3 - 1 / high ** 3);
-    }
-
     function modeDensityPerNanometre(wavelengthNm, sideMicrometres) {
       const volume = (sideMicrometres * 1e-6) ** 3;
       const wavelength = wavelengthNm * 1e-9;
@@ -656,17 +644,7 @@
       const step = Math.round(Number(countBinWidth.value) * 10000);
       const binCount = 1600 / step;
       normalizedBands = Array.from({ length: binCount }, (_, i) => [(400 + i * step) / 10000, (400 + (i + 1) * step) / 10000]);
-      // For the fixed 10 µm cube, λ/L × 10,000 gives the wavelength in nm.
-      bands = normalizedBands.map(([low, high]) => [Math.round(low * 10000), Math.round(high * 10000)]);
       selectedCountBand = Math.max(0, Math.min(binCount - 1, Math.floor((previousStart * 10000 - 400 + 1e-8) / step)));
-      densityBand.replaceChildren();
-      bands.forEach(([low, high], index) => {
-        const option = document.createElement('option');
-        option.value = String(index);
-        option.textContent = `${low}–${high} nm`;
-        densityBand.appendChild(option);
-      });
-      densityBand.value = String(selectedCountBand);
     }
 
     function formatCountEdge(value) {
@@ -713,7 +691,6 @@
     function selectCountBand(index) {
       if (index === selectedCountBand || index < 0 || index >= normalizedBands.length) return;
       selectedCountBand = index;
-      densityBand.value = String(index);
       countColumns.forEach(({ group, bar, label, count, columnIndex }) => {
         const selected = columnIndex === index;
         group.setAttribute('aria-pressed', String(selected));
@@ -721,7 +698,6 @@
         label.textContent = countBarLabel(count, columnIndex, selected);
       });
       updateCountSummary();
-      renderModeDensity();
     }
 
     function drawNormalizedHistogram(target, grid, ticks, counts, modesPerLine, kind) {
@@ -769,33 +745,63 @@
       updateCountSummary();
     }
 
+    function densityAxisLabel(value) {
+      if (value === 0) return '0';
+      if (value >= 1e6 || value < 0.01) return value.toExponential(1).replace(/\.0e/, 'e').replace('e+', 'e');
+      return Number(value.toPrecision(3)).toLocaleString('en-US', { maximumFractionDigits: 4 });
+    }
+
     function renderModeDensity() {
+      const low = Number(densityMin.value);
+      const high = Number(densityMax.value);
+      const valid = Number.isInteger(low) && Number.isInteger(high) && low >= 10 && high <= 10000 && low < high;
+      densityMin.setAttribute('aria-invalid', String(!valid));
+      densityMax.setAttribute('aria-invalid', String(!valid));
+      densityRangeFeedback.style.color = valid ? '' : 'var(--pink)';
+      densityRangeFeedback.textContent = valid
+        ? 'Enter whole wavelengths between 10 and 10,000 nm; the minimum must be less than the maximum.'
+        : 'Enter a valid range: 10 ≤ λmin < λmax ≤ 10,000 nm (whole numbers).';
+      if (!valid) return;
+
       const side = densityExampleSideMicrometres;
       const T = Number(temperature.value);
-      const [low, high] = bands[Number(densityBand.value)];
       const bottom = 320;
-      const graphMax = 30000;
-      const xAt = wavelengthNm => 105 + (wavelengthNm - 200) / 2400 * 665;
+      const peak = modeDensityPerNanometre(low, side);
+      const rawStep = peak / 4;
+      const power = 10 ** Math.floor(Math.log10(rawStep));
+      const factor = [1, 2, 5, 10].find(value => value * power >= rawStep);
+      const step = factor * power;
+      const tickCount = Math.ceil(peak / step);
+      const graphMax = tickCount * step;
+      const xAt = wavelengthNm => 105 + (wavelengthNm - low) / (high - low) * 665;
       const yForDensity = value => bottom - 265 * value / graphMax;
-      const yAt = wavelengthNm => yForDensity(modeDensityPerNanometre(wavelengthNm, side));
-      const pointsBetween = (start, end, steps, yFunction = yAt) => Array.from({ length: steps + 1 }, (_, i) => {
-        const wavelength = start + (end - start) * i / steps;
+      const pointsBetween = (steps, yFunction) => Array.from({ length: steps + 1 }, (_, i) => {
+        const wavelength = low + (high - low) * i / steps;
         return [xAt(wavelength), yFunction(wavelength)];
       });
-      densityCurve.setAttribute('d', path(pointsBetween(200, 2600, 240)));
-      // These quantities have different units. Rescale the Section 3 radiance
-      // to the density at 200 nm only to compare their wavelength dependence.
-      const reference = 200e-9;
-      const scale = modeDensityPerNanometre(200, side) / rayleighJeansWavelength(reference, T);
+      densityGrid.replaceChildren();
+      densityYTicks.replaceChildren();
+      densityXTicks.replaceChildren();
+      for (let i = 0; i <= tickCount; i++) {
+        const value = i * step;
+        const y = yForDensity(value);
+        densityGrid.appendChild(svgElement('path', { d: `M 105 ${y} H 770`, class: 'grid' }));
+        densityYTicks.appendChild(svgElement('text', { x: 92, y: y + 4, 'text-anchor': 'end' }, densityAxisLabel(value)));
+      }
+      const precision = high - low < 6 ? 2 : high - low < 60 ? 1 : 0;
+      for (let i = 0; i <= 6; i++) {
+        const wavelength = low + (high - low) * i / 6;
+        const label = Number.isInteger(wavelength) ? String(wavelength) : wavelength.toFixed(precision);
+        densityXTicks.appendChild(svgElement('text', { x: 105 + 665 * i / 6, y: 344, 'text-anchor': 'middle' }, label));
+      }
+      const yAt = wavelengthNm => yForDensity(modeDensityPerNanometre(wavelengthNm, side));
+      densityCurve.setAttribute('d', path(pointsBetween(480, yAt)));
+      // Radiance and mode density have different units; rescale only to compare shape.
+      const scale = peak / rayleighJeansWavelength(low * 1e-9, T);
       const yClassical = wavelengthNm => yForDensity(rayleighJeansWavelength(wavelengthNm * 1e-9, T) * scale);
-      densityClassical.setAttribute('d', path(pointsBetween(200, 2600, 240, yClassical)));
-      densityBandHighlight.setAttribute('x', xAt(low).toFixed(2));
-      densityBandHighlight.setAttribute('width', (xAt(high) - xAt(low)).toFixed(2));
-      const area = [[xAt(low), bottom], ...pointsBetween(low, high, 30), [xAt(high), bottom]];
-      densityArea.setAttribute('d', `${path(area)} Z`);
-      densityGuides.setAttribute('d', `M ${xAt(low).toFixed(2)} 55 L ${xAt(low).toFixed(2)} ${bottom} M ${xAt(high).toFixed(2)} 55 L ${xAt(high).toFixed(2)} ${bottom}`);
-      densityComparison.textContent = `The dashed Section 3 prediction at ${T} K is rescaled to match the density at 200 nm. The curves overlap because both follow 1 / λ⁴; their original units and magnitudes differ.`;
-      densityReading.textContent = `At ${low} nm: about ${formatModeCount(modeDensityPerNanometre(low, side))} modes / nm. Shaded ${low}–${high} nm interval: about ${formatModeCount(estimatedModeCount(low, high, side))} modes.`;
+      densityClassical.setAttribute('d', path(pointsBetween(480, yClassical)));
+      document.getElementById('densityDescription').textContent = `Mode density per nanometre from ${low} to ${high} nanometres. The dashed classical prediction is rescaled to compare its wavelength dependence.`;
+      densityComparison.textContent = `The dashed Section 3 prediction at ${T} K is rescaled to match the density at ${low} nm. The curves overlap because both follow 1 / λ⁴; their original units and magnitudes differ.`;
     }
 
     [oneDCountGraph, oneDModeGraph].forEach(graph => {
@@ -813,9 +819,9 @@
     countBinWidth.addEventListener('change', () => {
       configureCountBands(normalizedBands[selectedCountBand][0]);
       renderModeCounts();
-      renderModeDensity();
     });
-    densityBand.addEventListener('change', () => selectCountBand(Number(densityBand.value)));
+    densityMin.addEventListener('input', renderModeDensity);
+    densityMax.addEventListener('input', renderModeDensity);
     temperature.addEventListener('input', renderModeDensity);
     configureOneDBins(0.25);
     renderOneDModes();
