@@ -25,6 +25,8 @@
     loadStatus: document.getElementById("loadStatus"),
     loadError: document.getElementById("loadError")
   };
+  const questionHint = document.querySelector("[data-question-hint]");
+  const hintText = questionHint?.querySelector("p");
 
   let topic = null;
   let quiz = [];
@@ -90,7 +92,7 @@
       "Answered " + String(answered) + " of " + String(quiz.length) + ".";
   }
 
-  function renderQuestion() {
+  function renderQuestion({ resetHint = true } = {}) {
     const item = quiz[current];
     const selectedAnswer = answers[current];
 
@@ -103,6 +105,11 @@
     elements.options.replaceChildren(
       ...item.options.map((option, index) => createOptionButton(option, index, selectedAnswer))
     );
+    if (hintText) {
+      questionHint.hidden = !item.hint;
+      if (resetHint) questionHint.open = false;
+      hintText.textContent = item.hint || "";
+    }
 
     elements.prevBtn.disabled = current === 0;
     elements.nextBtn.hidden = current === quiz.length - 1;
@@ -112,7 +119,7 @@
 
   function selectAnswer(option) {
     answers[current] = option;
-    renderQuestion();
+    renderQuestion({ resetHint: false });
     elements.options.querySelector(".option.is-selected")?.focus({ preventScroll: true });
   }
 

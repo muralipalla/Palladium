@@ -44,7 +44,8 @@
     "sum-difference-identities-v1": "Sum and Difference of Angles · Original scoring",
     "double-triple-identities-v1": "Double and Triple Angles · Original scoring",
     "sum-difference-identities-v2": "Sum and Difference of Angles · 40 marks",
-    "double-triple-identities-v2": "Double and Triple Angles · 38 marks"
+    "double-triple-identities-v2": "Double and Triple Angles · 38 marks",
+    "permutations-combinations-level-1": "Permutations and Combinations · Level 1"
   };
   let page = 0;
   let loading = false;

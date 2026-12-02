@@ -224,7 +224,7 @@ function literal(text, name) {
 
 function testPagesAndQuestionIntegrity() {
   const pages = fs.readdirSync(path.join(root, 'quizzes')).filter(file => file.endsWith('.html') && read('quizzes/' + file).includes('../js/progress-store.js'));
-  assert.equal(pages.length, 18);
+  assert.equal(pages.length, 19);
   for (const file of [...pages, 'einstein_two_mile_trap.html']) {
     const html = read('quizzes/' + file);
     assert.equal((html.match(/data-quiz-timer(?=[ >])/g) || []).length, 1, file + ' needs exactly one timer control');
@@ -237,7 +237,7 @@ function testPagesAndQuestionIntegrity() {
     const before = cp.execFileSync('git', ['show', 'HEAD:quizzes/' + file], { cwd: root, encoding: 'utf8', maxBuffer: 5e6 }).replace(/\r\n/g, '\n');
     for (const name of names) assert.equal(literal(read('quizzes/' + file), name), literal(before, name), file + ': educational data changed');
   }
-  assert.equal(cp.execFileSync('git', ['diff', '--name-only', 'HEAD', '--', 'assets/data', 'assets/graphs'], { cwd: root, encoding: 'utf8' }).trim(), '', 'External banks and scientific graphs must remain unchanged');
+  assert.equal(cp.execFileSync('git', ['diff', '--name-only', '--diff-filter=a', 'HEAD', '--', 'assets/data', 'assets/graphs'], { cwd: root, encoding: 'utf8' }).trim(), '', 'Existing external banks and scientific graphs must remain unchanged');
 }
 
 (async () => {
@@ -246,5 +246,5 @@ function testPagesAndQuestionIntegrity() {
   await testScoreSelectionEvents(false);
   await testScoreSelectionEvents(true);
   testPagesAndQuestionIntegrity();
-  console.log('PASS: optional timing, frozen/zero durations and restarts; owner-scoped deletion and cache protection; student/admin selection event logic, cancellation and confirmation, zero-time rendering and access denial; all 19 active quiz/puzzle pages parse; questions and banks unchanged. No browser rendering is simulated by these unit tests.');
+  console.log('PASS: optional timing, frozen/zero durations and restarts; owner-scoped deletion and cache protection; student/admin selection event logic, cancellation and confirmation, zero-time rendering and access denial; all 20 active quiz/puzzle pages parse; existing questions and banks unchanged. No browser rendering is simulated by these unit tests.');
 })().catch(error => { console.error(error); process.exitCode = 1; });

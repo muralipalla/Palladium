@@ -138,7 +138,8 @@ const index = read("index.html");
 for (const route of [
   "quizzes/vectors_skill_builder.html",
   "quizzes/trigonometry_skill_builder.html",
-  "quizzes/basic_arithmetic_skill_builder.html"
+  "quizzes/basic_arithmetic_skill_builder.html",
+  "quizzes/permutations_combinations_level_1.html"
 ]) {
   expect(index.includes(`href="${route}"`), `Mathematics section is missing active route: ${route}`);
 }
@@ -149,9 +150,10 @@ expect(
   JSON.stringify(categoryRoutes) === JSON.stringify([
     "quizzes/vectors_skill_builder.html",
     "quizzes/trigonometry_skill_builder.html",
-    "quizzes/basic_arithmetic_skill_builder.html"
+    "quizzes/basic_arithmetic_skill_builder.html",
+    "quizzes/permutations_combinations_level_1.html"
   ]),
-  "Mathematics must show Vectors, Trigonometry and Basic Arithmetic once each, in that order."
+  "Mathematics must list each skill builder once, in the expected order."
 );
 expect(!mathsSection.includes("Foundations") && !mathsSection.includes("Maths Skill Builders"), "Mathematics retains a duplicate navigation layer.");
 
@@ -173,14 +175,17 @@ const skillBuilders = read(path.join("quizzes", "maths_skill_builders.html"));
 expect(skillBuilders.includes("<h1>Skill Builders</h1>"), "The category overview has the wrong title.");
 expect(
   JSON.stringify([...skillBuilders.matchAll(/class="skill-card" href="([^"]+)"/g)].map(match => match[1])) === JSON.stringify([
-    "vectors_skill_builder.html", "trigonometry_skill_builder.html", "basic_arithmetic_skill_builder.html"
+    "vectors_skill_builder.html", "trigonometry_skill_builder.html", "basic_arithmetic_skill_builder.html",
+    "permutations_combinations_level_1.html"
   ]),
-  "The Skill Builders overview must contain only the three category links."
+  "The Skill Builders overview must match the Mathematics section."
 );
+const permutationsQuiz = read(path.join("quizzes", "permutations_combinations_level_1.html"));
+expect(permutationsQuiz.includes('class="back-link" href="maths_skill_builders.html"'), "The Level 1 quiz must return to Skill Builders.");
 
 if (failures.length) {
   for (const failure of failures) console.error(`- ${failure}`);
   process.exitCode = 1;
 } else {
-  console.log("Maths theme and navigation passed: three categories, correct quiz parents, and the light quiz palette.");
+  console.log("Maths theme and navigation passed: expected skill builders, correct quiz parents, and the light quiz palette.");
 }
