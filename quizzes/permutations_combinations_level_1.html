@@ -6,7 +6,7 @@
   <meta name="description" content="A 20-question Level 1 quiz on counting rules, factorials, and permutations, with hints and worked solutions.">
   <meta name="theme-color" content="#ffffff">
   <title>Permutations and Combinations · Level 1 | Palladium</title>
-  <link rel="stylesheet" href="../styles/maths_vector_quiz.css?v=3">
+  <link rel="stylesheet" href="../styles/maths_vector_quiz.css?v=4">
   <link rel="stylesheet" href="../styles/maths_trigonometry_quiz.css?v=1">
   <link rel="stylesheet" href="../styles/quiz-timer.css?v=1">
   <link rel="stylesheet" href="../css/practice-rewards.css?v=mugambo-comic-1">
@@ -28,6 +28,7 @@
       <div class="quiz-instructions">
         <p><strong>20 questions · 20 marks.</strong> Each correct answer earns 1 mark. There is no negative marking. Use Hint for a prompt, then review the worked solutions after submitting.</p>
         <p>Practice counting rules, factorials, and permutations. <var>P</var>(<var>n</var>, <var>r</var>) is the number of ordered arrangements of <var>r</var> objects from <var>n</var> distinct objects, without repetition.</p>
+        <p>Use <strong>Out of syllabus</strong> to flag a question for review. Signed-in submissions share flags with the administrator. Anyone can download their flags.</p>
       </div>
     </header>
     <div data-quiz-timer></div>
@@ -43,6 +44,10 @@
           <summary>Hint</summary>
           <p></p>
         </details>
+        <div class="syllabus-actions" data-syllabus-controls>
+          <label><input type="checkbox" data-out-of-syllabus> Out of syllabus</label>
+          <button class="action-button secondary" type="button" hidden>Download flagged questions</button>
+        </div>
         <p id="quizStatus" class="quiz-status" aria-live="polite"></p>
         <div class="quiz-navigation">
           <div class="nav-side"><button id="prevBtn" class="action-button secondary" type="button">Previous</button><button id="nextBtn" class="action-button secondary" type="button">Next</button></div>
@@ -57,6 +62,9 @@
           <div class="result-box"><strong id="finalPercent">0%</strong><span>score percentage</span></div>
           <div class="result-box"><strong id="finalTime">00:00</strong><span>time</span></div>
         </div>
+        <div class="syllabus-actions" data-syllabus-result>
+          <button class="action-button secondary" type="button" hidden>Download flagged questions</button>
+        </div>
         <h3>Answers and Worked Solutions</h3>
         <div id="reviewList" class="review-list"></div>
         <div class="result-actions"><button id="againBtn" class="action-button" type="button">New quiz</button><a class="all-quizzes-link" href="maths_skill_builders.html">All mathematics skill builders</a></div>
@@ -68,6 +76,6 @@
   <script defer src="../js/quiz-timer.js?v=focus-rewards-1"></script>
   <script defer src="../js/progress-store.js?v=focus-rewards-1"></script>
   <script defer src="../js/practice-rewards.js?v=mugambo-comic-1"></script>
-  <script defer src="../js/maths-vector-quiz.js?v=question-hints-1"></script>
+  <script defer src="../js/maths-vector-quiz.js?v=syllabus-flags-1"></script>
 </body>
 </html>

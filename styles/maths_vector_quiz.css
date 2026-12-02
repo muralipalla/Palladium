@@ -315,6 +315,30 @@ h1 {
   padding: 0 16px 14px;
 }
 
+.syllabus-actions:has(:not([hidden])) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 16px 0;
+}
+
+.syllabus-actions label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.syllabus-actions input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent-strong);
+}
+
 .quiz-navigation,
 .result-actions {
   display: flex;

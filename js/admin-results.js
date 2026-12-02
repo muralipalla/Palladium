@@ -61,6 +61,32 @@
     return td;
   }
 
+  function quizCell(quiz, details) {
+    const td = cell(quiz);
+    const flags = details?.outOfSyllabusQuestions;
+    if (!Array.isArray(flags)) return td;
+
+    const questions = flags.filter(question =>
+      typeof question?.id === "string" && question.id.trim() &&
+      typeof question.prompt === "string" && question.prompt.trim()
+    );
+    if (!questions.length) return td;
+
+    const report = document.createElement("details");
+    report.className = "out-of-syllabus-flags";
+    const summary = document.createElement("summary");
+    summary.textContent = `${questions.length} question${questions.length === 1 ? "" : "s"} flagged out of syllabus`;
+    const list = document.createElement("ul");
+    for (const question of questions) {
+      const item = document.createElement("li");
+      item.textContent = `${question.prompt} (${question.id})`;
+      list.append(item);
+    }
+    report.append(summary, list);
+    td.append(report);
+    return td;
+  }
+
   function activityStatus(details, key) {
     const count = details?.[key];
     if (!Number.isInteger(count) || count < 0) return "Not recorded";
@@ -87,7 +113,7 @@
       selectionCell,
       cell(attempt.display_name || attempt.email?.split("@")[0] || "—"),
       cell(attempt.email || "—"),
-      cell(quiz),
+      quizCell(quiz, attempt.details),
       cell(date.toLocaleDateString()),
       cell(date.toLocaleTimeString()),
       cell(`${attempt.score}/${attempt.total}`),

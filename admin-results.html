@@ -35,6 +35,7 @@
         <table class="data-table"><thead><tr><th><input id="selectAllResults" type="checkbox" aria-label="Select all shown records"></th><th>Student</th><th>Email</th><th>Quiz</th><th>Date</th><th>Time</th><th>Score</th><th>Time taken</th><th>Tab hidden</th><th>Focus lost</th></tr></thead><tbody id="resultsBody"></tbody></table>
         <div class="results-pagination"><button id="previousResultsButton" class="secondary-action" type="button">Previous</button><span id="resultsPageLabel"></span><button id="nextResultsButton" class="secondary-action" type="button">Next</button></div>
         <p class="results-note">Only quizzes completed while signed in are saved here. “Tab hidden” counts when the quiz tab became hidden, including a browser minimize. “Focus lost” counts when the quiz window lost focus. Browsers cannot identify a new tab opened in the background. Older attempts show “Not recorded.”</p>
+        <p class="results-note">Open an out-of-syllabus flag count in the Quiz column to see the question wording and ID.</p>
       </div>
       <div id="resultsDenied" class="access-message" hidden><p>This page is available only to the site administrator.</p><a class="primary-action link-action" href="index.html">Return home</a></div>
     </section>
@@ -43,6 +44,6 @@
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.2/dist/umd/supabase.min.js"></script>
   <script defer src="js/supabase-client.js"></script>
   <script defer src="js/quiz-timer.js?v=1"></script>
-  <script defer src="js/admin-results.js?v=timing-cleanup-1"></script>
+  <script defer src="js/admin-results.js?v=syllabus-flags-1"></script>
 </body>
 </html>

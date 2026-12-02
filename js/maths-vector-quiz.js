@@ -27,6 +27,11 @@
   };
   const questionHint = document.querySelector("[data-question-hint]");
   const hintText = questionHint?.querySelector("p");
+  const syllabusControls = document.querySelector("[data-syllabus-controls]");
+  const syllabusCheckbox = syllabusControls?.querySelector("input");
+  const quizDownload = syllabusControls?.querySelector("button");
+  const resultDownload = document.querySelector("[data-syllabus-result]")?.querySelector("button");
+  const flaggedQuestionIds = new Set();
 
   let topic = null;
   let quiz = [];
@@ -92,6 +97,31 @@
       "Answered " + String(answered) + " of " + String(quiz.length) + ".";
   }
 
+  function updateSyllabusControls() {
+    if (!syllabusCheckbox) return;
+    syllabusCheckbox.checked = flaggedQuestionIds.has(quiz[current].id);
+    quizDownload.hidden = flaggedQuestionIds.size === 0;
+    resultDownload.hidden = quizDownload.hidden;
+  }
+
+  function flaggedQuestions() {
+    return quiz.filter(item => flaggedQuestionIds.has(item.id)).map(({ id, prompt }) => ({ id, prompt }));
+  }
+
+  function downloadSyllabusFlags() {
+    const questions = flaggedQuestions();
+    if (!questions.length) return;
+
+    const lines = questions.map(({ id, prompt }) => `${id}\n${prompt}`);
+    const report = [topic.title, "Questions flagged as out of syllabus", ...lines].join("\n\n");
+    const url = URL.createObjectURL(new Blob([report], { type: "text/plain;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${topic.id}-out-of-syllabus.txt`;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   function renderQuestion({ resetHint = true } = {}) {
     const item = quiz[current];
     const selectedAnswer = answers[current];
@@ -115,6 +145,7 @@
     elements.nextBtn.hidden = current === quiz.length - 1;
     elements.submitBtn.hidden = current !== quiz.length - 1;
     updateStatus();
+    updateSyllabusControls();
   }
 
   function selectAnswer(option) {
@@ -133,6 +164,7 @@
     totalMarks = quiz.reduce((total, item) => total + questionMarks(item), 0);
     current = 0;
     answers = Array(quiz.length).fill(null);
+    flaggedQuestionIds.clear();
     cloudAttemptId = window.ProgressStore?.createAttemptId?.() || null;
     window.ProgressStore?.startTabTracking(quiz.length);
 
@@ -169,6 +201,12 @@
     userLine.textContent = "Your answer: " + (answer || "Not answered");
     correctLine.textContent = "Correct answer: " + item.answer;
     container.append(heading, userLine, correctLine);
+    if (flaggedQuestionIds.has(item.id)) {
+      const flag = document.createElement("span");
+      flag.textContent = "Flagged as out of syllabus";
+      flag.setAttribute("data-syllabus-flag", "");
+      container.append(flag);
+    }
     if (topic.marksByLevel) {
       const marksLine = document.createElement("span");
       const marks = questionMarks(item);
@@ -206,6 +244,7 @@
     elements.resultTitle.focus();
 
     if (window.ProgressStore && cloudAttemptId) {
+      const outOfSyllabusQuestions = flaggedQuestions();
       void window.ProgressStore.recordAttempt({
         clientAttemptId: cloudAttemptId,
         showRewards: true,
@@ -217,6 +256,7 @@
           percent,
           topicId: topic.id,
           questionIds: quiz.map(item => item.id),
+          ...(outOfSyllabusQuestions.length ? { outOfSyllabusQuestions } : {}),
           challengeProblemIds: correctQuestions
             .filter(item => item.level === 3 || item.difficulty === "hard")
             .map(item => `maths:${topic.id}:${item.id}`),
@@ -259,6 +299,14 @@
   elements.prevBtn.addEventListener("click", previousQuestion);
   elements.nextBtn.addEventListener("click", nextQuestion);
   elements.submitBtn.addEventListener("click", submitQuiz);
+  syllabusCheckbox?.addEventListener("change", () => {
+    const id = quiz[current].id;
+    if (syllabusCheckbox.checked) flaggedQuestionIds.add(id);
+    else flaggedQuestionIds.delete(id);
+    updateSyllabusControls();
+  });
+  quizDownload?.addEventListener("click", downloadSyllabusFlags);
+  resultDownload?.addEventListener("click", downloadSyllabusFlags);
 
   void loadTopic();
 })();
