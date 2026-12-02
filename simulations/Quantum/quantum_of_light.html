@@ -101,6 +101,18 @@
     .planck-result h3 { color: var(--gold); font-size: 1.7rem; margin: 0 0 .4rem; }
     .photoelectric-stage svg { margin: 0; border: 0; border-radius: 0; background: transparent; }
     #photoelectric details { margin-top: 1rem; }
+    #photoelectric > h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; }
+    .cavity-wall { fill: none; stroke: #c4d8e6; stroke-width: 4; stroke-linejoin: round; }
+    .cavity-guide { fill: none; stroke: #284055; stroke-width: 1; stroke-dasharray: 4 6; }
+    .cavity-wave { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .cavity-return { stroke-dasharray: 8 5; opacity: .55; }
+    .cavity-graphic .cavity-label { fill: #e9f6ff; font-size: 14px; font-weight: 650; }
+    .cavity-graphic .cavity-small { fill: #b8c9dd; font-size: 12px; }
+    .history-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .8rem; margin: 1rem 0; }
+    .history-card { padding: 1rem 1.1rem; border: 1px solid #405a73; border-top: 3px solid var(--cyan); border-radius: 10px; background: #102637; }
+    .history-card.einstein { border-top-color: var(--gold); }
+    .history-card h3 { margin: 0 0 .4rem; }
+    .history-card p { margin: 0; }
     .balance-frame { display: block; width: 100%; height: 1100px; border: 0; border-radius: 12px; background: #030712; }
     @media (max-width: 700px) {
       .graph-scroll svg { min-width: 680px; }
@@ -116,12 +128,50 @@
     <a class="brand" href="../../index.html">← Palladium</a>
     <p class="eyebrow">Quantum mechanics · Radiation</p>
     <h1>Quantum of <span>Light</span></h1>
-    <p class="lede">Blackbody radiation was one of the clues that classical physics was incomplete. First look at the measured spectrum of a hot object. Then compare it with the classical prediction.</p>
+    <p class="lede">Start with radiation entering and leaving a body, then look inside a blackbody cavity. Explore its spectrum, the quantum idea, and the photoelectric effect.</p>
   </header>
   <main class="wrap">
+    <section class="panel" id="radiation-balance">
+      <p class="model-intro">Radiation in and out</p>
+      <h2>Blackbody radiation: Radiative balance model</h2>
+      <p>Explore how an ideal black sphere warms or cools as absorbed sunlight competes with emitted radiation. Turn the sunlight on and change its strength.</p>
+      <p class="graph-note">The temperature follows the calculated energy balance and is independent of the spectrum shown later. The model assumes a uniform sphere with no atmosphere; the atoms and wavefronts are schematic.</p>
+      <iframe class="balance-frame" id="balanceFrame" title="Interactive radiation balance of an ideal black sphere" src="../Thermal/black_body_radiative_balance.html?embed=1&amp;v=energy-balance-3" loading="lazy"></iframe>
+      <p class="graph-note">Here matter exchanges radiation; next, look inside a cavity. <a href="../Thermal/black_body_radiative_balance.html">Open the radiation-balance model on its own</a>.</p>
+    </section>
+
+    <section class="panel" id="blackbody-cavity">
+      <p class="model-intro">Inside a blackbody</p>
+      <h2>A cavity with a small opening</h2>
+      <p>Radiation interacts repeatedly with the warm cavity walls. When the walls and radiation are in thermal equilibrium, light escaping a small opening approximates blackbody radiation.</p>
+      <button type="button" id="cavityMotion">Pause animation</button>
+      <div class="graph-scroll"><svg id="cavityGraphic" class="cavity-graphic" viewBox="0 0 840 320" role="img" aria-labelledby="cavityTitle cavityDescription">
+        <title id="cavityTitle">Example cavity waves and radiation escaping through a small hole</title>
+        <desc id="cavityDescription">Three example wavelength modes have waves travelling in opposite directions inside a cavity. A small opening lets a schematic mixture of wavelengths emerge to the right.</desc>
+        <rect x="80" y="50" width="460" height="220" fill="#050d17"/>
+        <path class="cavity-wall" d="M 540 140 V 50 H 80 V 270 H 540 V 180"/>
+        <path class="cavity-guide" d="M 80 95 H 540 M 80 160 H 540 M 80 225 H 540"/>
+        <text class="cavity-label" x="310" y="29" text-anchor="middle">cavity with warm walls</text>
+        <text class="cavity-label" x="685" y="86" text-anchor="middle">mixed wavelengths</text>
+        <text class="cavity-small" x="685" y="104" text-anchor="middle">escaping through the hole →</text>
+        <text class="cavity-small" x="66" y="100" text-anchor="end">n = 2</text>
+        <text class="cavity-small" x="66" y="165" text-anchor="end">n = 3</text>
+        <text class="cavity-small" x="66" y="230" text-anchor="end">n = 4</text>
+        <text class="cavity-small" x="310" y="296" text-anchor="middle">right-moving →   and   ← left-moving</text>
+        <path id="cavityRight2" class="cavity-wave" stroke="#78e9fa"/><path id="cavityLeft2" class="cavity-wave cavity-return" stroke="#78e9fa"/>
+        <path id="cavityRight3" class="cavity-wave" stroke="#ffd275"/><path id="cavityLeft3" class="cavity-wave cavity-return" stroke="#ffd275"/>
+        <path id="cavityRight4" class="cavity-wave" stroke="#c6c7ff"/><path id="cavityLeft4" class="cavity-wave cavity-return" stroke="#c6c7ff"/>
+        <path id="cavityOut2" class="cavity-wave" stroke="#78e9fa"/><path id="cavityOut3" class="cavity-wave" stroke="#ffd275"/><path id="cavityOut4" class="cavity-wave" stroke="#c6c7ff"/>
+      </svg></div>
+      <div class="legend"><span><i class="swatch mode-key" style="--mode-color:#78e9fa"></i>λ = L</span><span><i class="swatch mode-key" style="--mode-color:#ffd275"></i>λ = 2L / 3</span><span><i class="swatch mode-key" style="--mode-color:#c6c7ff"></i>λ = L / 2</span></div>
+      <p class="graph-note">Solid and dashed curves show opposite travelling components of three example one-dimensional modes, with λ<sub>n</sub> = 2L / n. Their sum forms a standing wave. Colors identify modes; they are not literal colors of the radiation.</p>
+      <p class="graph-note">The fundamental period is six animation seconds; mode n oscillates n times faster, with the same wave speed. Amplitudes are held fixed. Leakage is schematic; a real cavity has three-dimensional modes and exchanges energy with its walls. <a href="https://nvlpubs.nist.gov/nistpubs/jres/104/3/html/j43nav.htm">NIST: cavity blackbodies</a></p>
+    </section>
+
     <section class="panel" id="section-1">
       <h2>Experimental observation: blackbody spectrum</h2>
-      <p>Changing temperature moves the peak. The smooth curve is the ideal blackbody law, representing the measured trend. Each curve is scaled to its own peak; this view therefore does not show the change in total emitted intensity.</p>
+      <p>Changing temperature moves the peak. Each curve is scaled to its own peak, so this view does not show the change in total emitted intensity.</p>
+      <p class="insight"><strong>About this graph:</strong> Original experimental measurements are not shown. The curve is Planck’s theoretical model, which agrees with measured blackbody spectra. <a href="https://nvlpubs.nist.gov/nistpubs/bulletin/10/nbsbulletinv10n1p1_A2b.pdf">Read an early experimental study</a>.</p>
       <div class="controls">
         <div class="control-row"><label for="temperature">Temperature: <output id="temperatureValue">5000 K</output></label></div>
         <input id="temperature" type="range" min="1800" max="9000" step="50" value="5000">
@@ -141,18 +191,9 @@
         <text id="xTick1" x="88" y="332" text-anchor="middle">200</text><text id="xTick2" x="430" y="332" text-anchor="middle">1400</text><text id="xTick3" x="770" y="332" text-anchor="middle">2600</text>
         <text x="76" y="314" text-anchor="end">0</text><text x="76" y="189" text-anchor="end">0.5</text><text x="76" y="64" text-anchor="end">1</text>
       </svg>
-      <div class="legend"><span><i class="swatch"></i>Ideal blackbody spectrum (matches the measured trend)</span><span>Peak marker follows Wien’s displacement law</span></div>
+      <div class="legend"><span><i class="swatch"></i>Planck’s blackbody model</span><span>Peak marker follows Wien’s displacement law</span></div>
       <p class="callout" id="peakReading" aria-live="polite">Peak near 580 nm</p>
       <p class="graph-note">The frequency and wavelength peaks are not related by simply converting the peak's wavelength to frequency: the two views use different spectral intervals.</p>
-    </section>
-
-    <section class="panel" id="radiation-balance">
-      <p class="model-intro">Radiation in and out</p>
-      <h2>Blackbody radiation: Radiative balance model</h2>
-      <p>Explore how an ideal black sphere warms or cools as absorbed sunlight competes with emitted radiation. Turn the sunlight on and change its strength.</p>
-      <p class="graph-note">The temperature follows the calculated energy balance and is independent of the spectrum above. The model assumes a uniform sphere with no atmosphere; the atoms and wavefronts are schematic.</p>
-      <iframe class="balance-frame" id="balanceFrame" title="Interactive radiation balance of an ideal black sphere" src="../Thermal/black_body_radiative_balance.html?embed=1&amp;v=energy-balance-3" loading="lazy"></iframe>
-      <p class="graph-note">Here matter exchanges radiation; next we count radiation modes inside a reflecting cavity. <a href="../Thermal/black_body_radiative_balance.html">Open the radiation-balance model on its own</a>.</p>
     </section>
 
     <section class="panel" id="classical-model">
@@ -408,6 +449,7 @@
       <p class="model-intro">A new rule for light</p>
       <h2>How does E = hν solve the problem?</h2>
       <p>Keep the same cavity modes, but let their energy change in packets. Explore a single mode before putting the modes together.</p>
+      <p class="graph-note">This calculation uses the modern quantum description of field modes. Historically, Planck introduced quantized energies for material oscillators in the cavity walls.</p>
       <div class="example-controls">
         <div><label for="planckTemperature">Temperature: <output id="planckTemperatureValue" for="planckTemperature">5000 K</output></label><input id="planckTemperature" type="range" min="1800" max="9000" step="50" value="5000"></div>
         <div><label for="planckWavelength">Mode wavelength: <output id="planckWavelengthValue" for="planckWavelength">500 nm</output></label><input id="planckWavelength" type="range" min="200" max="2600" step="10" value="500"></div>
@@ -480,6 +522,20 @@
       <p>Can bright red light eject electrons from a metal that responds to dim violet light? Compare the two beams, then increase the retarding voltage.</p>
       <div id="photoelectric-lab"></div>
       <details><summary>What does this tell us about light?</summary><p>In the single-photon regime, an electron absorbs one quantum of energy, <i>hf</i>. It takes at least the work function φ to escape the metal. Above the threshold <i>f</i>₀ = φ/<i>h</i>, the fastest electrons leave with <i>K</i><sub>max</sub> = <i>hf</i> − φ. At a fixed frequency, a brighter beam delivers more photons per second, each carrying the same energy.</p><p>Make the collector negative relative to the metal. The retarding field sends slower electrons back first. Collection vanishes when <i>eV</i><sub>stop</sub> = <i>K</i><sub>max</sub>. The animation is schematic. It assumes a fixed emission probability above threshold, a uniform spread of forward kinetic energies, and a uniform retarding field. <a href="https://ocw.mit.edu/courses/8-13-14-experimental-physics-i-ii-junior-lab-fall-2016-spring-2017/34f0a474943e7e0497460d228cbefd7e_MIT8_13-14F16-S17expI.pdf">See how MIT measures the effect in the lab</a>.</p></details>
+      <div class="model-graph">
+        <h3>Planck and Einstein: what was quantized?</h3>
+        <div class="history-cards">
+          <article class="history-card"><h3>Planck · 1900</h3><p>Planck assigned discrete energies E<sub>n</sub> = nhν to model oscillators in the cavity walls. Their exchange of energy with radiation occurred in steps of hν. He did not yet propose that freely travelling light consists of quanta.</p></article>
+          <article class="history-card einstein"><h3>Einstein · 1905</h3><p>Einstein proposed that radiation itself can behave as localized <em>light quanta</em>, later called photons. In the photoelectric effect, a single quantum transfers energy hν to an electron.</p></article>
+        </div>
+        <p>Above the threshold, Einstein’s picture gives K<sub>max</sub> = hν − φ: the electron must first overcome the metal’s work function. In this single-photon model, increasing intensity gives more photons but cannot cause emission below threshold. <a href="https://journals.aps.org/pr/pdf/10.1103/PhysRev.7.355">Millikan’s 1916 experiment</a> tested the predicted relation between frequency and stopping voltage.</p>
+      </div>
+      <div class="model-graph">
+        <h3>How did quantum mechanics emerge?</h3>
+        <p>Blackbody radiation and the photoelectric effect challenged the classical picture of continuously exchangeable energy. Yet interference still required a wave description: how could light show wave patterns and transfer energy in discrete events?</p>
+        <p>These were early clues, not a complete theory. Bohr’s quantized atom in 1913 explained features of the hydrogen spectrum. Heisenberg’s matrix mechanics in 1925 and Schrödinger’s wave mechanics in 1926 developed a broader quantum mechanics. The quantum description of the electromagnetic field developed further into quantum electrodynamics.</p>
+        <p class="graph-note">The photoelectric effect was one important clue; the evidence for quantum light also includes later experiments. See <a href="https://www.nobelprize.org/uploads/2018/06/born-lecture.pdf#page=6">Max Born’s Nobel lecture</a> for an account of matrix and wave mechanics.</p>
+      </div>
     </section>
   </main>
   <footer class="wrap">Constants used in the model: h = 6.62607015 × 10<sup>−34</sup> J·s, c = 2.99792458 × 10<sup>8</sup> m/s, k<sub>B</sub> = 1.380649 × 10<sup>−23</sup> J/K.</footer>
@@ -524,6 +580,73 @@
       return 2 * c * kB * T / lambda ** 4;
     }
     function path(points) { return points.map((p, i) => `${i ? 'L' : 'M'} ${p[0].toFixed(2)} ${p[1].toFixed(2)}`).join(' '); }
+
+    // Separate right- and left-travelling components of three 1D cavity modes.
+    // The outgoing traces are a schematic projection through the small opening.
+    const cavityGraphic = document.getElementById('cavityGraphic');
+    const cavityMotion = document.getElementById('cavityMotion');
+    const cavityModes = [{ n: 2, y: 95, spread: -35 }, { n: 3, y: 160, spread: 0 }, { n: 4, y: 225, spread: 35 }];
+    const cavityReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cavityPlaying = !cavityReducedMotion;
+    let cavityVisible = false;
+    let cavityFrame = null;
+    let cavityPrevious = null;
+    let cavityElapsed = 0.4;
+
+    function drawCavityWaves(elapsed) {
+      const phase = 2 * Math.PI * elapsed / 6; // fundamental period: six animation seconds
+      cavityModes.forEach(({ n, y, spread }) => {
+        const right = [], left = [], outgoing = [];
+        for (let i = 0; i <= 140; i++) {
+          const u = i / 140;
+          const x = 80 + 460 * u;
+          right.push([x, y - 12 * Math.sin(n * Math.PI * u - n * phase)]);
+          left.push([x, y - 12 * Math.sin(n * Math.PI * u + n * phase)]);
+          const distance = 260 * u;
+          outgoing.push([540 + distance, 160 + spread * u - 9 * Math.sin(n * Math.PI * (1 + distance / 460) - n * phase)]);
+        }
+        document.getElementById(`cavityRight${n}`).setAttribute('d', path(right));
+        document.getElementById(`cavityLeft${n}`).setAttribute('d', path(left));
+        document.getElementById(`cavityOut${n}`).setAttribute('d', path(outgoing));
+      });
+    }
+
+    function stopCavityAnimation() {
+      if (cavityFrame !== null) cancelAnimationFrame(cavityFrame);
+      cavityFrame = null;
+      cavityPrevious = null;
+    }
+
+    function animateCavity(timestamp) {
+      cavityFrame = null;
+      if (!cavityPlaying || !cavityVisible) return;
+      if (cavityPrevious !== null) cavityElapsed += Math.min((timestamp - cavityPrevious) / 1000, 0.05);
+      cavityPrevious = timestamp;
+      drawCavityWaves(cavityElapsed);
+      cavityFrame = requestAnimationFrame(animateCavity);
+    }
+
+    function startCavityAnimation() {
+      if (cavityPlaying && cavityVisible && cavityFrame === null) cavityFrame = requestAnimationFrame(animateCavity);
+    }
+
+    cavityMotion.textContent = cavityPlaying ? 'Pause animation' : 'Play animation';
+    cavityMotion.addEventListener('click', () => {
+      cavityPlaying = !cavityPlaying;
+      cavityMotion.textContent = cavityPlaying ? 'Pause animation' : 'Play animation';
+      if (cavityPlaying) startCavityAnimation(); else stopCavityAnimation();
+    });
+    drawCavityWaves(cavityElapsed);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries => {
+        cavityVisible = entries.some(entry => entry.isIntersecting);
+        if (cavityVisible) startCavityAnimation(); else stopCavityAnimation();
+      }).observe(cavityGraphic);
+    } else {
+      cavityVisible = true;
+      startCavityAnimation();
+    }
+
     function render() {
       const T = Number(temperature.value);
       const config = mode === 'wavelength'
