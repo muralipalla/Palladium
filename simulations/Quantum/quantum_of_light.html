@@ -72,7 +72,7 @@
     .one-d-bin-count.selected { fill: var(--cyan); }
     .one-d-hist-bar { fill: #21475b; stroke: #78e9fa; stroke-width: 1; }
     .one-d-hist-bar.selected { fill: #4c6260; stroke: #ffd275; stroke-width: 2; }
-    .one-d-smooth { fill: none; stroke: #ffd275; stroke-width: 3; stroke-linejoin: round; }
+    .one-d-trend { fill: none; stroke: #ffd275; stroke-width: 3; stroke-linejoin: round; }
     .density-curve { fill: none; stroke: var(--gold); stroke-width: 4; stroke-linejoin: round; }
     .density-classical { fill: none; stroke: var(--pink); stroke-width: 2.5; stroke-dasharray: 7 5; stroke-linejoin: round; }
     .density-band { fill: rgba(120, 233, 250, .08); stroke: none; }
@@ -192,21 +192,19 @@
         </div>
         <p class="graph-note">Hover over either graph to highlight an interval; on a touch screen, tap it or use the interval menu.</p>
         <p class="graph-note" id="oneDModeSummaryTop" aria-live="polite"></p>
+        <div class="legend"><span><i class="swatch mode-key" style="--mode-color:#78e9fa"></i>Mode count per bin</span><span><i class="swatch"></i>Monotonic trend of bin counts</span></div>
         <div class="graph-scroll"><svg id="oneDCountGraph" viewBox="0 0 820 365" role="img" aria-labelledby="oneDCountTitle oneDCountDescription">
-          <title id="oneDCountTitle">Histogram and smoothed trend of one-dimensional modes</title>
-          <desc id="oneDCountDescription">Bars count the displayed modes in each wavelength interval; a gold curve smooths those same finite modes using the chosen bin width.</desc>
+          <title id="oneDCountTitle">Histogram and trend of one-dimensional modes</title>
+          <desc id="oneDCountDescription">Bars show the exact displayed mode counts in each wavelength interval. The gold line is a non-increasing fit to counts between the first and last occupied bins; it is a visual trend, not an exact mode density.</desc>
           <g id="oneDCountGrid"></g>
           <path class="axis" d="M 95 45 V 285 H 770"/>
           <g id="oneDCountBars"></g>
-          <path id="oneDCountCurve" class="one-d-smooth"/>
+          <path id="oneDCountTrend" class="one-d-trend"/>
           <g id="oneDCountLabels"></g>
           <g id="oneDCountTicks"></g>
           <text x="433" y="355" text-anchor="middle">wavelength / cavity length, λ / L</text>
           <text x="23" y="165" text-anchor="middle" transform="rotate(-90 23 165)">modes per bin</text>
         </svg></div>
-        <div class="legend"><span><i class="swatch mode-key" style="--mode-color:#78e9fa"></i>Mode count per bin</span><span><i class="swatch"></i>Smoothed trend of the displayed modes</span></div>
-        <p class="graph-note">The curve smooths the finite set of displayed modes; it is an estimate on the same count-per-bin scale.</p>
-        <details><summary>How is the smooth curve made?</summary><p>Each displayed wavelength is given a normalized Gaussian whose standard deviation is half the selected bin width. Adding them and multiplying by the bin width produces the smoothed count. The line is not an additional set of modes.</p></details>
         <div class="graph-scroll"><svg id="oneDModeGraph" viewBox="0 0 820 310" role="img" aria-labelledby="oneDTitle oneDDescription">
           <title id="oneDTitle">Counting one-dimensional standing-wave modes</title>
           <desc id="oneDDescription">Each dot at height one is a standing-wave mode with wavelength two L over n. Numbers above equal-width wavelength intervals count the displayed dots in each interval. Shorter wavelengths contain more modes as further modes are included.</desc>
@@ -463,7 +461,7 @@
     const oneDCountGraph = document.getElementById('oneDCountGraph');
     const oneDCountGrid = document.getElementById('oneDCountGrid');
     const oneDCountBars = document.getElementById('oneDCountBars');
-    const oneDCountCurve = document.getElementById('oneDCountCurve');
+    const oneDCountTrend = document.getElementById('oneDCountTrend');
     const oneDCountLabels = document.getElementById('oneDCountLabels');
     const oneDCountTicks = document.getElementById('oneDCountTicks');
     const oneDModeGraph = document.getElementById('oneDModeGraph');
@@ -505,25 +503,41 @@
       oneDBin.value = String(selected);
     }
 
-    function smoothedOneDCount(position, width, modes) {
-      const sigma = width / 2;
-      const factor = width / (sigma * Math.sqrt(2 * Math.PI));
-      return factor * modes.reduce((sum, mode) => {
-        const distance = (position - mode.wavelengthOverL) / sigma;
-        return sum + Math.exp(-0.5 * distance * distance);
-      }, 0);
+    function oneDTrendPoints(bins, width) {
+      const counts = bins.map(bin => bin.length);
+      const first = counts.findIndex(count => count > 0);
+      if (first < 0) return [];
+      let last = counts.length - 1;
+      while (counts[last] === 0) last--;
+      // Least-squares non-increasing fit; retain the exact counts in the bars.
+      const blocks = [];
+      for (let index = first; index <= last; index++) {
+        blocks.push({ start: index, end: index, sum: counts[index], size: 1 });
+        while (blocks.length > 1) {
+          const right = blocks[blocks.length - 1];
+          const left = blocks[blocks.length - 2];
+          if (left.sum / left.size >= right.sum / right.size) break;
+          left.end = right.end;
+          left.sum += right.sum;
+          left.size += right.size;
+          blocks.pop();
+        }
+      }
+      const values = [];
+      blocks.forEach(block => {
+        for (let index = block.start; index <= block.end; index++) values.push(block.sum / block.size);
+      });
+      if (first === last) return [[first * width, values[0]], [(first + 1) * width, values[0]]];
+      return values.map((value, offset) => [(first + offset + 0.5) * width, value]);
     }
 
-    function drawOneDCountGraph(bins, modes, width, selectedBin) {
+    function drawOneDCountGraph(bins, width, selectedBin) {
       oneDCountGrid.replaceChildren();
       oneDCountBars.replaceChildren();
       oneDCountLabels.replaceChildren();
       oneDCountTicks.replaceChildren();
-      const points = Array.from({ length: 401 }, (_, i) => {
-        const x = 2 * i / 400;
-        return [x, smoothedOneDCount(x, width, modes)];
-      });
-      const maxValue = Math.max(1, ...bins.map(bin => bin.length), ...points.map(point => point[1]));
+      const points = oneDTrendPoints(bins, width);
+      const maxValue = Math.max(1, ...bins.map(bin => bin.length));
       const rawStep = maxValue / 4;
       const power = 10 ** Math.floor(Math.log10(rawStep));
       const factor = [1, 2, 5, 10].find(value => value * power >= rawStep);
@@ -549,7 +563,7 @@
         oneDCountBars.appendChild(svgElement('rect', { x: left + 1, y: top, width: Math.max(0, pixelWidth - 2), height: 285 - top, class: `one-d-hist-bar${selected}` }));
         oneDCountLabels.appendChild(svgElement('text', { x: left + pixelWidth / 2, y: top - 7, 'text-anchor': 'middle', class: `one-d-bin-count${selected}`, style: `font-size:${bins.length > 16 ? 10 : 14}px` }, members.length));
       });
-      oneDCountCurve.setAttribute('d', path(points.map(([x, count]) => [95 + 675 * x / 2, yAt(count)])));
+      oneDCountTrend.setAttribute('d', path(points.map(([x, count]) => [95 + 675 * x / 2, yAt(count)])));
     }
 
     function renderOneDModes() {
@@ -583,7 +597,7 @@
         dot.appendChild(svgElement('title', {}, `Mode n = ${n}: wavelength = 2L / ${n}`));
         oneDModeGraphics.appendChild(dot);
       });
-      drawOneDCountGraph(bins, modes, width, selectedBin);
+      drawOneDCountGraph(bins, width, selectedBin);
       const binStart = selectedBin * width;
       const start = formatOneDBinEdge(binStart, width);
       const end = formatOneDBinEdge((selectedBin + 1) * width, width);
