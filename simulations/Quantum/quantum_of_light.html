@@ -58,6 +58,8 @@
     .mode-wall { stroke: #b9cedf; stroke-width: 4; }
     .mode-bin { fill: #183448; stroke: #69cfda; stroke-width: 1.5; }
     .mode-bin.selected { fill: #264454; stroke: var(--gold); stroke-width: 2.5; }
+    .count-column { cursor: pointer; }
+    .count-column:focus-visible .mode-bin { stroke: #fff; stroke-width: 3; }
     .mode-rung { stroke: #a5f5f6; stroke-width: 1.4; }
     .mode-count { fill: #e8faff; font-weight: 700; }
     .one-d-bin { fill: rgba(120, 233, 250, .035); stroke: #294158; stroke-width: 1; }
@@ -209,37 +211,36 @@
         <h3>Count modes in one and three dimensions</h3>
         <p>Zoom in to shorter wavelengths than Section 2.1a. Both graphs use the same equal-width intervals of the dimensionless wavelength λ / L.</p>
         <div class="control-row">
-          <label for="countBand">Highlight interval:</label>
-          <select id="countBand">
-            <option value="0">0.040–0.045</option>
-            <option value="1">0.045–0.050</option>
-            <option value="2" selected>0.050–0.055</option>
-            <option value="3">0.055–0.060</option>
-            <option value="4">0.060–0.065</option>
-            <option value="5">0.065–0.070</option>
+          <label for="countBinWidth">Bin width in λ / L:</label>
+          <select id="countBinWidth">
+            <option value="0.0025">0.0025</option>
+            <option value="0.005" selected>0.005</option>
+            <option value="0.01">0.010</option>
+            <option value="0.015">0.015</option>
+            <option value="0.03">0.030</option>
           </select>
-          <span class="graph-note">λ / L</span>
         </div>
+        <p class="graph-note">Hover over, tap, or use the keyboard to focus a bin in either graph.</p>
         <h4>One-dimensional standing waves</h4>
-        <div class="graph-scroll"><svg id="oneDHistogram" viewBox="0 0 820 390" role="img" aria-labelledby="oneDHistogramTitle oneDHistogramDescription">
+        <div class="graph-scroll"><svg id="oneDHistogram" viewBox="0 0 820 390" role="group" aria-labelledby="oneDHistogramTitle oneDHistogramDescription">
           <title id="oneDHistogramTitle">One-dimensional mode count versus wavelength divided by cavity length</title>
-          <desc id="oneDHistogramDescription">Each bar counts exact one-dimensional standing-wave patterns in an equal-width interval of wavelength divided by L. Each horizontal line represents one mode.</desc>
-          <path class="grid" d="M 95 320 H 770 M 95 253.75 H 770 M 95 187.5 H 770 M 95 121.25 H 770 M 95 55 H 770"/>
+          <desc id="oneDHistogramDescription">Each selectable bar counts exact one-dimensional standing-wave patterns in an equal-width interval of wavelength divided by L. Each horizontal line represents one mode.</desc>
+          <g id="oneDHistogramGrid"></g>
           <path class="axis" d="M 95 55 V 320 H 770"/>
           <g id="oneDHistogramBars"></g>
-          <text x="82" y="324" text-anchor="end">0</text><text x="82" y="258" text-anchor="end">2</text><text x="82" y="192" text-anchor="end">4</text><text x="82" y="125" text-anchor="end">6</text><text x="82" y="59" text-anchor="end">8</text>
+          <g id="oneDHistogramTicks"></g>
           <text x="430" y="378" text-anchor="middle">wavelength interval, λ / L</text>
           <text x="23" y="190" text-anchor="middle" transform="rotate(-90 23 190)">number of 1D patterns</text>
         </svg></div>
         <p class="graph-note">Each horizontal line is one pattern. Counts use λ<sub>n</sub> / L = 2 / n, with one pattern per allowed wavelength.</p>
         <h4>Three-dimensional cubic cavity</h4>
-        <div class="graph-scroll"><svg id="modeCounts" viewBox="0 0 820 390" role="img" aria-labelledby="countTitle countDescription">
+        <div class="graph-scroll"><svg id="modeCounts" viewBox="0 0 820 390" role="group" aria-labelledby="countTitle countDescription">
           <title id="countTitle">Estimated three-dimensional mode count versus wavelength divided by cavity length</title>
-          <desc id="countDescription">Each outlined stack shows the approximate number of modes in an equal-width interval of wavelength divided by L. Each horizontal line represents 2000 modes.</desc>
-          <path class="grid" d="M 95 320 H 770 M 95 261.11 H 770 M 95 202.22 H 770 M 95 143.33 H 770 M 95 84.44 H 770"/>
+          <desc id="countDescription">Each selectable stack shows the approximate number of modes in an equal-width interval of wavelength divided by L. Each horizontal line represents 2000 modes.</desc>
+          <g id="modeCountGrid"></g>
           <path class="axis" d="M 95 55 V 320 H 770"/>
           <g id="modeCountBars"></g>
-          <text x="82" y="324" text-anchor="end">0</text><text x="82" y="265" text-anchor="end">10k</text><text x="82" y="206" text-anchor="end">20k</text><text x="82" y="147" text-anchor="end">30k</text><text x="82" y="88" text-anchor="end">40k</text>
+          <g id="modeCountTicks"></g>
           <text x="430" y="378" text-anchor="middle">wavelength interval, λ / L</text>
           <text x="23" y="190" text-anchor="middle" transform="rotate(-90 23 190)">number of modes (approx.)</text>
         </svg></div>
@@ -250,7 +251,7 @@
       <div class="model-graph" id="section-2-3">
         <a class="section-ref" href="#section-2-3">Section 2.3</a>
         <h3>Density of modes</h3>
-        <p>The continuous curve shows how many modes are available <em>per nanometre</em> near each wavelength. This absolute-wavelength example uses a fixed 10 µm cube: 400–700 nm corresponds to λ / L = 0.040–0.070 in Section 2.2. Compare the curve with <a href="#section-3">Section 3</a>.</p>
+        <p>The continuous curve shows how many modes are available <em>per nanometre</em> near each wavelength. This absolute-wavelength example uses a fixed 10 µm cube: 400–700 nm corresponds to λ / L = 0.040–0.070 in Section 2.2. Its intervals follow the bin width selected above. Compare the curve with <a href="#section-3">Section 3</a>.</p>
         <div class="control-row">
           <label for="densityBand">Highlight interval:</label>
           <select id="densityBand">
@@ -435,9 +436,13 @@
 
     // Count one-dimensional patterns exactly and use the 3D continuum
     // approximation for identical dimensionless wavelength intervals.
-    const countBand = document.getElementById('countBand');
+    const countBinWidth = document.getElementById('countBinWidth');
     const oneDHistogramBars = document.getElementById('oneDHistogramBars');
+    const oneDHistogramGrid = document.getElementById('oneDHistogramGrid');
+    const oneDHistogramTicks = document.getElementById('oneDHistogramTicks');
     const modeCountBars = document.getElementById('modeCountBars');
+    const modeCountGrid = document.getElementById('modeCountGrid');
+    const modeCountTicks = document.getElementById('modeCountTicks');
     const modeCountSummary = document.getElementById('modeCountSummary');
     const densityBand = document.getElementById('densityBand');
     const densityCurve = document.getElementById('densityCurve');
@@ -454,10 +459,14 @@
     const oneDModeGraphics = document.getElementById('oneDModeGraphics');
     const oneDModeSummary = document.getElementById('oneDModeSummary');
     const svgNamespace = 'http://www.w3.org/2000/svg';
-    const normalizedBands = Array.from({ length: 6 }, (_, i) => [(40 + 5 * i) / 1000, (45 + 5 * i) / 1000]);
+    let normalizedBands = [];
+    let selectedCountBand = 0;
+    let countOneDModes = [];
+    let countThreeDModes = [];
+    let countColumns = [];
     // Section 2.3 retains an absolute-wavelength example without a size control.
     const densityExampleSideMicrometres = 10;
-    const bands = Array.from({ length: 6 }, (_, i) => [400 + 50 * i, 450 + 50 * i]);
+    let bands = [];
 
     function svgElement(tag, attributes, content) {
       const element = document.createElementNS(svgNamespace, tag);
@@ -562,36 +571,118 @@
       return 8 * Math.PI / 3 * (low ** -3 - high ** -3);
     }
 
-    function drawNormalizedHistogram(target, counts, graphMax, modesPerLine, selectedBand) {
+    function configureCountBands(previousStart) {
+      // Use integer ten-thousandths so every option divides the 0.040–0.070 range exactly.
+      const step = Math.round(Number(countBinWidth.value) * 10000);
+      const binCount = 300 / step;
+      normalizedBands = Array.from({ length: binCount }, (_, i) => [(400 + i * step) / 10000, (400 + (i + 1) * step) / 10000]);
+      // For the fixed 10 µm cube, λ/L × 10,000 gives the wavelength in nm.
+      bands = normalizedBands.map(([low, high]) => [Math.round(low * 10000), Math.round(high * 10000)]);
+      selectedCountBand = Math.max(0, Math.min(binCount - 1, Math.floor((previousStart * 10000 - 400 + 1e-8) / step)));
+      densityBand.replaceChildren();
+      bands.forEach(([low, high], index) => {
+        const option = document.createElement('option');
+        option.value = String(index);
+        option.textContent = `${low}–${high} nm`;
+        densityBand.appendChild(option);
+      });
+      densityBand.value = String(selectedCountBand);
+    }
+
+    function formatCountEdge(value) {
+      return value.toFixed(Number(countBinWidth.value) < 0.005 ? 4 : 3);
+    }
+
+    function drawCountAxes(grid, ticks, counts, wholeModes) {
+      grid.replaceChildren();
+      ticks.replaceChildren();
+      const maxCount = Math.max(1, ...counts);
+      const rawStep = maxCount / 4;
+      const power = 10 ** Math.floor(Math.log10(rawStep));
+      const factor = [1, 2, 5, 10].find(value => value * power >= rawStep);
+      const step = Math.max(wholeModes ? 1 : 0, factor * power);
+      const tickCount = Math.ceil(maxCount / step);
+      const graphMax = tickCount * step;
+      for (let i = 0; i <= tickCount; i++) {
+        const value = i * step;
+        const y = 320 - 265 * value / graphMax;
+        const label = value >= 1000 ? `${value / 1000}k` : String(value);
+        grid.appendChild(svgElement('path', { d: `M 95 ${y} H 770`, class: 'grid' }));
+        ticks.appendChild(svgElement('text', { x: 82, y: y + 4, 'text-anchor': 'end' }, label));
+      }
+      const stride = normalizedBands.length > 6 ? 2 : 1;
+      for (let i = 0; i <= normalizedBands.length; i++) {
+        if (i % stride !== 0 && i !== normalizedBands.length) continue;
+        const edge = i === normalizedBands.length ? normalizedBands[i - 1][1] : normalizedBands[i][0];
+        ticks.appendChild(svgElement('text', { x: 95 + 675 * i / normalizedBands.length, y: 344, 'text-anchor': 'middle' }, formatCountEdge(edge)));
+      }
+      return graphMax;
+    }
+
+    function updateCountSummary() {
+      const [low, high] = normalizedBands[selectedCountBand];
+      const modes = countOneDModes[selectedCountBand];
+      const modeList = modes.length > 6 ? `${modes[0]}–${modes[modes.length - 1]}` : modes.join(', ');
+      const detail = modes.length ? `n = ${modeList}` : 'none in this interval';
+      modeCountSummary.textContent = `For λ / L = ${formatCountEdge(low)}–${formatCountEdge(high)}: ${modes.length} one-dimensional patterns (${detail}); approximately ${formatModeCount(countThreeDModes[selectedCountBand])} three-dimensional modes.`;
+    }
+
+    function selectCountBand(index) {
+      if (index === selectedCountBand || index < 0 || index >= normalizedBands.length) return;
+      selectedCountBand = index;
+      densityBand.value = String(index);
+      countColumns.forEach(({ group, bar, columnIndex }) => {
+        const selected = columnIndex === index;
+        group.setAttribute('aria-pressed', String(selected));
+        bar.setAttribute('class', `mode-bin${selected ? ' selected' : ''}`);
+      });
+      updateCountSummary();
+      renderModeDensity();
+    }
+
+    function drawNormalizedHistogram(target, grid, ticks, counts, modesPerLine, kind) {
       target.replaceChildren();
-      const graphTop = 55;
-      const graphBottom = 320;
+      const graphMax = drawCountAxes(grid, ticks, counts, modesPerLine === 1);
       const width = 675 / normalizedBands.length;
       counts.forEach((count, index) => {
-        const left = 95 + width * index + 12;
-        const barWidth = width - 24;
-        const top = graphBottom - (graphBottom - graphTop) * count / graphMax;
-        const selected = index === selectedBand ? ' selected' : '';
-        target.appendChild(svgElement('rect', { x: left, y: top, width: barWidth, height: graphBottom - top, class: `mode-bin${selected}` }));
-        for (let n = modesPerLine; n <= count; n += modesPerLine) {
-          const y = graphBottom - (graphBottom - graphTop) * n / graphMax;
-          target.appendChild(svgElement('line', { x1: left + 4, x2: left + barWidth - 4, y1: y, y2: y, class: 'mode-rung' }));
-        }
-        target.appendChild(svgElement('text', { x: left + barWidth / 2, y: top - 8, 'text-anchor': 'middle', class: 'mode-count' }, formatModeCount(count)));
+        const gap = Math.min(12, width * 0.15);
+        const left = 95 + width * index + gap;
+        const barWidth = width - 2 * gap;
+        const top = 320 - 265 * count / graphMax;
         const [low, high] = normalizedBands[index];
-        target.appendChild(svgElement('text', { x: left + barWidth / 2, y: 344, 'text-anchor': 'middle' }, `${low.toFixed(3)}–${high.toFixed(3)}`));
+        const selected = index === selectedCountBand;
+        const group = svgElement('g', { class: 'count-column', tabindex: 0, role: 'button', 'aria-pressed': String(selected), 'aria-label': `λ / L ${formatCountEdge(low)} to ${formatCountEdge(high)}: ${formatModeCount(count)} ${kind}` });
+        group.appendChild(svgElement('rect', { x: 95 + width * index, y: 55, width, height: 265, fill: 'transparent', 'pointer-events': 'all' }));
+        const bar = svgElement('rect', { x: left, y: top, width: barWidth, height: 320 - top, class: `mode-bin${selected ? ' selected' : ''}` });
+        group.appendChild(bar);
+        for (let n = modesPerLine; n <= count; n += modesPerLine) {
+          const y = 320 - 265 * n / graphMax;
+          group.appendChild(svgElement('line', { x1: left + 4, x2: left + barWidth - 4, y1: y, y2: y, class: 'mode-rung' }));
+        }
+        group.appendChild(svgElement('text', { x: left + barWidth / 2, y: top - 8, 'text-anchor': 'middle', class: 'mode-count' }, formatModeCount(count)));
+        group.addEventListener('pointerenter', () => selectCountBand(index));
+        group.addEventListener('focus', () => selectCountBand(index));
+        group.addEventListener('click', () => selectCountBand(index));
+        group.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); selectCountBand(index); }
+          if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+            event.preventDefault();
+            const next = Math.max(0, Math.min(normalizedBands.length - 1, index + (event.key === 'ArrowRight' ? 1 : -1)));
+            target.children[next].focus();
+          }
+        });
+        target.appendChild(group);
+        countColumns.push({ group, bar, columnIndex: index });
       });
     }
 
     function renderModeCounts() {
-      const selectedBand = Number(countBand.value);
-      const oneDModes = normalizedBands.map(([low, high], index) => oneDimensionalModesInBand(low, high, index === normalizedBands.length - 1));
-      const threeDCounts = normalizedBands.map(([low, high]) => normalizedThreeDimensionalCount(low, high));
-      drawNormalizedHistogram(oneDHistogramBars, oneDModes.map(modes => modes.length), 8, 1, selectedBand);
-      drawNormalizedHistogram(modeCountBars, threeDCounts, 45000, 2000, selectedBand);
-      const [low, high] = normalizedBands[selectedBand];
-      const modes = oneDModes[selectedBand];
-      modeCountSummary.textContent = `For λ / L = ${low.toFixed(3)}–${high.toFixed(3)}: ${modes.length} one-dimensional patterns (n = ${modes.join(', ')}); approximately ${formatModeCount(threeDCounts[selectedBand])} three-dimensional modes.`;
+      countOneDModes = normalizedBands.map(([low, high], index) => oneDimensionalModesInBand(low, high, index === normalizedBands.length - 1));
+      countThreeDModes = normalizedBands.map(([low, high]) => normalizedThreeDimensionalCount(low, high));
+      countColumns = [];
+      drawNormalizedHistogram(oneDHistogramBars, oneDHistogramGrid, oneDHistogramTicks, countOneDModes.map(modes => modes.length), 1, 'one-dimensional patterns');
+      drawNormalizedHistogram(modeCountBars, modeCountGrid, modeCountTicks, countThreeDModes, 2000, 'estimated three-dimensional modes');
+      updateCountSummary();
     }
 
     function renderModeDensity() {
@@ -629,11 +720,16 @@
       renderOneDModes();
     });
     oneDBin.addEventListener('change', renderOneDModes);
-    countBand.addEventListener('change', () => { densityBand.value = countBand.value; renderModeCounts(); renderModeDensity(); });
-    densityBand.addEventListener('change', () => { countBand.value = densityBand.value; renderModeCounts(); renderModeDensity(); });
+    countBinWidth.addEventListener('change', () => {
+      configureCountBands(normalizedBands[selectedCountBand][0]);
+      renderModeCounts();
+      renderModeDensity();
+    });
+    densityBand.addEventListener('change', () => selectCountBand(Number(densityBand.value)));
     temperature.addEventListener('input', renderModeDensity);
     configureOneDBins(0.25);
     renderOneDModes();
+    configureCountBands(0.05);
     renderModeCounts();
     renderModeDensity();
   </script>
