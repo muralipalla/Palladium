@@ -78,7 +78,25 @@
     .one-d-trend { fill: none; stroke: #8bd6ff; stroke-width: 3; stroke-linejoin: round; }
     .density-curve { fill: none; stroke: var(--gold); stroke-width: 4; stroke-linejoin: round; }
     .density-classical { fill: none; stroke: var(--pink); stroke-width: 2.5; stroke-dasharray: 7 5; stroke-linejoin: round; }
-    @media (max-width: 700px) { .graph-scroll svg { min-width: 680px; } }
+    .example-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; padding: 1rem; background: #102637; border: 1px solid #34556c; border-radius: 10px; }
+    .example-controls label { display: block; margin-bottom: .35rem; }
+    .energy-terms, .calculation { display: flex; flex-wrap: wrap; align-items: stretch; gap: .65rem; margin: .85rem 0; }
+    .quantity { flex: 1 1 10rem; min-width: 0; padding: .8rem 1rem; background: #102637; border: 1px solid #34556c; border-radius: 9px; }
+    .quantity .quantity-name { display: block; color: var(--muted); font-size: .9rem; }
+    .quantity strong { display: block; color: var(--gold); font-size: 1.15rem; }
+    .quantity output { display: block; overflow-wrap: anywhere; }
+    .quantity.electric { border-top: 3px solid var(--cyan); }
+    .quantity.magnetic { border-top: 3px solid var(--violet); }
+    .quantity.total { border-top: 3px solid var(--gold); }
+    .calculation .operator, .energy-terms .operator { align-self: center; color: var(--gold); font-size: 1.5rem; font-weight: 700; }
+    .formula { overflow-x: auto; white-space: nowrap; text-align: center; color: var(--violet); font-size: clamp(1.1rem, 2.4vw, 1.5rem); padding: .7rem .2rem; }
+    .classical-cursor { stroke: var(--cyan); stroke-width: 1.5; stroke-dasharray: 4 5; }
+    .swatch.cursor { border-top-color: var(--cyan); border-top-style: dashed; }
+    @media (max-width: 700px) {
+      .graph-scroll svg { min-width: 680px; }
+      .energy-terms, .calculation { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem; }
+      .calculation .operator, .energy-terms .operator { justify-self: center; line-height: 1; }
+    }
     footer { padding: 2rem 0 3rem; color: var(--muted); }
   </style>
 </head>
@@ -289,25 +307,91 @@
 
     <section class="panel" id="section-3">
       <a class="section-ref" href="#section-3">Section 3</a>
-      <h2>Classical theory: equal energy in every mode</h2>
-      <div class="equation">Each mode gets about k<sub>B</sub>T</div>
-      <p>Classical equipartition assigns the same average energy to every standing-wave mode of the electromagnetic field. Counting the available modes gives the Rayleigh–Jeans prediction. At fixed temperature, its wavelength dependence matches the <a href="#section-2-3">mode density in Section 2.3</a>.</p>
-      <svg id="classicalSpectrum" viewBox="0 0 820 300" role="img" aria-label="Comparison of the measured blackbody spectrum and the classical Rayleigh–Jeans prediction.">
+      <h2>Classical theory: from modes to intensity</h2>
+      <p>Follow one example from the modes in a 10 µm cube to the classical spectrum.</p>
+      <div class="example-controls">
+        <div><label for="classicalTemperature">Temperature: <output id="classicalTemperatureValue" for="classicalTemperature">5000 K</output></label><input id="classicalTemperature" type="range" min="1800" max="9000" step="50" value="5000"></div>
+        <div><label for="classicalWavelength">Example wavelength: <output id="classicalWavelengthValue" for="classicalWavelength">500 nm</output></label><input id="classicalWavelength" type="range" min="200" max="2600" step="10" value="500"></div>
+      </div>
+      <p class="graph-note">Temperature is shared with Section 1. The example uses the wavelength range shown in the comparison graph below.</p>
+
+      <div class="model-graph" id="section-3-1">
+        <a class="section-ref" href="#section-3-1">Section 3.1</a><h3>One mode: why k<sub>B</sub>T?</h3>
+        <p>In classical thermal equilibrium, one standing-wave mode behaves like an oscillator. Its energy has two quadratic terms:</p>
+        <div class="formula">H<sub>mode</sub> = p² / 2 + ω²q² / 2</div>
+        <p class="graph-note">Here q and p are suitably normalized mode coordinates. Equipartition gives each quadratic term an average of ½k<sub>B</sub>T.</p>
+        <div class="energy-terms" role="group" aria-label="Classical average electric and magnetic energy per mode">
+          <div class="quantity electric"><span class="quantity-name">Electric term ⟨p² / 2⟩</span><strong>½k<sub>B</sub>T</strong><output id="exampleElectric">3.45 × 10⁻²⁰ J</output></div>
+          <span class="operator" aria-hidden="true">+</span>
+          <div class="quantity magnetic"><span class="quantity-name">Magnetic term ⟨ω²q² / 2⟩</span><strong>½k<sub>B</sub>T</strong><output id="exampleMagnetic">3.45 × 10⁻²⁰ J</output></div>
+          <span class="operator" aria-hidden="true">=</span>
+          <div class="quantity total"><span class="quantity-name">Total average per mode</span><strong>k<sub>B</sub>T</strong><output id="exampleModeEnergy">6.90 × 10⁻²⁰ J</output></div>
+        </div>
+        <p class="graph-note">The instantaneous electric and magnetic energies of a standing mode exchange with time; these are thermal averages. The two terms belong to one mode, not two polarizations.</p>
+        <details><summary>Where does ½k<sub>B</sub>T come from?</summary><p>For a quadratic term ax² / 2, the equilibrium distribution is P(x) ∝ exp[−ax² / (2k<sub>B</sub>T)]. Its variance is ⟨x²⟩ = k<sub>B</sub>T / a, so ⟨ax² / 2⟩ = ½k<sub>B</sub>T. The p and q terms each have this form.</p></details>
+      </div>
+
+      <div class="model-graph" id="section-3-2">
+        <a class="section-ref" href="#section-3-2">Section 3.2</a><h3>Mode density × energy per mode</h3>
+        <p>The mode density G<sub>λ</sub> counts modes per wavelength interval in the whole cavity, as in <a href="#section-2-3">Section 2.3</a>. It already includes both polarizations.</p>
+        <div class="formula">G<sub>λ</sub> = dN / dλ ≈ 8πV / λ⁴ &nbsp; → &nbsp; dE<sub>cavity</sub> / dλ = G<sub>λ</sub> k<sub>B</sub>T</div>
+        <p class="graph-note">In this formula λ is in metres and G<sub>λ</sub> is per metre. The example converts to per nanometre.</p>
+        <div class="calculation" role="group" aria-label="Mode density multiplied by classical energy per mode">
+          <div class="quantity"><span class="quantity-name">Mode density in the cube</span><output id="exampleModeDensity">402 modes/nm</output></div>
+          <span class="operator" aria-hidden="true">×</span>
+          <div class="quantity"><span class="quantity-name">Average energy per mode</span><output id="exampleEnergyFactor">6.90 × 10⁻²⁰ J/mode</output></div>
+          <span class="operator" aria-hidden="true">=</span>
+          <div class="quantity"><span class="quantity-name">Cavity energy per wavelength</span><output id="exampleCavityEnergy">2.78 × 10⁻¹⁷ J/nm</output></div>
+        </div>
+        <p class="graph-note">The smooth mode density is a large-cavity approximation; multiplying it by a small wavelength interval estimates the number of modes in that interval.</p>
+      </div>
+
+      <div class="model-graph" id="section-3-3">
+        <a class="section-ref" href="#section-3-3">Section 3.3</a><h3>Divide by volume: energy density</h3>
+        <div class="formula">u<sub>λ</sub> = (1 / V) dE<sub>cavity</sub> / dλ ≈ 8πk<sub>B</sub>T / λ⁴</div>
+        <div class="calculation" role="group" aria-label="Cavity energy divided by volume">
+          <div class="quantity"><span class="quantity-name">Cavity energy per wavelength</span><output id="exampleCavityEnergyAgain">2.78 × 10⁻¹⁷ J/nm</output></div>
+          <span class="operator" aria-hidden="true">÷</span>
+          <div class="quantity"><span class="quantity-name">Volume of the 10 µm cube</span><output id="exampleVolume">1.00 × 10⁻¹⁵ m³</output></div>
+          <span class="operator" aria-hidden="true">=</span>
+          <div class="quantity"><span class="quantity-name">Spectral energy density u<sub>λ</sub></span><output id="exampleEnergyDensity">0.0278 J m⁻³ nm⁻¹</output></div>
+        </div>
+        <p class="graph-note">Energy density is energy per volume and per wavelength interval.</p>
+      </div>
+
+      <div class="model-graph" id="section-3-4">
+        <a class="section-ref" href="#section-3-4">Section 3.4</a><h3>From energy density to radiance</h3>
+        <p>For isotropic radiation in the cavity, spectral radiance B<sub>λ</sub> is power per projected area, per solid angle and per wavelength interval:</p>
+        <div class="formula">B<sub>λ</sub> = (c / 4π) u<sub>λ</sub> ≈ 2ck<sub>B</sub>T / λ⁴</div>
+        <div class="calculation" role="group" aria-label="Energy density converted to spectral radiance">
+          <div class="quantity"><span class="quantity-name">Spectral energy density u<sub>λ</sub></span><output id="exampleEnergyDensityAgain">0.0278 J m⁻³ nm⁻¹</output></div>
+          <span class="operator" aria-hidden="true">× c / 4π =</span>
+          <div class="quantity total"><span class="quantity-name">Classical spectral radiance B<sub>λ</sub></span><output id="exampleRadiance">6.62 × 10⁵ W m⁻² sr⁻¹ nm⁻¹</output></div>
+        </div>
+        <details><summary>Why c / 4π?</summary><p>In an isotropic field, the energy density is distributed over 4π steradians. Radiation travels at c, so radiance is c times the energy density per steradian.</p><p>The power per area integrated over all outward directions is instead M<sub>λ</sub> = πB<sub>λ</sub> = cu<sub>λ</sub> / 4.</p></details>
+        <p class="graph-note">The formulas use λ in metres and densities per metre; the example displays values per nanometre. This is the classical Rayleigh–Jeans law. See the <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=32783#page=2">NIST radiance reference</a> for its frequency form.</p>
+      </div>
+
+      <div class="model-graph" id="section-3-5">
+      <a class="section-ref" href="#section-3-5">Section 3.5</a><h3>Compare with the observed trend</h3>
+      <div class="graph-scroll"><svg id="classicalSpectrum" viewBox="0 0 820 300" role="img" aria-label="Comparison of a calculated blackbody spectrum representing the observed trend and the classical Rayleigh–Jeans prediction. A cyan guide marks the selected example wavelength.">
         <defs><clipPath id="comparisonClip"><rect x="88" y="42" width="682" height="188"/></clipPath></defs>
         <path class="grid" d="M 88 230 H 770 M 88 150 H 770 M 88 70 H 770"/>
         <path class="axis" d="M 88 230 H 770 M 88 42 V 230"/>
         <g clip-path="url(#comparisonClip)">
+          <line id="classicalCursor" class="classical-cursor" x1="173.25" x2="173.25" y1="42" y2="230"/>
           <path class="experimental" id="comparisonPlanck" d=""/>
           <path class="classical" id="rayleighJeans" d=""/>
         </g>
         <text x="430" y="280" text-anchor="middle">wavelength λ (nm)</text>
         <text x="88" y="251" text-anchor="middle">200</text><text x="429" y="251" text-anchor="middle">1400</text><text x="770" y="251" text-anchor="middle">2600</text>
         <text x="24" y="145" text-anchor="middle" transform="rotate(-90 24 145)">intensity / blackbody peak</text>
-      </svg>
-      <div class="legend"><span><i class="swatch"></i>Finite measured spectrum</span><span><i class="swatch classical"></i>Rayleigh–Jeans extrapolation</span></div>
-      <p class="graph-note">Both curves use the same scale. The classical curve continues above the graph at short wavelengths.</p>
+      </svg></div>
+      <div class="legend"><span><i class="swatch"></i>Blackbody model (observed trend)</span><span><i class="swatch classical"></i>Rayleigh–Jeans extrapolation</span><span><i class="swatch cursor"></i>Example wavelength</span></div>
+      <p class="graph-note">The blackbody curve represents the observed trend, not individual measurements. Both curves use the same scale. The cyan guide marks the example wavelength; the classical curve continues above the graph at short wavelengths.</p>
       <p>In the long-wavelength limit the classical curve approaches the observed spectrum. At short wavelengths it rises without bound: the <strong>ultraviolet catastrophe</strong>. The failure suggested that light exchanges energy in discrete quanta rather than in arbitrarily divisible amounts.</p>
       <p>Next question: what rule gives the correct spectrum? Planck’s answer introduces <strong>E = hν</strong>.</p>
+      </div>
     </section>
   </main>
   <footer class="wrap">Constants used in the model: h = 6.62607015 × 10<sup>−34</sup> J·s, c = 2.99792458 × 10<sup>8</sup> m/s, k<sub>B</sub> = 1.380649 × 10<sup>−23</sup> J/K.</footer>
@@ -469,6 +553,8 @@
     let countColumns = [];
     // Section 2.3 retains an absolute-wavelength example without a size control.
     const densityExampleSideMicrometres = 10;
+    const classicalTemperature = document.getElementById('classicalTemperature');
+    const classicalWavelength = document.getElementById('classicalWavelength');
 
     function svgElement(tag, attributes, content) {
       const element = document.createElementNS(svgNamespace, tag);
@@ -629,6 +715,43 @@
       const wavelength = wavelengthNm * 1e-9;
       // Convert modes per metre to modes per nanometre.
       return 8 * Math.PI * volume / wavelength ** 4 * 1e-9;
+    }
+
+    function formatExample(value) {
+      if (value === 0) return '0';
+      if (value >= 0.01 && value < 10000) return value.toLocaleString('en-US', { maximumSignificantDigits: 3 });
+      const [mantissa, exponent] = value.toExponential(2).split('e');
+      const superscripts = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+      return `${mantissa} × 10${[...String(Number(exponent))].map(digit => superscripts[digit]).join('')}`;
+    }
+
+    function renderClassicalDerivation() {
+      const T = Number(temperature.value);
+      const wavelength = Number(classicalWavelength.value);
+      const volume = (densityExampleSideMicrometres * 1e-6) ** 3;
+      const energyPerMode = kB * T;
+      const modeDensity = modeDensityPerNanometre(wavelength, densityExampleSideMicrometres);
+      const cavityEnergyPerNm = modeDensity * energyPerMode;
+      const energyDensityPerNm = cavityEnergyPerNm / volume;
+      const radiancePerNm = c * energyDensityPerNm / (4 * Math.PI);
+      classicalTemperature.value = String(T);
+      document.getElementById('classicalTemperatureValue').textContent = `${T} K`;
+      document.getElementById('classicalWavelengthValue').textContent = `${wavelength} nm`;
+      document.getElementById('exampleElectric').textContent = `${formatExample(energyPerMode / 2)} J`;
+      document.getElementById('exampleMagnetic').textContent = `${formatExample(energyPerMode / 2)} J`;
+      document.getElementById('exampleModeEnergy').textContent = `${formatExample(energyPerMode)} J`;
+      document.getElementById('exampleModeDensity').textContent = `${formatExample(modeDensity)} modes/nm`;
+      document.getElementById('exampleEnergyFactor').textContent = `${formatExample(energyPerMode)} J/mode`;
+      document.getElementById('exampleCavityEnergy').textContent = `${formatExample(cavityEnergyPerNm)} J/nm`;
+      document.getElementById('exampleCavityEnergyAgain').textContent = `${formatExample(cavityEnergyPerNm)} J/nm`;
+      document.getElementById('exampleVolume').textContent = `${formatExample(volume)} m³`;
+      document.getElementById('exampleEnergyDensity').textContent = `${formatExample(energyDensityPerNm)} J m⁻³ nm⁻¹`;
+      document.getElementById('exampleEnergyDensityAgain').textContent = `${formatExample(energyDensityPerNm)} J m⁻³ nm⁻¹`;
+      document.getElementById('exampleRadiance').textContent = `${formatExample(radiancePerNm)} W m⁻² sr⁻¹ nm⁻¹`;
+      const cursorX = 88 + 682 * (wavelength - 200) / 2400;
+      const cursor = document.getElementById('classicalCursor');
+      cursor.setAttribute('x1', cursorX);
+      cursor.setAttribute('x2', cursorX);
     }
 
     function formatModeCount(count) {
@@ -823,11 +946,18 @@
     densityMin.addEventListener('input', renderModeDensity);
     densityMax.addEventListener('input', renderModeDensity);
     temperature.addEventListener('input', renderModeDensity);
+    temperature.addEventListener('input', renderClassicalDerivation);
+    classicalTemperature.addEventListener('input', () => {
+      temperature.value = classicalTemperature.value;
+      temperature.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    classicalWavelength.addEventListener('input', renderClassicalDerivation);
     configureOneDBins(0.25);
     renderOneDModes();
     configureCountBands(0.05);
     renderModeCounts();
     renderModeDensity();
+    renderClassicalDerivation();
   </script>
 </body>
 </html>
