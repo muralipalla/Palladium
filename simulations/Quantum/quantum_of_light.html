@@ -146,9 +146,9 @@
       <p class="model-intro">Radiation in and out</p>
       <h2>Blackbody radiation: Radiative balance model</h2>
       <p>Explore how an ideal black sphere warms or cools as absorbed sunlight competes with emitted radiation. Turn the sunlight on and change its strength.</p>
-      <p class="graph-note">The temperature follows the calculated energy balance and is independent of the spectrum shown later. The model assumes a uniform sphere with no atmosphere; the atoms and wavefronts are schematic.</p>
+      <p class="graph-note">This model shows total emitted power per unit area from a uniform sphere with no atmosphere. Its temperature evolves independently of the spectrum slider. The atoms and wavefronts are schematic.</p>
       <iframe class="balance-frame" id="balanceFrame" title="Interactive radiation balance of an ideal black sphere" src="../Thermal/black_body_radiative_balance.html?embed=1&amp;v=energy-balance-3" loading="lazy"></iframe>
-      <p class="graph-note">Here matter exchanges radiation; next, look inside a cavity. <a href="../Thermal/black_body_radiative_balance.html">Open the radiation-balance model on its own</a>.</p>
+      <p class="graph-note">Look inside a blackbody cavity, then see how its emission is spread across wavelengths. <a href="../Thermal/black_body_radiative_balance.html">Open the radiation-balance model on its own</a>.</p>
     </section>
 
     <section class="panel" id="blackbody-cavity">
@@ -180,9 +180,9 @@
     </section>
 
     <section class="panel" id="section-1">
-      <h2>Experimental observation: blackbody spectrum</h2>
-      <p>Changing temperature moves the peak. Each curve is scaled to its own peak, so this view does not show the change in total emitted intensity.</p>
-      <p class="insight"><strong>About this graph:</strong> Original experimental measurements are not shown. The curve is Planck’s theoretical model, which agrees with measured blackbody spectra. <a href="https://nvlpubs.nist.gov/nistpubs/bulletin/10/nbsbulletinv10n1p1_A2b.pdf">Read an early experimental study</a>.</p>
+      <h2>Blackbody spectrum</h2>
+      <p>Change the temperature and watch the peak shift. Each curve is scaled to its own peak.</p>
+      <p class="insight">The graph uses Planck’s calculated curve to show the measured trend. <a href="https://nvlpubs.nist.gov/nistpubs/bulletin/10/nbsbulletinv10n1p1_A2b.pdf">Read an early experimental study</a>.</p>
       <div class="controls">
         <div class="control-row"><label for="temperature">Temperature: <output id="temperatureValue">5000 K</output></label></div>
         <input id="temperature" type="range" min="1800" max="9000" step="50" value="5000">
@@ -205,12 +205,32 @@
       <div class="legend"><span><i class="swatch"></i>Planck’s blackbody model</span><span>Peak marker follows Wien’s displacement law</span></div>
       <p class="callout" id="peakReading" aria-live="polite">Peak near 580 nm</p>
       <p class="graph-note">The frequency and wavelength peaks are not related by simply converting the peak's wavelength to frequency: the two views use different spectral intervals.</p>
+
+      <div class="model-graph" id="section-3-5">
+        <h3>Where classical theory fails</h3>
+        <p>The measured spectrum falls at short wavelengths, while the classical prediction rises. Extrapolated to arbitrarily short wavelengths, the classical law predicts infinite total emission. This is the <strong>ultraviolet catastrophe</strong>.</p>
+        <div class="graph-scroll"><svg id="classicalSpectrum" viewBox="0 0 820 300" role="img" aria-label="Comparison of a calculated blackbody spectrum representing the observed trend and the classical Rayleigh–Jeans prediction. A cyan guide marks the selected example wavelength.">
+          <defs><clipPath id="comparisonClip"><rect x="88" y="42" width="682" height="188"/></clipPath></defs>
+          <path class="grid" d="M 88 230 H 770 M 88 150 H 770 M 88 70 H 770"/>
+          <path class="axis" d="M 88 230 H 770 M 88 42 V 230"/>
+          <g clip-path="url(#comparisonClip)">
+            <line id="classicalCursor" class="classical-cursor" x1="173.25" x2="173.25" y1="42" y2="230"/>
+            <path class="experimental" id="comparisonPlanck" d=""/>
+            <path class="classical" id="rayleighJeans" d=""/>
+          </g>
+          <text x="430" y="280" text-anchor="middle">wavelength λ (nm)</text>
+          <text x="88" y="251" text-anchor="middle">200</text><text x="429" y="251" text-anchor="middle">1400</text><text x="770" y="251" text-anchor="middle">2600</text>
+          <text x="24" y="145" text-anchor="middle" transform="rotate(-90 24 145)">intensity / blackbody peak</text>
+        </svg></div>
+        <div class="legend"><span><i class="swatch"></i>Blackbody model (observed trend)</span><span><i class="swatch classical"></i>Rayleigh–Jeans extrapolation</span><span><i class="swatch cursor"></i>Example wavelength</span></div>
+        <p class="graph-note">Both curves use the same scale. The dashed curve continues above the graph at short wavelengths. The cyan guide marks the wavelength used in the derivation below.</p>
+      </div>
     </section>
 
     <section class="panel" id="classical-model">
       <p class="model-intro">Inside a reflecting cavity</p>
       <h2>Let's understand the classical model</h2>
-      <p>Reflections allow particular standing-wave patterns, called <strong>modes</strong>. How many fit at different wavelengths?</p>
+      <p>Why does the classical curve rise? Start by counting the standing-wave patterns that fit in the cavity. These patterns are called <strong>modes</strong>.</p>
 
       <div class="model-graph" id="section-2-1">
         <h3>Different waves that fit</h3>
@@ -434,32 +454,13 @@
         <p class="graph-note">The formulas use λ in metres and densities per metre; the example displays values per nanometre. This is the classical Rayleigh–Jeans law. See the <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=32783#page=2">NIST radiance reference</a> for its frequency form.</p>
       </div>
 
-      <div class="model-graph" id="section-3-5">
-      <h3>Compare with the observed trend</h3>
-      <div class="graph-scroll"><svg id="classicalSpectrum" viewBox="0 0 820 300" role="img" aria-label="Comparison of a calculated blackbody spectrum representing the observed trend and the classical Rayleigh–Jeans prediction. A cyan guide marks the selected example wavelength.">
-        <defs><clipPath id="comparisonClip"><rect x="88" y="42" width="682" height="188"/></clipPath></defs>
-        <path class="grid" d="M 88 230 H 770 M 88 150 H 770 M 88 70 H 770"/>
-        <path class="axis" d="M 88 230 H 770 M 88 42 V 230"/>
-        <g clip-path="url(#comparisonClip)">
-          <line id="classicalCursor" class="classical-cursor" x1="173.25" x2="173.25" y1="42" y2="230"/>
-          <path class="experimental" id="comparisonPlanck" d=""/>
-          <path class="classical" id="rayleighJeans" d=""/>
-        </g>
-        <text x="430" y="280" text-anchor="middle">wavelength λ (nm)</text>
-        <text x="88" y="251" text-anchor="middle">200</text><text x="429" y="251" text-anchor="middle">1400</text><text x="770" y="251" text-anchor="middle">2600</text>
-        <text x="24" y="145" text-anchor="middle" transform="rotate(-90 24 145)">intensity / blackbody peak</text>
-      </svg></div>
-      <div class="legend"><span><i class="swatch"></i>Blackbody model (observed trend)</span><span><i class="swatch classical"></i>Rayleigh–Jeans extrapolation</span><span><i class="swatch cursor"></i>Example wavelength</span></div>
-      <p class="graph-note">The blackbody curve represents the observed trend, not individual measurements. Both curves use the same scale. The cyan guide marks the example wavelength; the classical curve continues above the graph at short wavelengths.</p>
-      <p>In the long-wavelength limit the classical curve approaches the observed spectrum. At short wavelengths it rises without bound: the <strong>ultraviolet catastrophe</strong>. The failure suggested that light exchanges energy in discrete quanta rather than in arbitrarily divisible amounts.</p>
-      <p>Next question: what rule gives the correct spectrum? Planck’s answer introduces <strong>E = hν</strong>.</p>
-      </div>
+      <p>Shorter wavelengths have more modes per nanometre. Giving each mode the same average energy k<sub>B</sub>T makes the <a href="#section-3-5">classical curve</a> rise. What changes if energy comes in quanta?</p>
     </section>
 
     <section class="panel" id="planck-solution">
       <p class="model-intro">A new rule for light</p>
       <h2>How does E = hν solve the problem?</h2>
-      <p>Keep the same cavity modes, but let their energy change in packets. Explore a single mode before putting the modes together.</p>
+      <p>Keep the same cavity modes. Their energies now come in steps of hν, where h is Planck’s constant and ν is the frequency.</p>
       <p class="graph-note">This calculation uses the modern quantum description of field modes. Historically, Planck introduced quantized energies for material oscillators in the cavity walls.</p>
       <div class="example-controls">
         <div><label for="planckTemperature">Temperature: <output id="planckTemperatureValue" for="planckTemperature">5000 K</output></label><input id="planckTemperature" type="range" min="1800" max="9000" step="50" value="5000"></div>
@@ -522,7 +523,7 @@
         <h3>Voilà! A spectrum with a peak</h3>
         <p>Use the <strong>same density of modes</strong> as before, but multiply by Planck’s average energy instead of k<sub>B</sub>T. Converting energy density to radiance gives:</p>
         <div class="formula">B<sub>λ</sub> = (2hc² / λ⁵) / (e<sup>hc / (λk<sub>B</sub>T)</sup> − 1)</div>
-        <p>At long wavelengths the classical result is recovered. At short wavelengths, excitation becomes rare and the spectrum falls to zero: no ultraviolet catastrophe. This is the golden blackbody curve in <a href="#section-3-5">the comparison above</a>.</p>
+        <p>At long wavelengths the classical result is recovered. Short-wavelength quanta cost more energy, so these modes are rarely occupied and the spectrum falls toward zero. Follow the gold curve in <a href="#section-3-5">the comparison above</a>.</p>
         <p class="graph-note">The curve represents the measured trend, not individual experimental points. See <a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1018e6.pdf#page=139">NIST’s expression for blackbody spectral radiance</a>.</p>
       </div>
     </section>
@@ -530,9 +531,9 @@
     <section class="panel" id="photoelectric">
       <p class="model-intro">Light transfers energy in quanta</p>
       <h2>The photoelectric effect</h2>
-      <p>Can bright red light eject electrons from a metal that responds to dim violet light? Compare the two beams, then increase the retarding voltage.</p>
+      <p>Can one quantum eject an electron from the metal? Predict the results for bright red and dim violet. Then compare dim and bright violet and try the retarding voltage.</p>
       <div id="photoelectric-lab"></div>
-      <details><summary>What does this tell us about light?</summary><p>In the single-photon regime, an electron absorbs one quantum of energy, <i>hf</i>. It takes at least the work function φ to escape the metal. Above the threshold <i>f</i>₀ = φ/<i>h</i>, the fastest electrons leave with <i>K</i><sub>max</sub> = <i>hf</i> − φ. At a fixed frequency, a brighter beam delivers more photons per second, each carrying the same energy.</p><p>Make the collector negative relative to the metal. The retarding field sends slower electrons back first. Collection vanishes when <i>eV</i><sub>stop</sub> = <i>K</i><sub>max</sub>. The animation is schematic. It assumes a fixed emission probability above threshold, a uniform spread of forward kinetic energies, and a uniform retarding field. <a href="https://ocw.mit.edu/courses/8-13-14-experimental-physics-i-ii-junior-lab-fall-2016-spring-2017/34f0a474943e7e0497460d228cbefd7e_MIT8_13-14F16-S17expI.pdf">See how MIT measures the effect in the lab</a>.</p></details>
+      <details><summary>What does this tell us about light?</summary><p>In the single-photon regime, an electron absorbs one quantum of energy, <i>hν</i>. It takes at least the work function φ to escape the metal. Above the threshold <i>ν</i><sub>0</sub> = φ/<i>h</i>, the fastest electrons leave with <i>K</i><sub>max</sub> = <i>hν</i> − φ. At a fixed frequency above threshold, a brighter beam ejects more electrons per second with the same maximum kinetic energy.</p><p>Make the collector negative relative to the metal. The retarding field sends slower electrons back first. Collection vanishes when <i>eV</i><sub>stop</sub> = <i>K</i><sub>max</sub>. The animation is schematic. It assumes a fixed emission probability above threshold, a uniform spread of forward kinetic energies, and a uniform retarding field. <a href="https://ocw.mit.edu/courses/8-13-14-experimental-physics-i-ii-junior-lab-fall-2016-spring-2017/34f0a474943e7e0497460d228cbefd7e_MIT8_13-14F16-S17expI.pdf">See how MIT measures the effect in the lab</a>.</p></details>
       <div class="model-graph">
         <h3>Planck and Einstein: what was quantized?</h3>
         <div class="history-cards">
@@ -543,7 +544,7 @@
       </div>
       <div class="model-graph">
         <h3>How did quantum mechanics emerge?</h3>
-        <p>Blackbody radiation and the photoelectric effect challenged the classical picture of continuously exchangeable energy. Yet interference still required a wave description: how could light show wave patterns and transfer energy in discrete events?</p>
+        <p>Blackbody radiation and the photoelectric effect challenged the classical picture of continuous energy exchange. Interference was also part of what any new theory had to explain.</p>
         <p>These were early clues, not a complete theory. Bohr’s quantized atom in 1913 explained features of the hydrogen spectrum. Heisenberg’s matrix mechanics in 1925 and Schrödinger’s wave mechanics in 1926 developed a broader quantum mechanics. The quantum description of the electromagnetic field developed further into quantum electrodynamics.</p>
         <p class="graph-note">The photoelectric effect was one important clue; the evidence for quantum light also includes later experiments. See <a href="https://www.nobelprize.org/uploads/2018/06/born-lecture.pdf#page=6">Max Born’s Nobel lecture</a> for an account of matrix and wave mechanics.</p>
       </div>
@@ -551,7 +552,7 @@
     <section class="panel" id="what-is-light">
       <p class="model-intro">Keep thinking</p>
       <h2>What is light?</h2>
-      <p>Use the clues to build your own explanation.</p>
+      <p>How can light form an interference pattern and transfer energy in individual events? Revisit the <a href="../Waves/particle_wave.html#light-interference">light double-slit simulation</a>.</p>
       <div class="light-questions">
         <details><summary>Is light an electromagnetic wave or a quantum wave?</summary><p>Classical Maxwell fields describe many experiments. Quantum electrodynamics describes the electromagnetic field in quantum states. Ask what is measured and which predictions each description provides.</p></details>
         <details><summary>Does one photon have to occupy a single, perfectly localized packet?</summary><p>A one-photon state can occupy an extended wave-packet mode and still produce a localized detection. Probability amplitudes for indistinguishable alternatives can interfere, changing the distribution of detection positions.</p></details>
