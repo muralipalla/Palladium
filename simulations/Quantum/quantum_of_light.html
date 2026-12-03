@@ -40,6 +40,21 @@
     .legend { display: flex; flex-wrap: wrap; gap: 1rem; color: var(--muted); font-size: .92rem; margin-top: .7rem; }
     .swatch { display: inline-block; width: 2rem; border-top: 3px solid var(--gold); vertical-align: middle; margin-right: .35rem; }
     .swatch.classical { border-top-color: var(--pink); border-top-style: dashed; }
+    .spectrum-display { display: grid; grid-template-columns: minmax(0, 1fr) minmax(12rem, 14rem); gap: 1rem; align-items: stretch; margin-top: 1rem; }
+    .spectrum-plot { min-width: 0; }
+    .spectrum-plot svg { margin-top: 0; }
+    .blackbody-preview { --glow-rgb: 233 211 190; display: grid; grid-template-rows: auto 1fr auto; gap: .65rem; margin: 0; padding: .9rem; border: 1px solid #30475f; border-radius: 10px; background: #08131f; text-align: center; }
+    .blackbody-preview figcaption { display: grid; gap: .1rem; }
+    .blackbody-preview figcaption span { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .blackbody-glow-stage { display: grid; place-items: center; min-height: 9rem; }
+    .blackbody-glow {
+      width: min(7.3rem, 72%);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 42% 38%, rgb(var(--glow-rgb)) 35%, rgb(var(--glow-rgb) / .94) 68%, rgb(var(--glow-rgb) / .7) 100%);
+      box-shadow: 0 0 1.5rem rgb(var(--glow-rgb) / .46), 0 0 3.2rem rgb(var(--glow-rgb) / .26);
+    }
+    .blackbody-preview .graph-note { margin: 0; font-size: .85rem; }
     .equation { color: var(--violet); font-size: clamp(1.5rem, 4vw, 2.7rem); font-weight: 700; text-align: center; padding: .4rem; }
     .callout { color: var(--gold); font-weight: 700; }
     .model-intro { color: var(--cyan); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; }
@@ -125,7 +140,15 @@
     .light-questions summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
     .light-questions details p { margin: .65rem 0 0; color: var(--muted); }
     .balance-frame { display: block; width: 100%; height: 1100px; border: 0; border-radius: 12px; background: #030712; }
+    @media (max-width: 760px) {
+      .spectrum-display { grid-template-columns: minmax(0, 1fr); }
+      .blackbody-preview { grid-template-columns: 5rem minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; text-align: left; }
+      .blackbody-preview figcaption, .blackbody-preview .graph-note { grid-column: 2; }
+      .blackbody-glow-stage { grid-area: 1 / 1 / 3 / 2; min-height: 4.6rem; }
+      .blackbody-glow { width: 3.4rem; }
+    }
     @media (max-width: 700px) {
+      #spectrum text { font-size: 21px; }
       .graph-scroll svg { min-width: 680px; }
       .energy-terms, .calculation { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem; }
       .calculation .operator, .energy-terms .operator { justify-self: center; line-height: 1; }
@@ -181,49 +204,66 @@
 
     <section class="panel" id="section-1">
       <h2>Blackbody spectrum</h2>
-      <p>Change the temperature and watch the peak shift. Each curve is scaled to its own peak.</p>
+      <p>Change the temperature and watch the peak shift. Each nonzero spectrum is scaled to its own peak.</p>
       <p class="insight">The graph uses Planck’s calculated curve to show the measured trend. <a href="https://nvlpubs.nist.gov/nistpubs/bulletin/10/nbsbulletinv10n1p1_A2b.pdf">Read an early experimental study</a>.</p>
       <div class="controls">
         <div class="control-row"><label for="temperature">Temperature: <output id="temperatureValue">5000 K</output></label></div>
-        <input id="temperature" type="range" min="1800" max="9000" step="50" value="5000">
+        <input id="temperature" type="range" min="0" max="6000" step="1" value="5000">
         <div class="control-row" role="group" aria-label="Spectrum horizontal axis">
           <span>Horizontal axis:</span>
           <button type="button" class="axis-mode" data-mode="wavelength" aria-pressed="true">Wavelength</button>
           <button type="button" class="axis-mode" data-mode="frequency" aria-pressed="false">Frequency</button>
         </div>
       </div>
-      <svg id="spectrum" viewBox="0 0 820 390" role="img" aria-label="Calculated blackbody spectral intensity curve representing the measured trend.">
-        <path class="grid" d="M 88 310 H 770 M 88 185 H 770 M 88 60 H 770 M 225 42 V 310 M 362 42 V 310 M 499 42 V 310 M 636 42 V 310"/>
-        <path class="axis" d="M 88 310 H 770 M 88 42 V 310"/>
-        <path class="experimental" id="experimentalCurve" d=""/>
-        <circle class="marker" id="peakMarker" r="7"/>
-        <text id="xLabel" x="430" y="365" text-anchor="middle">wavelength λ (nm)</text>
-        <text x="24" y="180" text-anchor="middle" transform="rotate(-90 24 180)">spectral intensity / peak</text>
-        <text id="xTick1" x="88" y="332" text-anchor="middle">200</text><text id="xTick2" x="430" y="332" text-anchor="middle">1400</text><text id="xTick3" x="770" y="332" text-anchor="middle">2600</text>
-        <text x="76" y="314" text-anchor="end">0</text><text x="76" y="189" text-anchor="end">0.5</text><text x="76" y="64" text-anchor="end">1</text>
-      </svg>
-      <div class="legend"><span><i class="swatch"></i>Planck’s blackbody model</span><span>Peak marker follows Wien’s displacement law</span></div>
-      <p class="callout" id="peakReading" aria-live="polite">Peak near 580 nm</p>
+      <div class="spectrum-display">
+        <div class="spectrum-plot">
+          <svg id="spectrum" viewBox="0 0 820 390" role="img" aria-label="Calculated blackbody spectral intensity curve representing the measured trend." aria-describedby="visibleSpectrumReading">
+            <defs><linearGradient id="visibleSpectrumColors"></linearGradient></defs>
+            <path class="grid" d="M 88 310 H 770 M 88 185 H 770 M 88 60 H 770 M 225 42 V 310 M 362 42 V 310 M 499 42 V 310 M 636 42 V 310"/>
+            <path class="axis" d="M 88 310 H 770 M 88 42 V 310"/>
+            <path class="experimental" id="experimentalCurve" d=""/>
+            <circle class="marker" id="peakMarker" r="7"/>
+            <rect id="visibleSpectrumBand" y="316" height="17" rx="2" fill="url(#visibleSpectrumColors)"/>
+            <text id="xLabel" x="430" y="378" text-anchor="middle">wavelength λ (nm)</text>
+            <text x="24" y="180" text-anchor="middle" transform="rotate(-90 24 180)">spectral intensity / peak</text>
+            <text id="xTick1" x="88" y="350" text-anchor="middle">200</text><text id="xTick2" x="430" y="350" text-anchor="middle">1400</text><text id="xTick3" x="770" y="350" text-anchor="middle">2600</text>
+            <text x="76" y="314" text-anchor="end">0</text><text x="76" y="189" text-anchor="end">0.5</text><text x="76" y="64" text-anchor="end">1</text>
+          </svg>
+          <div class="legend"><span><i class="swatch"></i>Planck’s blackbody model</span><span>Peak marker follows Wien’s displacement law</span><span id="visibleSpectrumReading">Visible light ≈ 380–780 nm</span></div>
+          <p class="callout" id="peakReading" aria-live="polite">Peak near 580 nm</p>
+        </div>
+        <figure class="blackbody-preview" id="blackbodyPreview">
+          <figcaption><strong>Glowing blackbody</strong><span id="blackbodyGlowReading">5000 K · Warm white</span></figcaption>
+          <div class="blackbody-glow-stage" aria-hidden="true"><div class="blackbody-glow"></div></div>
+          <p class="graph-note">Color combines visible wavelengths. Brightness is scaled for display.</p>
+        </figure>
+      </div>
       <p class="graph-note">The frequency and wavelength peaks are not related by simply converting the peak's wavelength to frequency: the two views use different spectral intervals.</p>
 
       <div class="model-graph" id="section-3-5">
         <h3>Where classical theory fails</h3>
-        <p>The measured spectrum falls at short wavelengths, while the classical prediction rises. Extrapolated to arbitrarily short wavelengths, the classical law predicts infinite total emission. This is the <strong>ultraviolet catastrophe</strong>.</p>
+        <p>At positive temperatures, the blackbody spectrum falls toward zero at short wavelengths, while the classical prediction rises. Extrapolated to arbitrarily short wavelengths, the classical law predicts infinite total emission. This is the <strong>ultraviolet catastrophe</strong>.</p>
+        <div class="control-row" role="group" aria-label="Comparison y-axis scale">
+          <span>Y-axis scale</span>
+          <button type="button" data-comparison-scale="linear" aria-controls="classicalSpectrum" aria-pressed="true">Linear</button>
+          <button type="button" data-comparison-scale="log" aria-controls="classicalSpectrum" aria-pressed="false">Logarithmic</button>
+        </div>
         <div class="graph-scroll"><svg id="classicalSpectrum" viewBox="0 0 820 300" role="img" aria-label="Comparison of a calculated blackbody spectrum representing the observed trend and the classical Rayleigh–Jeans prediction. A cyan guide marks the selected example wavelength.">
           <defs><clipPath id="comparisonClip"><rect x="88" y="42" width="682" height="188"/></clipPath></defs>
-          <path class="grid" d="M 88 230 H 770 M 88 150 H 770 M 88 70 H 770"/>
+          <g id="comparisonGrid" aria-hidden="true"></g>
           <path class="axis" d="M 88 230 H 770 M 88 42 V 230"/>
           <g clip-path="url(#comparisonClip)">
             <line id="classicalCursor" class="classical-cursor" x1="173.25" x2="173.25" y1="42" y2="230"/>
             <path class="experimental" id="comparisonPlanck" d=""/>
             <path class="classical" id="rayleighJeans" d=""/>
           </g>
+          <g id="comparisonTicks"></g>
           <text x="430" y="280" text-anchor="middle">wavelength λ (nm)</text>
           <text x="88" y="251" text-anchor="middle">200</text><text x="429" y="251" text-anchor="middle">1400</text><text x="770" y="251" text-anchor="middle">2600</text>
-          <text x="24" y="145" text-anchor="middle" transform="rotate(-90 24 145)">intensity / blackbody peak</text>
+          <text x="24" y="145" text-anchor="middle" transform="rotate(-90 24 145)">intensity / blackbody peak (<tspan id="comparisonAxisScale">linear</tspan>)</text>
         </svg></div>
         <div class="legend"><span><i class="swatch"></i>Blackbody model (observed trend)</span><span><i class="swatch classical"></i>Rayleigh–Jeans extrapolation</span><span><i class="swatch cursor"></i>Example wavelength</span></div>
-        <p class="graph-note">Both curves use the same scale. The dashed curve continues above the graph at short wavelengths. The cyan guide marks the wavelength used in the derivation below.</p>
+        <p class="graph-note">The cyan guide marks the example wavelength. <span id="comparisonScaleNote" aria-live="polite">Both curves use the blackbody peak as 1. Use Logarithmic to see the full dashed curve.</span></p>
       </div>
     </section>
 
@@ -328,12 +368,41 @@
         <p class="graph-note" id="oneDModeSummary"></p>
         <p class="graph-note">Allowed wavelengths are λ<sub>n</sub> = 2L / n: 2L, L, 2L/3, L/2, 2L/5, L/3, … . The dots bunch together at shorter wavelengths. Only the selected number of modes is shown.</p>
         <p class="graph-note">The dots are flat at height 1, but the number in an equal-width interval is not flat. Each interval includes its left edge and excludes its right edge, except the final interval, which includes 2L.</p>
-        <div class="insight"><strong>From one dimension to three:</strong> In a cubic cavity, patterns are labelled by allowed triples (n<sub>x</sub>, n<sub>y</sub>, n<sub>z</sub>), with λ = 2L / √(n<sub>x</sub>² + n<sub>y</sub>² + n<sub>z</sub>²). Count the permitted patterns and polarizations in each interval. For many modes, the next graph estimates that 3D count using ΔN ≈ (8πL<sup>3</sup> / 3)(1 / λ<sub>1</sub><sup>3</sup> − 1 / λ<sub>2</sub><sup>3</sup>), the large-cavity approximation.</div>
+      </div>
+
+      <div class="model-graph" id="one-dimensional-frequency">
+        <h3>The same modes by frequency</h3>
+        <p>At ν<sub>n</sub> = nν<sub>1</sub>, with ν<sub>1</sub> = c / (2L), one mode fits in every equal frequency bin. Switch the energy rule while keeping the same modes.</p>
+        <div class="control-row">
+          <label for="oneDFrequencyModeLimit">Modes shown</label>
+          <select id="oneDFrequencyModeLimit"></select>
+          <div class="control-row" role="group" aria-label="Energy rule for one-dimensional modes">
+            <button type="button" data-one-d-energy="classical" aria-controls="oneDFrequencyGraph" aria-pressed="true">Classical</button>
+            <button type="button" data-one-d-energy="quantized" aria-controls="oneDFrequencyGraph" aria-pressed="false">Quantized</button>
+          </div>
+        </div>
+        <div class="graph-scroll"><svg id="oneDFrequencyGraph" viewBox="0 0 820 320" role="img" aria-labelledby="oneDFrequencyTitle oneDFrequencyDescription">
+          <title id="oneDFrequencyTitle">One-dimensional modes and their energy by frequency</title>
+          <desc id="oneDFrequencyDescription">The dots show equally spaced modes. Each bar shows the average energy of the mode in that bin.</desc>
+          <text x="95" y="35">One mode per frequency bin</text>
+          <path class="grid" d="M 95 62 H 770 M 95 102 H 770 M 95 176 H 770"/>
+          <path class="axis" d="M 95 102 V 250 H 770"/>
+          <g id="oneDFrequencyBars"></g>
+          <g id="oneDFrequencyDots"></g>
+          <g id="oneDFrequencyTicks"></g>
+          <text x="82" y="254" text-anchor="end">0</text><text x="82" y="180" text-anchor="end">0.5</text><text x="82" y="106" text-anchor="end">1</text>
+          <text x="433" y="302" text-anchor="middle">frequency ν / ν₁</text>
+          <text x="24" y="176" text-anchor="middle" transform="rotate(-90 24 176)">energy per bin / k<tspan baseline-shift="sub">B</tspan>T</text>
+        </svg></div>
+        <p class="graph-note" id="oneDFrequencyReading" aria-live="polite"></p>
+        <p class="graph-note">Fixed example with bin width ν<sub>1</sub> and hν<sub>1</sub> / (k<sub>B</sub>T) = 0.5.</p>
+        <details><summary>Can a flat spectrum still have infinite area?</summary><p>Yes. The first N modes give a classical total of Nk<sub>B</sub>T, which grows without bound. A high-frequency quantum costs more energy, so its mode is rarely excited. The <a href="#planck-solution">quantized average</a> per mode, in units of k<sub>B</sub>T, is x / (e<sup>x</sup> − 1). Here x = n / 2, so the tail falls like xe<sup>−x</sup> and the sum converges.</p></details>
       </div>
 
       <div class="model-graph" id="section-2-2">
         <h3>Count modes in a three-dimensional cavity</h3>
         <p>Now count modes in a cubic cavity. These intervals cover λ / L from 0.040 to 0.200.</p>
+        <div class="insight">A cubic cavity has modes labelled by triples (n<sub>x</sub>, n<sub>y</sub>, n<sub>z</sub>), with λ = 2L / √(n<sub>x</sub>² + n<sub>y</sub>² + n<sub>z</sub>²). The graph uses the large-cavity estimate ΔN ≈ (8πL<sup>3</sup> / 3)(1 / λ<sub>1</sub><sup>3</sup> − 1 / λ<sub>2</sub><sup>3</sup>) for the permitted modes, including both polarizations.</div>
         <div class="control-row">
           <label for="countBinWidth">Bin width in λ / L:</label>
           <select id="countBinWidth">
@@ -395,7 +464,7 @@
       <h2>Classical theory: from modes to intensity</h2>
       <p>Follow one example from the modes in a 10 µm cube to the classical spectrum.</p>
       <div class="example-controls">
-        <div><label for="classicalTemperature">Temperature: <output id="classicalTemperatureValue" for="classicalTemperature">5000 K</output></label><input id="classicalTemperature" type="range" min="1800" max="9000" step="50" value="5000"></div>
+        <div><label for="classicalTemperature">Temperature: <output id="classicalTemperatureValue" for="classicalTemperature">5000 K</output></label><input id="classicalTemperature" type="range" min="0" max="6000" step="1" value="5000"></div>
         <div><label for="classicalWavelength">Example wavelength: <output id="classicalWavelengthValue" for="classicalWavelength">500 nm</output></label><input id="classicalWavelength" type="range" min="200" max="2600" step="10" value="500"></div>
       </div>
       <p class="graph-note">Temperature is shared with the blackbody spectrum above and Planck’s model below. The example uses the wavelength range shown in the comparison graph.</p>
@@ -463,7 +532,7 @@
       <p>Keep the same cavity modes. Their energies now come in steps of hν, where h is Planck’s constant and ν is the frequency.</p>
       <p class="graph-note">This calculation uses the modern quantum description of field modes. Historically, Planck introduced quantized energies for material oscillators in the cavity walls.</p>
       <div class="example-controls">
-        <div><label for="planckTemperature">Temperature: <output id="planckTemperatureValue" for="planckTemperature">5000 K</output></label><input id="planckTemperature" type="range" min="1800" max="9000" step="50" value="5000"></div>
+        <div><label for="planckTemperature">Temperature: <output id="planckTemperatureValue" for="planckTemperature">5000 K</output></label><input id="planckTemperature" type="range" min="0" max="6000" step="1" value="5000"></div>
         <div><label for="planckWavelength">Mode wavelength: <output id="planckWavelengthValue" for="planckWavelength">500 nm</output></label><input id="planckWavelength" type="range" min="200" max="2600" step="10" value="500"></div>
       </div>
       <p class="graph-note">These controls are linked to the classical example above. Wavelength is measured in vacuum.</p>
@@ -493,8 +562,8 @@
         <details><summary>How are the probabilities calculated?</summary><p>Let x = hν / k<sub>B</sub>T. The thermal probability of the state with n quanta is P<sub>n</sub> = (1 − e<sup>−x</sup>)e<sup>−nx</sup>. Averaging n over all states gives ⟨n⟩ = 1 / (e<sup>x</sup> − 1). Here energy is measured above the ground state; the temperature-independent zero-point energy is not included in thermal radiation.</p></details>
       </div>
 
-      <div class="model-graph">
-        <h3>The average energy is less than k<sub>B</sub>T</h3>
+      <div class="model-graph" id="planck-average-energy">
+        <h3>Compare average energies per mode</h3>
         <p>Multiply the energy per quantum by the average number of quanta. This is the <em>average energy of a mode</em>, not the energy of one photon:</p>
         <div class="formula">⟨E<sub>mode</sub>⟩ = hν ⟨n⟩ = hν / (e<sup>hν / k<sub>B</sub>T</sup> − 1)</div>
         <div class="calculation" role="group" aria-label="Planck and classical average mode energies">
@@ -502,21 +571,32 @@
           <div class="quantity electric"><span class="quantity-name">Planck average per mode</span><output id="planckMeanEnergy">—</output></div>
           <div class="quantity total"><span class="quantity-name">Classical average per mode</span><output id="planckClassicalEnergy">—</output></div>
         </div>
+        <div class="control-row" role="group" aria-label="Average mode energy horizontal axis">
+          <span>Horizontal axis</span>
+          <button type="button" data-planck-axis="wavelength" aria-controls="planckEnergyGraph" aria-pressed="true">Wavelength</button>
+          <button type="button" data-planck-axis="ratio" aria-controls="planckEnergyGraph" aria-pressed="false">Dimensionless x</button>
+        </div>
+        <div id="planckRatioControls" hidden>
+          <p class="graph-note">Choose x directly for this graph. The values above use the temperature and wavelength sliders.</p>
+          <label for="planckRatio">Selected x = hν / (k<sub>B</sub>T) <output id="planckRatioValue" for="planckRatio">0.1</output></label>
+          <input id="planckRatio" type="range" min="0.1" max="10" step="0.1" value="0.1">
+        </div>
+        <p class="graph-note" id="planckSuppression" aria-live="polite"></p>
         <div class="graph-scroll"><svg id="planckEnergyGraph" viewBox="0 0 820 310" role="img" aria-labelledby="planckEnergyTitle planckEnergyDescription">
           <title id="planckEnergyTitle">Average mode energy compared with the classical prediction</title>
           <desc id="planckEnergyDescription">At the selected temperature, the Planck average mode energy falls below the classical k B T value at shorter wavelengths. A cyan guide marks the selected wavelength.</desc>
           <path class="grid" d="M 88 240 H 770 M 88 140 H 770 M 88 40 H 770"/>
           <path class="axis" d="M 88 40 V 240 H 770"/>
-          <path class="classical" d="M 88 40 H 770"/>
+          <path class="classical" id="planckClassicalReference" d="M 88 40 H 770"/>
           <path class="experimental" id="planckEnergyCurve"/>
           <line id="planckEnergyCursor" class="classical-cursor" x1="173" x2="173" y1="40" y2="240"/>
+          <circle class="marker" id="planckEnergyPoint" r="4.5"/>
           <text x="76" y="244" text-anchor="end">0</text><text x="76" y="144" text-anchor="end">0.5</text><text x="76" y="44" text-anchor="end">1</text>
-          <text x="88" y="262" text-anchor="middle">200</text><text x="429" y="262" text-anchor="middle">1400</text><text x="770" y="262" text-anchor="middle">2600</text>
-          <text x="430" y="294" text-anchor="middle">wavelength λ (nm)</text>
+          <g id="planckEnergyXTicks"></g>
+          <text id="planckEnergyXLabel" x="430" y="294" text-anchor="middle">wavelength λ (nm)</text>
           <text x="23" y="140" text-anchor="middle" transform="rotate(-90 23 140)">average mode energy / k<tspan baseline-shift="sub">B</tspan>T</text>
         </svg></div>
-        <div class="legend"><span><i class="swatch"></i>Planck average</span><span><i class="swatch classical"></i>Classical k<sub>B</sub>T</span><span><i class="swatch cursor"></i>Selected wavelength</span></div>
-        <p class="graph-note" id="planckSuppression" aria-live="polite"></p>
+        <div class="legend"><span><i class="swatch"></i>Planck average</span><span><i class="swatch classical"></i>Classical k<sub>B</sub>T</span><span><i class="swatch cursor"></i><span id="planckEnergyCursorLabel">Selected wavelength</span></span></div>
       </div>
 
       <div class="planck-result">
@@ -526,6 +606,19 @@
         <p>At long wavelengths the classical result is recovered. Short-wavelength quanta cost more energy, so these modes are rarely occupied and the spectrum falls toward zero. Follow the gold curve in <a href="#section-3-5">the comparison above</a>.</p>
         <p class="graph-note">The curve represents the measured trend, not individual experimental points. See <a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1018e6.pdf#page=139">NIST’s expression for blackbody spectral radiance</a>.</p>
       </div>
+
+      <section class="model-graph insight" id="wavelength-thought-experiment">
+        <h3>Thought experiment</h3>
+        <p>Keep the same cavity modes at a fixed temperature T &gt; 0. Suppose each mode gains energy in steps of Aλ, where A is a positive constant in J/m. Would this rule prevent the ultraviolet catastrophe?</p>
+        <details>
+          <summary>Show a clue</summary>
+          <p>Check the units of hλ. Then set x = Aλ / (k<sub>B</sub>T). Use the <a href="#planck-average-energy">dimensionless graph</a> to predict the average energy per mode as λ approaches zero.</p>
+        </details>
+        <details>
+          <summary>Check your prediction</summary>
+          <p>The product hλ has units J·s·m. The hypothetical step Aλ has units J. As λ approaches zero, x approaches zero and x / (e<sup>x</sup> − 1) approaches 1, so each mode’s average energy approaches k<sub>B</sub>T. The three-dimensional mode density grows as 1 / λ⁴. Adding the energies down to zero wavelength still gives an infinite total.</p>
+        </details>
+      </section>
     </section>
 
     <section class="panel" id="photoelectric">
@@ -573,11 +666,46 @@
     const experimentalCurve = document.getElementById('experimentalCurve');
     const comparisonPlanck = document.getElementById('comparisonPlanck');
     const rayleighJeans = document.getElementById('rayleighJeans');
+    const comparisonGrid = document.getElementById('comparisonGrid');
+    const comparisonTicks = document.getElementById('comparisonTicks');
+    const comparisonScaleNote = document.getElementById('comparisonScaleNote');
+    const comparisonScaleButtons = [...document.querySelectorAll('[data-comparison-scale]')];
+    let comparisonScale = 'linear';
     const peakMarker = document.getElementById('peakMarker');
     const peakReading = document.getElementById('peakReading');
     const modeButtons = [...document.querySelectorAll('.axis-mode')];
     let mode = 'wavelength';
     const samples = 220;
+    // The nonzero roots of x = 5(1 − e⁻ˣ) and x = 3(1 − e⁻ˣ) give the two spectral peaks.
+    const spectrumAxes = {
+      wavelength: {
+        min: 200e-9, max: 2600e-9, label: 'wavelength λ (nm)', ticks: ['200', '1400', '2600'],
+        logRadiance: logPlanckWavelength, peak: T => h * c / (4.9651142317 * kB * T),
+        unit: 'nm', fromNm: nm => nm * 1e-9, toDisplay: value => value * 1e9,
+      },
+      frequency: {
+        min: 5e12, max: 2200e12, label: 'frequency ν (THz)', ticks: ['5', '1100', '2200'],
+        logRadiance: logPlanckFrequency, peak: T => 2.8214393721 * kB * T / h,
+        unit: 'THz', fromNm: nm => c / (nm * 1e-9), toDisplay: value => value / 1e12,
+      },
+    };
+    const visibleMinNm = 380;
+    const visibleMaxNm = 780;
+    const visibleColorStops = [
+      [visibleMinNm, '#893fe4'], [430, '#614bff'], [460, '#3379ff'], [490, '#21d8ef'],
+      [515, '#29e395'], [550, '#87e64d'], [575, '#f9e95b'], [600, '#ff9b41'],
+      [630, '#ff5649'], [660, '#ff3745'], [visibleMaxNm, '#a72537'],
+    ];
+    const blackbodyPreview = document.getElementById('blackbodyPreview');
+    const blackbodyGlowReading = document.getElementById('blackbodyGlowReading');
+    const colorSampleWidthNm = 5;
+    const colorSamples = Array.from({ length: (visibleMaxNm - visibleMinNm) / colorSampleWidthNm }, (_, i) => {
+      const nm = visibleMinNm + (i + 0.5) * colorSampleWidthNm;
+      return { wavelength: nm * 1e-9, weights: cie1931Match(nm) };
+    });
+    const glowDisplayFloor = 800;
+    const glowLogRange = [glowDisplayFloor, Number(temperature.max)].map(T => Math.log(blackbodyXYZ(T)[1]));
+    const glowColorNames = [[1500, 'Dull red'], [2250, 'Orange-red'], [3500, 'Amber'], [5750, 'Warm white'], [Infinity, 'Near white']];
     const balanceFrame = document.getElementById('balanceFrame');
     balanceFrame.addEventListener('load', () => {
       try {
@@ -593,56 +721,202 @@
         // The fixed frame height remains usable if the embedded page is unavailable.
       }
     });
-    function planckWavelength(lambda, T) {
-      const exponent = h * c / (lambda * kB * T);
-      return 2 * h * c ** 2 / (lambda ** 5 * Math.expm1(exponent));
+    // ln(exp(x) - 1) stays finite for positive temperatures even when exp(x) overflows.
+    function logExpm1(x) {
+      return x + Math.log(-Math.expm1(-x));
     }
-    function planckFrequency(nu, T) {
+    function planckEnergyFraction(x) {
+      return Math.exp(Math.log(x) - logExpm1(x));
+    }
+    function logPlanckWavelength(lambda, T) {
+      const exponent = h * c / (lambda * kB * T);
+      return Math.log(2 * h * c ** 2) - 5 * Math.log(lambda) - logExpm1(exponent);
+    }
+    function logPlanckFrequency(nu, T) {
       const exponent = h * nu / (kB * T);
-      return 2 * h * nu ** 3 / (c ** 2 * Math.expm1(exponent));
+      return Math.log(2 * h / c ** 2) + 3 * Math.log(nu) - logExpm1(exponent);
     }
     function rayleighJeansWavelength(lambda, T) {
       return 2 * c * kB * T / lambda ** 4;
     }
     function path(points) { return points.map((p, i) => `${i ? 'L' : 'M'} ${p[0].toFixed(2)} ${p[1].toFixed(2)}`).join(' '); }
 
+    function renderVisibleSpectrum() {
+      const axis = spectrumAxes[mode];
+      const stops = visibleColorStops.map(([nm, color]) => [axis.fromNm(nm), color]);
+      stops.sort(([a], [b]) => a - b);
+      const lower = stops[0][0];
+      const upper = stops[stops.length - 1][0];
+      const xAt = value => 88 + 682 * (value - axis.min) / (axis.max - axis.min);
+      const band = document.getElementById('visibleSpectrumBand');
+      band.setAttribute('x', xAt(lower));
+      band.setAttribute('width', xAt(upper) - xAt(lower));
+      document.getElementById('visibleSpectrumColors').replaceChildren(...stops.map(([value, color]) =>
+        svgElement('stop', { offset: (value - lower) / (upper - lower), 'stop-color': color })
+      ));
+      document.getElementById('visibleSpectrumReading').textContent =
+        'Visible light ≈ ' + Math.round(axis.toDisplay(lower)) + '–' + Math.round(axis.toDisplay(upper)) + ' ' + axis.unit;
+    }
+
+    // Wyman, Sloan and Shirley (2013), equation 4 and table 1: https://jcgt.org/published/0002/02/01/paper.pdf
+    function cie1931Match(nm) {
+      const lobe = (center, leftSlope, rightSlope) => {
+        const offset = nm - center;
+        const scaled = offset * (offset < 0 ? leftSlope : rightSlope);
+        return Math.exp(-0.5 * scaled ** 2);
+      };
+      return [
+        0.362 * lobe(442, 0.0624, 0.0374) + 1.056 * lobe(599.8, 0.0264, 0.0323) - 0.065 * lobe(501.1, 0.049, 0.0382),
+        0.821 * lobe(568.8, 0.0213, 0.0247) + 0.286 * lobe(530.9, 0.0613, 0.0322),
+        1.217 * lobe(437, 0.0845, 0.0278) + 0.681 * lobe(459, 0.0385, 0.0725),
+      ];
+    }
+
+    function blackbodyXYZ(T) {
+      const xyz = [0, 0, 0];
+      for (const { wavelength, weights } of colorSamples) {
+        const bandRadiance = Math.exp(logPlanckWavelength(wavelength, T)) * colorSampleWidthNm * 1e-9;
+        for (let channel = 0; channel < xyz.length; channel++) xyz[channel] += bandRadiance * weights[channel];
+      }
+      return xyz;
+    }
+
+    function renderBlackbodyGlow(T) {
+      // Below this display reference, the visible tail is too faint to show as a glow.
+      if (T <= glowDisplayFloor) {
+        blackbodyPreview.style.setProperty('--glow-rgb', '0 0 0');
+        blackbodyGlowReading.textContent = T + ' K · Dark';
+        return;
+      }
+      const [X, Y, Z] = blackbodyXYZ(T);
+      // XYZ to linear sRGB, with a log luminance scale to keep the dim end visible.
+      const linearRgb = [
+         3.24097 * X - 1.53738 * Y - 0.49861 * Z,
+        -0.96924 * X + 1.87597 * Y + 0.04156 * Z,
+         0.05563 * X - 0.20398 * Y + 1.05697 * Z,
+      ];
+      const peakChannel = Math.max(...linearRgb);
+      const [logMin, logMax] = glowLogRange;
+      const exposure = ((Math.log(Y) - logMin) / (logMax - logMin)) ** 2;
+      const rgb = linearRgb.map(channel => {
+        const light = Math.max(0, channel) * exposure / peakChannel;
+        const encoded = light <= 0.0031308 ? 12.92 * light : 1.055 * light ** (1 / 2.4) - 0.055;
+        return Math.round(255 * encoded);
+      });
+      blackbodyPreview.style.setProperty('--glow-rgb', rgb.join(' '));
+      const [, colorName] = glowColorNames.find(([upper]) => T < upper);
+      blackbodyGlowReading.textContent = T + ' K · ' + colorName;
+    }
+
+    function renderComparison(T) {
+      const logarithmic = comparisonScale === 'log';
+      const note = T === 0 ? 'Both spectra have zero radiance at 0 K.'
+        : 'Both curves use the blackbody peak as 1. ' + (logarithmic
+          ? 'Equal vertical intervals show equal ratios.'
+          : 'Use Logarithmic to see the full dashed curve.');
+      if (comparisonScaleNote.textContent !== note) comparisonScaleNote.textContent = note;
+      comparisonGrid.replaceChildren();
+      comparisonTicks.replaceChildren();
+      if (T === 0) {
+        comparisonPlanck.setAttribute('d', '');
+        rayleighJeans.setAttribute('d', '');
+        return;
+      }
+
+      const axis = spectrumAxes.wavelength;
+      const wavelengths = Array.from({ length: samples + 1 }, (_, i) => axis.min + (axis.max - axis.min) * i / samples);
+      const logPeak = axis.logRadiance(axis.peak(T), T);
+      const scale = logRadiance => {
+        const logRatio = logRadiance - logPeak;
+        return logarithmic ? logRatio / Math.LN10 : Math.exp(logRatio);
+      };
+      const planckValues = wavelengths.map(lambda => scale(logPlanckWavelength(lambda, T)));
+      const classicalValues = wavelengths.map(lambda => scale(Math.log(rayleighJeansWavelength(lambda, T))));
+      let lower = 0;
+      let upper = 188 / 180; // Preserve the headroom above the peak in the linear view.
+      let ticks = [0, 0.5, 1];
+      if (logarithmic) {
+        const minExponent = Math.floor(Math.min(...planckValues, ...classicalValues));
+        const maxExponent = Math.ceil(Math.max(...planckValues, ...classicalValues));
+        const step = Math.ceil((maxExponent - minExponent) / 7);
+        lower = Math.floor(minExponent / step) * step;
+        upper = Math.ceil(maxExponent / step) * step;
+        ticks = Array.from({ length: (upper - lower) / step + 1 }, (_, i) => lower + i * step);
+      }
+
+      const yAt = value => 230 - 188 * (value - lower) / (upper - lower);
+      // Bound off-screen coordinates before clipping the linear curve.
+      const curvePath = values => path(values.map((value, i) => [88 + 682 * i / samples, Math.max(-188, yAt(value))]));
+      comparisonPlanck.setAttribute('d', curvePath(planckValues));
+      rayleighJeans.setAttribute('d', curvePath(classicalValues));
+      for (const tick of ticks) {
+        const y = yAt(tick);
+        comparisonGrid.appendChild(svgElement('path', { d: 'M 88 ' + y + ' H 770', class: 'grid' }));
+        const label = svgElement('text', { x: 76, y: y + 4, 'text-anchor': 'end' });
+        if (logarithmic && tick !== 0) {
+          label.textContent = '10';
+          label.appendChild(svgElement('tspan', { 'baseline-shift': 'super', 'font-size': '0.75em' }, String(tick).replace('-', '−')));
+        } else {
+          label.textContent = logarithmic ? '1' : String(tick);
+        }
+        comparisonTicks.appendChild(label);
+      }
+    }
+
+    function formatSpectrumPeak(value, axis) {
+      if (axis.unit === 'nm' && value >= 1e-3) return (value * 1e3).toPrecision(3) + ' mm';
+      if (axis.unit === 'nm' && value >= 1e-5) return (value * 1e6).toPrecision(3) + ' µm';
+      return axis.toDisplay(value).toLocaleString('en-US', { maximumSignificantDigits: 3 }) + ' ' + axis.unit;
+    }
+
+    function renderSpectrum(T) {
+      const axis = spectrumAxes[mode];
+      document.getElementById('xLabel').textContent = axis.label;
+      ['xTick1', 'xTick2', 'xTick3'].forEach((id, i) => { document.getElementById(id).textContent = axis.ticks[i]; });
+      if (T === 0) {
+        experimentalCurve.setAttribute('d', '');
+        peakMarker.setAttribute('visibility', 'hidden');
+        peakReading.textContent = 'No thermal emission at 0 K.';
+        return;
+      }
+
+      const peakPosition = axis.peak(T);
+      const logPeak = axis.logRadiance(peakPosition, T);
+      const points = Array.from({ length: samples + 1 }, (_, i) => {
+        const value = axis.min + (axis.max - axis.min) * i / samples;
+        const relativeRadiance = Math.exp(axis.logRadiance(value, T) - logPeak);
+        return [88 + 682 * i / samples, 310 - 250 * relativeRadiance];
+      });
+      experimentalCurve.setAttribute('d', path(points));
+      const peakIsVisible = peakPosition >= axis.min && peakPosition <= axis.max;
+      peakMarker.setAttribute('visibility', peakIsVisible ? 'visible' : 'hidden');
+      if (peakIsVisible) {
+        peakMarker.setAttribute('cx', 88 + 682 * (peakPosition - axis.min) / (axis.max - axis.min));
+        peakMarker.setAttribute('cy', 60);
+      }
+      peakReading.textContent = 'Peak near ' + formatSpectrumPeak(peakPosition, axis) + (peakIsVisible ? '' : ' (outside this plot)');
+    }
+
     function render() {
       const T = Number(temperature.value);
-      const config = mode === 'wavelength'
-        ? { min: 200e-9, max: 2600e-9, label: 'wavelength λ (nm)', ticks: ['200', '1400', '2600'], fn: x => planckWavelength(x, T), unit: x => x * 1e9 }
-        : { min: 5e12, max: 2200e12, label: 'frequency ν (THz)', ticks: ['5', '1100', '2200'], fn: x => planckFrequency(x, T), unit: x => x / 1e12 };
-      const values = Array.from({ length: samples + 1 }, (_, i) => config.min + (config.max - config.min) * i / samples).map(config.fn);
-      const maxValue = Math.max(...values);
-      const points = values.map((value, i) => [88 + 682 * i / samples, 310 - 250 * value / maxValue]);
-      experimentalCurve.setAttribute('d', path(points));
-      const peakIndex = values.indexOf(maxValue);
-      peakMarker.setAttribute('cx', points[peakIndex][0]);
-      peakMarker.setAttribute('cy', points[peakIndex][1]);
-      document.getElementById('xLabel').textContent = config.label;
-      ['xTick1', 'xTick2', 'xTick3'].forEach((id, i) => { document.getElementById(id).textContent = config.ticks[i]; });
       temperatureValue.textContent = `${T} K`;
-      peakReading.textContent = `Peak near ${config.unit(config.min + (config.max - config.min) * peakIndex / samples).toFixed(0)} ${mode === 'wavelength' ? 'nm' : 'THz'}`;
-      // Keep the classical comparison in wavelength coordinates: equipartition is
-      // being compared with the Rayleigh–Jeans law, which is written here as a
-      // function of λ. The first graph may independently be switched to ν.
-      const comparisonValues = Array.from({ length: samples + 1 }, (_, i) => {
-        const lambda = 200e-9 + 2400e-9 * i / samples;
-        return planckWavelength(lambda, T);
-      });
-      const comparisonMax = Math.max(...comparisonValues);
-      const comparison = comparisonValues.map((value, i) => [88 + 682 * i / samples, 230 - 180 * value / comparisonMax]);
-      comparisonPlanck.setAttribute('d', path(comparison));
-      const classical = Array.from({ length: samples + 1 }, (_, i) => {
-        const lambda = 200e-9 + 2400e-9 * i / samples;
-        const radiance = rayleighJeansWavelength(lambda, T);
-        return [88 + 682 * i / samples, 230 - 180 * radiance / comparisonMax];
-      });
-      rayleighJeans.setAttribute('d', path(classical));
+      renderSpectrum(T);
+      renderBlackbodyGlow(T);
+      renderComparison(T);
       modeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
     }
     temperature.addEventListener('input', render);
-    modeButtons.forEach(button => button.addEventListener('click', () => { mode = button.dataset.mode; render(); }));
-    render();
+    modeButtons.forEach(button => button.addEventListener('click', () => {
+      mode = button.dataset.mode;
+      renderVisibleSpectrum();
+      render();
+    }));
+    comparisonScaleButtons.forEach(button => button.addEventListener('click', () => {
+      comparisonScale = button.dataset.comparisonScale;
+      comparisonScaleButtons.forEach(control => control.setAttribute('aria-pressed', String(control === button)));
+      document.getElementById('comparisonAxisScale').textContent = comparisonScale;
+      renderComparison(Number(temperature.value));
+    }));
 
     // A one-dimensional standing-wave illustration. The displayed time is
     // deliberately slowed; mode n oscillates n times per fundamental cycle.
@@ -731,6 +1005,9 @@
     const oneDModeGraphics = document.getElementById('oneDModeGraphics');
     const oneDModeSummary = document.getElementById('oneDModeSummary');
     const oneDModeSummaryTop = document.getElementById('oneDModeSummaryTop');
+    const oneDFrequencyModeLimit = document.getElementById('oneDFrequencyModeLimit');
+    const oneDEnergyButtons = [...document.querySelectorAll('[data-one-d-energy]')];
+    let oneDEnergyRule = 'classical';
     const svgNamespace = 'http://www.w3.org/2000/svg';
     let normalizedBands = [];
     let selectedCountBand = 0;
@@ -877,6 +1154,33 @@
       oneDBin.dataset.start = String(binStart);
     }
 
+    function renderOneDFrequency() {
+      const limit = Number(oneDModeLimit.value);
+      oneDFrequencyModeLimit.value = String(limit);
+      const quantized = oneDEnergyRule === 'quantized';
+      const bins = Array.from({ length: limit }, (_, index) => {
+        const mode = index + 1;
+        return { mode, energy: quantized ? planckEnergyFraction(0.5 * mode) : 1 };
+      });
+      const binWidth = 675 / (limit + 0.5);
+      const xAt = mode => 95 + mode * binWidth;
+      document.getElementById('oneDFrequencyDots').replaceChildren(...bins.map(({ mode }) =>
+        svgElement('circle', { cx: xAt(mode), cy: 62, r: 3, class: 'marker' })
+      ));
+      document.getElementById('oneDFrequencyBars').replaceChildren(...bins.map(({ mode, energy }) => {
+        const height = 148 * energy;
+        return svgElement('rect', { x: xAt(mode - 0.5) + 0.7, y: 250 - height, width: binWidth - 1.4, height, fill: 'var(--gold)', 'fill-opacity': 0.72 });
+      }));
+      const tickStep = Math.max(1, limit / 8);
+      const ticks = Array.from({ length: limit / tickStep + 1 }, (_, index) => index * tickStep);
+      document.getElementById('oneDFrequencyTicks').replaceChildren(...ticks.map(mode =>
+        svgElement('text', { x: xAt(mode), y: 273, 'text-anchor': 'middle' }, String(mode))
+      ));
+      const total = bins.reduce((sum, { energy }) => sum + energy, 0);
+      const label = quantized ? 'Quantized' : 'Classical';
+      document.getElementById('oneDFrequencyReading').textContent = `${limit} modes · ${label} total = ${Number(total.toFixed(2))} kBT`;
+    }
+
     function trackOneDBin(event) {
       const graph = event.currentTarget;
       const matrix = graph.getScreenCTM();
@@ -941,6 +1245,9 @@
 
     const planckTemperature = document.getElementById('planckTemperature');
     const planckWavelengthControl = document.getElementById('planckWavelength');
+    const planckAxisButtons = [...document.querySelectorAll('[data-planck-axis]')];
+    const planckRatioControl = document.getElementById('planckRatio');
+    let planckGraphAxis = 'wavelength';
     function percentage(value) {
       if (value > 0 && value < 0.0001) return '<0.01%';
       return `${(value * 100).toFixed(2)}%`;
@@ -953,12 +1260,11 @@
       const quantumEnergy = h * c / lambda;
       const thermalEnergy = kB * T;
       const x = quantumEnergy / thermalEnergy;
-      const meanQuanta = 1 / Math.expm1(x);
-      const energyFraction = x / Math.expm1(x);
+      const logMeanQuanta = -logExpm1(x);
+      const meanQuanta = Math.exp(logMeanQuanta);
       const modeEnergy = quantumEnergy * meanQuanta;
       const probabilityOfGroundState = -Math.expm1(-x);
-      const probabilities = [0, 1, 2, 3].map(n => probabilityOfGroundState * Math.exp(-n * x));
-      probabilities.push(Math.exp(-4 * x));
+      const probabilities = [probabilityOfGroundState, ...[1, 2, 3].map(n => probabilityOfGroundState * Math.exp(-n * x)), Math.exp(-4 * x)];
 
       planckTemperature.value = String(T);
       planckWavelengthControl.value = String(wavelengthNm);
@@ -966,25 +1272,60 @@
       document.getElementById('planckWavelengthValue').textContent = `${wavelengthNm} nm`;
       document.getElementById('planckQuantumEnergy').textContent = `${formatExample(quantumEnergy)} J`;
       document.getElementById('planckThermalEnergy').textContent = `${formatExample(thermalEnergy)} J`;
-      document.getElementById('planckEnergyRatio').textContent = x.toFixed(2);
-      document.getElementById('planckMeanCount').textContent = formatExample(meanQuanta);
-      document.getElementById('planckMeanEnergy').textContent = `${formatExample(modeEnergy)} J`;
+      document.getElementById('planckEnergyRatio').textContent = T === 0 ? '—' : x.toFixed(2);
+      document.getElementById('planckMeanCount').textContent = T > 0 && meanQuanta === 0 ? '≈ 0' : formatExample(meanQuanta);
+      document.getElementById('planckMeanEnergy').textContent = T > 0 && modeEnergy === 0 ? '≈ 0 J' : `${formatExample(modeEnergy)} J`;
       document.getElementById('planckClassicalEnergy').textContent = `${formatExample(thermalEnergy)} J`;
       probabilities.forEach((probability, index) => {
         document.getElementById(`probFill${index}`).style.width = `${probability * 100}%`;
-        document.getElementById(`probValue${index}`).textContent = percentage(probability);
+        document.getElementById(`probValue${index}`).textContent = T > 0 && probability === 0 ? '<0.01%' : percentage(probability);
       });
-      const points = Array.from({ length: samples + 1 }, (_, i) => {
-        const nm = 200 + 2400 * i / samples;
-        const exponent = h * c / (nm * 1e-9 * kB * T);
-        return [88 + 682 * i / samples, 240 - 200 * exponent / Math.expm1(exponent)];
-      });
+      renderPlanckEnergyGraph();
+    }
+
+    function renderPlanckEnergyGraph() {
+      const T = Number(temperature.value);
+      const dimensionless = planckGraphAxis === 'ratio';
+      const ticks = dimensionless ? [0.1, 2, 4, 6, 8, 10] : [200, 1400, 2600];
+      const low = ticks[0];
+      const high = ticks[ticks.length - 1];
+      const xAt = value => 88 + 682 * (value - low) / (high - low);
+      const fractionAt = value => planckEnergyFraction(dimensionless ? value : h * c / (value * 1e-9 * kB * T));
+      const yAt = value => 240 - 200 * fractionAt(value);
+      const hasCurve = dimensionless || T > 0;
+      const selected = Number(dimensionless ? planckRatioControl.value : classicalWavelength.value);
+      const points = hasCurve ? Array.from({ length: samples + 1 }, (_, i) => {
+        const value = low + (high - low) * i / samples;
+        return [xAt(value), yAt(value)];
+      }) : [];
       document.getElementById('planckEnergyCurve').setAttribute('d', path(points));
-      const cursorX = 88 + 682 * (wavelengthNm - 200) / 2400;
+      const visibility = hasCurve ? 'visible' : 'hidden';
+      document.getElementById('planckClassicalReference').setAttribute('visibility', visibility);
+      const cursorX = xAt(selected);
       const cursor = document.getElementById('planckEnergyCursor');
       cursor.setAttribute('x1', cursorX);
       cursor.setAttribute('x2', cursorX);
-      document.getElementById('planckSuppression').textContent = `At ${wavelengthNm} nm, Planck’s average is ${percentage(energyFraction)} of the classical value.`;
+      cursor.setAttribute('visibility', visibility);
+      const marker = document.getElementById('planckEnergyPoint');
+      marker.setAttribute('cx', cursorX);
+      marker.setAttribute('cy', hasCurve ? yAt(selected) : 240);
+      marker.setAttribute('visibility', visibility);
+      document.getElementById('planckEnergyXTicks').replaceChildren(...ticks.map(value =>
+        svgElement('text', { x: xAt(value), y: 262, 'text-anchor': 'middle' }, String(value))
+      ));
+      document.getElementById('planckEnergyXLabel').textContent = dimensionless ? 'x = hν / (kBT)' : 'wavelength λ (nm)';
+      document.getElementById('planckEnergyCursorLabel').textContent = dimensionless ? 'Selected x' : 'Selected wavelength';
+      document.getElementById('planckEnergyDescription').textContent = dimensionless
+        ? 'At small x, the Planck mean energy approaches the classical value. A cyan guide marks the chosen x.'
+        : 'At shorter wavelengths, the Planck mean energy is smaller. A cyan guide marks the selected wavelength.';
+      document.getElementById('planckRatioValue').textContent = Number(planckRatioControl.value).toFixed(1);
+      const energyFraction = hasCurve ? fractionAt(selected) : 0;
+      const fraction = energyFraction < 0.0001 ? '<0.01%' : percentage(energyFraction);
+      const label = dimensionless ? 'x = ' + selected.toFixed(1) : selected + ' nm';
+      const limitHint = dimensionless ? ' For positive temperatures the ratio tends to 100% as x approaches zero.' : '';
+      document.getElementById('planckSuppression').textContent = hasCurve
+        ? `At ${label}, Planck’s average is ${fraction} of the classical value.${limitHint}`
+        : 'Both average energies are zero at 0 K. The relative scale applies at positive temperatures.';
     }
 
     function formatModeCount(count) {
@@ -1152,6 +1493,12 @@
       }
       const yAt = wavelengthNm => yForDensity(modeDensityPerNanometre(wavelengthNm, side));
       densityCurve.setAttribute('d', path(pointsBetween(480, yAt)));
+      if (T === 0) {
+        densityClassical.setAttribute('d', '');
+        document.getElementById('densityDescription').textContent = `Mode density per nanometre from ${low} to ${high} nanometres at 0 K.`;
+        densityComparison.textContent = 'At 0 K the cavity still supports modes and the classical radiance is zero.';
+        return;
+      }
       // Radiance and mode density have different units; rescale only to compare shape.
       const scale = peak / rayleighJeansWavelength(low * 1e-9, T);
       const yClassical = wavelengthNm => yForDensity(rayleighJeansWavelength(wavelengthNm * 1e-9, T) * scale);
@@ -1166,7 +1513,20 @@
       graph.addEventListener('pointerdown', trackOneDBin);
       graph.addEventListener('mousemove', trackOneDBin);
     });
-    oneDModeLimit.addEventListener('change', renderOneDModes);
+    oneDFrequencyModeLimit.replaceChildren(...Array.from(oneDModeLimit.options, option => option.cloneNode(true)));
+    oneDModeLimit.addEventListener('change', () => {
+      renderOneDModes();
+      renderOneDFrequency();
+    });
+    oneDFrequencyModeLimit.addEventListener('change', () => {
+      oneDModeLimit.value = oneDFrequencyModeLimit.value;
+      oneDModeLimit.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    oneDEnergyButtons.forEach(button => button.addEventListener('click', () => {
+      oneDEnergyRule = button.dataset.oneDEnergy;
+      oneDEnergyButtons.forEach(control => control.setAttribute('aria-pressed', String(control === button)));
+      renderOneDFrequency();
+    }));
     oneDBinWidth.addEventListener('change', () => {
       configureOneDBins(Number(oneDBin.dataset.start));
       renderOneDModes();
@@ -1187,6 +1547,13 @@
     });
     classicalWavelength.addEventListener('input', renderClassicalDerivation);
     classicalWavelength.addEventListener('input', renderPlanckSolution);
+    planckAxisButtons.forEach(button => button.addEventListener('click', () => {
+      planckGraphAxis = button.dataset.planckAxis;
+      planckAxisButtons.forEach(control => control.setAttribute('aria-pressed', String(control === button)));
+      document.getElementById('planckRatioControls').hidden = planckGraphAxis !== 'ratio';
+      renderPlanckEnergyGraph();
+    }));
+    planckRatioControl.addEventListener('input', renderPlanckEnergyGraph);
     planckTemperature.addEventListener('input', () => {
       temperature.value = planckTemperature.value;
       temperature.dispatchEvent(new Event('input', { bubbles: true }));
@@ -1195,8 +1562,11 @@
       classicalWavelength.value = planckWavelengthControl.value;
       classicalWavelength.dispatchEvent(new Event('input', { bubbles: true }));
     });
+    renderVisibleSpectrum();
+    render();
     configureOneDBins(0.25);
     renderOneDModes();
+    renderOneDFrequency();
     configureCountBands(0.05);
     renderModeCounts();
     renderModeDensity();
