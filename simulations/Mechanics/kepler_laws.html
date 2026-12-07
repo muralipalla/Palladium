@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1423">
+  <meta name="description" content="Explore Kepler’s three laws with a controllable orbit, equal-time swept areas, and an interactive period graph.">
+  <title>Kepler’s Laws of Planetary Motion | Palladium</title>
+  <link rel="stylesheet" href="css/kepler_laws.css">
+  <!-- Defer classic scripts in dependency order so the lab also runs from a local file. -->
+  <script defer src="js/kepler_model.js"></script>
+  <script defer src="js/kepler_plot.js"></script>
+  <script defer src="js/kepler_laws.js"></script>
+</head>
+<body>
+  <header class="shell masthead">
+    <nav aria-label="Breadcrumb">
+      <a class="back-link" href="../../index.html#physics">&larr; Physics</a>
+      <span>Mechanics</span>
+    </nav>
+    <h1>Kepler’s laws <em>of planetary motion</em></h1>
+    <p>Change the shape of an orbit, compare two arcs traced in the same time, and see how the size of an orbit sets the length of its year.</p>
+  </header>
+
+  <main class="shell">
+    <p id="graphics-unavailable" class="graphics-unavailable">The interactive diagrams require JavaScript and Canvas support.</p>
+    <div class="law-picker" role="tablist" aria-label="Kepler’s three laws" hidden>
+      <button id="tab-shape" type="button" role="tab" aria-controls="law-panel" aria-selected="true"><span>01</span> Orbit shape</button>
+      <button id="tab-area" type="button" role="tab" aria-controls="law-panel" aria-selected="false" tabindex="-1"><span>02</span> Equal areas</button>
+      <button id="tab-period" type="button" role="tab" aria-controls="law-panel" aria-selected="false" tabindex="-1"><span>03</span> Orbital periods</button>
+    </div>
+
+    <section id="law-panel" class="lab" role="tabpanel" aria-labelledby="tab-shape" hidden>
+      <figure class="instrument">
+        <div class="instrument-head">
+          <h2 id="graph-title">Orbit geometry</h2>
+          <span id="graph-type" class="graph-type">Schematic · orbital plane</span>
+        </div>
+        <div class="plot">
+          <canvas id="orbit-plot" role="img" aria-labelledby="graph-title" aria-describedby="graph-description"></canvas>
+          <p id="graph-description" class="sr-only"></p>
+        </div>
+        <figcaption>
+          <ul id="legend-shape" class="legend" aria-label="Diagram key">
+            <li><i class="sun-key"></i>Sun</li>
+            <li><i class="planet-key"></i>Planet</li>
+            <li><i class="focus-key"></i>Second focus</li>
+            <li><i class="center-key"></i>Ellipse center</li>
+          </ul>
+          <ul id="legend-area" class="legend" aria-label="Diagram key" hidden>
+            <li><i class="sector-a-key"></i>Sector A</li>
+            <li><i class="sector-b-key"></i>Sector B</li>
+            <li><i class="tick-key"></i>Equal-time positions</li>
+            <li><i class="planet-key"></i>Planet</li>
+          </ul>
+          <ul id="legend-period" class="legend" aria-label="Diagram key" hidden>
+            <li><i class="sun-key"></i>Sun</li>
+            <li><i class="planet-key"></i>Planet</li>
+            <li><i class="tick-key"></i>Start and finish of each orbit</li>
+          </ul>
+        </figcaption>
+        <dl id="readings" class="readings" aria-label="Model readings">
+          <div><dt></dt><dd></dd></div>
+          <div><dt></dt><dd></dd></div>
+          <div><dt></dt><dd></dd></div>
+        </dl>
+      </figure>
+
+      <div class="settings">
+        <div id="copy-shape" class="law-copy">
+          <p class="section-label">First law</p>
+          <h2>An ellipse with the Sun at one focus</h2>
+          <p>The two foci lie on the long axis. Increase the eccentricity <var>e</var> to move the foci apart. At <var>e</var> = 0, both foci meet at the center of a circle.</p>
+        </div>
+        <div id="copy-area" class="law-copy" hidden>
+          <p class="section-label">Second law</p>
+          <h2>Equal areas in equal times</h2>
+          <p>Choose where each sweep begins. Both sweeps last the same amount of time, so the Sun–planet line sweeps through equal areas.</p>
+        </div>
+        <div id="copy-period" class="law-copy" hidden>
+          <p class="section-label">Third law</p>
+          <h2>A larger orbit takes longer</h2>
+          <p>Choose an orbit and time one complete lap. Change one setting at a time and see which changes the period.</p>
+        </div>
+
+        <div id="orbit-controls" class="controls">
+          <div class="range-control">
+            <label for="eccentricity">Eccentricity <var>e</var></label>
+            <span id="eccentricity-value" class="control-value" aria-hidden="true">0.65</span>
+            <input id="eccentricity" type="range" min="0" max="0.85" step="0.01" value="0.65">
+            <div class="range-ends" aria-hidden="true"><span>0 · circular</span><span>0.85 · elongated</span></div>
+          </div>
+          <fieldset id="sector-controls" class="sector-controls" aria-describedby="sector-help" hidden>
+            <legend>Shaded sectors</legend>
+            <div class="range-control start-control sector-a">
+              <label for="sector-a-start">Sector A start</label>
+              <span id="sector-a-value" class="control-value" aria-hidden="true">94%</span>
+              <input id="sector-a-start" type="range" min="0" max="99" step="1" value="94">
+            </div>
+            <div class="range-control start-control sector-b">
+              <label for="sector-b-start">Sector B start</label>
+              <span id="sector-b-value" class="control-value" aria-hidden="true">44%</span>
+              <input id="sector-b-start" type="range" min="0" max="99" step="1" value="44">
+            </div>
+            <div class="range-control">
+              <label for="time-window">Time per sector</label>
+              <span id="window-value" class="control-value" aria-hidden="true">12% of year</span>
+              <input id="time-window" type="range" min="5" max="25" step="1" value="12">
+            </div>
+            <p id="sector-help" class="control-note">Starts are percentages of orbital time. 0% marks perihelion, or the starting point in a circle. A sector can continue past 100% into the next orbit.</p>
+          </fieldset>
+          <div class="range-control">
+            <label id="orbit-time-label" for="orbit-time">Time since perihelion</label>
+            <span id="time-value" class="control-value" aria-hidden="true">66 days</span>
+            <input id="orbit-time" type="range" min="0" max="1000" step="1" value="180" aria-describedby="time-help">
+          </div>
+          <div class="playback">
+            <button id="play-orbit" type="button" class="primary-button">Play orbit</button>
+            <button id="restart-orbit" type="button" class="secondary-button">Restart</button>
+          </div>
+          <p id="time-help" class="control-note">Drag the time slider to pause and inspect. 12 screen seconds represent one model year.</p>
+        </div>
+
+        <div id="period-controls" class="controls" hidden>
+          <div class="range-control">
+            <label for="axis-size">Major-axis length <var>2a</var></label>
+            <span id="axis-value" class="control-value" aria-hidden="true">4.0 AU</span>
+            <input id="axis-size" type="range" min="1" max="8" step="0.2" value="4" aria-describedby="semi-axis-value">
+            <p id="semi-axis-value" class="range-ends">Semi-major axis: 2.0 AU</p>
+          </div>
+          <div class="range-control">
+            <label for="period-eccentricity">Eccentricity <var>e</var></label>
+            <span id="period-eccentricity-value" class="control-value" aria-hidden="true">0.45</span>
+            <input id="period-eccentricity" type="range" min="0" max="0.85" step="0.01" value="0.45">
+          </div>
+          <div class="run-options">
+            <div class="select-control">
+              <label for="orbit-rate">Model years per second</label>
+              <select id="orbit-rate">
+                <option value="0.125">0.125 · slow</option><option value="0.5" selected>0.5 · normal</option><option value="2">2 · fast</option>
+              </select>
+            </div>
+            <div class="select-control">
+              <label for="trial-prediction">Prediction (yr, optional)</label>
+              <input id="trial-prediction" type="number" min="0" step="any" inputmode="decimal" placeholder="Period in years">
+            </div>
+          </div>
+          <div class="playback experiment-actions">
+            <button id="run-experiment" type="button" class="primary-button">Run orbit</button>
+            <button id="reset-experiment" type="button" class="secondary-button">Reset clock</button>
+          </div>
+          <p id="clock-help" class="control-note">Changing the orbit resets the clock. A model year is 365.25 days or 12 equal model months.</p>
+          <div class="measurement">
+            <p id="trial-status" role="status">Run a full orbit to measure its period.</p>
+            <div class="record-actions">
+              <button id="record-trial" type="button" class="secondary-button" disabled>Record measurement</button>
+              <span id="trial-feedback" role="status"></span>
+            </div>
+          </div>
+          <p class="control-note"><a href="#period-study">Go to trial data and curve fitting</a></p>
+        </div>
+        <p id="observation" class="observation"></p>
+      </div>
+    </section>
+
+    <section id="period-study" class="period-study" aria-labelledby="trial-title" hidden>
+      <section class="trial-card">
+        <div class="study-heading">
+          <div class="trial-heading">
+            <h2 id="trial-title">Plan an experiment</h2>
+            <button id="download-trials" class="download-trials" type="button" disabled>Download trials CSV</button>
+          </div>
+          <p>Keep <var>a</var> fixed and try a circle and an elongated orbit. Then keep <var>e</var> fixed and try two different sizes. Predict each period before running the orbit. Use your fitted curve to predict a size you haven’t measured yet.</p>
+        </div>
+        <p id="trials-empty" class="control-note">Recorded measurements will appear here.</p>
+        <div id="trial-table-wrap" class="planet-table-wrap" tabindex="0" role="region" aria-label="Recorded orbital trials" hidden>
+          <table>
+            <caption>Measurements from this session</caption>
+            <thead><tr><th scope="col">Trial</th><th scope="col"><var>a</var> (AU)</th><th scope="col"><var>e</var></th><th scope="col">Prediction (yr)</th><th scope="col">Measured (yr)</th><th scope="col">Actions</th></tr></thead>
+            <tbody id="trial-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="lab analysis-lab">
+        <figure class="instrument">
+          <div class="instrument-head">
+            <h2 id="period-chart-title">Orbital period and orbit size</h2>
+            <span id="period-data-caption" class="graph-type">Custom orbit data</span>
+          </div>
+          <div class="plot">
+            <canvas id="period-chart" role="img" aria-labelledby="period-chart-title" aria-describedby="period-chart-desc"></canvas>
+            <p id="period-chart-desc" class="sr-only"></p>
+          </div>
+          <figcaption>
+            <ul class="legend" aria-label="Graph key">
+              <li id="custom-model-key"><i class="planet-key"></i>Current model orbit</li>
+              <li id="planet-series-key" hidden><i class="sun-key"></i>Solar System planets</li>
+              <li id="trial-series-key"><i class="trial-key"></i>Recorded trials</li>
+              <li id="kepler-model-key" hidden><i class="curve-key"></i>Kepler model</li>
+              <li id="fit-key" hidden><i class="fit-key"></i>Best fit</li>
+            </ul>
+          </figcaption>
+        </figure>
+        <div class="settings analysis-controls">
+          <div class="law-copy"><h2>Graph and fit the data</h2></div>
+          <div class="select-control">
+            <label for="fit-data">Data for graph and fit</label>
+            <select id="fit-data"><option value="trials">My custom orbit trials</option><option value="planets">NASA/JPL Solar System planets</option></select>
+          </div>
+          <div class="select-control">
+            <label for="period-axes">Plot axes</label>
+            <select id="period-axes">
+              <option value="log">Log–log</option>
+              <option value="linear">Period T vs. semi-major axis a</option>
+            </select>
+          </div>
+          <div id="planet-graph-controls" hidden>
+            <div class="select-control">
+              <label for="planet-range">Planet range</label>
+              <select id="planet-range">
+                <option value="all">All eight planets</option>
+                <option value="inner">Inner planets (up to 4 AU)</option>
+              </select>
+            </div>
+            <div class="select-control">
+              <label for="planet-choice">Highlight a planet</label>
+              <select id="planet-choice">
+                <option value="">Choose a planet</option>
+              </select>
+            </div>
+            <p id="planet-reading" class="control-note planet-reading" aria-live="polite" hidden></p>
+          </div>
+          <label class="checkbox-control" for="show-fit"><input id="show-fit" type="checkbox"><span>Show best fit and parameters</span></label>
+          <div id="fit-result" class="fit-result" aria-live="polite" hidden>
+            <p id="fit-message"></p>
+            <p id="fitted-equation" class="fitted-equation" hidden><var>T</var> / yr = <span id="fit-equation-c"></span> (<var>a</var> / AU)<sup id="fit-equation-n"></sup></p>
+            <dl id="fit-parameters" hidden>
+              <div><dt>Exponent <var>n</var> (log–log slope)</dt><dd id="fit-exponent"></dd></div>
+              <div><dt>Coefficient <var>C</var></dt><dd id="fit-coefficient"></dd></div>
+              <div><dt>Log intercept <var>b</var></dt><dd id="fit-intercept"></dd></div>
+              <div><dt>Log-space <var>R</var><sup>2</sup></dt><dd id="fit-r-squared"></dd></div>
+            </dl>
+            <p id="fit-prediction" hidden></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="log-note">
+        <h2>How a log–log plot straightens a power law</h2>
+        <p>Let <var>x</var> be the numerical value of <var>a</var> in AU and <var>y</var> the numerical value of <var>T</var> in years. For a power law <var>y</var> = <var>Cx</var><sup><var>n</var></sup>, taking a base-10 log of both sides gives</p>
+        <p class="log-equation">log₁₀ <var>y</var> = log₁₀ <var>C</var> + <var>n</var> log₁₀ <var>x</var>.</p>
+        <p>Plot log₁₀ <var>y</var> against log₁₀ <var>x</var>. The slope is the exponent <var>n</var>, and the intercept <var>b</var> gives <var>C</var> = 10<sup><var>b</var></sup>. The fit minimizes squared vertical differences in log space. Kepler’s model gives <var>n</var> = 1.5 and <var>C</var> = 1 in these units.</p>
+      </div>
+    </section>
+
+    <details id="planet-data" class="planet-data" hidden>
+      <summary>Planetary data and sources</summary>
+      <div class="planet-table-wrap">
+        <table>
+          <caption>Semi-major axes and sidereal orbital periods</caption>
+          <thead><tr><th scope="col">Planet</th><th scope="col">Semi-major axis (AU)</th><th scope="col">Period (yr)</th></tr></thead>
+          <tbody id="planet-data-rows"></tbody>
+        </table>
+      </div>
+      <p>The semi-major axes are rounded J2000 fit values. Earth uses the Earth–Moon barycenter for its semi-major axis. Sidereal periods are measured relative to the stars. <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">NASA/JPL orbital elements</a> · <a href="https://ssd.jpl.nasa.gov/planets/phys_par.html">NASA/JPL sidereal periods</a></p>
+    </details>
+
+    <section class="field-notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">Reading the diagrams</h2>
+      <div class="note-grid">
+        <article>
+          <h3><span>01</span> Two fixed points</h3>
+          <p>For every point on the ellipse, the two distances to the foci add to 2<var>a</var>. The closest point to the Sun is perihelion, at <var>a</var>(1 &minus; <var>e</var>). The farthest is aphelion, at <var>a</var>(1 + <var>e</var>). In a circular orbit, all points are equally distant.</p>
+        </article>
+        <article>
+          <h3><span>02</span> A constant sweep rate</h3>
+          <p>Gravity pulls along the line to the Sun, so it exerts zero torque about the Sun. This conserves angular momentum and keeps the area swept per second constant. Each shaded sector includes a curved piece of the orbit.</p>
+        </article>
+        <article>
+          <h3><span>03</span> One rule for the same Sun</h3>
+          <p>The period <var>T</var> is the time for one orbit. In the model, an orbit with <var>a</var> = 1 AU has a period of 1 year. With <var>a</var> in AU and <var>T</var> in model years, the numerical values satisfy <var>T</var><sup>2</sup> = <var>a</var><sup>3</sup>.</p>
+        </article>
+      </div>
+
+      <div class="exercise">
+        <div>
+          <h3>Try a prediction</h3>
+          <p>A small planet orbits this model Sun with a semi-major axis of 4 AU. If the 1 AU reference orbit takes one year, how long does the 4 AU orbit take?</p>
+        </div>
+        <div class="reveals">
+          <details>
+            <summary>Show hint</summary>
+            <p>Use <var>T</var><sup>2</sup> = <var>a</var><sup>3</sup> with <var>a</var> measured in AU and take the positive square root.</p>
+          </details>
+          <details>
+            <summary>Show worked answer</summary>
+            <p>The period squared is 4<sup>3</sup> = 64 in years squared. The positive square root gives <strong>8 years</strong>. Check by setting the major-axis length to 8 AU, which gives <var>a</var> = 4 AU.</p>
+          </details>
+        </div>
+      </div>
+
+      <details class="model-notes">
+        <summary>Model and equations</summary>
+        <p>A single planet of negligible mass orbits a fixed Sun under Newtonian inverse-square gravity. The Sun and planet markers are schematic. The first two diagrams use <var>a</var> = 1 AU, and the simulation takes one model year as 365.25 days.</p>
+        <p>The simulation advances mean anomaly <var>M</var> = 2&pi;<var>t</var>/<var>T</var> uniformly from perihelion. It solves <var>M</var> = <var>E</var> &minus; <var>e</var> sin <var>E</var> for eccentric anomaly <var>E</var> and plots (<var>a</var> cos <var>E</var>, <var>b</var> sin <var>E</var>) relative to the ellipse center, with <var>b</var> = <var>a</var>&radic;(1 &minus; <var>e</var><sup>2</sup>). The sweep rate is &pi;<var>ab</var>/<var>T</var>.</p>
+        <p>The period law for this model is <var>T</var><sup>2</sup>/<var>a</var><sup>3</sup> = 4&pi;<sup>2</sup>/(<var>GM</var><sub>☉</sub>), where <var>G</var> is the gravitational constant and <var>M</var><sub>☉</sub> is the Sun’s mass. A different central mass gives a different constant.</p>
+      </details>
+      <p class="reference">Further reading · <a href="https://science.nasa.gov/learn/basics-of-space-flight/chapter3-3/">NASA Science, Gravity &amp; Mechanics</a></p>
+    </section>
+  </main>
+</body>
+</html>
