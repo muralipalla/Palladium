@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06162f">
+  <meta name="description" content="Explore limits through a rabbit's half-distance hops and regular polygons inscribed in a circle.">
+  <title>Limits | Calculus | Palladium</title>
+  <link rel="stylesheet" href="../css/style.css?v=calculus-theme">
+  <link rel="stylesheet" href="calculus.css?v=main-theme">
+  <link rel="stylesheet" href="limits.css?v=limits-release">
+  <script src="limits.js?v=polygon-steps" defer></script>
+</head>
+<body class="calculus-page">
+  <header class="site-header">
+    <nav class="top-nav" aria-label="Site navigation">
+      <a class="brand palladium-brand" href="../index.html" aria-label="Palladium learning lab home">
+        <span class="palladium-mark" aria-hidden="true"><span class="palladium-number">46</span><span class="palladium-symbol">Pd</span></span>
+        <span class="palladium-wordmark" aria-hidden="true">
+          <span class="palladium-name"><span class="palladium-palla">Palla</span><span class="palladium-dium">dium</span></span>
+          <span class="palladium-tagline">EXPLORE · PRACTICE · LEVEL UP</span>
+        </span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="calculus-shell reference-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html#mathematics">Mathematics</a>
+      <a href="index.html">Calculus</a>
+      <span aria-current="page">Limits</span>
+    </nav>
+
+    <header class="calculus-intro lesson-intro">
+      <h1><span class="hero-dium">Limits</span></h1>
+      <p>A limit describes the value a sequence approaches. Explore two sequences that get closer and closer to a target from below.</p>
+      <nav class="lesson-nav" aria-label="Limits sections">
+        <a href="#rabbit">The rabbit and the carrot</a>
+        <a href="#circle">From a square to a circle</a>
+      </nav>
+    </header>
+
+    <section class="module-section lesson-card" id="rabbit" aria-labelledby="rabbit-title">
+      <h2 id="rabbit-title">The rabbit and the carrot</h2>
+      <p>The rabbit starts 2 metres from a carrot. Each hop covers half the distance still left. How far can the rabbit travel under this rule?</p>
+
+      <div class="limits-lab" id="rabbit-lab" hidden>
+        <figure class="limits-figure rabbit-figure">
+          <div class="rabbit-track" id="rabbit-track" aria-hidden="true">
+            <div class="rabbit-axis"><span></span></div>
+            <span class="rabbit-marker">🐇</span>
+            <span class="carrot-marker">🥕</span>
+            <div class="rabbit-ticks"><span>0 m</span><span>1 m</span><span>2 m</span></div>
+          </div>
+          <figcaption>The carrot is at 2 m. The rabbit’s position is measured from its starting point.</figcaption>
+        </figure>
+        <div class="limits-control">
+          <label for="rabbit-hops">Hops completed</label>
+          <output id="rabbit-hops-value" for="rabbit-hops" aria-live="off">0</output>
+          <input id="rabbit-hops" type="range" min="0" max="20" step="1" value="0">
+        </div>
+        <div class="limits-actions">
+          <button type="button" id="rabbit-next">Next hop</button>
+          <button type="button" id="rabbit-reset">Reset</button>
+        </div>
+        <dl class="limits-readings" aria-label="Rabbit distances">
+          <div><dt>Last hop</dt><dd id="rabbit-last-hop">—</dd></div>
+          <div><dt>Distance travelled</dt><dd id="rabbit-distance">0 m</dd></div>
+          <div><dt>Distance left</dt><dd id="rabbit-gap">2 m</dd></div>
+        </dl>
+        <p class="limits-sr" id="rabbit-announcement" role="status" aria-atomic="true"></p>
+      </div>
+
+      <h3>Partial sums</h3>
+      <p>The first hop is 1 m, the second is 1/2 m, and the third is 1/4 m. After <var>n</var> hops the gap has been halved <var>n</var> times.</p>
+      <p class="formula formula-line">
+        <span>Gap after <var>n</var> hops = 2 · (1/2)<sup><var>n</var></sup></span>
+        <span><var>S</var><sub><var>n</var></sub> = 2 − 2 · (1/2)<sup><var>n</var></sup></span>
+      </p>
+      <div class="reference-table-wrap" tabindex="0" role="region" aria-label="Exact rabbit partial sums">
+        <table class="reference-table limits-table">
+          <thead><tr><th scope="col">Hops</th><th scope="col">Distance travelled (m)</th><th scope="col">Distance left (m)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0</th><td>0</td><td>2</td></tr>
+            <tr><th scope="row">1</th><td>1</td><td>1</td></tr>
+            <tr><th scope="row">2</th><td>1.5</td><td>0.5</td></tr>
+            <tr><th scope="row">3</th><td>1.75</td><td>0.25</td></tr>
+            <tr><th scope="row">4</th><td>1.875</td><td>0.125</td></tr>
+            <tr><th scope="row">5</th><td>1.9375</td><td>0.0625</td></tr>
+            <tr><th scope="row">8</th><td>1.9921875</td><td>0.0078125</td></tr>
+            <tr><th scope="row">10</th><td>1.998046875</td><td>0.001953125</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>The limiting distance is 2 m.</strong> Every finite gap is positive, so every finite partial sum is less than 2 m. A further hop always increases the distance travelled. There is no largest finite partial sum. The least upper bound is 2 m.</p>
+      <p class="formula formula-line">lim<sub><var>n</var>→∞</sub> <var>S</var><sub><var>n</var></sub> = 2</p>
+
+      <div class="tolerance-card">
+        <h3>How many hops are enough?</h3>
+        <p id="tolerance-help">Choose a positive tolerance ε in metres, such as <span class="formula">0.001</span> or <span class="formula">1e−1000</span>. Find the fewest hops for which the remaining gap is strictly less than ε.</p>
+        <form id="tolerance-form" hidden>
+          <label for="rabbit-tolerance">Tolerance ε (m)</label>
+          <div class="tolerance-input">
+            <input id="rabbit-tolerance" type="text" value="0.001" spellcheck="false" autocomplete="off" aria-describedby="tolerance-help" required>
+            <button type="submit">Find minimum hops</button>
+          </div>
+          <div class="tolerance-result" role="status" aria-atomic="true">
+            <strong id="tolerance-answer"></strong>
+            <p id="tolerance-check"></p>
+          </div>
+        </form>
+        <p>For ε = 0.125 m, four hops leave exactly 0.125 m. A fifth hop leaves 0.0625 m, so five is the minimum under the strict inequality.</p>
+        <p>For a general tolerance, look for the smallest nonnegative integer <var>n</var> with <span class="formula">2<sup>1−<var>n</var></sup> &lt; ε</span>. When at least one hop is needed, compare with the gap after one fewer hop.</p>
+      </div>
+    </section>
+
+    <section class="module-section lesson-card" id="circle" aria-labelledby="circle-title">
+      <h2 id="circle-title">From a square to a circle</h2>
+      <p>Start with a square whose vertices lie on a circle of radius <var>r</var>. Two neighbouring vertices and the centre form a right triangle with legs <var>r</var> and <var>r</var>. Its hypotenuse joins the two vertices and forms a side of the square.</p>
+      <p class="formula formula-line">
+        <span><var>s</var><sub>4</sub> = √(<var>r</var>² + <var>r</var>²) = <var>r</var>√2</span>
+        <span>Square perimeter <var>P</var><sub>4</sub> = 4<var>s</var><sub>4</sub> = 4<var>r</var>√2</span>
+      </p>
+
+      <h3>The first three polygons</h3>
+      <p>Each figure uses the same circle. The blue chord has length <var>s</var><sub><var>n</var></sub>. The <strong>apothem</strong> <var>h</var><sub><var>n</var></sub> is the length of the dashed segment <var>OM</var>, the perpendicular distance from the centre <var>O</var> to the midpoint <var>M</var> of a side.</p>
+      <div class="polygon-stages">
+        <figure>
+          <img src="images/limits-square.png" width="560" height="520" loading="lazy" alt="Inscribed square. The highlighted side is s₄, each of the two drawn radii is r, the dashed perpendicular from O to the side midpoint M is h₄, and the central angle is 90 degrees.">
+          <figcaption>
+            <h4>Square · 4 sides</h4>
+            <dl class="polygon-dimensions">
+              <div><dt>Side</dt><dd><var>r</var>√2</dd></div>
+              <div><dt>Apothem</dt><dd><var>r</var>√2/2</dd></div>
+              <div><dt>Perimeter</dt><dd>4<var>r</var>√2</dd></div>
+              <div><dt>For <var>r</var> = ½ m</dt><dd>≈ 2.828427 m</dd></div>
+            </dl>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="images/limits-octagon.png" width="560" height="520" loading="lazy" alt="Inscribed octagon. Side s₈ and apothem h₈ are marked. The radii r to the ends of the side make a 45-degree angle at O.">
+          <figcaption>
+            <h4>Octagon · 8 sides</h4>
+            <dl class="polygon-dimensions">
+              <div><dt>Side</dt><dd><var>r</var>√(2 − √2)</dd></div>
+              <div><dt>Apothem</dt><dd>(<var>r</var>/2)√(2 + √2)</dd></div>
+              <div><dt>Perimeter</dt><dd>8<var>r</var>√(2 − √2)</dd></div>
+              <div><dt>For <var>r</var> = ½ m</dt><dd>≈ 3.061467 m</dd></div>
+            </dl>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="images/limits-16-gon.png" width="560" height="520" loading="lazy" alt="Inscribed 16-gon. Side s₁₆ and apothem h₁₆ are marked. The radii r to the ends of the side make a 22.5-degree angle at O.">
+          <figcaption>
+            <h4>16-gon · 16 sides</h4>
+            <dl class="polygon-dimensions">
+              <div><dt>Side</dt><dd><var>r</var>√(2 − √(2 + √2))</dd></div>
+              <div><dt>Apothem</dt><dd>(<var>r</var>/2)√(2 + √(2 + √2))</dd></div>
+              <div><dt>Perimeter</dt><dd>16<var>r</var>√(2 − √(2 + √2))</dd></div>
+              <div><dt>For <var>r</var> = ½ m</dt><dd>≈ 3.121445 m</dd></div>
+            </dl>
+          </figcaption>
+        </figure>
+      </div>
+
+      <h3>Finding <var>s</var><sub>2<var>n</var></sub> from <var>s</var><sub><var>n</var></sub></h3>
+      <p>Take a side <var>AB</var> of length <var>s</var><sub><var>n</var></sub> in a regular <var>n</var>-gon inscribed in a circle of radius <var>r</var>, with <var>n</var> ≥ 3. To make a regular <var>2n</var>-gon in the same circle, place a new vertex halfway along the minor arc between each pair of neighbouring vertices.</p>
+      <div class="polygon-proof">
+        <figure>
+          <img src="images/limits-chord-doubling.png" width="660" height="470" loading="lazy" alt="O is the circle centre. A and B are the ends of the old chord, M is its midpoint, and C is the midpoint of the minor arc AB. OC is a radius, OM is perpendicular to AB, AM is half the old side, and AC and CB are the two new sides.">
+          <figcaption>The old side <var>AB</var> is replaced by two equal chords, <var>AC</var> and <var>CB</var>.</figcaption>
+        </figure>
+        <div>
+          <ol class="reference-steps">
+            <li><strong>Locate the new vertex.</strong> Since <var>OA</var> and <var>OB</var> are equal radii, the line through <var>O</var> and the midpoint <var>M</var> is perpendicular to <var>AB</var>. Extend <var>OM</var> to meet the minor arc at its midpoint <var>C</var>. The chords <var>AC</var> and <var>CB</var> each have length <var>s</var><sub>2<var>n</var></sub>.</li>
+            <li><strong>Find the apothem.</strong> In right triangle <var>AOM</var>, the hypotenuse is <var>r</var> and <span class="formula"><var>AM</var> = <var>s</var><sub><var>n</var></sub>/2</span>. Pythagoras gives <span class="formula"><var>OM</var> = <var>h</var><sub><var>n</var></sub> = √(<var>r</var>² − (<var>s</var><sub><var>n</var></sub>/2)²)</span>.</li>
+            <li><strong>Find the new side.</strong> Since <var>OC</var> is a radius, <span class="formula"><var>MC</var> = <var>r</var> − <var>h</var><sub><var>n</var></sub></span>. In right triangle <var>AMC</var>, Pythagoras gives the length of <var>AC</var>.</li>
+          </ol>
+          <p class="formula formula-line">
+            <span><var>s</var><sub>2<var>n</var></sub>² = (<var>s</var><sub><var>n</var></sub>/2)² + (<var>r</var> − <var>h</var><sub><var>n</var></sub>)²</span>
+            <span>= 2<var>r</var>(<var>r</var> − <var>h</var><sub><var>n</var></sub>)</span>
+          </p>
+        </div>
+      </div>
+      <p>The last equality uses <span class="formula">(<var>s</var><sub><var>n</var></sub>/2)² + <var>h</var><sub><var>n</var></sub>² = <var>r</var>²</span>. Substituting for <var>h</var><sub><var>n</var></sub> and taking the positive square root gives the side-doubling formula.</p>
+      <p class="formula formula-line polygon-rule"><strong><var>s</var><sub>2<var>n</var></sub> = √(2<var>r</var>² − 2<var>r</var>√(<var>r</var>² − (<var>s</var><sub><var>n</var></sub>/2)²))</strong></p>
+
+      <h3>Try successive doublings</h3>
+      <p id="polygon-steps-help">Start with a square in a circle of radius ½ m. Move the slider one stop to the right or select <strong>Double the sides</strong> to double the number of sides.</p>
+
+      <div class="limits-lab polygon-lab" id="polygon-lab" hidden>
+        <figure class="limits-figure polygon-figure">
+          <canvas id="polygon-canvas" width="400" height="400" aria-hidden="true"></canvas>
+          <figcaption><span class="polygon-key"><i></i>Inscribed polygon</span><span class="circle-key"><i></i>Circle</span></figcaption>
+        </figure>
+        <div class="polygon-controls">
+          <div class="limits-control">
+            <label for="polygon-sides">Number of sides <var>n</var></label>
+            <output id="polygon-sides-value" for="polygon-sides" aria-live="off">4</output>
+            <input id="polygon-sides" type="range" min="0" max="6" step="1" value="0" aria-valuetext="4 sides" aria-describedby="polygon-steps-help">
+            <div class="polygon-step-labels" aria-hidden="true">
+              <span>4</span><span>8</span><span>16</span><span>32</span><span>64</span><span>128</span><span>256</span>
+            </div>
+          </div>
+          <div class="limits-actions">
+            <button type="button" id="polygon-double">Double the sides</button>
+            <button type="button" id="polygon-reset">Reset</button>
+          </div>
+          <div class="limits-control">
+            <label for="polygon-radius">Radius <var>r</var> (m)</label>
+            <output id="polygon-radius-value" for="polygon-radius" aria-live="off">0.5</output>
+            <input id="polygon-radius" type="range" min="0.5" max="3" step="0.25" value="0.5">
+          </div>
+          <dl class="limits-readings polygon-readings" aria-label="Perimeter comparison">
+            <div><dt>Polygon side <var>s</var><sub><var>n</var></sub></dt><dd id="polygon-side">0.707107 m</dd></div>
+            <div><dt>Polygon perimeter <var>P</var><sub><var>n</var></sub></dt><dd id="polygon-perimeter">2.828427 m</dd></div>
+            <div><dt>Circle circumference</dt><dd id="circle-perimeter">3.141593 m</dd></div>
+            <div><dt>Perimeter gap</dt><dd id="polygon-gap">0.313166 m</dd></div>
+          </dl>
+          <p class="limits-caption">Values are rounded to six decimal places. The diagram is scaled to fit.</p>
+          <p class="limits-sr" id="polygon-announcement" role="status" aria-atomic="true"></p>
+        </div>
+      </div>
+
+      <p>With <span class="formula"><var>r</var> = ½ m</span>, the diameter is 1 m and the circumference is <span class="formula"><var>C</var> = 2π(½ m) = π m</span>. The polygon perimeters approach <span class="formula">π m ≈ 3.141593 m</span> from below.</p>
+      <div class="reference-table-wrap" tabindex="0" role="region" aria-label="Approximate perimeters of polygons inscribed in a circle of radius half a metre">
+        <table class="reference-table limits-table">
+          <thead><tr><th scope="col">Sides</th><th scope="col">Polygon perimeter (m)</th><th scope="col">Perimeter gap (m)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">4</th><td>2.828427</td><td>0.313166</td></tr>
+            <tr><th scope="row">8</th><td>3.061467</td><td>0.080125</td></tr>
+            <tr><th scope="row">16</th><td>3.121445</td><td>0.020148</td></tr>
+            <tr><th scope="row">32</th><td>3.136548</td><td>0.005044</td></tr>
+            <tr><th scope="row">64</th><td>3.140331</td><td>0.001261</td></tr>
+            <tr><th scope="row">128</th><td>3.141277</td><td>0.000315</td></tr>
+            <tr><th scope="row">256</th><td>3.141514</td><td>0.000079</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Why the limit equals the circumference</h3>
+      <div class="polygon-proof polygon-squeeze">
+        <figure>
+          <img src="images/limits-inscribed-tangent.png" width="620" height="540" loading="lazy" alt="A circle between two concentric squares. The inner square has its vertices on the circle and apothem h₄. The outer square is tangent to the circle and has apothem r.">
+          <figcaption>The inner square has its corners on the circle. The outer square touches the circle at the midpoint of each side.</figcaption>
+        </figure>
+        <div>
+          <p>Splitting each chord at the midpoint of its arc replaces it with two chords whose lengths add to more than the original. Thus <span class="formula"><var>P</var><sub><var>n</var></sub> &lt; <var>P</var><sub>2<var>n</var></sub></span> by the triangle inequality.</p>
+          <p>Enlarge the inscribed polygon about <var>O</var> by the scale factor <span class="formula"><var>r</var>/<var>h</var><sub><var>n</var></sub></span>. Its side midpoints move out to the circle and the sides become tangent. The outer perimeter is <span class="formula"><var>Q</var><sub><var>n</var></sub> = (<var>r</var>/<var>h</var><sub><var>n</var></sub>)<var>P</var><sub><var>n</var></sub></span>.</p>
+          <p>The circumference <var>C</var> is the supremum of the perimeters of inscribed polygons. Each lies inside the outer polygon. Cutting a convex polygon along a straight line replaces a boundary chain with a shorter or equal chord. Applying this to the sides of any inscribed polygon gives <span class="formula"><var>C</var> ≤ <var>Q</var><sub><var>n</var></sub></span>. Hence <span class="formula"><var>P</var><sub><var>n</var></sub> &lt; <var>C</var> ≤ <var>Q</var><sub><var>n</var></sub></span>.</p>
+        </div>
+      </div>
+      <p>Multiplying <span class="formula"><var>r</var> − <var>h</var><sub><var>n</var></sub></span> by <span class="formula">(<var>r</var> + <var>h</var><sub><var>n</var></sub>)/(<var>r</var> + <var>h</var><sub><var>n</var></sub>)</span> gives <span class="formula"><var>s</var><sub>2<var>n</var></sub>² = <var>s</var><sub><var>n</var></sub>² · <var>r</var> / [2(<var>r</var> + <var>h</var><sub><var>n</var></sub>)]</span>. Each doubling reduces the squared side length by a factor smaller than 1/2. So <var>s</var><sub><var>n</var></sub> tends to 0 along the doubling sequence and <var>h</var><sub><var>n</var></sub> tends to <var>r</var>. The gap <span class="formula"><var>Q</var><sub><var>n</var></sub> − <var>P</var><sub><var>n</var></sub> = <var>P</var><sub><var>n</var></sub>(<var>r</var>/<var>h</var><sub><var>n</var></sub> − 1)</span> tends to 0 because <var>P</var><sub><var>n</var></sub> is bounded above by <var>C</var>.</p>
+      <p>Let <var>d</var><sub><var>k</var></sub> be the side length divided by <var>r</var> after <var>k</var> doublings, so that the polygon has <span class="formula">4 · 2<sup><var>k</var></sup></span> sides. Dividing the side-doubling formula by <var>r</var> gives</p>
+      <p class="formula formula-line">
+        <span><var>d</var><sub>0</sub> = √2, &nbsp; <var>d</var><sub><var>k</var>+1</sub> = √(2 − √(4 − <var>d</var><sub><var>k</var></sub>²))</span>
+        <span><strong><var>C</var> = <var>r</var> lim<sub><var>k</var>→∞</sub> (4 · 2<sup><var>k</var></sup><var>d</var><sub><var>k</var></sub>)</strong></span>
+      </p>
+      <p>To evaluate the limit, a half side also equals <span class="formula"><var>r</var> sin(π/<var>n</var>)</span> in the right triangle <var>AOM</var>. Thus <span class="formula"><var>P</var><sub><var>n</var></sub> = 2π<var>r</var> · sin(π/<var>n</var>)/(π/<var>n</var>)</span>. The sine ratio tends to 1 as the angle tends to 0 in radians, giving <span class="formula"><strong><var>C</var> = 2π<var>r</var></strong></span>.</p>
+    </section>
+  </main>
+</body>
+</html>
