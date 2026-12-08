@@ -5,7 +5,24 @@
   const rabbitHops = byId("rabbit-hops");
   const rabbitNext = byId("rabbit-next");
   const rabbitTrack = byId("rabbit-track");
+  const rabbitMarker = byId("rabbit-marker");
+  const rabbitPastArcs = byId("rabbit-past-arcs");
+  const rabbitLatestArc = byId("rabbit-latest-arc");
+  const rabbitScaleStart = byId("rabbit-scale-start");
+  const rabbitScaleMid = byId("rabbit-scale-mid");
   const rabbitAnnouncement = byId("rabbit-announcement");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let rabbitFlight;
+  const seriesDerivation = byId("rabbit-derivation");
+  const seriesNext = byId("series-next");
+  const seriesStatus = byId("series-status");
+  const seriesSteps = [
+    "Write the partial sum",
+    "Align half the partial sum",
+    "Subtract the rows and cancel matching terms",
+    "Solve for the partial sum"
+  ];
+  let seriesStep = 0;
   const toleranceForm = byId("tolerance-form");
   const toleranceInput = byId("rabbit-tolerance");
   const toleranceAnswer = byId("tolerance-answer");
@@ -22,16 +39,58 @@
     return 2 ** (1 - hops);
   }
 
+  function rabbitPosition(hops, scaleWidth) {
+    return 100 * (1 - rabbitGap(hops) / scaleWidth);
+  }
+
+  function renderRabbitArcs(hops, firstVisibleHop, scaleWidth, animateHop) {
+    const arcs = Array.from({ length: hops - firstVisibleHop }, (_, i) => {
+      const hop = firstVisibleHop + i;
+      const start = rabbitPosition(hop, scaleWidth);
+      const end = rabbitPosition(hop + 1, scaleWidth);
+      const rise = end - start;
+      // The quadratic arc starts and ends at ground level and peaks halfway through the hop.
+      const path = `M ${start} 0 Q ${(start + end) / 2} ${-2 * rise} ${end} 0`;
+      return { start, end, rise, path };
+    });
+    const latest = arcs.pop();
+    rabbitPastArcs.setAttribute("d", arcs.map(arc => arc.path).join(" "));
+    rabbitLatestArc.setAttribute("d", latest?.path ?? "");
+
+    rabbitFlight?.cancel();
+    if (!animateHop || reducedMotion.matches || !latest) return;
+
+    const { start, end, rise } = latest;
+    const frames = Array.from({ length: 25 }, (_, i) => {
+      const t = i / 24;
+      return {
+        left: `${start + (end - start) * t}%`,
+        top: `calc(var(--rabbit-ground) - ${4 * rise * t * (1 - t)}px)`
+      };
+    });
+    rabbitFlight = rabbitMarker.animate(frames, { duration: 460 });
+  }
+
   function exactMetres(distance, power) {
     return `${distance.toFixed(Math.max(0, -power))} m`;
   }
 
-  function renderRabbit(announce = false) {
+  function renderRabbit(announce = false, animateHop = false) {
     const n = rabbitHops.valueAsNumber;
     const gap = rabbitGap(n);
     const travelled = exactMetres(2 - gap, 1 - n);
     const remaining = exactMetres(gap, 1 - n);
-    rabbitTrack.style.setProperty("--progress", `${(1 - gap / 2) * 100}%`);
+    // Reframe every three hops after the initial view, with earlier arcs visible for comparison.
+    const firstVisibleHop = Math.max(0, 3 * Math.floor((n - 1) / 3) - 1);
+    const scaleWidth = rabbitGap(firstVisibleHop);
+    const tickPlaces = Math.max(0, 1 + Math.ceil(-Math.log10(scaleWidth / 2)));
+    for (const [tick, position] of [[rabbitScaleStart, 2 - scaleWidth], [rabbitScaleMid, 2 - scaleWidth / 2]]) {
+      const shown = Number(position.toFixed(tickPlaces));
+      tick.textContent = `${shown === position ? "" : "≈ "}${shown} m`;
+      tick.title = `${position} m`;
+    }
+    rabbitTrack.style.setProperty("--progress", `${rabbitPosition(n, scaleWidth)}%`);
+    renderRabbitArcs(n, firstVisibleHop, scaleWidth, animateHop);
     byId("rabbit-hops-value").value = n;
     // Each hop covers the same distance that is left immediately afterward.
     byId("rabbit-last-hop").textContent = n ? remaining : "—";
@@ -39,6 +98,13 @@
     byId("rabbit-gap").textContent = remaining;
     rabbitNext.disabled = n >= Number(rabbitHops.max);
     if (announce) rabbitAnnouncement.textContent = `${n} hops. Distance travelled ${travelled}. Distance left ${remaining}.`;
+  }
+
+  function renderSeriesStep() {
+    const stepNumber = seriesStep + 1;
+    seriesDerivation.dataset.step = stepNumber;
+    seriesStatus.textContent = `Step ${stepNumber} of ${seriesSteps.length} · ${seriesSteps[seriesStep]}`;
+    seriesNext.textContent = stepNumber === seriesSteps.length ? "Replay steps" : "Next step";
   }
 
   function minimumHops(value) {
@@ -157,15 +223,28 @@
     if (announce) polygonAnnouncement.textContent = `${n} sides, radius ${r} metres. Polygon perimeter ${formatMetres(perimeter)}. Perimeter gap ${gap}.`;
   }
 
+  function revealLinkedLesson() {
+    const target = byId(window.location.hash.slice(1));
+    const lesson = target?.closest("details.lesson-card");
+    if (!lesson) return;
+    lesson.open = true;
+    target.scrollIntoView();
+  }
+
   rabbitHops.addEventListener("input", () => renderRabbit());
   rabbitHops.addEventListener("change", () => renderRabbit(true));
   rabbitNext.addEventListener("click", () => {
     rabbitHops.stepUp();
-    renderRabbit(true);
+    renderRabbit(true, true);
   });
   byId("rabbit-reset").addEventListener("click", () => {
     rabbitHops.value = rabbitHops.defaultValue;
     renderRabbit(true);
+  });
+  reducedMotion.addEventListener("change", () => rabbitFlight?.cancel());
+  seriesNext.addEventListener("click", () => {
+    seriesStep = (seriesStep + 1) % seriesSteps.length;
+    renderSeriesStep();
   });
   toleranceForm.addEventListener("submit", event => {
     event.preventDefault();
@@ -185,11 +264,15 @@
     renderPolygon(true);
   });
   window.matchMedia("(forced-colors: active)").addEventListener("change", () => renderPolygon());
+  window.addEventListener("hashchange", revealLinkedLesson);
 
   byId("rabbit-lab").hidden = false;
+  byId("series-controls").hidden = false;
   toleranceForm.hidden = false;
   byId("polygon-lab").hidden = false;
   renderRabbit();
+  renderSeriesStep();
   showTolerance();
   renderPolygon();
+  revealLinkedLesson();
 })();

@@ -1,11 +1,41 @@
 .reference-page { line-height: 1.6; }
 .reference-page [id] { scroll-margin-top: 16px; }
-.lesson-nav a:hover { border-color: var(--link); }
-.lesson-card { min-width: 0; padding: clamp(16px, 3.4vw, 36px); scroll-margin-top: 16px; }
-.lesson-card + .lesson-card { margin-top: 24px; }
+.lesson-card {
+  --lesson-inset: clamp(16px, 3.4vw, 36px);
+  min-width: 0;
+  padding: 0;
+  scroll-margin-top: 16px;
+}
+.lesson-card + .lesson-card { margin-top: 12px; }
+.lesson-card[open] { padding-block-end: var(--lesson-inset); }
+.lesson-card > :not(summary) { margin-inline: var(--lesson-inset); }
+.lesson-card > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(14px, 2.1vw, 24px) var(--lesson-inset);
+  border-radius: inherit;
+  cursor: pointer;
+  list-style: none;
+}
+.lesson-card > summary::-webkit-details-marker { display: none; }
+.lesson-card > summary:hover h2 { color: var(--link); }
+.lesson-card > summary:focus-visible { outline: 2px solid var(--link); outline-offset: -4px; }
+.lesson-card > summary::after {
+  flex: 0 0 auto;
+  width: .6rem;
+  height: .6rem;
+  margin-inline-end: .2rem;
+  border: solid var(--link);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-20%) rotate(45deg);
+  content: "";
+}
+.lesson-card[open] > summary::after { transform: translateY(20%) rotate(225deg); }
 .lesson-card h2 {
   margin: 0;
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-size: clamp(1.35rem, 3vw, 1.9rem);
   font-weight: 850;
   line-height: 1.05;
   letter-spacing: -.035em;
@@ -39,14 +69,15 @@
 
 .rabbit-track {
   --progress: 0%;
+  --rabbit-ground: 100px;
   position: relative;
-  height: 86px;
+  height: calc(var(--rabbit-ground) + 31px);
   margin-inline: 22px;
 }
 
 .rabbit-axis {
   position: absolute;
-  inset: 55px 0 auto;
+  inset: var(--rabbit-ground) 0 auto;
   height: 3px;
   border-radius: 4px;
   background: #577292;
@@ -60,12 +91,23 @@
   background: #7dd3fc;
 }
 
+.rabbit-arcs {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: var(--rabbit-ground);
+  overflow: visible;
+  pointer-events: none;
+}
+.rabbit-arcs path { fill: none; stroke: #7dd3fc; stroke-width: 1.7; vector-effect: non-scaling-stroke; }
+.rabbit-arcs #rabbit-latest-arc { stroke: #fbbf75; stroke-width: 2.6; }
+
 .rabbit-marker, .carrot-marker { position: absolute; line-height: 1; }
-.rabbit-marker { top: 24px; left: var(--progress); font-size: 1.9rem; transform: translateX(-50%) scaleX(-1); }
-.carrot-marker { top: 0; right: 0; font-size: 1.5rem; transform: translateX(50%); }
+.rabbit-marker { top: var(--rabbit-ground); left: var(--progress); font-size: 1.9rem; transform: translate(-50%, -100%) scaleX(-1); }
+.carrot-marker { top: calc(var(--rabbit-ground) - .6rem); right: 0; font-size: 1.5rem; transform: translate(50%, -100%); }
 .rabbit-ticks {
   position: absolute;
-  inset: 61px 0 auto;
+  inset: calc(var(--rabbit-ground) + 7px) 0 auto;
   display: flex;
   justify-content: space-between;
   color: var(--quiet);
@@ -114,6 +156,53 @@
 .limits-table { font-variant-numeric: tabular-nums; }
 .lesson-card .formula-line > span { display: block; }
 .lesson-card .formula-line > span + span { margin-top: 4px; }
+
+.series-derivation {
+  max-width: 36rem;
+  margin-block: 14px;
+  padding: clamp(10px, 2.5vw, 18px);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--wash);
+}
+.series-derivation .limits-actions { align-items: center; margin: 0 0 8px; }
+.series-derivation .series-status { margin: 0; font-size: .9rem; }
+.series-terms {
+  width: 100%;
+  max-width: 28rem;
+  border-collapse: collapse;
+  font-size: clamp(1rem, 2.7vw, 1.2rem);
+  white-space: nowrap;
+}
+.series-terms th, .series-terms td { position: relative; padding: .28em .35em; text-align: center; }
+.series-terms th { padding-inline-start: .9em; font-weight: 400; text-align: end; }
+.series-plus, .series-minus { position: absolute; inset-inline-start: -.15em; }
+.series-minus { inset-inline-start: .05em; }
+.series-half { border-bottom: 1px solid var(--rule); }
+.series-half, .series-result { transition: opacity 220ms ease, transform 220ms ease; }
+.series-derivation[data-step="1"] .series-half,
+.series-derivation[data-step]:not([data-step="4"]) .series-result { visibility: hidden; opacity: 0; }
+.series-derivation[data-step="1"] .series-half { transform: translateX(-.6rem); }
+.series-derivation[data-step="2"] .series-half { border-color: transparent; }
+.series-derivation[data-step="2"] .series-minus { visibility: hidden; }
+.series-match { position: relative; display: inline-block; }
+.series-match::after {
+  position: absolute;
+  inset: 49% -.18em auto;
+  border-top: 2px solid #fda4af;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 210ms ease;
+  content: "";
+}
+.series-terms td:nth-child(4) .series-match::after { transition-delay: 160ms; }
+.series-terms td:nth-child(5) .series-match::after { transition-delay: 320ms; }
+.series-derivation:not([data-step]) .series-match::after,
+.series-derivation[data-step="3"] .series-match::after,
+.series-derivation[data-step="4"] .series-match::after { transform: scaleX(1); }
+.series-derivation[data-step="3"] .series-remaining,
+.series-derivation[data-step="4"] .series-remaining { color: var(--link); font-weight: 700; }
+.series-derivation .series-result { margin-bottom: 0; }
 
 .tolerance-input { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .tolerance-input input { min-width: 0; width: min(100%, 17rem); flex: 0 1 auto; }
@@ -226,5 +315,12 @@
   .rabbit-axis, .rabbit-axis span { forced-color-adjust: none; }
   .rabbit-axis { background: CanvasText; }
   .rabbit-axis span { background: Highlight; }
+  .rabbit-arcs path { stroke: CanvasText; }
+  .rabbit-arcs #rabbit-latest-arc { stroke: Highlight; }
+  .series-match::after { border-color: Highlight; }
   .polygon-figure { --polygon-line: CanvasText; --polygon-fill: transparent; --circle-line: Highlight; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .series-half, .series-result, .series-match::after { transition: none; }
 }

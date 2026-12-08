@@ -8,8 +8,8 @@
   <title>Limits | Calculus | Palladium</title>
   <link rel="stylesheet" href="../css/style.css?v=calculus-theme">
   <link rel="stylesheet" href="calculus.css?v=main-theme">
-  <link rel="stylesheet" href="limits.css?v=limits-release">
-  <script src="limits.js?v=polygon-steps" defer></script>
+  <link rel="stylesheet" href="limits.css?v=lesson-sections">
+  <script src="limits.js?v=lesson-sections" defer></script>
 </head>
 <body class="calculus-page">
   <header class="site-header">
@@ -33,26 +33,26 @@
 
     <header class="calculus-intro lesson-intro">
       <h1><span class="hero-dium">Limits</span></h1>
-      <p>A limit describes the value a sequence approaches. Explore two sequences that get closer and closer to a target from below.</p>
-      <nav class="lesson-nav" aria-label="Limits sections">
-        <a href="#rabbit">The rabbit and the carrot</a>
-        <a href="#circle">From a square to a circle</a>
-      </nav>
+      <p>A limit describes the value a sequence approaches. Follow a rabbit’s hops, then use limits to find Euler’s number and π.</p>
     </header>
 
-    <section class="module-section lesson-card" id="rabbit" aria-labelledby="rabbit-title">
-      <h2 id="rabbit-title">The rabbit and the carrot</h2>
+    <details class="module-section lesson-card" name="limits-lessons" id="rabbit" aria-labelledby="rabbit-title">
+      <summary><h2 id="rabbit-title">The rabbit and the carrot</h2></summary>
       <p>The rabbit starts 2 metres from a carrot. Each hop covers half the distance still left. How far can the rabbit travel under this rule?</p>
 
       <div class="limits-lab" id="rabbit-lab" hidden>
         <figure class="limits-figure rabbit-figure">
           <div class="rabbit-track" id="rabbit-track" aria-hidden="true">
             <div class="rabbit-axis"><span></span></div>
-            <span class="rabbit-marker">🐇</span>
+            <svg class="rabbit-arcs" viewBox="0 -100 100 100" preserveAspectRatio="none">
+              <path id="rabbit-past-arcs"></path>
+              <path id="rabbit-latest-arc"></path>
+            </svg>
+            <span class="rabbit-marker" id="rabbit-marker">🐇</span>
             <span class="carrot-marker">🥕</span>
-            <div class="rabbit-ticks"><span>0 m</span><span>1 m</span><span>2 m</span></div>
+            <div class="rabbit-ticks"><span id="rabbit-scale-start">0 m</span><span id="rabbit-scale-mid">1 m</span><span>2 m</span></div>
           </div>
-          <figcaption>The carrot is at 2 m. The rabbit’s position is measured from its starting point.</figcaption>
+          <figcaption>The carrot is 2 m from the start. Each arc spans one hop. The distance scale zooms in after the first three hops. Arc heights are illustrative.</figcaption>
         </figure>
         <div class="limits-control">
           <label for="rabbit-hops">Hops completed</label>
@@ -71,12 +71,39 @@
         <p class="limits-sr" id="rabbit-announcement" role="status" aria-atomic="true"></p>
       </div>
 
-      <h3>Partial sums</h3>
-      <p>The first hop is 1 m, the second is 1/2 m, and the third is 1/4 m. After <var>n</var> hops the gap has been halved <var>n</var> times.</p>
-      <p class="formula formula-line">
-        <span>Gap after <var>n</var> hops = 2 · (1/2)<sup><var>n</var></sup></span>
-        <span><var>S</var><sub><var>n</var></sub> = 2 − 2 · (1/2)<sup><var>n</var></sup></span>
-      </p>
+      <h3>Sum of the first <var>n</var> hops</h3>
+      <p>The first hop covers 1 m. Each hop covers half the current gap and leaves the other half, so the next hop is half as long. The hop lengths form a geometric sequence with common ratio ½. Let <var>S</var><sub><var>n</var></sub> be the total distance travelled in metres after <var>n</var> hops.</p>
+      <div class="series-derivation" id="rabbit-derivation">
+        <div class="limits-actions" id="series-controls" hidden>
+          <button type="button" id="series-next">Next step</button>
+          <p class="series-status" id="series-status" role="status" aria-atomic="true"></p>
+        </div>
+        <table class="formula series-terms" aria-label="Aligned partial sums for n at least three">
+          <tbody>
+            <tr>
+              <th scope="row"><var>S</var><sub><var>n</var></sub> =</th>
+              <td><span class="series-remaining">1</span></td>
+              <td><span class="series-plus">+</span><span class="series-match">½</span></td>
+              <td><span class="series-plus">+</span><span class="series-match">⋯</span></td>
+              <td><span class="series-plus">+</span><span class="series-match">2<sup>1−<var>n</var></sup></span></td>
+              <td></td>
+            </tr>
+            <tr class="series-half">
+              <th scope="row"><span class="series-minus" aria-hidden="true">−</span><var>S</var><sub><var>n</var></sub>/2 =</th>
+              <td></td>
+              <td><span class="series-match">½</span></td>
+              <td><span class="series-plus">+</span><span class="series-match">⋯</span></td>
+              <td><span class="series-plus">+</span><span class="series-match">2<sup>1−<var>n</var></sup></span></td>
+              <td><span class="series-plus">+</span><span class="series-remaining">2<sup>−<var>n</var></sup></span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="formula formula-line series-result">
+          <span><var>S</var><sub><var>n</var></sub> − <var>S</var><sub><var>n</var></sub>/2 = 1 − 2<sup>−<var>n</var></sup></span>
+          <span><strong><var>S</var><sub><var>n</var></sub> = 2[1 − (1/2)<sup><var>n</var></sup>]</strong></span>
+        </p>
+      </div>
+      <p>The starting value is <span class="formula"><var>S</var><sub>0</sub> = 0</span>. After <var>n</var> hops the distance left is <span class="formula">2 − <var>S</var><sub><var>n</var></sub> = 2 · (1/2)<sup><var>n</var></sup></span> metres.</p>
       <div class="reference-table-wrap" tabindex="0" role="region" aria-label="Exact rabbit partial sums">
         <table class="reference-table limits-table">
           <thead><tr><th scope="col">Hops</th><th scope="col">Distance travelled (m)</th><th scope="col">Distance left (m)</th></tr></thead>
@@ -92,8 +119,13 @@
           </tbody>
         </table>
       </div>
-      <p><strong>The limiting distance is 2 m.</strong> Every finite gap is positive, so every finite partial sum is less than 2 m. A further hop always increases the distance travelled. There is no largest finite partial sum. The least upper bound is 2 m.</p>
-      <p class="formula formula-line">lim<sub><var>n</var>→∞</sub> <var>S</var><sub><var>n</var></sub> = 2</p>
+      <h3>From partial sums to the limit</h3>
+      <p>The factor <span class="formula">(1/2)<sup><var>n</var></sup> = 1/2<sup><var>n</var></sup></span> tends to zero because its denominator doubles at every step and grows without bound. The sum of the infinite series is the limit of its finite partial sums.</p>
+      <p class="formula formula-line">
+        <span>lim<sub><var>n</var>→∞</sub> <var>S</var><sub><var>n</var></sub> = lim<sub><var>n</var>→∞</sub> 2[1 − (1/2)<sup><var>n</var></sup>] = 2(1 − 0) = 2</span>
+        <span><strong>1 + 1/2 + 1/4 + 1/8 + ⋯ = 2</strong></span>
+      </p>
+      <p>Every finite gap is positive, so every finite partial sum is less than 2 m. The rabbit gets arbitrarily close to 2 m, the least upper bound of the distances it travels.</p>
 
       <div class="tolerance-card">
         <h3>How many hops are enough?</h3>
@@ -112,10 +144,78 @@
         <p>For ε = 0.125 m, four hops leave exactly 0.125 m. A fifth hop leaves 0.0625 m, so five is the minimum under the strict inequality.</p>
         <p>For a general tolerance, look for the smallest nonnegative integer <var>n</var> with <span class="formula">2<sup>1−<var>n</var></sup> &lt; ε</span>. When at least one hop is needed, compare with the gap after one fewer hop.</p>
       </div>
-    </section>
 
-    <section class="module-section lesson-card" id="circle" aria-labelledby="circle-title">
-      <h2 id="circle-title">From a square to a circle</h2>
+      <h3>More convergent series</h3>
+      <p>For a geometric series with first term 1 and common ratio <var>q</var>, the same subtraction gives the partial sum <span class="formula">(1 − <var>q</var><sup><var>n</var></sup>)/(1 − <var>q</var>)</span>. When <span class="formula">|<var>q</var>| &lt; 1</span>, the power <span class="formula"><var>q</var><sup><var>n</var></sup></span> tends to zero, so the series sums to <span class="formula">1/(1 − <var>q</var>)</span>.</p>
+
+      <h4>Positive geometric series</h4>
+      <p>With <span class="formula"><var>q</var> = 1/3</span>, all the terms are positive, so the partial sums increase towards the limit.</p>
+      <p class="formula formula-line">1 + 1/3 + 1/9 + 1/27 + ⋯ = 1/(1 − 1/3) = 3/2</p>
+
+      <h4>Alternating geometric series</h4>
+      <p>With <span class="formula"><var>q</var> = −1/2</span>, the partial sums alternate above and below the limit.</p>
+      <p class="formula formula-line">1 − 1/2 + 1/4 − 1/8 + ⋯ = 1/(1 + 1/2) = 2/3</p>
+
+      <h4>Telescoping series</h4>
+      <p>Rewrite the <var>k</var>th term as <span class="formula">1/[<var>k</var>(<var>k</var> + 1)] = 1/<var>k</var> − 1/(<var>k</var> + 1)</span>. When you add the first <var>n</var> terms, the middle fractions cancel, leaving <span class="formula">1 − 1/(<var>n</var> + 1)</span>. This approaches 1.</p>
+      <p class="formula formula-line">1/2 + 1/6 + 1/12 + 1/20 + ⋯ = 1</p>
+    </details>
+
+    <details class="module-section lesson-card" name="limits-lessons" id="euler" aria-labelledby="euler-title">
+      <summary><h2 id="euler-title">Euler’s number</h2></summary>
+      <p>Define Euler’s number <var>e</var> as the limit of the partial sums of the reciprocals of the factorials. Here <var>k</var>! is the product of the integers from 1 to <var>k</var>, with <span class="formula">0! = 1</span>.</p>
+      <p class="formula formula-line">
+        <span><var>E</var><sub><var>m</var></sub> = ∑<sub><var>k</var>=0</sub><sup><var>m</var></sup> 1/<var>k</var>! = 1/0! + 1/1! + ⋯ + 1/<var>m</var>!</span>
+        <span><strong><var>e</var> = lim<sub><var>m</var>→∞</sub> <var>E</var><sub><var>m</var></sub> = 1 + 1 + 1/2 + 1/6 + 1/24 + ⋯</strong></span>
+      </p>
+
+      <h3>Why <var>e</var> lies between 2 and 3</h3>
+      <p>The first two terms add to 2. The remaining terms begin with ½. After that, each term is the previous one divided by 3, 4, 5, and so on. Replacing those divisors by 3 gives a geometric series that bounds every finite remainder from above.</p>
+      <p class="formula formula-line">½(1 + 1/3 + 1/9 + ⋯) = ¾</p>
+      <p>The partial sums increase and are bounded above by <span class="formula">2 + ¾ = 11/4</span>, so their limit exists. Since <span class="formula"><var>E</var><sub>2</sub> = 5/2</span> and later terms are positive, <span class="formula"><strong>2 &lt; 5/2 &lt; <var>e</var> ≤ 11/4 &lt; 3</strong></span>.</p>
+
+      <h3>Tighter bounds from the factorial series</h3>
+      <p>Add the terms through <span class="formula">1/<var>m</var>!</span> to get the lower bound <var>E</var><sub><var>m</var></sub>. The first omitted term is <span class="formula">1/(<var>m</var> + 1)!</span>. Thereafter the divisors are <var>m</var> + 2, <var>m</var> + 3, and so on. Using <var>m</var> + 2 for every divisor bounds the omitted sum by a geometric series.</p>
+      <p class="formula formula-line">
+        <span><var>R</var><sub><var>m</var></sub> = (1/(<var>m</var> + 1)!) · 1/(1 − 1/(<var>m</var> + 2))</span>
+        <span><strong><var>E</var><sub><var>m</var></sub> &lt; <var>e</var> ≤ <var>E</var><sub><var>m</var></sub> + <var>R</var><sub><var>m</var></sub></strong></span>
+      </p>
+      <p>For a desired error ε, increase <var>m</var> until <span class="formula"><var>R</var><sub><var>m</var></sub> &lt; ε</span>. The table rounds the lower bounds down and the upper bounds up.</p>
+      <div class="reference-table-wrap" tabindex="0" role="region" aria-label="Lower and upper bounds for Euler’s number">
+        <table class="reference-table limits-table">
+          <thead><tr><th scope="col">Last index <var>m</var></th><th scope="col">Lower bound</th><th scope="col">Upper bound</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">2</th><td>2.500000000000</td><td>2.722222222223</td></tr>
+            <tr><th scope="row">4</th><td>2.708333333333</td><td>2.718333333334</td></tr>
+            <tr><th scope="row">6</th><td>2.718055555555</td><td>2.718282312926</td></tr>
+            <tr><th scope="row">8</th><td>2.718278769841</td><td>2.718281831766</td></tr>
+            <tr><th scope="row">12</th><td>2.718281828286</td><td>2.718281828460</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Both bounds in the last row round to <strong>2.718281828</strong> at nine decimal places.</p>
+
+      <h3>Why (1 + 1/<var>n</var>)<sup><var>n</var></sup> approaches <var>e</var></h3>
+      <p>Let <span class="formula"><var>A</var><sub><var>n</var></sub> = (1 + 1/<var>n</var>)<sup><var>n</var></sup></span> for each positive integer <var>n</var>. For <var>n</var> ≥ 4, the first four terms of the binomial expansion take the following form.</p>
+      <p class="formula formula-line">
+        <span><var>A</var><sub><var>n</var></sub> = 1 + <var>n</var>(1/<var>n</var>) + [<var>n</var>(<var>n</var> − 1)/2!](1/<var>n</var>)<sup>2</sup> + [<var>n</var>(<var>n</var> − 1)(<var>n</var> − 2)/3!](1/<var>n</var>)<sup>3</sup> + ⋯</span>
+        <span>= 1 + 1 + (1 − 1/<var>n</var>)/2! + (1 − 1/<var>n</var>)(1 − 2/<var>n</var>)/3! + ⋯</span>
+      </p>
+      <p>The term with index <var>k</var>, for <span class="formula">1 ≤ <var>k</var> ≤ <var>n</var></span>, is <span class="formula">[1/<var>k</var>!] · (1 − 0/<var>n</var>)(1 − 1/<var>n</var>) ⋯ (1 − (<var>k</var> − 1)/<var>n</var>)</span>. All its factors lie between 0 and 1, so the term is at most <span class="formula">1/<var>k</var>!</span>. It follows that <span class="formula"><var>A</var><sub><var>n</var></sub> ≤ <var>E</var><sub><var>n</var></sub> &lt; <var>e</var></span>.</p>
+      <p>Now fix an index <var>m</var>. As <var>n</var> grows, the first <var>m</var> + 1 terms of the binomial expansion tend to <var>E</var><sub><var>m</var></sub>, because each of their factors tends to 1. Every later term is positive. For any ε &gt; 0, choose <var>m</var> so that <span class="formula"><var>e</var> − <var>E</var><sub><var>m</var></sub> &lt; ε/2</span>. Then take <var>n</var> large enough that those first <var>m</var> + 1 terms add to more than <span class="formula"><var>E</var><sub><var>m</var></sub> − ε/2</span>. This gives <span class="formula"><var>e</var> − ε &lt; <var>A</var><sub><var>n</var></sub> &lt; <var>e</var></span>.</p>
+      <p class="formula formula-line"><strong>lim<sub><var>n</var>→∞</sub> (1 + 1/<var>n</var>)<sup><var>n</var></sup> = <var>e</var></strong></p>
+
+      <h4>A bound from the binomial expansion</h4>
+      <p>In a product of factors <span class="formula">(1 − <var>j</var>/<var>n</var>)</span> starting from 1, multiplying by each factor removes at most <span class="formula"><var>j</var>/<var>n</var></span>. For the term of index <var>k</var> the total removed from the product is at most <span class="formula">(0 + 1 + ⋯ + <var>k</var> − 1)/<var>n</var> = <var>k</var>(<var>k</var> − 1)/(2<var>n</var>)</span>. Dividing by <var>k</var>! and adding the bounds for <var>k</var> = 2 through <var>n</var> gives</p>
+      <p class="formula formula-line">
+        <span><var>E</var><sub><var>n</var></sub> − <var>A</var><sub><var>n</var></sub> ≤ (1/(2<var>n</var>)) · ∑<sub><var>k</var>=2</sub><sup><var>n</var></sup> 1/(<var>k</var> − 2)! &lt; 3/(2<var>n</var>)</span>
+        <span><strong><var>A</var><sub><var>n</var></sub> &lt; <var>e</var> &lt; <var>A</var><sub><var>n</var></sub> + 3/(2<var>n</var>) + <var>R</var><sub><var>n</var></sub></strong> &nbsp; (<var>n</var> ≥ 2)</span>
+      </p>
+      <p>The upper bound includes <var>R</var><sub><var>n</var></sub> for the factorial terms beyond index <var>n</var>. For instance, <var>n</var> = 100 gives <span class="formula">2.704813829 &lt; <var>e</var> &lt; 2.719813830</span> after rounding the bounds outward.</p>
+    </details>
+
+    <details class="module-section lesson-card" name="limits-lessons" id="circle" aria-labelledby="circle-title">
+      <summary><h2 id="circle-title">Pi as a limit</h2></summary>
       <p>Start with a square whose vertices lie on a circle of radius <var>r</var>. Two neighbouring vertices and the centre form a right triangle with legs <var>r</var> and <var>r</var>. Its hypotenuse joins the two vertices and forms a side of the square.</p>
       <p class="formula formula-line">
         <span><var>s</var><sub>4</sub> = √(<var>r</var>² + <var>r</var>²) = <var>r</var>√2</span>
@@ -257,7 +357,7 @@
         <span><strong><var>C</var> = <var>r</var> lim<sub><var>k</var>→∞</sub> (4 · 2<sup><var>k</var></sup><var>d</var><sub><var>k</var></sub>)</strong></span>
       </p>
       <p>To evaluate the limit, a half side also equals <span class="formula"><var>r</var> sin(π/<var>n</var>)</span> in the right triangle <var>AOM</var>. Thus <span class="formula"><var>P</var><sub><var>n</var></sub> = 2π<var>r</var> · sin(π/<var>n</var>)/(π/<var>n</var>)</span>. The sine ratio tends to 1 as the angle tends to 0 in radians, giving <span class="formula"><strong><var>C</var> = 2π<var>r</var></strong></span>.</p>
-    </section>
+    </details>
   </main>
 </body>
 </html>
