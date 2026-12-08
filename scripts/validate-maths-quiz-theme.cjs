@@ -139,7 +139,8 @@ for (const route of [
   "quizzes/vectors_skill_builder.html",
   "quizzes/trigonometry_skill_builder.html",
   "quizzes/basic_arithmetic_skill_builder.html",
-  "quizzes/permutations_combinations_level_1.html"
+  "quizzes/permutations_combinations_level_1.html",
+  "calculus/index.html"
 ]) {
   expect(index.includes(`href="${route}"`), `Mathematics section is missing active route: ${route}`);
 }
@@ -151,9 +152,10 @@ expect(
     "quizzes/vectors_skill_builder.html",
     "quizzes/trigonometry_skill_builder.html",
     "quizzes/basic_arithmetic_skill_builder.html",
-    "quizzes/permutations_combinations_level_1.html"
+    "quizzes/permutations_combinations_level_1.html",
+    "calculus/index.html"
   ]),
-  "Mathematics must list each skill builder once, in the expected order."
+  "Mathematics must list each skill builder and Calculus once, in the expected order."
 );
 expect(!mathsSection.includes("Foundations") && !mathsSection.includes("Maths Skill Builders"), "Mathematics retains a duplicate navigation layer.");
 

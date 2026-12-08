@@ -746,7 +746,7 @@ a {
 }
 
 /* Homepage-only midnight theme. Account and dashboard pages keep their light canvas. */
-.home-page {
+:is(.home-page, .calculus-page) {
   --bg: #06162f;
   --text: #f8fafc;
   --muted: #c0cee0;
@@ -762,7 +762,7 @@ a {
     linear-gradient(180deg, #071426 0%, #081a32 48%, #061225 100%);
 }
 
-.home-page .site-header {
+:is(.home-page, .calculus-page) .site-header {
   background:
     radial-gradient(circle at 18% 20%, rgba(59, 130, 246, 0.30), transparent 28rem),
     radial-gradient(circle at 82% 42%, rgba(14, 165, 233, 0.12), transparent 24rem),
@@ -774,7 +774,7 @@ a {
   color: #f8fafc;
 }
 
-.home-page .subject-card {
+:is(.home-page, .calculus-page) .subject-card {
   background:
     linear-gradient(145deg, rgba(16, 36, 66, 0.96), rgba(10, 27, 52, 0.96));
   border-color: rgba(148, 163, 184, 0.20);
@@ -876,11 +876,11 @@ a {
   color: white;
 }
 
-.home-page .palladium-palla {
+:is(.home-page, .calculus-page) .palladium-palla {
   color: #f8fafc;
 }
 
-.home-page .palladium-dium {
+:is(.home-page, .calculus-page) .palladium-dium {
   color: #67e8f9;
   background: linear-gradient(90deg, #67e8f9, #93c5fd 52%, #c4b5fd);
   background-clip: text;

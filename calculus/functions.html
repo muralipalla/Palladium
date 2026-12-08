@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06162f">
+  <meta name="description" content="Begin the Functions module with interactive sets, set operations, and real number intervals.">
+  <title>Functions | Calculus | Palladium</title>
+  <link rel="stylesheet" href="../css/style.css?v=calculus-theme">
+  <link rel="stylesheet" href="calculus.css?v=main-theme">
+  <script src="sets.js?v=5" defer></script>
+</head>
+<body class="calculus-page">
+  <header class="site-header">
+    <nav class="top-nav" aria-label="Site navigation">
+      <a class="brand palladium-brand" href="../index.html" aria-label="Palladium learning lab home">
+        <span class="palladium-mark" aria-hidden="true"><span class="palladium-number">46</span><span class="palladium-symbol">Pd</span></span>
+        <span class="palladium-wordmark" aria-hidden="true">
+          <span class="palladium-name"><span class="palladium-palla">Palla</span><span class="palladium-dium">dium</span></span>
+          <span class="palladium-tagline">EXPLORE · PRACTICE · LEVEL UP</span>
+        </span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="calculus-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html#mathematics">Mathematics</a>
+      <a href="index.html">Calculus</a>
+      <span aria-current="page">Functions</span>
+    </nav>
+
+    <header class="calculus-intro lesson-intro">
+      <h1><span class="hero-dium">Functions</span></h1>
+      <p>A function assigns exactly one output to each input in its domain. Sets and intervals help us describe which inputs are allowed.</p>
+    </header>
+
+    <section class="module-section" id="sets" aria-labelledby="sets-title">
+      <header class="section-intro">
+        <h2 id="sets-title">Sets</h2>
+        <p>A set is a collection of distinct elements. We can list its elements in braces, as in <span class="formula">A = {1, 2, 3}</span>. The order of the elements does not matter.</p>
+        <nav class="lesson-nav" aria-label="On this page">
+          <a href="#venn">Venn diagram</a>
+          <a href="#build-sets" id="build-sets-link" hidden>Build sets</a>
+          <a href="#identities">Set identities</a>
+          <a href="#intervals">Number line</a>
+          <a href="#practice">Practice</a>
+        </nav>
+      </header>
+
+      <section class="lesson-card" id="venn" aria-labelledby="venn-title">
+        <h3 id="venn-title">Explore a Venn diagram</h3>
+        <p>The rectangle represents the universal set <span class="formula universe-readout" id="universe-roster">U = {1, 2, 3, 4, 5, 6, 7, 8}</span>. Each circle represents a set. An element in the overlap belongs to both sets.</p>
+
+        <noscript><p>Enable JavaScript to move elements and highlight results in the diagram.</p></noscript>
+        <div class="venn-layout" id="venn-lab" hidden>
+          <div class="venn-figure">
+            <figure>
+              <div class="venn-board" id="venn-board" role="group" aria-label="Venn diagram with selectable elements" aria-describedby="venn-instructions">
+                <canvas id="venn-canvas" width="960" height="660" aria-hidden="true"></canvas>
+                <span class="venn-label venn-label-u" aria-hidden="true">U</span>
+                <span class="venn-label venn-label-a" aria-hidden="true">A</span>
+                <span class="venn-label venn-label-b" aria-hidden="true">B</span>
+              </div>
+              <figcaption id="venn-instructions">
+                Choose an element, then use A and B below to change its membership. The shaded regions show the operation you selected.
+                <span class="venn-overflow-note" id="venn-overflow-note" hidden>Number badges show extra elements in each region. Use the set editor below to work with the full lists.</span>
+              </figcaption>
+            </figure>
+            <div class="membership-controls" role="group" aria-label="Edit the selected element’s membership">
+              <strong id="selected-number">Edit 1</strong>
+              <button type="button" id="toggle-a" aria-pressed="true">In A</button>
+              <button type="button" id="toggle-b" aria-pressed="false">In B</button>
+              <button class="reset-link" type="button" id="reset-sets">Reset example</button>
+            </div>
+          </div>
+
+          <div class="venn-controls">
+            <fieldset class="operation-picker">
+              <legend>Set operation</legend>
+              <div class="operations">
+                <label><input name="operation" type="radio" value="union" aria-label="A union B"><span>A ∪ B</span></label>
+                <label><input name="operation" type="radio" value="intersection" aria-label="A intersection B" checked><span>A ∩ B</span></label>
+                <label><input name="operation" type="radio" value="a-minus-b" aria-label="A minus B"><span>A − B</span></label>
+                <label><input name="operation" type="radio" value="b-minus-a" aria-label="B minus A"><span>B − A</span></label>
+                <label><input name="operation" type="radio" value="complement-a" aria-label="Complement of A"><span>Aᶜ</span></label>
+                <label><input name="operation" type="radio" value="complement-b" aria-label="Complement of B"><span>Bᶜ</span></label>
+              </div>
+              <div class="operations operation-complements">
+                <label><input name="operation" type="radio" value="complement-union" aria-label="Complement of A union B"><span>(A ∪ B)ᶜ</span></label>
+                <label><input name="operation" type="radio" value="complement-intersection" aria-label="Complement of A intersection B"><span>(A ∩ B)ᶜ</span></label>
+              </div>
+            </fieldset>
+            <div class="operation-result" role="status" aria-atomic="true">
+              <div class="formula" id="venn-result"></div>
+              <p id="operation-description"></p>
+            </div>
+            <dl class="set-readout">
+              <div><dt>Set A</dt><dd class="formula" id="roster-a"></dd></div>
+              <div><dt>Set B</dt><dd class="formula" id="roster-b"></dd></div>
+              <div><dt>Is A a subset of B?</dt><dd id="subset-result"></dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <section class="set-builder" id="build-sets" aria-labelledby="build-sets-title" hidden>
+          <div class="set-builder-heading">
+            <h4 id="build-sets-title">Build your sets</h4>
+            <button type="button" id="start-empty">Start with empty sets and universe</button>
+          </div>
+          <p>Add one number or label at a time. A new element also joins <span class="formula">U</span>. Removing it from either set leaves it in <span class="formula">U</span>. Labels are matched exactly after trimming spaces at the ends.</p>
+          <datalist id="universe-options"></datalist>
+          <div class="set-builder-grid">
+            <form data-set="a">
+              <fieldset>
+                <legend>Set A</legend>
+                <div class="set-builder-row">
+                  <label for="add-a">Element to add</label>
+                  <input id="add-a" name="element" type="text" list="universe-options" required>
+                  <button type="submit">Add to A</button>
+                </div>
+                <div class="set-builder-row">
+                  <label for="remove-a">Element to remove</label>
+                  <select id="remove-a" name="member"></select>
+                  <button type="button" class="remove-member">Remove from A</button>
+                </div>
+                <button type="button" class="clear-set">Clear A</button>
+              </fieldset>
+            </form>
+            <form data-set="b">
+              <fieldset>
+                <legend>Set B</legend>
+                <div class="set-builder-row">
+                  <label for="add-b">Element to add</label>
+                  <input id="add-b" name="element" type="text" list="universe-options" required>
+                  <button type="submit">Add to B</button>
+                </div>
+                <div class="set-builder-row">
+                  <label for="remove-b">Element to remove</label>
+                  <select id="remove-b" name="member"></select>
+                  <button type="button" class="remove-member">Remove from B</button>
+                </div>
+                <button type="button" class="clear-set">Clear B</button>
+              </fieldset>
+            </form>
+          </div>
+          <p class="set-edit-status" id="set-edit-status" role="status"></p>
+        </section>
+
+        <dl class="notation-grid">
+          <div><dt><span class="formula">x ∈ A</span></dt><dd><em>x</em> is an element of <em>A</em>.</dd></div>
+          <div><dt><span class="formula">A ⊆ B</span></dt><dd>Every element of <em>A</em> belongs to <em>B</em>. This includes the case <span class="formula">A = B</span>.</dd></div>
+          <div><dt><span class="formula">∅</span></dt><dd>The empty set has no elements.</dd></div>
+        </dl>
+      </section>
+
+      <section class="lesson-card" id="identities" aria-labelledby="identities-title">
+        <h3 id="identities-title">Set identities and theorems</h3>
+        <p>Set identities show when two expressions describe the same set. All sets here are subsets of a common universal set <span class="formula">U</span>. The complement <span class="formula">Xᶜ</span> means <span class="formula">U − X</span>.</p>
+
+        <h4>De Morgan’s laws</h4>
+        <div class="identity-grid">
+          <div>
+            <p class="formula identity-equation">(A ∪ B)ᶜ = Aᶜ ∩ Bᶜ</p>
+            <p>An element is outside the union exactly when it is outside <strong>both</strong> sets.</p>
+            <button class="identity-action" type="button" data-venn-operation="complement-union" hidden>Show outside the union</button>
+          </div>
+          <div>
+            <p class="formula identity-equation">(A ∩ B)ᶜ = Aᶜ ∪ Bᶜ</p>
+            <p>An element is outside the overlap exactly when it is outside <strong>at least one</strong> of the sets.</p>
+            <button class="identity-action" type="button" data-venn-operation="complement-intersection" hidden>Show outside the intersection</button>
+          </div>
+        </div>
+
+        <h4>Principle of inclusion–exclusion</h4>
+        <p>For finite sets, <span class="formula">|X|</span> counts the elements of <span class="formula">X</span>. Adding the two set sizes counts each shared element twice, so subtract the size of the overlap once.</p>
+        <p class="formula identity-equation">|A ∪ B| = |A| + |B| − |A ∩ B|</p>
+        <p id="inclusion-example" hidden>Using your <a href="#venn">Venn diagram</a> sets, <output class="formula" id="inclusion-count"></output>.</p>
+
+        <details class="identity-reference">
+          <summary>More set identities</summary>
+          <dl class="identity-list">
+            <div><dt>Commutative</dt><dd>A ∪ B = B ∪ A</dd><dd>A ∩ B = B ∩ A</dd></div>
+            <div><dt>Associative</dt><dd>(A ∪ B) ∪ C = A ∪ (B ∪ C)</dd><dd>(A ∩ B) ∩ C = A ∩ (B ∩ C)</dd></div>
+            <div><dt>Distributive</dt><dd>A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)</dd><dd>A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)</dd></div>
+            <div><dt>Identity</dt><dd>A ∪ ∅ = A</dd><dd>A ∩ U = A</dd></div>
+            <div><dt>Idempotent</dt><dd>A ∪ A = A</dd><dd>A ∩ A = A</dd></div>
+            <div><dt>Absorption</dt><dd>A ∪ (A ∩ B) = A</dd><dd>A ∩ (A ∪ B) = A</dd></div>
+            <div><dt>Complement</dt><dd>A ∪ Aᶜ = U</dd><dd>A ∩ Aᶜ = ∅</dd><dd>(Aᶜ)ᶜ = A</dd></div>
+            <div><dt>Set difference</dt><dd>A − B = A ∩ Bᶜ</dd></div>
+          </dl>
+        </details>
+        <p class="identity-sources">Read more about <a href="https://open-book-project.github.io/mathematics/discrete_mathematics/sets-and-functions.html">set identities</a> and <a href="https://openstax.org/books/contemporary-mathematics/pages/1-4-set-operations-with-two-sets">counting a union</a>.</p>
+      </section>
+
+      <section class="lesson-card" id="intervals" aria-labelledby="intervals-title">
+        <h3 id="intervals-title">Build an interval</h3>
+        <p>An interval contains every real number between its endpoints. A filled dot and a square bracket include an endpoint. An open dot and a parenthesis exclude it.</p>
+
+        <noscript><p>For example, <span class="formula">[−2, 3)</span> describes every real number <em>x</em> with <span class="formula">−2 ≤ x &lt; 3</span>.</p></noscript>
+        <div id="interval-lab" hidden>
+          <div class="interval-controls">
+            <fieldset>
+              <legend>Left endpoint</legend>
+              <label>Value <select id="left-value"></select></label>
+              <label><input type="checkbox" id="left-included" checked> Include left endpoint</label>
+            </fieldset>
+            <fieldset>
+              <legend>Right endpoint</legend>
+              <label>Value <select id="right-value"></select></label>
+              <label><input type="checkbox" id="right-included"> Include right endpoint</label>
+            </fieldset>
+          </div>
+          <figure class="interval-figure">
+            <div class="number-line" aria-hidden="true">
+              <div class="number-axis"></div>
+              <div class="number-ticks" id="number-ticks"></div>
+              <div class="number-segment" id="interval-segment"></div>
+              <span class="number-endpoint" id="left-dot"></span>
+              <span class="number-endpoint" id="right-dot"></span>
+            </div>
+            <figcaption class="interval-result" role="status" aria-atomic="true">
+              <strong class="formula" id="interval-result"></strong>
+              <span id="interval-description"></span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="lesson-card practice-card" id="practice" aria-labelledby="practice-title">
+        <h3 id="practice-title">Try it yourself</h3>
+        <p>Let <span class="formula">A = {1, 2, 3, 4}</span> and <span class="formula">B = {3, 4, 5, 6}</span>. Which numbers belong to exactly one of the two sets?</p>
+        <details>
+          <summary>Show a hint</summary>
+          <p>Find the numbers in <span class="formula">A ∪ B</span>, then remove the numbers in <span class="formula">A ∩ B</span>.</p>
+        </details>
+        <details>
+          <summary>Show the answer</summary>
+          <p><span class="formula">A ∪ B = {1, 2, 3, 4, 5, 6}</span> and <span class="formula">A ∩ B = {3, 4}</span>. Removing 3 and 4 leaves <strong class="formula">{1, 2, 5, 6}</strong>.</p>
+        </details>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
