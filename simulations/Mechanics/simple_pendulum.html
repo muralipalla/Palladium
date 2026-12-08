@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06162f">
+  <meta name="description" content="Time a virtual spherical pendulum and compare the full swing with the simple harmonic approximation.">
+  <title>Simple Harmonic Motion · Pendulum Lab | Palladium</title>
+  <link rel="stylesheet" href="css/simple_pendulum.css">
+  <script defer src="js/pendulum_model.js"></script>
+  <script defer src="js/pendulum_plot.js"></script>
+  <script defer src="js/simple_pendulum.js"></script>
+</head>
+<body>
+  <header class="shell masthead">
+    <nav aria-label="Breadcrumb"><a href="../../index.html#physics">&larr; Physics</a><span>Mechanics</span></nav>
+    <h1>Simple harmonic <span>motion</span></h1>
+    <p>Time a pendulum swing and find out when the small-angle formula predicts the period well.</p>
+  </header>
+
+  <main class="shell">
+    <p id="unavailable">The experiment requires JavaScript and Canvas support.</p>
+    <div id="experiment" class="experiment" hidden>
+      <div class="lab-grid">
+        <section class="instrument" aria-labelledby="swing-title">
+          <div class="instrument-heading">
+            <h2 id="swing-title">Simple pendulum</h2>
+            <span>Schematic · relative sizes to scale</span>
+          </div>
+          <div class="swing"><canvas id="swing" role="img" aria-labelledby="swing-title" aria-describedby="swing-description"></canvas></div>
+          <p class="sr-only" id="swing-description">A spherical bob hangs from a pivot and swings past the vertical. The pendulum length reaches from the pivot to the center of the sphere. A dashed outline shows the small-angle prediction when enabled.</p>
+          <ul class="legend" aria-label="Plot key">
+            <li><span></span>Simulated swing</li>
+            <li id="linear-key"><span></span>Small-angle prediction · no drag</li>
+          </ul>
+          <dl class="readings" aria-label="Live readings">
+            <div><dt>Clock</dt><dd id="elapsed">0.00 s</dd></div>
+            <div><dt>Period measured</dt><dd id="measured">—</dd></div>
+            <div><dt>Small-angle period</dt><dd id="ideal">—</dd></div>
+            <div><dt>Complete swings</dt><dd id="cycles">0</dd></div>
+          </dl>
+          <div class="transport">
+            <button id="run" type="button" class="primary">Release pendulum</button>
+            <button id="reset" type="button">Reset clock</button>
+            <button id="record" type="button" disabled>Record period</button>
+            <label class="rate">Playback <select id="rate"><option value="1">1×</option><option value="2">2×</option></select></label>
+            <a class="setup-link" href="#settings-title">Trial settings ↓</a>
+          </div>
+          <div class="measurement-message">
+            <p id="measurement-feedback" role="status">Return to the starting side to complete the first swing.</p>
+            <span id="record-feedback" role="status"></span>
+          </div>
+          <div class="instrument-heading trace-heading">
+            <h2 id="trace-title">Angle over time</h2>
+            <span id="angle-readout">30.0°</span>
+          </div>
+          <div class="trace"><canvas id="trace" role="img" aria-labelledby="trace-title" aria-describedby="trace-description"></canvas></div>
+          <p class="sr-only" id="trace-description">The graph shows the simulated angle in degrees against elapsed simulated time in seconds. When shown, the dashed cosine starts at the same angle as the simulated pendulum.</p>
+        </section>
+
+        <section class="settings" aria-labelledby="settings-title">
+          <h2 id="settings-title">Set up a trial</h2>
+          <p class="muted">Changing a trial setting resets the clock and returns the bob to its starting angle.</p>
+          <div class="controls">
+            <div class="slider">
+              <label for="string-length">String length <var>ℓ</var></label><span id="length-value" aria-hidden="true"></span>
+              <input id="string-length" type="range" min="0.25" max="2" step="0.01" value="0.95" aria-describedby="effective-length">
+            </div>
+            <div class="slider">
+              <label for="bob-radius">Sphere radius <var>R</var></label><span id="radius-value" aria-hidden="true"></span>
+              <input id="bob-radius" type="range" min="2" max="10" step="0.5" value="5" aria-describedby="effective-length">
+            </div>
+            <p class="readout-note" id="effective-length"></p>
+            <div class="slider">
+              <label for="bob-mass">Bob mass <var>m</var></label><span id="mass-value" aria-hidden="true"></span>
+              <input id="bob-mass" type="range" min="0.08" max="1.5" step="0.01" value="0.20" aria-describedby="weight-value">
+            </div>
+            <p class="readout-note" id="weight-value"></p>
+            <div class="slider">
+              <label for="amplitude">Release angle <var>θ</var><sub>0</sub></label><span id="amplitude-value" aria-hidden="true"></span>
+              <input id="amplitude" type="range" min="1" max="85" step="1" value="30">
+            </div>
+            <div class="gravity-preset">
+              <label for="gravity-preset">Gravity preset</label>
+              <select id="gravity-preset">
+                <option value="custom">Custom</option>
+                <option value="9.81" selected>Earth</option>
+                <option value="1.62">Moon</option>
+                <option value="3.71">Mars</option>
+                <option value="8.87">Venus</option>
+              </select>
+            </div>
+            <div class="slider">
+              <label for="gravity">Gravity <var>g</var></label><span id="gravity-value" aria-hidden="true"></span>
+              <input id="gravity" type="range" min="0.5" max="25" step="0.01" value="9.81">
+            </div>
+          </div>
+          <div class="switches">
+            <label><input id="air-drag" type="checkbox" aria-describedby="air-note"> Air resistance</label>
+            <p id="air-note" class="muted">Drag uses the same Earth-like air at every gravity setting. Switch it off for a vacuum.</p>
+            <label><input id="linear-overlay" type="checkbox" checked> Show small-angle prediction</label>
+          </div>
+          <a class="setup-link back-to-swing" href="#swing-title">Back to pendulum ↑</a>
+        </section>
+      </div>
+
+      <section class="study-card" aria-labelledby="trials-heading">
+        <div class="study-heading">
+          <h2 id="trials-heading">Trial measurements</h2>
+          <button id="download" type="button" disabled>Download CSV</button>
+        </div>
+        <p>Record a period, change one setting, and release the pendulum again. Each row keeps the conditions for that measurement.</p>
+        <p id="trial-empty" class="muted">Your measurements will appear here.</p>
+        <div id="trial-table" class="table-wrap" tabindex="0" role="region" aria-label="Recorded trial measurements" hidden>
+          <table>
+            <caption class="sr-only">Recorded trial settings and periods</caption>
+            <thead><tr><th scope="col">Trial</th><th scope="col">Measured (s)</th><th scope="col">Small-angle (s)</th><th scope="col">String (m)</th><th scope="col">Radius (cm)</th><th scope="col">Mass (kg)</th><th scope="col">Weight (N)</th><th scope="col">Release angle (°)</th><th scope="col">Gravity (m/s²)</th><th scope="col">Drag</th><th scope="col">Swing</th><th scope="col">Actions</th></tr></thead>
+            <tbody id="trial-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="study-card explanation" aria-labelledby="why-heading">
+      <h2 id="why-heading">When is the motion simple harmonic?</h2>
+      <p>Gravity pulls the bob back toward the vertical. With air resistance off, the tangential force is <span class="equation">−<var>mg</var> sin <var>θ</var></span>. Since the bob’s tangential acceleration is <span class="equation"><var>L</var> d²<var>θ</var>/d<var>t</var>²</span>, the mass cancels.</p>
+      <div class="equations">
+        <div><h3>Full pendulum</h3><p>d²<var>θ</var>/d<var>t</var>² = −(<var>g</var>/<var>L</var>) sin <var>θ</var></p></div>
+        <div><h3>Small-angle approximation</h3><p>d²<var>θ</var>/d<var>t</var>² ≈ −(<var>g</var>/<var>L</var>)<var>θ</var></p></div>
+        <div><h3>Predicted period</h3><p><var>T</var><sub>0</sub> = 2π√(<var>L</var>/<var>g</var>)</p></div>
+      </div>
+      <p>Near zero, sin <var>θ</var> ≈ <var>θ</var> when <var>θ</var> is in radians. The restoring acceleration is then proportional to the angle and the motion follows a cosine. For a wide swing the restoring acceleration grows less quickly with angle, and an undamped pendulum takes longer than the formula predicts.</p>
+      <h3>Try changing one variable</h3>
+      <ul>
+        <li>With drag off, compare a 5° release with a 60° release. Watch the two traces drift apart.</li>
+        <li>Use the same pendulum on Earth and the Moon. Predict the ratio of periods using <var>T</var> ∝ 1/√<var>g</var>.</li>
+        <li>Keep the radius fixed and change the mass. Compare the periods with drag off, then compare how quickly the swings shrink with drag on.</li>
+      </ul>
+      <details>
+        <summary>Model assumptions and measurement method</summary>
+        <p>The string is light and taut. The pivot-to-center distance is <var>L</var> = <var>ℓ</var> + <var>R</var>. The model constrains the sphere’s center to that circular path and ignores bob spin, buoyancy, and pivot friction. Changing radius changes both <var>L</var> and the frontal area π<var>R</var>².</p>
+        <p>When air resistance is enabled, the drag force opposes the bob’s motion and has magnitude ½<var>ρC</var><sub>d</sub>π<var>R</var>²<var>v</var>², where <var>v</var> is the speed. This lab uses 1.225 kg/m³ for air density and a constant <var>C</var><sub>d</sub> of 0.47. A real sphere’s drag coefficient varies with speed and flow conditions.</p>
+        <p>The timer measures from one right-hand turning point to the next. With drag on, each reported period belongs to that particular swing. <var>T</var><sub>0</sub> is the undamped small-angle reference.</p>
+      </details>
+      <p class="references"><a href="https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums">OpenStax · Pendulums</a> <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-of-a-sphere/">NASA Glenn · Sphere drag</a> <a href="https://science.nasa.gov/wp-content/uploads/2024/02/rtg-study-final-report-june-2017-export-marking-updated1.pdf#page=226">NASA · Gravity reference values</a></p>
+    </section>
+  </main>
+</body>
+</html>

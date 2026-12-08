@@ -97,10 +97,20 @@
       .canvas-wrap { min-height:520px; } canvas { height:520px; }
       .hud { grid-template-columns:1fr; padding:10px; }
     }
-    html.embedded { background:#07101a; color-scheme:dark; }
+    html.embedded {
+      --bg:#06162f; --panel:#0d2746; --panel2:#0a1b34;
+      --text:#f8fafc; --muted:#c0cee0; --border:rgba(148,197,255,.22);
+      --accent:#93c5fd;
+      background:var(--bg); color-scheme:dark;
+    }
     html.embedded body { min-height:0; background:transparent; }
     html.embedded header { display:none; }
     html.embedded main { max-width:none; padding:0; }
+    html.embedded .hud { background:var(--panel2); border-color:var(--border); }
+    html.embedded .hud-item { background:var(--panel); border-color:var(--border); }
+    html.embedded :is(button.secondary, .slider-switch) { background:#143157; }
+    html.embedded button.secondary:hover { background:#203e66; }
+    html.embedded .switch input:checked + .slider-switch { background:var(--yellow); }
   </style>
   <script>
     if (new URLSearchParams(window.location.search).get('embed') === '1') {

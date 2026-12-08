@@ -3,34 +3,70 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06162f">
   <meta name="description" content="Explore blackbody radiation, the measured spectrum of hot objects, and the classical Rayleigh–Jeans prediction.">
   <title>Quantum of Light · Palladium</title>
   <link rel="stylesheet" href="../Waves/css/pw-photoelectric.css">
   <style>
-    :root { color-scheme: dark; font-family: "Segoe UI", system-ui, sans-serif; --bg:#07101a; --panel:#0d1b2a; --line:#405a73; --text:#f2f7ff; --muted:#b8c9dd; --cyan:#78e9fa; --gold:#ffd275; --pink:#ff8f9f; --violet:#c6c7ff; }
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      --bg: #06162f;
+      --panel: #0d2746;
+      --surface: #0a1b34;
+      --plot: #081a32;
+      --line: rgba(148, 197, 255, 0.22);
+      --control: #143157;
+      --control-border: #7695b8;
+      --text: #f8fafc;
+      --muted: #c0cee0;
+      --blue: #93c5fd;
+      --focus: #67e8f9;
+      --cyan: #78e9fa;
+      --gold: #ffd275;
+      --pink: #ff8f9f;
+      --violet: #c6c7ff;
+      background: var(--bg);
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; background: radial-gradient(circle at 15% 0%, #17324d, var(--bg) 48%); color: var(--text); line-height: 1.6; }
-    a { color: var(--cyan); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      line-height: 1.6;
+      /* Match the palette and background of .home-page in css/style.css. */
+      background:
+        radial-gradient(circle at 8% 20%, rgba(37, 99, 235, 0.22), transparent 30rem),
+        radial-gradient(circle at 92% 66%, rgba(124, 58, 237, 0.14), transparent 34rem),
+        linear-gradient(180deg, #071426 0%, #081a32 48%, #061225 100%);
+    }
+    a { color: var(--blue); }
+    :is(a, button, input, select, summary):focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
     .wrap { width: min(1120px, calc(100% - 2rem)); margin: 0 auto; }
     header { padding: 1.2rem 0 3.2rem; }
     .brand { color: var(--text); text-decoration: none; font-weight: 700; }
-    .eyebrow { color: var(--cyan); letter-spacing: .13em; text-transform: uppercase; font-weight: 700; font-size: .82rem; }
-    h1 { font-size: clamp(2.8rem, 8vw, 6.5rem); line-height: .98; letter-spacing: -.05em; margin: 2.2rem 0 1rem; }
-    h1 span { color: var(--gold); font-family: Georgia, serif; font-style: italic; font-weight: 400; }
+    .eyebrow { color: #bfdbfe; letter-spacing: .13em; text-transform: uppercase; font-weight: 850; font-size: .8rem; }
+    h1 { font-size: clamp(2.5rem, 7vw, 5.2rem); line-height: .95; letter-spacing: -.065em; margin: 2.2rem 0 1rem; }
+    h1 span {
+      color: var(--blue);
+      background: linear-gradient(100deg, #7dd3fc 5%, #a5b4fc 52%, #c4b5fd 96%);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
     h2 { margin-top: 0; }
     .lede { max-width: 70ch; color: var(--muted); font-size: 1.15rem; }
-    .panel { background: rgba(13,27,42,.92); border: 1px solid var(--line); border-radius: 16px; padding: clamp(1rem, 3vw, 2rem); margin: 1.2rem 0; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: clamp(1rem, 3vw, 2rem); margin: 1.2rem 0; }
     .controls { display: grid; gap: .7rem; }
     .control-row { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
     label { color: var(--muted); }
-    input[type="range"] { width: 100%; accent-color: var(--cyan); }
-    input[type="number"] { width: 8rem; background: #152b40; border: 1px solid #8aa5bc; border-radius: 7px; color: var(--text); padding: .45rem .55rem; font: inherit; }
+    input[type="range"] { width: 100%; accent-color: var(--blue); }
+    input[type="number"] { width: 8rem; background: var(--control); border: 1px solid var(--control-border); border-radius: 7px; color: var(--text); padding: .45rem .55rem; font: inherit; }
     input[type="number"][aria-invalid="true"] { border-color: var(--pink); }
-    output { color: var(--cyan); font-variant-numeric: tabular-nums; font-weight: 700; }
-    button { background: #152b40; border: 1px solid #8aa5bc; border-radius: 7px; color: var(--text); padding: .45rem .8rem; font: inherit; cursor: pointer; }
-    select { background: #152b40; border: 1px solid #8aa5bc; border-radius: 7px; color: var(--text); padding: .45rem .7rem; font: inherit; }
-    button[aria-pressed="true"] { background: var(--cyan); color: #041b25; border-color: var(--cyan); }
-    svg { display: block; width: 100%; height: auto; background: #08131f; border: 1px solid #30475f; border-radius: 10px; margin-top: 1rem; }
+    output { color: var(--blue); font-variant-numeric: tabular-nums; font-weight: 700; }
+    button { background: var(--control); border: 1px solid var(--control-border); border-radius: 7px; color: var(--text); padding: .45rem .8rem; font: inherit; cursor: pointer; }
+    select { background: var(--control); border: 1px solid var(--control-border); border-radius: 7px; color: var(--text); padding: .45rem .7rem; font: inherit; }
+    button[aria-pressed="true"] { background: var(--blue); color: var(--bg); border-color: var(--blue); }
+    svg { display: block; width: 100%; height: auto; background: var(--plot); border: 1px solid var(--line); border-radius: 10px; margin-top: 1rem; }
     svg:not(.photoelectric-svg) text { fill: var(--muted); font-size: 12px; }
     .axis { fill: none; stroke: #7189a0; stroke-width: 1.5; }
     .grid { fill: none; stroke: #294158; stroke-width: 1; stroke-dasharray: 3 5; }
@@ -43,7 +79,7 @@
     .spectrum-display { display: grid; grid-template-columns: minmax(0, 1fr) minmax(12rem, 14rem); gap: 1rem; align-items: stretch; margin-top: 1rem; }
     .spectrum-plot { min-width: 0; }
     .spectrum-plot svg { margin-top: 0; }
-    .blackbody-preview { --glow-rgb: 233 211 190; display: grid; grid-template-rows: auto 1fr auto; gap: .65rem; margin: 0; padding: .9rem; border: 1px solid #30475f; border-radius: 10px; background: #08131f; text-align: center; }
+    .blackbody-preview { --glow-rgb: 233 211 190; display: grid; grid-template-rows: auto 1fr auto; gap: .65rem; margin: 0; padding: .9rem; border: 1px solid var(--line); border-radius: 10px; background: var(--plot); text-align: center; }
     .blackbody-preview figcaption { display: grid; gap: .1rem; }
     .blackbody-preview figcaption span { color: var(--muted); font-variant-numeric: tabular-nums; }
     .blackbody-glow-stage { display: grid; place-items: center; min-height: 9rem; }
@@ -57,7 +93,7 @@
     .blackbody-preview .graph-note { margin: 0; font-size: .85rem; }
     .equation { color: var(--violet); font-size: clamp(1.5rem, 4vw, 2.7rem); font-weight: 700; text-align: center; padding: .4rem; }
     .callout { color: var(--gold); font-weight: 700; }
-    .model-intro { color: var(--cyan); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; }
+    .model-intro { color: #60a5fa; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; }
     .model-graph { margin-top: 2rem; }
     .panel, .model-graph { scroll-margin-top: 1rem; }
     .model-graph h3 { margin-top: .3rem; margin-bottom: .3rem; }
@@ -69,7 +105,7 @@
     .mode-controls { margin-top: 1rem; }
     .mode-controls button { min-width: 3.1rem; }
     .graph-note { color: var(--muted); font-size: .95rem; }
-    .insight { border-left: 3px solid var(--cyan); background: #132b3b; padding: .8rem 1rem; margin-top: 1.25rem; border-radius: 0 8px 8px 0; }
+    .insight { border-left: 3px solid var(--blue); background: var(--surface); padding: .8rem 1rem; margin-top: 1.25rem; border-radius: 0 8px 8px 0; }
     .mode-wave { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
     .mode-wall { stroke: #b9cedf; stroke-width: 4; }
     .mode-bin { fill: #183448; stroke: #69cfda; stroke-width: 1.5; }
@@ -92,10 +128,10 @@
     .one-d-trend { fill: none; stroke: #8bd6ff; stroke-width: 3; stroke-linejoin: round; }
     .density-curve { fill: none; stroke: var(--gold); stroke-width: 4; stroke-linejoin: round; }
     .density-classical { fill: none; stroke: var(--pink); stroke-width: 2.5; stroke-dasharray: 7 5; stroke-linejoin: round; }
-    .example-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; padding: 1rem; background: #102637; border: 1px solid #34556c; border-radius: 10px; }
+    .example-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
     .example-controls label { display: block; margin-bottom: .35rem; }
     .energy-terms, .calculation { display: flex; flex-wrap: wrap; align-items: stretch; gap: .65rem; margin: .85rem 0; }
-    .quantity { flex: 1 1 10rem; min-width: 0; padding: .8rem 1rem; background: #102637; border: 1px solid #34556c; border-radius: 9px; }
+    .quantity { flex: 1 1 10rem; min-width: 0; padding: .8rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 9px; }
     .quantity .quantity-name { display: block; color: var(--muted); font-size: .9rem; }
     .quantity strong { display: block; color: var(--gold); font-size: 1.15rem; }
     .quantity output { display: block; overflow-wrap: anywhere; }
@@ -106,40 +142,53 @@
     .formula { overflow-x: auto; white-space: nowrap; text-align: center; color: var(--violet); font-size: clamp(1.1rem, 2.4vw, 1.5rem); padding: .7rem .2rem; }
     .classical-cursor { stroke: var(--cyan); stroke-width: 1.5; stroke-dasharray: 4 5; }
     .swatch.cursor { border-top-color: var(--cyan); border-top-style: dashed; }
-    .probability-chart { display: grid; gap: .45rem; margin: .8rem 0; padding: 1rem; border: 1px solid #34556c; border-radius: 10px; background: #102637; }
+    .probability-chart { display: grid; gap: .45rem; margin: .8rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
     .probability-row { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) 5.4rem; align-items: center; gap: .65rem; }
     .probability-row > span { color: var(--text); font-variant-numeric: tabular-nums; }
-    .probability-track { height: 1rem; overflow: hidden; border: 1px solid #46677b; border-radius: 5px; background: #071522; }
+    .probability-track { height: 1rem; overflow: hidden; border: 1px solid var(--line); border-radius: 5px; background: var(--bg); }
     .probability-fill { height: 100%; width: 0; background: var(--gold); }
     .probability-row output { text-align: right; }
-    .planck-result { border: 1px solid #927a42; background: #211f1a; border-radius: 12px; padding: 1rem 1.2rem; margin-top: 1.5rem; }
+    .planck-result { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 1rem 1.2rem; margin-top: 1.5rem; }
     .planck-result h3 { color: var(--gold); font-size: 1.7rem; margin: 0 0 .4rem; }
     .photoelectric-stage svg { margin: 0; border: 0; border-radius: 0; background: transparent; }
+    #photoelectric-lab {
+      --photoelectric-text: var(--text);
+      --photoelectric-muted: var(--muted);
+      --photoelectric-accent: var(--blue);
+      --photoelectric-rule: var(--line);
+      background: var(--surface);
+    }
+    #photoelectric-lab :is(.photoelectric-control, .photoelectric-stats > div, .photoelectric-visual, .photoelectric-graph) { background: var(--plot); }
+    #photoelectric-lab :is(.photoelectric-presets button:not([aria-pressed="true"]), .photoelectric-actions button:not(:first-of-type)) {
+      background: var(--control);
+      border-color: var(--control-border);
+    }
+    #photoelectric-lab :is(.photoelectric-presets button:not([aria-pressed="true"]), .photoelectric-actions button:not(:first-of-type)):hover { background: #203e66; }
+    #photoelectric-lab :is(.photoelectric-presets button[aria-pressed="true"], .photoelectric-actions button:first-of-type):hover { background: #bfdbfe; }
+    #photoelectric-lab :focus-visible { outline-color: var(--focus); }
     #photoelectric details { margin-top: 1rem; }
     #photoelectric > h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; }
     .cavity-aperture { display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .65rem; cursor: pointer; }
-    .cavity-aperture input { accent-color: var(--cyan); }
+    .cavity-aperture input { accent-color: var(--blue); }
     .cavity-figure { max-width: 45rem; margin: 1rem auto; }
     .cavity-labels { display: grid; grid-template-columns: 64% 36%; text-align: center; color: var(--muted); font-size: .9rem; }
-    .cavity-figure canvas { display: block; width: 100%; height: auto; margin-top: .35rem; background: #050d18; border: 1px solid #30475f; border-radius: 10px; }
+    .cavity-figure canvas { display: block; width: 100%; height: auto; margin-top: .35rem; background: var(--plot); border: 1px solid var(--line); border-radius: 10px; }
     .cavity-figure .legend { justify-content: center; gap: .3rem 1rem; }
     .cavity-key { display: inline-block; width: .7rem; height: .7rem; margin-right: .35rem; background: #ffd275; border-radius: 3px; }
     .cavity-key.negative { background: #56c9f6; }
     .cavity-key.node { background: #050d18; border: 2px solid #a5f6d7; border-radius: 50%; }
-    #blackbody-cavity summary { cursor: pointer; color: var(--cyan); }
-    #blackbody-cavity :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+    #blackbody-cavity summary { cursor: pointer; color: var(--blue); }
     .history-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .8rem; margin: 1rem 0; }
-    .history-card { padding: 1rem 1.1rem; border: 1px solid #405a73; border-top: 3px solid var(--cyan); border-radius: 10px; background: #102637; }
+    .history-card { padding: 1rem 1.1rem; border: 1px solid var(--line); border-top: 3px solid var(--blue); border-radius: 10px; background: var(--surface); }
     .history-card.einstein { border-top-color: var(--gold); }
     .history-card h3 { margin: 0 0 .4rem; }
     .history-card p { margin: 0; }
     .light-questions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); align-items: start; gap: .8rem; }
-    .light-questions details { padding: .75rem 1rem; background: #102637; border: 1px solid #405a73; border-radius: 10px; }
+    .light-questions details { padding: .75rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
     .light-questions details:last-child { grid-column: 1 / -1; }
     .light-questions summary { cursor: pointer; font-weight: 650; }
-    .light-questions summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
     .light-questions details p { margin: .65rem 0 0; color: var(--muted); }
-    .balance-frame { display: block; width: 100%; height: 1100px; border: 0; border-radius: 12px; background: #030712; }
+    .balance-frame { display: block; width: 100%; height: 1100px; border: 0; border-radius: 12px; background: var(--bg); }
     @media (max-width: 760px) {
       .spectrum-display { grid-template-columns: minmax(0, 1fr); }
       .blackbody-preview { grid-template-columns: 5rem minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; text-align: left; }
@@ -170,7 +219,7 @@
       <h2>Blackbody radiation: Radiative balance model</h2>
       <p>Explore how an ideal black sphere warms or cools as absorbed sunlight competes with emitted radiation. Turn the sunlight on and change its strength.</p>
       <p class="graph-note">This model shows total emitted power per unit area from a uniform sphere with no atmosphere. Its temperature evolves independently of the spectrum slider. The atoms and wavefronts are schematic.</p>
-      <iframe class="balance-frame" id="balanceFrame" title="Interactive radiation balance of an ideal black sphere" src="../Thermal/black_body_radiative_balance.html?embed=1&amp;v=energy-balance-3" loading="lazy"></iframe>
+      <iframe class="balance-frame" id="balanceFrame" title="Interactive radiation balance of an ideal black sphere" src="../Thermal/black_body_radiative_balance.html?embed=1&amp;v=palladium-navy-1" loading="lazy"></iframe>
       <p class="graph-note">Look inside a blackbody cavity, then see how its emission is spread across wavelengths. <a href="../Thermal/black_body_radiative_balance.html">Open the radiation-balance model on its own</a>.</p>
     </section>
 
