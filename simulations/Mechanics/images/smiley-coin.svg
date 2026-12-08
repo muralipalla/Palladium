@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="rim" x2="88%" y2="100%">
+      <stop stop-color="#f8fbfd"/>
+      <stop offset=".35" stop-color="#929ba4"/>
+      <stop offset=".56" stop-color="#f0f3f6"/>
+      <stop offset="1" stop-color="#646d77"/>
+    </linearGradient>
+    <radialGradient id="silver" cx="35%" cy="26%" r="78%">
+      <stop stop-color="#f2f4f5"/>
+      <stop offset=".69" stop-color="#d6dade"/>
+      <stop offset="1" stop-color="#a3abb3"/>
+    </radialGradient>
+    <linearGradient id="engraving" x2="15%" y2="100%">
+      <stop stop-color="#30363d"/>
+      <stop offset=".65" stop-color="#515960"/>
+      <stop offset="1" stop-color="#252a30"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="64" fill="url(#rim)"/>
+  <circle cx="64" cy="64" r="59.7" fill="url(#silver)" stroke="#69717a" stroke-width="1.3"/>
+  <circle cx="64" cy="64" r="57.9" fill="none" stroke="#fff" stroke-opacity=".64" stroke-width="1"/>
+  <g fill="url(#engraving)" stroke="#252b32" stroke-width="1.2">
+    <circle cx="39.5" cy="50" r="10.4"/>
+    <circle cx="88.5" cy="50" r="10.4"/>
+    <path d="M26 70 Q64 103 102 70 Q105 68 104 72 C95 90 81 101 64 101S33 90 24 72Q23 68 26 70Z"/>
+  </g>
+  <g fill="#e8ecef" stroke="#929ca4" stroke-width=".85">
+    <circle cx="42" cy="47.2" r="5.1"/>
+    <circle cx="91" cy="47.2" r="5.1"/>
+  </g>
+  <path d="M26 73 C37 91 50 102 64 102S91 91 102 73" fill="none" stroke="#fff" stroke-opacity=".58" stroke-linecap="round"/>
+</svg>

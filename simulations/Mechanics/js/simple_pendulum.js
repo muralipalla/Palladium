@@ -14,7 +14,7 @@
   const amplitude = get('amplitude');
   const gravity = get('gravity');
   const preset = get('gravity-preset');
-  const drag = get('air-drag');
+  const airResistance = get('air-resistance');
   const overlay = get('linear-overlay');
   const playback = get('rate');
   const release = get('run');
@@ -82,7 +82,7 @@
       mass: mass.valueAsNumber,
       releaseAngle: amplitude.valueAsNumber,
       gravity: gravity.valueAsNumber,
-      air: drag.checked,
+      airResistance: airResistance.valueAsNumber,
     });
     run = startRun(model);
     release.textContent = 'Release pendulum';
@@ -92,12 +92,14 @@
     remainder = 0;
     recordedCycle = 0;
 
+    const dragLevel = model.airResistance.toFixed(1);
     const values = [
       [length, 'length-value', `${model.stringLength.toFixed(2)} m`, `${model.stringLength.toFixed(2)} meters`],
       [radius, 'radius-value', `${radius.valueAsNumber.toFixed(1)} cm`, `${radius.valueAsNumber.toFixed(1)} centimeters`],
       [mass, 'mass-value', `${model.mass.toFixed(2)} kg`, `${model.mass.toFixed(2)} kilograms`],
       [amplitude, 'amplitude-value', `${model.releaseAngle}°`, `${model.releaseAngle} degrees`],
       [gravity, 'gravity-value', `${model.gravity.toFixed(2)} m/s²`, `${model.gravity.toFixed(2)} meters per second squared`],
+      [airResistance, 'air-resistance-value', `${dragLevel}×`, model.airResistance === 0 ? 'Vacuum' : `${dragLevel} times Earth-air drag`],
     ];
     for (const [input, id, visibleValue, spokenValue] of values) {
       get(id).textContent = visibleValue;
@@ -142,7 +144,7 @@
       const conditions = trial.model;
       for (const value of [trial.period.toFixed(4), conditions.smallAnglePeriod.toFixed(4), conditions.stringLength.toFixed(2),
         (conditions.radius * 100).toFixed(1), conditions.mass.toFixed(2), conditions.weight.toFixed(3), conditions.releaseAngle,
-        conditions.gravity.toFixed(2), conditions.air ? 'On' : 'Off', trial.cycle]) {
+        conditions.gravity.toFixed(2), `${conditions.airResistance.toFixed(1)}×`, trial.cycle]) {
         row.insertCell().textContent = value;
       }
       const remove = document.createElement('button');
@@ -159,10 +161,10 @@
 
   function exportTrials() {
     if (!trials.length) return;
-    const header = 'trial,cycle,string_length_m,sphere_radius_m,pivot_to_center_m,mass_kg,weight_N,release_angle_deg,gravity_m_s2,air_resistance,measured_period_s,small_angle_period_s';
+    const header = 'trial,cycle,string_length_m,sphere_radius_m,pivot_to_center_m,mass_kg,weight_N,release_angle_deg,gravity_m_s2,air_resistance,measured_period_s,small_angle_period_s,air_resistance_multiplier';
     const rows = trials.map(({ id, cycle, model, period }) => [id, cycle, model.stringLength.toFixed(2), model.radius.toFixed(3),
       model.length.toFixed(3), model.mass.toFixed(2), model.weight.toFixed(4), model.releaseAngle, model.gravity.toFixed(2),
-      model.air ? 'on' : 'off', period.toFixed(7), model.smallAnglePeriod.toFixed(7)].join(','));
+      model.airResistance > 0 ? 'on' : 'off', period.toFixed(7), model.smallAnglePeriod.toFixed(7), model.airResistance.toFixed(1)].join(','));
     const blob = new Blob([[header, ...rows].join('\r\n') + '\r\n'], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -186,7 +188,7 @@
     }).observe(canvas);
   }
 
-  for (const control of [length, radius, mass, amplitude]) control.addEventListener('input', resetRun);
+  for (const control of [length, radius, mass, amplitude, airResistance]) control.addEventListener('input', resetRun);
   gravity.addEventListener('input', () => {
     const match = [...preset.options].find(option => Number(option.value) === gravity.valueAsNumber);
     preset.value = match?.value ?? 'custom';
@@ -197,7 +199,6 @@
     gravity.value = preset.value;
     resetRun();
   });
-  drag.addEventListener('change', resetRun);
   overlay.addEventListener('change', () => {
     get('linear-key').hidden = !overlay.checked;
     render();

@@ -78,11 +78,11 @@ const script = requireFile(scriptPath);
 const index = requireFile(indexPath);
 
 expect(
-  /<link\b(?=[^>]*\bhref\s*=\s*(["'])css\/rolling_circles\.css\1)[^>]*>/i.test(html),
+  /<link\b(?=[^>]*\bhref\s*=\s*(["'])css\/rolling_circles\.css(?:\?[^"']+)?\1)[^>]*>/i.test(html),
   "The rolling-circle page does not link its stylesheet."
 );
 expect(
-  /<script\b(?=[^>]*\bsrc\s*=\s*(["'])js\/rolling_circles\.mjs\1)[^>]*>/i.test(html),
+  /<script\b(?=[^>]*\bsrc\s*=\s*(["'])js\/rolling_circles\.mjs(?:\?[^"']+)?\1)[^>]*>/i.test(html),
   "The rolling-circle page does not load its JavaScript module."
 );
 expect(
@@ -95,8 +95,8 @@ const physicsSection = index.match(
 )?.[0] ?? "";
 expect(physicsSection, "The homepage Physics section is missing.");
 expect(
-  /<h3\b[^>]*>\s*Mechanics\s*<\/h3>[\s\S]*?<a\b(?=[^>]*\bhref\s*=\s*(["'])simulations\/Mechanics\/rolling_circles\.html\1)[^>]*>/i.test(physicsSection),
-  "Physics → Mechanics does not link to the rolling-circle simulation."
+  /<h3\b[^>]*>\s*Physics Puzzles\s*<\/h3>[\s\S]*?<a\b[^>]*\bhref\s*=\s*(["'])simulations\/Mechanics\/rolling_circles\.html\1[^>]*>\s*<span>Coin paradox<\/span>\s*<small>How many spins in one orbit\?<\/small>\s*<\/a>/i.test(physicsSection),
+  "Physics Puzzles does not link to the Coin paradox with its orbit question."
 );
 
 const htmlIds = [...html.matchAll(/\bid\s*=\s*(["'])([^"']+)\1/gi)].map(match => match[2]);
@@ -180,10 +180,6 @@ expect(
   /When a circle rolls without slipping around another\s*<var>N<\/var>\s*times larger,\s*how many full turns does it make in one orbit\?/i.test(html),
   "The requested N-times-larger hero description is missing."
 );
-expect(
-  /The Coin Rotation Paradox[\s\S]*?How many spins in one orbit\?/i.test(index),
-  "The homepage link must use the requested Coin Rotation Paradox title."
-);
 expect(/<i>R<\/i>[\s\S]*?<i>r<\/i>/i.test(html), "The extra-turn formula must use the fixed radius R and rolling radius r.");
 expect(/Actual lab-frame rotations/i.test(html), "The correct lab-frame rotation counter is not clearly labelled.");
 expect(/Circumference-only count/i.test(html), "The tempting R / r count is not available for comparison.");
@@ -202,9 +198,10 @@ for (const expectedSnippet of [
   "state.progress * state.temptingTurnsPerOrbit",
   "state.fixedRadius + state.rollerRadius",
   "state.fixedRadius + state.rollerRadius * 2",
-  "function drawCartoonFace",
+  "function drawSmileyCoin",
   "context.rotate(-spinAngle)",
-  "drawCartoonFace(roller, rollerPixels, geometry.spinAngle, colors)",
+  "drawSmileyCoin(roller, rollerPixels, geometry.spinAngle)",
+  "context.drawImage(elements.coin, -radius, -radius, radius * 2, radius * 2)",
   "function drawRadiusArrow",
   "drawRadiusArrow(roller, marker, rollerPixels, colors)",
   "if (arrowMode && state.progress > 0)",
@@ -226,7 +223,7 @@ for (const expectedSnippet of [
 expect(/let playing = false;/.test(script), "The simulation must not autoplay before the learner chooses to roll.");
 expect(!script.includes("createRadialGradient"), "The diagram circles must use plain fills, not gradients.");
 expect(!script.includes("fillText("), "The diagram must not label the circles or add canvas text.");
-expect(/cartoon face/i.test(html), "The rolling circle needs a visible cartoon-face orientation cue.");
+expect(/silver smiley-face coin/i.test(html), "The scene description must identify the silver smiley-face coin.");
 expect(!script.includes("elements.traceToggle"), "The removed independent trajectory control is still referenced.");
 expect(!script.includes("answerRevealed"), "Answer visibility must be controlled only by the prediction gate.");
 expect(!script.includes("updateMotionCue") && !script.includes("motionNarrative"), "The old narrative inset logic must be removed.");
@@ -241,26 +238,21 @@ expect(
   "Every quiz choice must unlock the explanation before the demonstration begins."
 );
 expect(
-  /if \(arrowMode\) \{[\s\S]*?drawRadiusArrow\(roller, marker, rollerPixels, colors\);[\s\S]*?\} else \{[\s\S]*?drawCartoonFace\(roller, rollerPixels, geometry\.spinAngle, colors\);/i.test(script),
+  /if \(arrowMode\) \{[\s\S]*?drawRadiusArrow\(roller, marker, rollerPixels, colors\);[\s\S]*?\} else \{[\s\S]*?drawSmileyCoin\(roller, rollerPixels, geometry\.spinAngle\);/i.test(script),
   "The toggle must switch exclusively between the radius arrow and smiley."
 );
 expect(!/for\s*\(let\s+radius\s*=/.test(script), "Decorative background rings are still being drawn.");
 expect(!/\.hero::before\s*\{/i.test(style), "Decorative hero rings are still present.");
 expect(!html.includes("hero-orbit-ring"), "The hero must not show an orbit trajectory.");
 expect(!/\.hero-orbit-ring\b/i.test(style), "The removed hero trajectory still has styles.");
-expect((html.match(/class\s*=\s*(["'])hero-gear-dot\1/g) || []).length === 10, "The hero roller must have ten identical gear-like dots.");
+const coinTag = openingTagWithId(html, "smileyCoin");
+expect(/^<img\s/i.test(coinTag) && attributeValue(coinTag, "src") === "images/smiley-coin.svg", "The hero and simulation must share the smiley coin.");
+requireFile(path.join(path.dirname(htmlPath), "images", "smiley-coin.svg"));
 expect(/class\s*=\s*(["'])hero-orbit-motion\1[\s\S]*?class\s*=\s*(["'])hero-roller-circle\2/i.test(html), "The hero roller must move on an orbit wrapper.");
-expect(!/\.hero-roller-circle::(?:before|after)/i.test(style), "The hero smiley must be removed.");
 expect(/animation:\s*hero-centre-orbit\s+9s\s+linear\s+infinite/i.test(style), "The hero centre-orbit animation is missing.");
 expect(/animation:\s*hero-body-roll\s+9s\s+linear\s+infinite/i.test(style), "The hero rolling animation is missing.");
 expect(/@keyframes\s+hero-centre-orbit\s*\{[\s\S]*?rotate\(1turn\)/i.test(style), "The hero centre must complete one orbit per cycle.");
 expect(/@keyframes\s+hero-body-roll\s*\{[\s\S]*?rotate\(3turn\)/i.test(style), "The hero roller must add three relative turns for the 3:1 setup.");
-for (const [dotIndex, angle] of [0, 36, 72, 108, 144, 180, 216, 252, 288, 324].entries()) {
-  expect(
-    new RegExp(`\\.hero-gear-dot:nth-child\\(${dotIndex + 1}\\)\\s*\\{\\s*--gear-angle:\\s*${angle}deg;\\s*\\}`, "i").test(style),
-    `Hero gear dot ${dotIndex + 1} is not evenly spaced.`
-  );
-}
 expect(/\.radius-options\s*\{[\s\S]*?grid-template-columns:\s*repeat\(5,/i.test(style), "The five rolling-radius choices must be shown as discrete peers.");
 expect(/@media\s*\(max-width:\s*1040px\)/i.test(style), "The desktop layout needs a tablet breakpoint.");
 expect(/@media\s*\(max-width:\s*480px\)/i.test(style), "The layout needs a phone breakpoint.");

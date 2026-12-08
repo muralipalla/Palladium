@@ -1,15 +1,15 @@
 const pendulumModel = (() => {
   const step = 1 / 480;
   const radiansPerDegree = Math.PI / 180;
-  const airDensity = 1.225;
+  const referenceAirDensity = 1.225;
   const dragCoefficient = 0.47;
 
-  function makeModel({ stringLength, radius, mass, releaseAngle, gravity, air }) {
+  function makeModel({ stringLength, radius, mass, releaseAngle, gravity, airResistance = 0 }) {
     const length = stringLength + radius;
     const frequency = Math.sqrt(gravity / length);
-    const drag = air ? airDensity * dragCoefficient * Math.PI * radius ** 2 * length / (2 * mass) : 0;
+    const drag = airResistance * referenceAirDensity * dragCoefficient * Math.PI * radius ** 2 * length / (2 * mass);
     return {
-      stringLength, radius, mass, releaseAngle, gravity, air,
+      stringLength, radius, mass, releaseAngle, gravity, airResistance,
       length, weight: mass * gravity, initialAngle: releaseAngle * radiansPerDegree,
       frequency, smallAnglePeriod: 2 * Math.PI / frequency, drag,
     };

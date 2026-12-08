@@ -4,6 +4,7 @@ const FIXED_RADIUS = 1;
 const elements = {
   viewer: document.getElementById("rollingViewer"),
   canvas: document.getElementById("rollingCanvas"),
+  coin: document.getElementById("smileyCoin"),
   progress: document.getElementById("orbitProgress"),
   progressValue: document.getElementById("orbitProgressValue"),
   radiusOptions: [...document.querySelectorAll('input[name="rollerRadius"]')],
@@ -75,8 +76,7 @@ function canvasPalette() {
     cyan: styles.getPropertyValue("--cyan").trim(),
     ivory: styles.getPropertyValue("--ivory").trim(),
     coral: styles.getPropertyValue("--coral").trim(),
-    gold: styles.getPropertyValue("--gold").trim(),
-    faceInk: styles.getPropertyValue("--page").trim()
+    gold: styles.getPropertyValue("--gold").trim()
   };
 }
 
@@ -115,37 +115,15 @@ function drawCircle(x, y, radius, fill, stroke, lineWidth = 2) {
   context.stroke();
 }
 
-function drawCartoonFace(roller, radius, spinAngle, colors) {
-  const eyeOffset = radius * 0.27;
-  const eyeY = -radius * 0.2;
-  const eyeRadius = Math.max(1.8, radius * 0.09);
-
+function drawSmileyCoin(roller, radius, spinAngle) {
+  if (!elements.coin.naturalWidth) {
+    drawCircle(roller.x, roller.y, radius, "#d6dade", "#69717a", 1.5);
+    return;
+  }
   context.save();
   context.translate(roller.x, roller.y);
   context.rotate(-spinAngle);
-
-  context.fillStyle = colors.ivory;
-  context.strokeStyle = colors.faceInk;
-  context.lineWidth = Math.max(1.2, radius * 0.035);
-  for (const eyeX of [-eyeOffset, eyeOffset]) {
-    context.beginPath();
-    context.arc(eyeX, eyeY, eyeRadius * 1.35, 0, TAU);
-    context.fill();
-    context.stroke();
-
-    context.beginPath();
-    context.arc(eyeX, eyeY + eyeRadius * 0.1, eyeRadius * 0.55, 0, TAU);
-    context.fillStyle = colors.faceInk;
-    context.fill();
-    context.fillStyle = colors.ivory;
-  }
-
-  context.beginPath();
-  context.arc(0, radius * 0.02, radius * 0.38, Math.PI * 0.18, Math.PI * 0.82);
-  context.strokeStyle = colors.faceInk;
-  context.lineWidth = Math.max(1.8, radius * 0.065);
-  context.lineCap = "round";
-  context.stroke();
+  context.drawImage(elements.coin, -radius, -radius, radius * 2, radius * 2);
   context.restore();
 }
 
@@ -185,7 +163,7 @@ function isArrowMode() {
 }
 
 function activeOrientationCue() {
-  return isArrowMode() ? "radius arrow" : "cartoon face";
+  return isArrowMode() ? "radius arrow" : "smiley face";
 }
 
 function syncVisualizationMode() {
@@ -243,13 +221,13 @@ function draw() {
   }
 
   drawCircle(centreX, centreY, fixedPixels, colors.ivory, "rgba(255,255,255,0.78)", 2.5);
-  drawCircle(roller.x, roller.y, rollerPixels, colors.coral, "#fecdd3", 2.5);
 
   const marker = worldPoint(centreX, centreY, scale, geometry.markerX, geometry.markerY);
   if (arrowMode) {
+    drawCircle(roller.x, roller.y, rollerPixels, colors.coral, "#fecdd3", 2.5);
     drawRadiusArrow(roller, marker, rollerPixels, colors);
   } else {
-    drawCartoonFace(roller, rollerPixels, geometry.spinAngle, colors);
+    drawSmileyCoin(roller, rollerPixels, geometry.spinAngle);
   }
 
   if (elements.contactToggle.checked) {
@@ -604,6 +582,7 @@ reducedMotion.addEventListener?.("change", event => {
 
 const resizeObserver = new ResizeObserver(resizeCanvas);
 resizeObserver.observe(elements.viewer);
+elements.coin.addEventListener("load", render);
 syncVisualizationMode();
 syncExplanationVisibility();
 resizeCanvas();

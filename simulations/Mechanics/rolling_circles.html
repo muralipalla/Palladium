@@ -6,7 +6,7 @@
   <meta name="description" content="Predict, watch, and explain how many times one circle turns while rolling without slipping around another circle.">
   <meta name="theme-color" content="#06162f">
   <title>The Coin Rotation Paradox: How Many Spins in One Orbit? | Palladium</title>
-  <link rel="stylesheet" href="css/rolling_circles.css">
+  <link rel="stylesheet" href="css/rolling_circles.css?v=smiley-coin">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-97Q24MY5MH"></script>
   <script>
@@ -37,18 +37,7 @@
       <div class="hero-visual" aria-hidden="true">
         <div class="hero-fixed-circle"><span>R = 1</span></div>
         <div class="hero-orbit-motion">
-          <div class="hero-roller-circle">
-            <i class="hero-gear-dot"></i>
-            <i class="hero-gear-dot"></i>
-            <i class="hero-gear-dot"></i>
-            <i class="hero-gear-dot"></i>
-            <i class="hero-gear-dot"></i>
-            <i class="hero-gear-dot"></i>
-            <i class="hero-gear-dot"></i>
-            <i class="hero-gear-dot"></i>
-            <i class="hero-gear-dot"></i>
-            <i class="hero-gear-dot"></i>
-          </div>
+          <img class="hero-roller-circle" id="smileyCoin" src="images/smiley-coin.svg" width="40" height="40" alt="">
         </div>
         <div class="hero-question">
           <span>One complete orbit</span>
@@ -78,8 +67,8 @@
           aria-describedby="sceneDescription"
         >
           <p id="sceneDescription" class="sr-only">
-            The ivory circle is fixed. The coral roller touches its outside edge and
-            travels counterclockwise. Choose a cartoon face for a clean orientation view,
+            The ivory circle is fixed. The roller touches its outside edge and
+            travels counterclockwise. Choose the silver smiley-face coin to track its orientation,
             or a gold radius arrow whose tip traces a yellow trajectory. A cyan dashed
             circle shows the roller centre path, and a bright dot marks the contact point.
           </p>
@@ -311,6 +300,6 @@
     </section>
   </main>
 
-  <script type="module" src="js/rolling_circles.mjs"></script>
+  <script type="module" src="js/rolling_circles.mjs?v=smiley-coin"></script>
 </body>
 </html>
