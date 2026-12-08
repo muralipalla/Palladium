@@ -4,11 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#06162f">
-  <meta name="description" content="Begin the Functions module with interactive sets, set operations, and real number intervals.">
+  <meta name="description" content="Explore sets and intervals, then build relations and functions with an interactive mapping diagram.">
   <title>Functions | Calculus | Palladium</title>
   <link rel="stylesheet" href="../css/style.css?v=calculus-theme">
-  <link rel="stylesheet" href="calculus.css?v=main-theme">
+  <link rel="stylesheet" href="calculus.css?v=mapping">
   <script src="sets.js?v=5" defer></script>
+  <script src="mapping.js" defer></script>
 </head>
 <body class="calculus-page">
   <header class="site-header">
@@ -33,6 +34,10 @@
     <header class="calculus-intro lesson-intro">
       <h1><span class="hero-dium">Functions</span></h1>
       <p>A function assigns exactly one output to each input in its domain. Sets and intervals help us describe which inputs are allowed.</p>
+      <nav class="lesson-nav" aria-label="Functions module sections">
+        <a href="#sets">Sets</a>
+        <a href="#relations-and-functions">Relations and Functions</a>
+      </nav>
     </header>
 
     <section class="module-section" id="sets" aria-labelledby="sets-title">
@@ -237,6 +242,72 @@
         <details>
           <summary>Show the answer</summary>
           <p><span class="formula">A ∪ B = {1, 2, 3, 4, 5, 6}</span> and <span class="formula">A ∩ B = {3, 4}</span>. Removing 3 and 4 leaves <strong class="formula">{1, 2, 5, 6}</strong>.</p>
+        </details>
+      </section>
+    </section>
+
+    <section class="module-section" id="relations-and-functions" aria-labelledby="relations-title">
+      <header class="section-intro">
+        <h2 id="relations-title">Relations and Functions</h2>
+        <p>A relation from <em>A</em> to <em>B</em> is a set of ordered pairs <span class="formula">(x, y)</span> with <em>x</em> in <em>A</em> and <em>y</em> in <em>B</em>. The pair <span class="formula">(x, y)</span> appears as an arrow from <em>x</em> to <em>y</em>.</p>
+        <p>A function from <em>A</em> to <em>B</em> assigns exactly one output to every input in <em>A</em>. Several inputs can share the same output.</p>
+      </header>
+
+      <section class="lesson-card" aria-labelledby="mapping-title">
+        <h3 id="mapping-title">Build a mapping</h3>
+        <p id="mapping-instructions">Choose an input on the left, then select an output on the right to draw an arrow. Select the same output again to remove that arrow.</p>
+        <noscript>
+          <p>The example relation is <span class="formula">{(1, a), (2, a), (3, c)}</span>. Its domain is <span class="formula">{1, 2, 3}</span>, its codomain is <span class="formula">{a, b, c, d}</span>, and its range is <span class="formula">{a, c}</span>. Enable JavaScript to edit the arrows.</p>
+        </noscript>
+        <div class="mapping-layout" id="mapping-lab" hidden>
+          <div class="mapping-editor">
+            <p class="mapping-selection">Editing arrows from <strong id="mapping-selection">1</strong></p>
+            <div class="mapping-board" aria-describedby="mapping-instructions">
+              <canvas aria-hidden="true"></canvas>
+              <div class="mapping-column" role="group" aria-labelledby="mapping-input-title">
+                <h4 id="mapping-input-title">Input set <em>A</em></h4>
+                <div class="mapping-nodes">
+                  <button type="button" data-mapping-input="1" aria-label="Input 1" aria-pressed="true">1</button>
+                  <button type="button" data-mapping-input="2" aria-label="Input 2" aria-pressed="false">2</button>
+                  <button type="button" data-mapping-input="3" aria-label="Input 3" aria-pressed="false">3</button>
+                </div>
+              </div>
+              <div class="mapping-column" role="group" aria-labelledby="mapping-output-title">
+                <h4 id="mapping-output-title">Codomain <em>B</em></h4>
+                <div class="mapping-nodes">
+                  <button type="button" data-mapping-output="a" aria-label="Output a" aria-pressed="false"><span>a</span><small></small></button>
+                  <button type="button" data-mapping-output="b" aria-label="Output b" aria-pressed="false"><span>b</span><small></small></button>
+                  <button type="button" data-mapping-output="c" aria-label="Output c" aria-pressed="false"><span>c</span><small></small></button>
+                  <button type="button" data-mapping-output="d" aria-label="Output d" aria-pressed="false"><span>d</span><small></small></button>
+                </div>
+              </div>
+            </div>
+            <div class="mapping-actions">
+              <button type="button" id="mapping-reset">Restore example</button>
+              <button type="button" id="mapping-clear">Clear arrows</button>
+            </div>
+          </div>
+          <div class="mapping-readouts">
+            <div class="mapping-verdict" id="mapping-verdict" role="status" aria-atomic="true">
+              <strong id="mapping-function"></strong>
+              <p id="mapping-reason"></p>
+            </div>
+            <dl class="mapping-summary">
+              <div><dt>Domain</dt><dd class="formula" id="mapping-domain"></dd><dd>Inputs with at least one arrow leaving them.</dd></div>
+              <div><dt>Codomain</dt><dd class="formula" id="mapping-codomain"></dd><dd>All the allowed outputs in <em>B</em>.</dd></div>
+              <div><dt>Range</dt><dd class="formula" id="mapping-range"></dd><dd>Outputs reached by at least one arrow.</dd></div>
+              <div><dt>Relation</dt><dd class="formula" id="mapping-pairs"></dd><dd>The ordered pairs represented by the arrows.</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson-card practice-card" aria-labelledby="mapping-practice-title">
+        <h3 id="mapping-practice-title">Try it yourself</h3>
+        <p>Can a function from <span class="formula">A = {1, 2, 3}</span> to <span class="formula">B = {a, b, c, d}</span> reach all four outputs? Try building one in the diagram.</p>
+        <details>
+          <summary>Show the reasoning</summary>
+          <p>Each of the three inputs contributes exactly one arrow, so a function has three arrows. Three arrows can reach at most three distinct outputs. To reach all four, at least one input would need two arrows.</p>
         </details>
       </section>
     </section>
