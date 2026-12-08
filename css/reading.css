@@ -1,0 +1,23 @@
+:root {
+  --reading-font: Arial, Helvetica, sans-serif;
+  --reading-size: clamp(.9375rem, calc(.9175rem + .1vw), 1rem);
+  --reading-line-height: 1.55;
+}
+
+/* Use the shared reading scale within lesson content. */
+:root body :where(main) :is(
+  p:not([role], [aria-live]),
+  :where(ul, ol):not([class], [role]) > li
+):not(:where(
+  header *, nav *, footer *, figcaption *, .hero *, .controls *, .legend *,
+  .transport *, .measurement-message *, .equations *,
+  .sr-only, .lede, .subtitle, .hero-intro, .eyebrow, .mini-kicker, .section-kicker,
+  .panel-kicker, .question-kicker, .section-label, .model-intro, .range-ends,
+  .control-note, .readout-note, .viewer-message, .status-message, .caption,
+  .canvas-caption, .figure-note, .source-line, .source-note, .reference, .references,
+  .formula, .equation, .calculation, .fitted-equation, .log-equation
+)) {
+  font-family: var(--reading-font);
+  font-size: var(--reading-size);
+  line-height: var(--reading-line-height);
+}
