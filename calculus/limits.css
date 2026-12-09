@@ -44,7 +44,13 @@
 .lesson-card h4 { margin: 0 0 6px; font-size: 1.05rem; line-height: 1.25; }
 .lesson-card p { max-width: 80ch; margin-block: .65em; color: var(--quiet); line-height: inherit; }
 .lesson-card strong { color: var(--text); }
-.lesson-card .formula-line { color: var(--link); font-size: 1.14rem; }
+.lesson-card a { color: var(--link); text-underline-offset: 3px; }
+.lesson-card .formula-line {
+  overflow-x: auto;
+  padding-block: .15em;
+  color: var(--link);
+  font-size: 1.14rem;
+}
 
 .reference-table-wrap { overflow: auto; margin: 12px 0 16px; border: 1px solid var(--rule); border-radius: 11px; }
 .reference-table { width: 100%; min-width: 29rem; border-collapse: collapse; font-size: .95rem; line-height: 1.45; }
@@ -294,12 +300,180 @@
 .polygon-controls .limits-actions { margin-bottom: 16px; }
 .polygon-readings { grid-template-columns: 1fr; }
 .polygon-readings div { display: flex; justify-content: space-between; flex-wrap: wrap; column-gap: 12px; }
+.integration-lab {
+  --curve: #ffc58a;
+  --rect-edge: #89c7fb;
+  --rect-fill: #2b5981;
+  --gap-fill: #564032;
+}
+.integration-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px 20px;
+}
+.integration-function, .slope-select { display: grid; gap: 4px; min-width: 0; }
+.integration-function label, .slope-select label { font-weight: 700; }
+.integration-function select, .slope-select select {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 5px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--panel);
+  font: inherit;
+}
+.integration-controls .limits-actions { margin: 0; }
+.integration-comparison {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px clamp(16px, 3vw, 36px);
+  margin-block: 18px;
+}
+.integration-figure svg { display: block; }
+.integration-figure > svg { width: 100%; height: auto; }
+.integration-figure svg text { fill: var(--quiet); font: 12px system-ui, sans-serif; }
+.integration-figure .integration-axis-labels text { fill: var(--text); font: italic 16px Georgia, serif; }
+.integration-grid, .integration-axes, .integration-curve, .integration-bin-edges { fill: none; }
+.integration-grid { stroke: var(--rule); stroke-width: .8; stroke-dasharray: 3 4; }
+.integration-axes { stroke: var(--quiet); }
+.integration-gap-fill { fill: var(--gap-fill); }
+.integration-rectangles rect { fill: var(--rect-fill); stroke: var(--rect-edge); vector-effect: non-scaling-stroke; }
+.integration-bin-edges { stroke: var(--rect-edge); vector-effect: non-scaling-stroke; }
+.integration-curve { stroke: var(--curve); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.integration-figure figcaption { display: flex; justify-content: center; gap: 4px 16px; flex-wrap: wrap; }
+.integration-figure figcaption span { display: inline-flex; align-items: center; gap: 6px; }
+.integration-figure figcaption i { width: 17px; }
+.integration-curve-key { border-top: 3px solid var(--curve); }
+.integration-rectangle-key, .integration-gap-key { height: 11px; border: 1px solid var(--rect-edge); background: var(--rect-fill); }
+.integration-gap-key { border-color: var(--curve); background: var(--gap-fill); }
+.integration-readings { grid-template-columns: 1fr; margin: 0; }
+.integration-readings dd { font-size: 1.18rem; }
+.integration-readings div:first-child dd { color: var(--rect-edge); }
+.integration-calculation { padding-top: 12px; border-top: 1px solid var(--rule); }
+.integration-calculation h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.integration-calculation .formula { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2em; margin: 0; color: var(--link); font-size: 1.12rem; }
+.integration-calculation .formula > span { white-space: nowrap; }
+.slope-lab {
+  --slope-curve: #ffc58a;
+  --slope-secant: #86d0ff;
+  --slope-tangent: #e6b5ff;
+  --slope-clock: #f5f9ff;
+}
+.slope-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.1fr) minmax(8.5rem, .72fr);
+  gap: 12px 20px;
+  align-items: end;
+}
+.drive-figure { margin: 18px 0 5px; padding-top: 8px; border-top: 1px solid var(--rule); }
+.drive-road { --car-width: clamp(62px, 9vw, 106px); position: relative; padding-inline: calc(var(--car-width) / 2 + 3px); margin-block: 8px 4px; }
+.drive-road::before {
+  content: ""; position: absolute; inset: calc(var(--car-width) * .427) 0 auto; height: 7px;
+  border-block: 1px solid #718399; background: #35465a;
+}
+.drive-ruler { position: relative; height: calc(var(--car-width) * .427 + 34px); }
+.drive-car { position: absolute; top: 0; width: var(--car-width); transform: translateX(-50%); }
+.drive-car img { display: block; width: 100%; height: auto; }
+.drive-car.facing-left img { transform: scaleX(-1); }
+.drive-car::after { content: ""; position: absolute; top: 100%; left: 50%; height: 10px; border-left: 2px solid var(--slope-clock); }
+.drive-ticks { position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; font-size: .85rem; color: var(--quiet); }
+.drive-ticks span { position: relative; display: flex; justify-content: center; width: 0; white-space: nowrap; }
+.drive-ticks span::before { content: ""; position: absolute; bottom: 100%; height: 4px; border-left: 1px solid var(--quiet); }
+.drive-dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, .95fr);
+  align-items: center;
+  gap: 12px 20px;
+  margin-block: 14px 8px;
+  padding: 12px clamp(12px, 2.5vw, 24px);
+  border: 1px solid #365775;
+  border-radius: 12px;
+  background: linear-gradient(115deg, #112d4c, #091c32);
+  color: var(--quiet);
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+}
+.drive-speedometer { display: flex; align-items: center; gap: clamp(10px, 2vw, 18px); }
+.drive-dial { display: block; width: clamp(86px, 10vw, 130px); height: auto; flex-shrink: 0; }
+.drive-dial path { fill: none; }
+.dial-track, .dial-fill { stroke-width: 5; }
+.dial-track { stroke: #3b5572; }
+.dial-fill { stroke: var(--slope-secant); }
+.dial-ticks { stroke: var(--text); stroke-width: 1.5; }
+.dial-numbers { fill: var(--quiet); font: 12px system-ui, sans-serif; }
+.dial-needle { stroke: var(--slope-curve); stroke-width: 3; stroke-linecap: round; }
+.dial-hub { fill: var(--slope-curve); }
+.instrument-label { display: block; color: var(--quiet); }
+.drive-dashboard .instrument-value {
+  display: block;
+  color: var(--text);
+  font-size: clamp(1.2rem, 2.3vw, 1.7rem);
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.drive-odometer { border-inline-start: 1px solid var(--rule); padding-inline-start: clamp(12px, 2vw, 22px); }
+.drive-odometer .instrument-value { color: var(--slope-secant); }
+.drive-trip { display: grid; gap: 3px; margin: 0; }
+.drive-trip div { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 8px; }
+.drive-trip dd { margin: 0; color: var(--text); font-weight: 700; }
+.drive-actions { margin-top: 10px; }
+.slope-comparison { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 12px clamp(16px, 3vw, 36px); align-items: center; margin-top: 16px; }
+.slope-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.slope-svg text { fill: var(--quiet); font: 12px system-ui, sans-serif; }
+.slope-svg .slope-y-label, .slope-svg .slope-x-label { fill: var(--text); font-weight: 650; }
+.slope-svg path { fill: none; vector-effect: non-scaling-stroke; }
+.slope-grid { stroke: var(--rule); stroke-dasharray: 3 4; }
+.slope-axes { stroke: var(--quiet); }
+.slope-curve { stroke: var(--slope-curve); stroke-width: 2.8; }
+.slope-triangle { stroke: var(--slope-secant); stroke-dasharray: 2 4; opacity: .75; }
+.slope-secant { stroke: var(--slope-secant); stroke-width: 2; stroke-dasharray: 7 4; }
+.slope-tangent { stroke: var(--slope-tangent); stroke-width: 2.3; }
+.slope-clock-guide { stroke: var(--slope-clock); stroke-dasharray: 1.5 4; opacity: .8; }
+.slope-clock-dot { fill: none; stroke: var(--slope-clock); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.slope-point-p { fill: var(--slope-secant); stroke: var(--wash); }
+.slope-svg .slope-point-q { stroke: var(--slope-secant); fill: var(--panel); stroke-width: 1.8; }
+.slope-svg .slope-label-p, .slope-svg .slope-label-q {
+  fill: var(--text); stroke: var(--panel); stroke-width: 3px; paint-order: stroke; font-weight: 700;
+}
+.slope-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px 16px; }
+.slope-key span { display: inline-flex; align-items: center; gap: 6px; }
+.slope-key i { display: inline-block; width: 18px; }
+.key-curve { border-top: 3px solid var(--slope-curve); }
+.key-secant { border-top: 2px dashed var(--slope-secant); }
+.key-tangent { border-top: 2px solid var(--slope-tangent); }
+.slope-key .key-car { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--slope-clock); }
+.slope-readings { grid-template-columns: 1fr; margin: 0; }
+.slope-readings dd { font-size: 1.1rem; }
+.slope-lab .motion-table caption { text-align: start; padding: 5px 12px; color: var(--quiet); }
+.motion-table tr[aria-current] { background: var(--panel); box-shadow: inset 3px 0 var(--slope-secant); }
+.slope-lab .reference-reveal { max-width: 80ch; margin-top: 8px; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 8px; }
+.slope-lab .reference-reveal summary { color: var(--link); font-weight: 700; cursor: pointer; }
+.tangent-control { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin-top: 8px; cursor: pointer; }
+.tangent-control input { accent-color: var(--slope-tangent); }
+.slope-lab .slope-answer { margin-block: 3px; color: var(--slope-tangent); }
 .limits-caption { margin-bottom: 0; }
 .limits-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (max-width: 760px) {
   .polygon-stages, .polygon-proof, .polygon-lab { grid-template-columns: 1fr; }
   .polygon-stages figure { max-width: 430px; width: 100%; justify-self: center; }
+  .integration-controls { grid-template-columns: minmax(0, 1fr) auto; }
+  .integration-function { grid-column: 1 / -1; }
+  .integration-comparison { grid-template-columns: 1fr; }
+  .integration-figure { width: min(100%, 520px); justify-self: center; }
+  .integration-readings div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .slope-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .slope-controls > :first-child { grid-column: 1 / -1; }
+  .slope-comparison { grid-template-columns: minmax(0, 1fr); }
+  .slope-figure { width: min(100%, 520px); justify-self: center; }
+  .slope-readings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .drive-dashboard { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .drive-speedometer { grid-column: 1 / -1; }
+  .drive-odometer { padding: 0; border: 0; }
 }
 
 @media (max-width: 640px) {
@@ -311,6 +485,28 @@
   .limits-readings { grid-template-columns: 1fr; }
 }
 
+@media (max-width: 440px) {
+  .integration-controls { grid-template-columns: 1fr; }
+  .integration-figure svg text { font-size: 17px; }
+  .integration-figure .integration-axis-labels text { font-size: 18px; }
+  .integration-x-ticks text:nth-child(even), .integration-y-ticks text:nth-child(even) { display: none; }
+  .integration-readings div { display: block; }
+  .slope-controls { grid-template-columns: minmax(0, 1fr); }
+  .slope-svg text { font-size: 20px; }
+  .slope-readings div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1px 8px; }
+  .drive-ticks { font-size: .72rem; }
+  .motion-table th, .motion-table td { padding: 6px; }
+  .motion-table thead th { overflow-wrap: normal; }
+  .drive-dashboard { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .drive-odometer { display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding-block: 6px; border-block: 1px solid var(--rule); }
+  .drive-odometer > :last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 360px) {
+  .lesson-card .formula-line { font-size: 1rem; }
+  .lesson-card .polygon-rule { padding-inline: 8px; font-size: .97rem; }
+}
+
 @media (forced-colors: active) {
   .rabbit-axis, .rabbit-axis span { forced-color-adjust: none; }
   .rabbit-axis { background: CanvasText; }
@@ -319,6 +515,19 @@
   .rabbit-arcs #rabbit-latest-arc { stroke: Highlight; }
   .series-match::after { border-color: Highlight; }
   .polygon-figure { --polygon-line: CanvasText; --polygon-fill: transparent; --circle-line: Highlight; }
+  .integration-lab { --curve: CanvasText; --rect-edge: Highlight; --rect-fill: Canvas; --gap-fill: Canvas; }
+  .integration-figure svg, .integration-figure figcaption i { forced-color-adjust: none; }
+  .integration-figure svg text, .integration-figure .integration-axis-labels text { fill: CanvasText; }
+  .integration-axes, .integration-grid { stroke: GrayText; }
+  .slope-lab { --slope-curve: CanvasText; --slope-secant: Highlight; --slope-tangent: LinkText; --slope-clock: CanvasText; }
+  .slope-svg, .slope-key i { forced-color-adjust: none; }
+  .slope-svg text, .slope-svg .slope-y-label, .slope-svg .slope-x-label, .slope-svg .slope-label-p, .slope-svg .slope-label-q { fill: CanvasText; }
+  .slope-grid, .slope-axes { stroke: GrayText; }
+  .slope-svg .slope-label-p, .slope-svg .slope-label-q { stroke: Canvas; }
+  .slope-svg .slope-point-q { fill: Canvas; }
+  .drive-dial { forced-color-adjust: none; }
+  .dial-track, .dial-ticks { stroke: GrayText; }
+  .dial-numbers { fill: CanvasText; }
 }
 
 @media (prefers-reduced-motion: reduce) {

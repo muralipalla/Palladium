@@ -34,6 +34,37 @@
   const polygonCanvas = byId("polygon-canvas");
   const context = polygonCanvas.getContext("2d");
   const formatMetres = value => `${value.toFixed(6)} m`;
+  const integrationFunction = byId("integration-function");
+  const integrationBins = byId("integration-bins");
+  const integrationDouble = byId("integration-double");
+  const integrationFunctions = {
+    square: { value: x => x * x, area: 1 / 3, exact: "third" },
+    line: { value: x => 1 - x, area: 1 / 2, exact: "half" },
+    valley: { value: x => (2 * x - 1) ** 2, minimumAt: 0.5, area: 1 / 3, exact: "third" },
+    sine: { value: x => x === 1 ? 0 : Math.sin(Math.PI * x), area: 2 / Math.PI, exact: "sine" },
+    constant: { value: () => 0.5, area: 1 / 2, exact: "half" }
+  };
+  let mathReady = false;
+
+  function mathPart(tex, plainText) {
+    const span = document.createElement("span");
+    if (mathReady) {
+      span.append(window.MathJax.tex2svg(tex, { display: false }));
+    } else {
+      span.dataset.pendingTex = tex;
+      span.textContent = plainText;
+    }
+    return span;
+  }
+
+  window.addEventListener("load", () => {
+    window.MathJax?.startup?.promise?.then(() => {
+      mathReady = true;
+      for (const span of document.querySelectorAll("[data-pending-tex]")) {
+        span.replaceWith(mathPart(span.dataset.pendingTex, span.textContent));
+      }
+    });
+  });
 
   function rabbitGap(hops) {
     return 2 ** (1 - hops);
@@ -133,7 +164,7 @@
   function describeGap(hops) {
     const power = 1 - hops;
     if (hops <= 20) return exactMetres(rabbitGap(hops), power);
-    return `2^(${String(power).replace("-", "−")}) m`;
+    return mathPart(`\\frac{1}{2^{${hops - 1}}}\\,\\mathrm{m}`, `1/2^(${hops - 1}) m`);
   }
 
   function showTolerance() {
@@ -141,9 +172,11 @@
       const hops = minimumHops(toleranceInput.value);
       toleranceInput.removeAttribute("aria-invalid");
       toleranceAnswer.textContent = `${hops.toLocaleString()} ${hops === 1 ? "hop" : "hops"} needed`;
-      toleranceCheck.textContent = hops
-        ? `The resulting gap is ${describeGap(hops)}, less than ε. One hop earlier, the gap is ${describeGap(hops - 1)}, at least ε.`
-        : "The starting gap of 2 m is already less than ε.";
+      if (hops) {
+        toleranceCheck.replaceChildren("The resulting gap is ", describeGap(hops), ", less than ε. One hop earlier, the gap is ", describeGap(hops - 1), ", at least ε.");
+      } else {
+        toleranceCheck.textContent = "The starting gap of 2 m is already less than ε.";
+      }
     } catch (error) {
       toleranceInput.setAttribute("aria-invalid", "true");
       toleranceAnswer.textContent = "Check the tolerance";
@@ -223,6 +256,85 @@
     if (announce) polygonAnnouncement.textContent = `${n} sides, radius ${r} metres. Polygon perimeter ${formatMetres(perimeter)}. Perimeter gap ${gap}.`;
   }
 
+  function lowerHeights(model, count) {
+    return Array.from({ length: count }, (_, i) => {
+      const left = i / count;
+      const right = (i + 1) / count;
+      if (model.minimumAt > left && model.minimumAt < right) return model.value(model.minimumAt);
+      return Math.min(model.value(left), model.value(right));
+    });
+  }
+
+  function drawIntegration(model, heights) {
+    const count = heights.length;
+    // Include every bin boundary and the midpoint so the curve meets the rectangles at their true heights.
+    const steps = 2 * count * Math.ceil(96 / count);
+    const points = Array.from({ length: steps + 1 }, (_, i) => `${i / steps} ${model.value(i / steps)}`);
+    const curve = "M" + points.join(" L");
+    byId("integration-curve").setAttribute("d", curve);
+    byId("integration-region").setAttribute("d", curve + " L1 0 H0 Z");
+
+    const ticks = ["M0 0v-.022"];
+    const rectangles = heights.map((height, i) => {
+      const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      rect.setAttribute("x", i / count);
+      rect.setAttribute("y", 0);
+      rect.setAttribute("width", 1 / count);
+      rect.setAttribute("height", height);
+      ticks.push(`M${(i + 1) / count} 0v-.022`);
+      if (height === 0) ticks.push(`M${i / count} 0H${(i + 1) / count}`);
+      return rect;
+    });
+    byId("integration-rectangles").replaceChildren(...rectangles);
+    byId("integration-bin-edges").setAttribute("d", ticks.join(" "));
+  }
+
+  const decimal = value => String(Number(value.toFixed(6)));
+  const isRounded = value => Math.abs(Number(decimal(value)) - value) > 4 * Number.EPSILON;
+
+  function showIntegrationSum(heights, lowerArea) {
+    const count = heights.length;
+    const terms = count <= 5 ? heights : [heights[0], heights[1], null, heights[count - 1]];
+    const roundedHeights = terms.some(value => value !== null && isRounded(value));
+    const firstSign = roundedHeights ? "≈" : "=";
+    const lastSign = roundedHeights || isRounded(lowerArea) ? "≈" : "=";
+    const widthTex = count === 1 ? "1" : `\\dfrac{1}{${count}}`;
+    const widthText = count === 1 ? "1" : `1/${count}`;
+    const texSign = sign => sign === "=" ? "=" : "\\approx";
+    const textTerms = terms.map(value => value === null ? "…" : decimal(value));
+    const parts = textTerms.map((term, i) => {
+      const start = i === 0 ? `L_{${count}}${texSign(firstSign)}${widthTex}\\,(` : "{}+";
+      const textStart = i === 0 ? `L(${count}) ${firstSign} ${widthText} × (` : "+ ";
+      const end = i === terms.length - 1 ? ")" : "";
+      return mathPart(start + (term === "…" ? "\\cdots" : term) + end, textStart + term + end);
+    });
+    parts.push(mathPart(`{}${texSign(lastSign)}${decimal(lowerArea)}`, `${lastSign} ${decimal(lowerArea)}`));
+    const sum = byId("integration-sum");
+    sum.setAttribute("aria-label", `Lower sum for ${count} bins ${firstSign} ${widthText} times (${textTerms.join(" + ")}) ${lastSign} ${decimal(lowerArea)}`);
+    sum.replaceChildren(...parts);
+  }
+
+  function renderIntegration(announce = false) {
+    const model = integrationFunctions[integrationFunction.value];
+    const count = integrationBins.valueAsNumber;
+    const heights = lowerHeights(model, count);
+    const lowerArea = heights.reduce((sum, height) => sum + height, 0) / count;
+    const gap = model.area - lowerArea;
+    byId("integration-count").value = count;
+    integrationDouble.disabled = 2 * count > Number(integrationBins.max);
+    drawIntegration(model, heights);
+    byId("integration-lower").textContent = decimal(lowerArea);
+    byId("integration-gap").textContent = decimal(gap);
+    for (const expression of document.querySelectorAll("[data-integral]")) {
+      expression.hidden = expression.dataset.integral !== model.exact;
+    }
+    byId("integration-exact-decimal").textContent = `${isRounded(model.area) ? "≈" : "="} ${decimal(model.area)}`;
+    showIntegrationSum(heights, lowerArea);
+    const description = `${integrationFunction.selectedOptions[0].textContent} on [0, 1]. ${count} equal-width ${count === 1 ? "bin" : "bins"}. Rectangle area ${decimal(lowerArea)}. Uncovered area ${decimal(gap)} square units.`;
+    byId("integration-graph-desc").textContent = description;
+    if (announce) byId("integration-announcement").textContent = description;
+  }
+
   function revealLinkedLesson() {
     const target = byId(window.location.hash.slice(1));
     const lesson = target?.closest("details.lesson-card");
@@ -264,15 +376,24 @@
     renderPolygon(true);
   });
   window.matchMedia("(forced-colors: active)").addEventListener("change", () => renderPolygon());
+  integrationFunction.addEventListener("change", () => renderIntegration(true));
+  integrationBins.addEventListener("input", () => renderIntegration());
+  integrationBins.addEventListener("change", () => renderIntegration(true));
+  integrationDouble.addEventListener("click", () => {
+    integrationBins.value = integrationBins.valueAsNumber * 2;
+    renderIntegration(true);
+  });
   window.addEventListener("hashchange", revealLinkedLesson);
 
   byId("rabbit-lab").hidden = false;
   byId("series-controls").hidden = false;
   toleranceForm.hidden = false;
   byId("polygon-lab").hidden = false;
+  byId("integration-lab").hidden = false;
   renderRabbit();
   renderSeriesStep();
   showTolerance();
   renderPolygon();
+  renderIntegration();
   revealLinkedLesson();
 })();
