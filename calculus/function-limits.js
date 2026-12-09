@@ -2,40 +2,65 @@
   "use strict";
   const el = name => document.getElementById("approach-" + name);
   const section = document.getElementById("limits-of-functions");
+  const halfWindow = 1.5;
+  const halfPi = Math.PI / 2;
   const line = x => x + 1;
-  // Each branch includes its continuous extension to its endpoint for the one-sided limit.
+  const hole = (x, height) => ({ x, left: height, right: height, at: null });
+  // Store limits separately from the value at a break. null means there is no value on that side or at that input.
+  function floorJumps(target) {
+    const jumps = [];
+    for (let x = Math.ceil(target - halfWindow); x <= target + halfWindow; x++) {
+      jumps.push({ x, left: x - 1, right: x, at: x });
+    }
+    return jumps;
+  }
+
+  function tangentPoles(target) {
+    const poles = [];
+    const first = Math.ceil((target - halfWindow - halfPi) / Math.PI);
+    const last = Math.floor((target + halfWindow - halfPi) / Math.PI);
+    for (let k = first; k <= last; k++) {
+      poles.push({ x: halfPi + k * Math.PI, left: Infinity, right: -Infinity, at: null });
+    }
+    return poles;
+  }
+
+  const commonTargets = [-1, 0, 1];
   const graphs = {
-    square: { after: x => x * x, targets: [-1, 0, 1], start: 1 },
-    hole: { cut: 1, before: line, after: line, at: null, targets: [-1, 0, 1], start: 1,
-      why: "The quotient equals x + 1 on either side of 1. Both limits are 2, and the circle at height 2 is open." },
-    reassigned: { cut: 1, before: line, after: line, at: 3, targets: [-1, 0, 1], start: 1,
-      why: "Both branches approach 2. The separate point at height 3 gives f(1). Changing that one value preserves the limit." },
-    jump: { cut: 0, before: x => x - 1, after: line, at: 1, targets: [-1, 0, 1], start: 0,
-      why: "At 0 the branch x − 1 approaches −1 from the left and x + 1 approaches 1 from the right. The unequal heights rule out a two-sided limit." },
-    root: { cut: 0, before: null, after: Math.sqrt, at: 0, targets: [0, 1, 2], start: 0,
-      why: "The real square root has inputs only on or to the right of 0. From the right its values approach 0, which also equals f(0)." }
+    square: { curve: x => x * x, targets: commonTargets, start: 1 },
+    hole: { curve: line, breaks: () => [hole(1, 2)], targets: commonTargets, start: 1 },
+    sinc: { curve: x => Math.sin(x) / x, breaks: () => [hole(0, 1)], targets: commonTargets, start: 0 },
+    exponential: { curve: x => Math.expm1(x) / x, breaks: () => [hole(0, 1)], targets: commonTargets, start: 0 },
+    cubic: { curve: (x, a) => x * x + a * x + a * a, breaks: a => [hole(a, 3 * a * a)],
+      targets: [-2, -1, 0, 1, 2], start: 1 },
+    reassigned: { curve: line, breaks: () => [{ x: 1, left: 2, right: 2, at: 3 }], targets: commonTargets, start: 1 },
+    jump: { curve: x => x < 0 ? x - 1 : x + 1, breaks: () => [{ x: 0, left: -1, right: 1, at: 1 }], targets: commonTargets, start: 0 },
+    floor: { curve: Math.floor, breaks: floorJumps, targets: [-1, 0, 0.5, 1, 2], start: 1 },
+    sign: { curve: x => x / Math.abs(x), breaks: () => [{ x: 0, left: -1, right: 1, at: null }], targets: commonTargets, start: 0 },
+    tangent: { curve: Math.tan, breaks: tangentPoles, targets: [-halfPi, 0, Math.PI / 4, halfPi], start: halfPi },
+    root: { curve: x => x < 0 ? null : Math.sqrt(x), breaks: () => [{ x: 0, left: null, right: 0, at: 0 }], targets: [0, 1, 2], start: 0 }
   };
   const sides = [{ key: "left", sign: -1 }, { key: "right", sign: 1 }];
   const lastHop = 10;
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const numeric = new Intl.NumberFormat("en", { maximumFractionDigits: 10, useGrouping: false });
   const outputs = new Intl.NumberFormat("en", { maximumFractionDigits: 8, useGrouping: false });
+  const ticks = new Intl.NumberFormat("en", { maximumFractionDigits: 5, useGrouping: false });
   const number = (x, format = numeric) => format.format(x === 0 ? 0 : x).replace("-", "−");
+  const angles = new Map([[-halfPi, "−π/2"], [Math.PI / 4, "π/4"], [halfPi, "π/2"]]);
+  const targetLabel = x => angles.get(x) ?? number(x);
   const svg = el("plot");
   const grid = el("grid");
-  let model, target, px, py;
+  let model, target, breaks, targetBreak, px, py;
   let hop = 1, frame = 0, timer = 0, playing = false;
 
   function value(x) {
-    if (x === model.cut) return model.at;
-    const branch = x < model.cut ? model.before : model.after;
-    return branch ? branch(x) : null;
+    const point = breaks.find(point => point.x === x);
+    return point ? point.at : model.curve(x, target);
   }
 
   function limit(side) {
-    if (target !== model.cut) return value(target);
-    const branch = side === "left" ? model.before : model.after;
-    return branch ? branch(target) : null;
+    return targetBreak ? targetBreak[side] : value(target);
   }
 
   function chosen(key) {
@@ -52,33 +77,57 @@
 
   function drawWindow() {
     const scale = el("zoom").checked ? 8 ** Math.floor((hop - 1) / 3) : 1;
-    const half = 1.5 / scale;
+    const half = halfWindow / scale;
     const lo = target - half, hi = target + half;
-    const segments = [];
-    function sample(start, end, fn) {
-      if (!fn || end <= start) return;
-      segments.push(Array.from({ length: 97 }, (_, i) => {
-        const u = i / 96;
-        const x = start + (end - start) * (fn === Math.sqrt && start === 0 ? u * u : u);
-        return [x, fn(x)];
-      }));
+    const visibleBreaks = breaks.filter(p => p.x >= lo && p.x <= hi);
+    const hasPole = visibleBreaks.some(p => p.left === Infinity);
+    let extent;
+    if (hasPole) {
+      // Keep both ends of the animated hop on screen even with horizontal zoom off.
+      const distances = [2 ** -hop, 2 ** -Math.max(1, hop - 1)];
+      const heights = distances.flatMap(h => sides.map(({sign}) => Math.abs(value(target + sign * h))));
+      extent = Math.max(4, ...heights.map(y => 1.2 * y));
     }
-    if (model.cut === undefined) sample(lo, hi, model.after);
-    else {
-      sample(lo, Math.min(hi, model.cut), model.before);
-      sample(Math.max(lo, model.cut), hi, model.after);
+    const edges = [lo, ...visibleBreaks.map(p => p.x).filter(x => x > lo && x < hi), hi];
+    const segments = [];
+    for (let i = 1; i < edges.length; i++) {
+      let start = edges[i - 1], end = edges[i];
+      const middle = (start + end) / 2;
+      if (model.curve(middle, target) === null) continue;
+      const startBreak = visibleBreaks.find(p => p.x === start);
+      const endBreak = visibleBreaks.find(p => p.x === end);
+      if (hasPole) {
+        // On each tangent branch, y = ±extent at x = kπ ± arctan(extent).
+        const center = Math.round(middle / Math.PI) * Math.PI;
+        const angle = Math.atan(extent);
+        start = Math.max(start, center - angle);
+        end = Math.min(end, center + angle);
+        if (start >= end) continue;
+      }
+      const points = Array.from({ length: 97 }, (_, j) => {
+        if (j === 0) return [start, startBreak?.x === start ? startBreak.right : model.curve(start, target)];
+        if (j === 96) return [end, endBreak?.x === end ? endBreak.left : model.curve(end, target)];
+        let u = j / 96;
+        if (startBreak?.right === -Infinity) u = u ** 3;
+        else if (endBreak?.left === Infinity) u = 1 - (1 - u) ** 3;
+        else if (model === graphs.root && start === 0) u *= u;
+        const x = start + (end - start) * u;
+        return [x, model.curve(x, target)];
+      });
+      segments.push(points);
     }
     const marks = [];
-    if (model.cut >= lo && model.cut <= hi) {
-      const ends = new Set([model.before?.(model.cut), model.after(model.cut)]);
-      for (const y of ends) if (y !== undefined && y !== model.at) marks.push([model.cut, y, "open"]);
-      if (model.at !== null) marks.push([model.cut, model.at, "solid"]);
+    for (const point of visibleBreaks) {
+      for (const y of new Set([point.left, point.right])) {
+        if (Number.isFinite(y) && y !== point.at) marks.push([point.x, y, "open"]);
+      }
+      if (point.at !== null) marks.push([point.x, point.at, "solid"]);
     }
-    if (target !== model.cut) marks.push([target, value(target), "solid"]);
+    if (!targetBreak) marks.push([target, value(target), "solid"]);
     const heights = [...segments.flat().map(p => p[1]), ...marks.map(p => p[1])];
     const low = Math.min(...heights), high = Math.max(...heights);
-    const pad = (high - low || 1) * 0.13;
-    const bottom = low - pad, top = high + pad;
+    const pad = Math.max((high - low || 1) * 0.13, Math.max(Math.abs(low), Math.abs(high)) * 0.0001);
+    const bottom = hasPole ? -extent : low - pad, top = hasPole ? extent : high + pad;
     px = x => 70 + 366 * (x - lo) / (hi - lo);
     py = y => 168 - 146 * (y - bottom) / (top - bottom);
     grid.replaceChildren();
@@ -86,11 +135,12 @@
     const tick = (x, y, text, anchor) => svgNode("text", { x, y, "text-anchor": anchor }, grid, text);
     for (const x of [target - 1 / scale, target, target + 1 / scale]) {
       path(`M${px(x)} 22V168`, "approach-grid-line");
-      tick(px(x), 188, number(x), "middle");
+      tick(px(x), 188, x === target ? targetLabel(x) : number(x, ticks), "middle");
     }
     const rough = (top - bottom) / 4;
     const power = 10 ** Math.floor(Math.log10(rough));
-    const unit = [1, 2, 5, 10].find(k => k * power >= rough) * power;
+    const unit = [1, 2, 5, 10].map(k => k * power).reduce((best, step) =>
+      Math.abs(step - rough) < Math.abs(best - rough) ? step : best);
     for (let i = Math.ceil(bottom / unit); i <= Math.floor(top / unit); i++) {
       const y = i * unit;
       path(`M70 ${py(y)}H436`, i === 0 ? "approach-axis" : "approach-grid-line");
@@ -98,9 +148,13 @@
       tick(63, py(y) + 4, label, "end");
     }
     if (lo < 0 && hi > 0 && target !== 0) path(`M${px(0)} 22V168`, "approach-axis");
-    el("target-label").textContent = "a = " + number(target);
+    el("target-label").textContent = "a = " + targetLabel(target);
     el("curve").setAttribute("d", segments.map(points => "M" + points.map(([x, y]) => `${px(x)} ${py(y)}`).join(" L")).join(" "));
     el("special").replaceChildren();
+    for (const p of visibleBreaks) {
+      if (p.left === Infinity) svgNode("path", { d: `M${px(p.x)} 22V168`, class: "approach-asymptote" }, el("special"));
+    }
+    section.querySelector(".approach-target-line").toggleAttribute("hidden", targetBreak?.left === Infinity);
     for (const [x, y, kind] of marks) svgNode("circle", { cx: px(x), cy: py(y), r: kind === "open" ? 5.5 : 3.8, class: "approach-" + kind }, el("special"));
   }
 
@@ -135,11 +189,11 @@
   function readings() {
     el("step").textContent = `Hop ${hop} of ${lastHop} · |x − a| = ${number(2 ** -hop)}`;
     const at = value(target), left = limit("left"), right = limit("right");
-    el("at").textContent = `f(${number(target)}) ${at === null ? "is undefined" : "= " + number(at, outputs)}`;
-    el("limit-left").textContent = left === null ? "No left-hand inputs" : number(left, outputs);
-    el("limit-right").textContent = number(right, outputs);
+    el("at").textContent = `f(${targetLabel(target)}) ${at === null ? "is undefined" : "= " + number(at, outputs)}`;
+    const limitText = y => y === Infinity ? "+∞" : number(y, outputs);
+    el("limit-left").textContent = left === null ? "No left-hand inputs" : limitText(left);
+    el("limit-right").textContent = limitText(right);
     el("limit-both").textContent = left === null ? "Right-hand approach only" : left === right ? number(left, outputs) : "Does not exist";
-    el("reason").textContent = target === model.cut ? model.why : "The formula is continuous near this target. Both one-sided limits equal the value at the target.";
     const history = el("history");
     history.replaceChildren();
     for (let n = 1; n <= hop; n++) {
@@ -156,7 +210,7 @@
     }
     for (const { key } of sides) el("head-" + key).hidden = !chosen(key);
     const message = [el("step").textContent, ...sides.filter(s => chosen(s.key)).map(s => s.key + ": " + el(s.key + "-reading").querySelector("dd").textContent)].join(". ");
-    el("plot-desc").textContent = "Target " + number(target) + ". " + message;
+    el("plot-desc").textContent = "Target " + targetLabel(target) + ". " + message;
     el("status").textContent = message;
     controls();
   }
@@ -194,19 +248,27 @@
     controls();
   }
 
-  function chooseGraph() {
+  function chooseTarget() {
     stop();
-    model = graphs[el("graph").value];
-    target = model.start;
+    target = Number(el("target").value);
+    breaks = model.breaks?.(target) ?? [];
+    targetBreak = breaks.find(p => p.x === target);
+    const reason = targetBreak ? el("graph").value : "regular";
+    for (const p of el("reason").querySelectorAll("[data-approach-reason]")) p.hidden = p.dataset.approachReason !== reason;
     hop = 1;
-    el("target").replaceChildren(...model.targets.map(x => new Option(number(x), x)));
-    el("target").value = String(target);
-    for (const rule of section.querySelectorAll("[data-approach-rule]")) rule.hidden = rule.dataset.approachRule !== el("graph").value;
     render();
   }
 
+  function chooseGraph() {
+    model = graphs[el("graph").value];
+    el("target").replaceChildren(...model.targets.map(x => new Option(targetLabel(x), x)));
+    el("target").value = String(model.start);
+    for (const rule of section.querySelectorAll("[data-approach-rule]")) rule.hidden = rule.dataset.approachRule !== el("graph").value;
+    chooseTarget();
+  }
+
   el("graph").addEventListener("change", chooseGraph);
-  el("target").addEventListener("change", () => { stop(); target = Number(el("target").value); hop = 1; render(); });
+  el("target").addEventListener("change", chooseTarget);
   for (const name of ["side", "zoom"]) el(name).addEventListener("change", () => { stop(); render(); });
   el("reset").addEventListener("click", () => { stop(); hop = 1; render(); });
   el("next").addEventListener("click", next);

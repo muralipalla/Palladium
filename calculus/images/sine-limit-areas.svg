@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 244" width="210" height="244" role="img" aria-labelledby="title desc">
+  <title id="title">Two triangles bounding a unit-circle sector</title>
+  <desc id="desc">O is the centre. A and B are on the circle of radius one. The ray from O through B meets the tangent at A at T. Triangle OAB lies inside sector OAB, which lies inside triangle OAT.</desc>
+  <rect width="210" height="244" fill="#091c32"/>
+  <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2">
+    <path d="M30 206 H165 V26 Z" fill="#43352d" stroke="#ffc584"/>
+    <path d="M30 206 H165 A135 135 0 0 0 111 98 Z" fill="#22546a" stroke="#8edaff"/>
+    <path d="M30 206 H165 L111 98 Z" fill="#16374d" stroke="#c7def3"/>
+    <path d="M165 206 A135 135 0 0 0 111 98" fill="none" stroke="#8edaff" stroke-width="3"/>
+    <path d="M30 206 L165 26 V206" fill="none" stroke="#ffc584"/>
+    <path d="M155 206 v-10 h10 M54 206 A24 24 0 0 0 44.4 186.8" fill="none" stroke="#d7e4fa" stroke-width="1.25"/>
+  </g>
+  <g fill="#f2f7ff">
+    <circle cx="30" cy="206" r="2.8"/><circle cx="165" cy="206" r="2.8"/>
+    <circle cx="111" cy="98" r="2.8"/><circle cx="165" cy="26" r="2.8"/>
+  </g>
+  <g fill="#f2f7ff" font-family="Georgia, serif" font-size="19" font-style="italic">
+    <text x="13" y="222">O</text><text x="171" y="218">A</text><text x="93" y="95">B</text>
+    <text x="173" y="30">T</text><text x="60" y="195">t</text>
+    <text x="97" y="229" text-anchor="middle" font-style="normal">1</text>
+  </g>
+</svg>

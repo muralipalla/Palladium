@@ -8,7 +8,7 @@
   <title>Limits | Calculus | Palladium</title>
   <link rel="stylesheet" href="../css/style.css?v=calculus-theme">
   <link rel="stylesheet" href="calculus.css?v=reference-limits">
-  <link rel="stylesheet" href="limits.css?v=function-limits-polygons">
+  <link rel="stylesheet" href="limits.css?v=sine-limit-explorer">
   <script>
     window.MathJax = {
       options: { menuOptions: { settings: { semantics: true } } }
@@ -17,7 +17,8 @@
   <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
   <script src="limits.js?v=successive-polygons" defer></script>
   <script src="limits-motion.js?v=derivative-legs" defer></script>
-  <script src="function-limits.js" defer></script>
+  <script src="function-limits.js?v=limit-examples" defer></script>
+  <script src="sine-limit.js" defer></script>
 </head>
 <body class="calculus-page">
   <header class="site-header">
@@ -41,7 +42,7 @@
 
     <header class="calculus-intro lesson-intro">
       <h1><span class="hero-dium">Limits</span></h1>
-      <p>Follow a rabbit’s hops, find Euler’s number and π, and approach a point on a function from either side. Then use limits to measure areas, instantaneous speed, and the slope of a curve.</p>
+      <p>Follow a rabbit’s hops, find Euler’s number and π, and approach a point from either side. Prove three standard limits, use them to evaluate new limits, and apply them to areas, instantaneous speed, and curve slopes.</p>
     </header>
 
     <details class="module-section lesson-card" name="limits-lessons" id="rabbit" aria-labelledby="rabbit-title">
@@ -410,7 +411,25 @@
       <div class="limits-lab approach-lab" id="approach-lab" hidden>
         <div class="approach-controls">
           <div class="slope-select"><label for="approach-graph">Graph</label><select id="approach-graph">
-            <option value="square">Continuous parabola</option><option value="hole">Line with a hole</option><option value="reassigned">Reassigned point</option><option value="jump">Jump discontinuity</option><option value="root">Square-root endpoint</option>
+            <optgroup label="Continuous curves and endpoints">
+              <option value="square">Continuous parabola</option>
+              <option value="root">Square-root endpoint</option>
+            </optgroup>
+            <optgroup label="Holes and reassigned values">
+              <option value="hole">Line with a hole</option>
+              <option value="sinc">Sine quotient · sin(x)/x</option>
+              <option value="exponential">Exponential quotient · (eˣ − 1)/x</option>
+              <option value="cubic">Cubic quotient · (x³ − a³)/(x − a)</option>
+              <option value="reassigned">Reassigned point</option>
+            </optgroup>
+            <optgroup label="Finite jumps">
+              <option value="jump">Jump discontinuity</option>
+              <option value="floor">Floor function · ⌊x⌋</option>
+              <option value="sign">Sign quotient · x/|x|</option>
+            </optgroup>
+            <optgroup label="Vertical asymptotes">
+              <option value="tangent">Tangent · tan(x)</option>
+            </optgroup>
           </select></div>
           <div class="slope-select"><label for="approach-target">Target \(a\)</label><select id="approach-target"></select></div>
           <div class="slope-select"><label for="approach-side">Approach from</label><select id="approach-side"><option value="both">Both sides</option><option value="left">Left only</option><option value="right">Right only</option></select></div>
@@ -418,8 +437,14 @@
         <div class="approach-rules">
           <p data-approach-rule="square">\(f(x)=x^2\)</p>
           <p data-approach-rule="hole" hidden>\(\displaystyle f(x)=\frac{x^2-1}{x-1}=x+1,\quad x\ne1\)</p>
+          <p data-approach-rule="sinc" hidden>\(\displaystyle f(x)=\frac{\sin x}{x},\quad x\ne0\). Measure \(x\) in radians.</p>
+          <p data-approach-rule="exponential" hidden>\(\displaystyle f(x)=\frac{e^x-1}{x},\quad x\ne0\).</p>
+          <p data-approach-rule="cubic" hidden>\(\displaystyle f(x)=\frac{x^3-a^3}{x-a},\quad x\ne a\). Change the target \(a\) to move the hole.</p>
           <p data-approach-rule="reassigned" hidden>\(\displaystyle f(x)=\begin{cases}x+1,&amp; x\ne1\\3,&amp; x=1\end{cases}\)</p>
           <p data-approach-rule="jump" hidden>\(\displaystyle f(x)=\begin{cases}x-1,&amp; x&lt;0\\x+1,&amp; x\ge0\end{cases}\)</p>
+          <p data-approach-rule="floor" hidden>\(f(x)=\lfloor x\rfloor\), the greatest integer less than or equal to \(x\). Compare an integer target with \(a=\tfrac12\).</p>
+          <p data-approach-rule="sign" hidden>\(\displaystyle f(x)=\frac{x}{|x|},\quad x\ne0\). What does dividing by the magnitude of \(x\) leave on each side of zero?</p>
+          <p data-approach-rule="tangent" hidden>\(f(x)=\tan x\), with \(x\) in radians. A dashed amber line marks each visible vertical asymptote.</p>
           <p data-approach-rule="root" hidden>\(f(x)=\sqrt{x},\quad x\ge0\)</p>
         </div>
         <div class="approach-display">
@@ -434,7 +459,7 @@
               <g class="approach-left" id="approach-left-marks"><path class="hop-arc"/><path class="point-guide"/><circle class="input-dot" r="3.5"/><circle class="curve-dot" r="5"/></g>
               <g class="approach-right" id="approach-right-marks"><path class="hop-arc"/><path class="point-guide"/><circle class="input-dot" r="3.5"/><path class="curve-dot" d="M0 -6 6 0 0 6 -6 0Z"/></g>
             </svg>
-            <figcaption>The dot and diamond follow the curve. The arcs below show the input hops. An open circle marks an excluded value and a solid white dot marks an included value.</figcaption>
+            <figcaption>The dot and diamond show the left and right approaches. The arcs below show the input hops. An open circle marks an excluded point. A solid white dot gives the function value at that input.</figcaption>
           </figure>
           <div>
             <p class="approach-step" id="approach-step"></p>
@@ -456,11 +481,218 @@
         </details>
         <details class="reference-reveal"><summary>Check the Limits</summary>
           <dl class="limits-readings"><div><dt>Left-hand limit</dt><dd id="approach-limit-left"></dd></div><div><dt>Right-hand limit</dt><dd id="approach-limit-right"></dd></div><div><dt>Two-sided limit</dt><dd id="approach-limit-both"></dd></div></dl>
-          <p id="approach-reason"></p>
+          <div id="approach-reason">
+            <p data-approach-reason="regular">The function is continuous at this target, so both one-sided limits equal \(f(a)\).</p>
+            <p data-approach-reason="hole" hidden>For \(x\ne1\), cancelling \(x-1\) gives \(x+1\), which approaches \(2\) from either side.</p>
+            <p data-approach-reason="sinc" hidden>For \(0&lt;|x|&lt;\pi/2\), the radian bounds \(\cos x\le\frac{\sin x}{x}\le1\) squeeze the quotient to \(1\) as \(x\to0\). The hole is at \((0,1)\).</p>
+            <p data-approach-reason="exponential" hidden>The exponential series gives \(\frac{e^x-1}{x}=1+\frac{x}{2!}+\frac{x^2}{3!}+\cdots\) for \(x\ne0\). This series tends to \(1\) as \(x\to0\), placing the hole at \((0,1)\).</p>
+            <p data-approach-reason="cubic" hidden>Factor \(x^3-a^3=(x-a)(x^2+ax+a^2)\). For \(x\ne a\), the quotient equals \(x^2+ax+a^2\). As \(x\to a\), this approaches \(3a^2\), so the hole is at \((a,3a^2)\).</p>
+            <p data-approach-reason="reassigned" hidden>Both sides approach \(2\). The separate point at height \(3\) gives \(f(1)\). Changing that one value preserves the limit.</p>
+            <p data-approach-reason="jump" hidden>At \(0\), the branch \(x-1\) approaches \(-1\) from the left and \(x+1\) approaches \(1\) from the right. The one-sided limits are unequal.</p>
+            <p data-approach-reason="floor" hidden>At any integer \(n\), inputs just below \(n\) have floor \(n-1\). Inputs at \(n\) or just above it have floor \(n\). The jump has size \(1\), and \(f(n)=n\).</p>
+            <p data-approach-reason="sign" hidden>For \(x&lt;0\), \(|x|=-x\), so the quotient is \(-1\). For \(x&gt;0\), \(|x|=x\), so it is \(1\). This single formula has a jump of size \(2\) at \(0\), where it is undefined.</p>
+            <p data-approach-reason="tangent" hidden>At this asymptote, \(\tan x\to+\infty\) from the left and \(\tan x\to-\infty\) from the right.</p>
+            <p data-approach-reason="root" hidden>The real square root has inputs only on or to the right of \(0\). From the right its values approach \(0\), which also equals \(f(0)\).</p>
+          </div>
         </details>
         <p class="limits-sr" id="approach-status" role="status" aria-atomic="true"></p>
       </div>
+      <p>A <strong>finite jump</strong> occurs when the two one-sided limits are finite and unequal. A single formula can do this. Try \(\lfloor x\rfloor\) at \(1\) and \(x/|x|\) at \(0\), then compare their values at the target.</p>
       <p>For the line with a hole, every \(x\ne1\) gives \(f(x)=x+1\). Thus \(|f(x)-2|=|x-1|\): choosing \(\delta=\varepsilon\) proves that the limit at 1 is 2. The hops illustrate the approach. This calculation covers every sufficiently close input.</p>
+    </details>
+
+    <details class="module-section lesson-card" name="limits-lessons" id="three-standard-limits" aria-labelledby="standard-limits-title">
+      <summary><h2 id="standard-limits-title">Three Standard Limits</h2></summary>
+      <p>In each quotient, direct substitution gives \(0/0\). To find what happens near the missing point, compare areas, bound the error in a series, or cancel a common factor.</p>
+
+      <h3 id="sine-quotient">The Sine Quotient</h3>
+      <p class="formula formula-line">\(\displaystyle \lim_{x\to0}\frac{\sin x}{x}=1\qquad(x\text{ in radians})\)</p>
+      <div class="limits-lab sine-lab" id="sine-limit-explorer" hidden>
+        <div class="limits-control">
+          <label for="sine-angle">Angle \(x\) in radians</label><output for="sine-angle" id="sine-angle-value"></output>
+          <input type="range" id="sine-angle" min="-1" max="1" step="0.001" value="0.8">
+        </div>
+        <div class="limits-actions">
+          <button type="button" id="sine-closer">Step toward zero</button>
+          <button type="button" id="sine-reflect">Switch side</button>
+          <button type="button" id="sine-zero">Set x = 0</button>
+        </div>
+        <dl class="sine-values">
+          <div class="sine-lower"><dt>Lower bound \(\cos x\)</dt><dd id="sine-lower-value"></dd></div>
+          <div class="sine-ratio"><dt>Quotient \(\sin x/x\)</dt><dd id="sine-ratio-value"></dd></div>
+          <div><dt>Upper bound</dt><dd>1</dd></div>
+        </dl>
+        <p id="sine-at-zero" hidden>At \(x=0\) the quotient is undefined. Both one-sided limits are \(1\).</p>
+        <div class="sine-figures">
+          <figure class="limits-figure">
+            <svg id="sine-plot" viewBox="0 0 408 216" role="img" aria-labelledby="sine-plot-title sine-plot-desc">
+              <title id="sine-plot-title">The sine quotient between its two bounds</title><desc id="sine-plot-desc"></desc>
+              <g id="sine-grid"></g>
+              <path id="sine-upper-line"/><path id="sine-cos-curve"/><path id="sine-ratio-curve"/>
+              <path id="sine-guide"/><circle id="sine-hole" r="4.8"/><circle id="sine-dot" r="4.5"/>
+              <text x="224" y="209" text-anchor="middle">x (radians)</text>
+            </svg>
+            <figcaption>The point tracks the quotient. The axes zoom near zero. The open circle marks \((0,1)\).</figcaption>
+          </figure>
+          <figure class="limits-figure">
+            <svg id="sine-unit" viewBox="0 0 225 242" role="img" aria-labelledby="sine-unit-title sine-unit-desc">
+              <title id="sine-unit-title">Two triangles bounding a sector of the unit circle</title><desc id="sine-unit-desc"></desc>
+              <path class="unit-outline" d="M145 208 A115 115 0 0 0 30 93"/>
+              <path id="sine-outer"/><path id="sine-sector"/><path id="sine-inner"/><path id="sine-arc"/>
+              <path class="unit-base" d="M30 208H145"/><path id="sine-ray"/><path id="sine-angle-arc"/>
+              <g class="unit-dots"><circle cx="30" cy="208" r="2.8"/><circle cx="145" cy="208" r="2.8"/><circle id="sine-b" r="2.8"/><circle id="sine-t" r="2.8"/></g>
+              <g class="unit-labels"><text x="11" y="225">O</text><text id="sine-a-label" x="149" y="227">A</text><text id="sine-b-label">B</text><text id="sine-t-label">T</text><text id="sine-angle-label">t</text><text x="86" y="229" font-style="normal">1</text></g>
+            </svg>
+            <figcaption>Here \(t=|x|\). For \(t&gt;0\), the area of triangle \(OAB\) divided by the sector area equals \(\sin t/t\).</figcaption>
+          </figure>
+        </div>
+        <p class="limits-sr" id="sine-announcement" role="status" aria-atomic="true"></p>
+      </div>
+      <figure class="limits-figure sine-fallback" id="sine-fallback">
+        <img src="images/sine-limit-areas.svg" width="210" height="244" alt="Triangle OAB lies inside the unit-circle sector OAB. The sector lies inside triangle OAT, whose side AT is tangent at A. The angle at O is t.">
+      </figure>
+      <p>Take \(0&lt;t&lt;\pi/2\) on a unit circle with centre \(O\). The ray \(OB\) meets the tangent at \(A\) at \(T\). The triangles share a base of length \(1\). Their heights are \(\sin t\) and \(\tan t\).</p>
+      <p>The sector occupies \(t/(2\pi)\) of a circle of area \(\pi\). Its area \(t/2\) lies between the two triangle areas.</p>
+      <p class="formula formula-line">\(\displaystyle \tfrac12\sin t&lt;\tfrac12 t&lt;\tfrac12\tan t\)</p>
+      <p>Since \(\tan t=\sin t/\cos t\) and \(\cos t&gt;0\), rearranging gives</p>
+      <p class="formula formula-line">\(\displaystyle \cos t&lt;\frac{\sin t}{t}&lt;1.\)</p>
+      <p>The same area comparison gives \(\sin(t/2)\le t/2\), so \(0\le 1-\cos t=2\sin^2(t/2)\le t^2/2\). Thus the lower bound \(\cos t\) tends to \(1\) as \(t\to0^+\). The squeeze theorem gives the right-hand limit. Since \(\sin(-t)/(-t)=\sin t/t\), the left-hand limit is also \(1\).</p>
+
+      <h3>The Exponential Quotient</h3>
+      <p class="formula formula-line">\(\displaystyle \lim_{x\to0}\frac{e^x-1}{x}=1\)</p>
+      <p>Use the exponential series \(e^x=\sum_{k=0}^{\infty}x^k/k!\). Subtract \(1\) and divide by \(x\ne0\). The constant term that remains is \(1\).</p>
+      <p class="formula formula-line">\(\displaystyle \frac{e^x-1}{x}=1+\frac{x}{2!}+\frac{x^2}{3!}+\cdots.\)</p>
+      <p>To bound the entire remaining sum, take \(0&lt;|x|\le1\). For \(k\ge2\), \(|x|^{k-1}\le |x|\), so</p>
+      <p class="formula formula-line">
+        <span>\(\displaystyle \left|\frac{e^x-1}{x}-1\right|\le |x|\sum_{k=2}^{\infty}\frac1{k!}\)</span>
+        <span>\(\displaystyle {}=(e-2)|x|\longrightarrow0.\)</span>
+      </p>
+      <p>The error tends to zero from either side. The constant \(e-2\) comes from removing the first two terms of the factorial series for \(e\).</p>
+
+      <h3>The Difference of Powers</h3>
+      <p class="formula formula-line">\(\displaystyle \lim_{x\to a}\frac{x^n-a^n}{x-a}=na^{n-1}\)</p>
+      <p>First take a positive integer \(n\) and a real \(a\). For \(n\ge2\), factor the numerator and cancel \(x-a\) at every input \(x\ne a\).</p>
+      <p class="formula formula-line">
+        <span>\(\displaystyle \frac{x^n-a^n}{x-a}=\sum_{j=0}^{n-1}x^{n-1-j}a^j\)</span>
+        <span>\(\displaystyle {}=x^{n-1}+ax^{n-2}+\cdots+a^{n-1}.\)</span>
+      </p>
+      <p>Multiplying the sum by \(x-a\) cancels every interior term and leaves \(x^n-a^n\). As \(x\to a\), each of the \(n\) terms in the sum tends to \(a^{n-1}\). This gives \(na^{n-1}\), including \(0\) when \(a=0\) and \(n\ge2\). For \(n=1\) the quotient is identically \(1\) for \(x\ne a\), at every target.</p>
+      <details class="reference-reveal">
+        <summary>What If the Exponent Is Not an Integer?</summary>
+        <p>For \(a&gt;0\) the same result holds for every real exponent \(r\). Take \(x&gt;0\) near \(a\) and set \(u=\ln(x/a)\), so \(x=ae^u\) and \(u\to0\). For \(r\ne0\),</p>
+        <p class="formula formula-line">
+          <span>\(\displaystyle \frac{x^r-a^r}{x-a}=a^{r-1}\frac{e^{ru}-1}{e^u-1}\)</span>
+          <span>\(\displaystyle {}=ra^{r-1}\frac{(e^{ru}-1)/(ru)}{(e^u-1)/u}\longrightarrow ra^{r-1}.\)</span>
+        </p>
+        <p>Both normalized exponential quotients tend to \(1\). For \(r=0\) the original numerator is zero, so the limit is \(0\).</p>
+      </details>
+      <p>Continue to <a href="#evaluation-of-limits">Evaluation of Limits</a> to use these results in new problems.</p>
+    </details>
+
+    <details class="module-section lesson-card" name="limits-lessons" id="evaluation-of-limits" aria-labelledby="evaluation-limits-title">
+      <summary><h2 id="evaluation-limits-title">Evaluation of Limits</h2></summary>
+      <p>Start by substituting the target. When the expression is continuous there, this gives the answer. When substitution gives \(0/0\), look for an equivalent expression at nearby inputs.</p>
+      <p><a class="button secondary" href="downloads/limits-worked-examples.pdf" download="limits-worked-examples.pdf">Download the Worked Examples (PDF)</a></p>
+
+      <h3>Limit Laws</h3>
+      <p>The starting values are \(\lim_{x\to c}k=k\) for a constant \(k\) and \(\lim_{x\to c}x=c\). Suppose \(f(x)\to L\) and \(g(x)\to M\), with both limits finite. In each rule the inputs approach the same target from the same side or sides.</p>
+      <dl class="reference-definitions">
+        <div><dt>Sum and difference</dt><dd>\(f(x)\pm g(x)\to L\pm M\).</dd></div>
+        <div><dt>Constant multiple</dt><dd>\(k f(x)\to kL\) for any constant \(k\).</dd></div>
+        <div><dt>Product</dt><dd>\(f(x)g(x)\to LM\).</dd></div>
+        <div><dt>Quotient</dt><dd>\(\displaystyle \frac{f(x)}{g(x)}\to\frac{L}{M}\) when \(M\ne0\).</dd></div>
+        <div><dt>Powers and roots</dt><dd>\(f(x)^m\to L^m\) for positive integers \(m\). For square roots, \(\sqrt{f(x)}\to\sqrt L\) when the nearby inputs stay in the real square root’s domain.</dd></div>
+        <div><dt>Continuous composition</dt><dd>\(H(f(x))\to H(L)\) if \(H\) is continuous at \(L\) and the nearby values of \(f\) lie in its domain.</dd></div>
+      </dl>
+      <p>If a denominator tends to zero, first check for a common factor, conjugate, or trigonometric identity. If the numerator stays away from zero, inspect the sign on each side. Bounds that tend to the same value can also determine a limit, as in the <a href="#sine-quotient">sine proof</a>.</p>
+
+      <h3>Two Changes of Variable</h3>
+      <h4>Scale the Angle</h4>
+      <p>For a real constant \(a\ne0\), put \(u=ax\). Then \(u\to0\) as \(x\to0\). Match the denominator to the angle of the sine and keep the factor \(a\) outside.</p>
+      <p class="formula formula-line">\(\displaystyle \lim_{x\to0}\frac{\sin(ax)}{x}=a\lim_{u\to0}\frac{\sin u}{u}=a.\)</p>
+      <p>For \(a=0\), the quotient is zero for every \(x\ne0\), so the result still holds.</p>
+      <h4>Change the Exponential Base</h4>
+      <p>For \(a&gt;0\), write \(a^x=e^{x\ln a}\). If \(a\ne1\), put \(u=x\ln a\). The multiplier that remains is \(\ln a\).</p>
+      <p class="formula formula-line">\(\displaystyle \lim_{x\to0}\frac{a^x-1}{x}=(\ln a)\lim_{u\to0}\frac{e^u-1}{u}=\ln a.\)</p>
+      <p>For \(a=1\), the quotient is identically zero and \(\ln 1=0\). For \(0&lt;a&lt;1\), the same formula gives a negative limit.</p>
+
+      <h3>Ten Worked Examples</h3>
+      <p>Try each limit before opening its solution. The first four use substitution or algebra. The next four change the form of a trigonometric, exponential, or logarithmic expression. The last two combine techniques.</p>
+      <div class="limit-examples">
+        <details class="reference-reveal">
+          <summary>1. Substitute Into a Polynomial <span class="example-expression">\(\displaystyle \lim_{x\to2}(3x^2-x+1)\)</span></summary>
+          <p>A polynomial is continuous everywhere. Substitute \(2\) into each term, then apply the product and sum rules.</p>
+          <p class="formula formula-line">
+            <span>\(\displaystyle 3(2)^2-2+1=12-2+1=11.\)</span>
+          </p>
+        </details>
+        <details class="reference-reveal">
+          <summary>2. Check the Denominator <span class="example-expression">\(\displaystyle \lim_{x\to-1}\frac{x^2+3}{2x-1}\)</span></summary>
+          <p>The denominator approaches \(2(-1)-1=-3\), so the quotient rule applies directly.</p>
+          <p class="formula formula-line">
+            <span>\(\displaystyle \frac{(-1)^2+3}{2(-1)-1}=\frac{4}{-3}=-\frac43.\)</span>
+          </p>
+        </details>
+        <details class="reference-reveal">
+          <summary>3. Cancel a Common Factor <span class="example-expression">\(\displaystyle \lim_{x\to3}\frac{x^2-9}{x-3}\)</span></summary>
+          <p>Substitution gives \(0/0\). Factor the difference of squares. Throughout the approach \(x\ne3\), so cancelling \(x-3\) preserves every nearby value.</p>
+          <p class="formula formula-line">
+            <span>\(\displaystyle \frac{(x-3)(x+3)}{x-3}=x+3\longrightarrow 6.\)</span>
+          </p>
+        </details>
+        <details class="reference-reveal">
+          <summary>4. Multiply by the Conjugate <span class="example-expression">\(\displaystyle \lim_{x\to4}\frac{\sqrt{x}-2}{x-4}\)</span></summary>
+          <p>Multiply the numerator and denominator by \(\sqrt{x}+2\). The numerator becomes \(x-4\), which cancels for \(x\ne4\).</p>
+          <p class="formula formula-line">
+            <span>\(\displaystyle \frac{\sqrt{x}-2}{x-4}=\frac{x-4}{(x-4)(\sqrt{x}+2)}\)</span>
+            <span>\(\displaystyle {}=\frac{1}{\sqrt{x}+2}\longrightarrow\frac14.\)</span>
+          </p>
+        </details>
+        <details class="reference-reveal">
+          <summary>5. Match Two Sine Angles <span class="example-expression">\(\displaystyle \lim_{x\to0}\frac{\sin(3x)}{\sin(5x)}\)</span></summary>
+          <p>Divide each sine by its own angle and keep the ratio of the angles outside. Both normalized sine quotients tend to \(1\).</p>
+          <p class="formula formula-line">
+            <span>\(\displaystyle \frac{\sin(3x)}{\sin(5x)}=\frac35\,\frac{\sin(3x)/(3x)}{\sin(5x)/(5x)}\longrightarrow\frac35.\)</span>
+          </p>
+        </details>
+        <details class="reference-reveal">
+          <summary>6. Use a Half-Angle Identity <span class="example-expression">\(\displaystyle \lim_{x\to0}\frac{1-\cos(2x)}{x^2}\)</span></summary>
+          <p>The identity \(1-\cos(2x)=2\sin^2 x\) supplies two sine factors. Pair each factor with one \(x\) from the denominator.</p>
+          <p class="formula formula-line">
+            <span>\(\displaystyle \frac{1-\cos(2x)}{x^2}=2\left(\frac{\sin x}{x}\right)^2\longrightarrow 2.\)</span>
+          </p>
+        </details>
+        <details class="reference-reveal">
+          <summary>7. Split a Difference of Exponentials <span class="example-expression">\(\displaystyle \lim_{x\to0}\frac{3^x-2^x}{x}\)</span></summary>
+          <p>Add and subtract \(1\) in the numerator. The change-of-base result applies separately to bases \(3\) and \(2\).</p>
+          <p class="formula formula-line">
+            <span>\(\displaystyle \frac{3^x-2^x}{x}=\frac{3^x-1}{x}-\frac{2^x-1}{x}\)</span>
+            <span>\(\displaystyle {}\longrightarrow\ln 3-\ln 2=\ln(3/2)\approx0.405465.\)</span>
+          </p>
+        </details>
+        <details class="reference-reveal">
+          <summary>8. Invert a Logarithm <span class="example-expression">\(\displaystyle \lim_{x\to0}\frac{\ln(1+4x)}{x}\)</span></summary>
+          <p>Near zero, \(1+4x\) is positive. Put \(u=\ln(1+4x)\). Then \(u\to0\) and \(4x=e^u-1\), so the reciprocal of the exponential quotient appears.</p>
+          <p class="formula formula-line">
+            <span>\(\displaystyle \frac{\ln(1+4x)}{x}=4\,\frac{u}{e^u-1}\longrightarrow 4.\)</span>
+          </p>
+        </details>
+        <details class="reference-reveal">
+          <summary>9. Shift to a Nonzero Target <span class="example-expression">\(\displaystyle \lim_{x\to2}\frac{x^3-8}{\sin(3(x-2))}\)</span></summary>
+          <p>Write \(h=x-2\) and factor \(x^3-8=(x-2)(x^2+2x+4)\). As \(x\to2\), the polynomial factor tends to \(12\) and \(h\to0\).</p>
+          <p class="formula formula-line">
+            <span>\(\displaystyle \frac{x^3-8}{\sin(3h)}=(x^2+2x+4)\frac{h}{\sin(3h)}\)</span>
+            <span>\(\displaystyle {}\longrightarrow 12\cdot\frac13=4.\)</span>
+          </p>
+        </details>
+        <details class="reference-reveal">
+          <summary>10. Combine Three Standard Factors <span class="example-expression">\(\displaystyle \lim_{x\to0}\frac{(e^{2x}-1)\sin(3x)}{1-\cos(4x)}\)</span></summary>
+          <p>Use \(1-\cos(4x)=2\sin^2(2x)\). Divide the numerator and denominator by \(x^2\). The three ratios involving \(e^{2x}-1\), \(\sin(3x)\), and \(\sin(2x)\) tend to \(2\), \(3\), and \(2\), respectively.</p>
+          <p class="formula formula-line">
+            <span>\(\displaystyle \frac{\dfrac{e^{2x}-1}{x}\cdot\dfrac{\sin(3x)}{x}}{2\left(\dfrac{\sin(2x)}{x}\right)^2}\longrightarrow\frac{2\cdot3}{2\cdot2^2}=\frac34.\)</span>
+          </p>
+        </details>
+      </div>
     </details>
 
     <details class="module-section lesson-card" name="limits-lessons" id="integration" aria-labelledby="integration-title">

@@ -163,6 +163,53 @@
 .lesson-card .formula-line > span { display: block; }
 .lesson-card .formula-line > span + span { margin-top: 4px; }
 
+.sine-lab { --sine-ratio: #8edaff; --sine-lower: #ffc584; }
+.sine-values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 16px; max-width: 48rem; margin: 16px 0; }
+.sine-values dt { font-size: .93rem; }
+.sine-values dt::before { content: ""; display: inline-block; width: 1em; margin-right: .4em; border-top: 2px dashed currentColor; vertical-align: middle; }
+.sine-values .sine-ratio dt::before { border-top-style: solid; }
+.sine-values dd { margin: 2px 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sine-lower { color: var(--sine-lower); }
+.sine-ratio { color: var(--sine-ratio); }
+.sine-figures { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); align-items: start; gap: 12px 20px; max-width: 48rem; }
+.sine-figures figure > svg { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 10px; background: #091c32; }
+.sine-figures figcaption { margin-top: .4rem; }
+.sine-figures figure > svg path { vector-effect: non-scaling-stroke; }
+#sine-plot text { fill: var(--quiet); font: 15px system-ui, sans-serif; }
+#sine-plot path { fill: none; }
+#sine-grid path { stroke: #42617d; stroke-dasharray: 2 4; }
+#sine-upper-line { stroke: #d8e3f0; stroke-dasharray: 7 4; }
+#sine-cos-curve { stroke: var(--sine-lower); stroke-width: 2; stroke-dasharray: 5 3; }
+#sine-ratio-curve { stroke: var(--sine-ratio); stroke-width: 2.5; }
+#sine-hole { stroke: var(--sine-ratio); stroke-width: 2; fill: #091c32; }
+#sine-dot { fill: var(--sine-ratio); stroke: #091c32; stroke-width: 1.2; }
+#sine-guide { stroke: var(--sine-ratio); stroke-dasharray: 2 4; }
+#sine-unit { max-width: 14rem; }
+.unit-outline { fill: none; stroke: #607c94; stroke-dasharray: 3 4; }
+#sine-outer { fill: #49372d; stroke: var(--sine-lower); }
+#sine-sector { fill: #25546c; }
+#sine-inner { fill: #16374d; stroke: #d6e6f7; }
+#sine-arc { fill: none; stroke: var(--sine-ratio); stroke-width: 2.5; }
+#sine-ray { fill: none; stroke: var(--sine-lower); stroke-width: 1.7; }
+.unit-base, #sine-angle-arc { fill: none; stroke: #d6e6f7; }
+.unit-dots, .unit-labels { fill: #f2f7ff; }
+.unit-labels { font: italic 17px Georgia, serif; }
+.sine-fallback img { display: block; max-width: 100%; height: auto; }
+#three-standard-limits > h3, #evaluation-of-limits > :is(h3, h4) { margin-inline: var(--lesson-inset); }
+:is(#three-standard-limits, #evaluation-of-limits) .formula-line { overflow: visible; font-size: clamp(1rem, 2.6vw, 1.14rem); }
+:is(#three-standard-limits, #evaluation-of-limits) :is(.formula-line, .example-expression) mjx-container[jax="SVG"] {
+  position: relative; display: inline-block; max-width: 100%; line-height: 0; vertical-align: middle;
+}
+:is(#three-standard-limits, #evaluation-of-limits) :is(.formula-line, .example-expression) mjx-container[jax="SVG"] > svg {
+  display: block; max-width: 100%; height: auto;
+}
+.limit-examples .example-expression { display: inline-block; max-width: 100%; margin: .2em 0 .2em .65em; vertical-align: middle; font-weight: 400; }
+@media (max-width: 640px) {
+  .sine-figures, .sine-values { grid-template-columns: minmax(0, 1fr); }
+  .sine-values > div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .limit-examples .example-expression { display: block; margin: .5em 0 .2em; }
+}
+
 .series-derivation {
   max-width: 36rem;
   margin-block: 14px;
@@ -296,6 +343,7 @@
 .approach-grid-line { stroke: var(--rule); stroke-dasharray: 2 5; }
 .approach-axis, .approach-track { stroke: var(--quiet); }
 .approach-target-line { stroke: var(--plot-ink); stroke-dasharray: 5 4; }
+.approach-asymptote { stroke: #ffd279; stroke-width: 2; stroke-dasharray: 7 5; }
 #approach-curve { stroke: var(--plot-ink); stroke-width: 2.5; }
 .approach-open { fill: #0a1b32; stroke: var(--plot-ink); stroke-width: 2; }
 .approach-solid { fill: var(--plot-ink); }
@@ -324,6 +372,7 @@
   #approach-plot { forced-color-adjust: none; }
   #approach-plot text, #approach-plot #approach-target-label { fill: CanvasText; }
   .approach-grid-line, .approach-axis, .approach-track { stroke: GrayText; }
+  .approach-asymptote { stroke: Highlight; }
   .approach-open { fill: Canvas; }
 }
 .integration-lab {

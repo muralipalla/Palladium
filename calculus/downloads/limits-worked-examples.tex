@@ -1,0 +1,228 @@
+% Compile twice with pdflatex. This handout accompanies the Limits chapter.
+\documentclass[11pt,a4paper,fleqn]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[margin=21mm,top=25mm,bottom=23mm,headheight=15pt,headsep=9mm]{geometry}
+\usepackage{array,tabularx,booktabs,xcolor,tikz,fancyhdr,microtype}
+\usepackage[hidelinks,pdfdisplaydoctitle]{hyperref}
+\hypersetup{pdftitle={Three Standard Limits and Evaluation of Limits},pdfauthor={Palladium},pdfsubject={Proofs, limit laws and ten worked examples}}
+\definecolor{Ink}{HTML}{182F4C}
+\definecolor{Blue}{HTML}{225E94}
+\definecolor{Muted}{HTML}{506277}
+\definecolor{Rule}{HTML}{D1DEEA}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\color{Ink}Palladium}
+\fancyhead[R]{\small\sffamily\color{Muted}Calculus\enspace/\enspace Limits}
+\fancyfoot[L]{\small\sffamily\color{Muted}Three Standard Limits and Evaluation of Limits}
+\fancyfoot[R]{\small\sffamily\color{Ink}\thepage}
+\renewcommand{\headrule}{\color{Rule}\hrule height .6pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\mathindent}{1em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\pagetitle}[2]{\pdfbookmark[0]{#1}{#2}{\sffamily\bfseries\fontsize{24}{28}\selectfont\color{Ink}#1\par}\smallskip}
+\newcommand{\topic}[1]{\par\addvspace{7pt}{\large\sffamily\bfseries\color{Ink}#1\par}\nobreak}
+\newcommand{\problem}[3]{\par{\large\sffamily\bfseries\color{Ink}\textcolor{Blue}{#1.}\enspace #2\par}\nobreak{\color{Blue}\(\displaystyle #3\)}\par\nobreak}
+\begin{document}
+\color{Ink}
+
+\pagetitle{Three Standard Limits}{standard}
+Each quotient gives \(0/0\) at the target. Compare areas, bound a series remainder, or cancel a factor to find its limiting value.
+
+\topic{The sine quotient}
+\(\displaystyle \lim_{x\to0}\frac{\sin x}{x}=1\), with angles in radians.
+
+\noindent\begin{minipage}[c]{.25\linewidth}
+\centering
+\begin{tikzpicture}[x=2.1cm,y=2.1cm,line join=round,line cap=round]
+  \coordinate (O) at (0,0); \coordinate (A) at (1,0);
+  \coordinate (B) at (.6,.8); \coordinate (T) at (1,4/3);
+  \fill[orange!16] (O)--(A)--(T)--cycle;
+  \fill[blue!15] (O)--(A) arc[start angle=0,end angle=53.130102,radius=1]--cycle;
+  \fill[blue!6] (O)--(A)--(B)--cycle;
+  \draw[Ink] (O)--(A)--(B)--cycle;
+  \draw[Blue,very thick] (A) arc[start angle=0,end angle=53.130102,radius=1];
+  \draw[orange!60!black,thick] (O)--(T)--(A);
+  \draw[Muted,thin] (.92,0)--(.92,.08)--(1,.08);
+  \draw[Muted] (.20,0) arc[start angle=0,end angle=53.130102,radius=.20];
+  \node at (.255,.10) {\small$t$};
+  \node[below] at (.5,0) {$1$};
+  \foreach \p/\pos in {O/below left,A/below right,B/above left,T/above right}
+    {\fill[Ink] (\p) circle[radius=.018]; \node[\pos,inner sep=1.5pt] at (\p) {$\p$};}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.71\linewidth}
+Let \(0<t<\pi/2\). In the unit circle with centre \(O\), ray \(OB\) meets the tangent at \(A\) at \(T\). Triangles \(OAB\) and \(OAT\) have base \(1\) and heights \(\sin t\) and \(\tan t\). Between them lies the sector. Its area is \(t/(2\pi)\) times \(\pi\).
+\[
+\tfrac12\sin t<\tfrac12 t<\tfrac12\tan t
+\quad\Longrightarrow\quad
+\cos t<\frac{\sin t}{t}<1 .
+\]
+\end{minipage}
+
+The same area comparison gives \(\sin(t/2)\le t/2\), so
+\[
+0\le 1-\cos t=2\sin^2(t/2)\le t^2/2.
+\]
+Thus the lower bound \(\cos t\) tends to \(1\) as \(t\to0^+\). The squeeze theorem gives the right-hand limit. The quotient is even, since \(\sin(-t)/(-t)=\sin t/t\), so the left-hand limit is also \(1\).
+
+\vfill
+\topic{The exponential quotient}
+\(\displaystyle \lim_{x\to0}\frac{e^x-1}{x}=1\).
+
+From the exponential series \(e^x=\sum_{k=0}^{\infty}x^k/k!\), subtract \(1\) and divide by \(x\ne0\) to obtain \(1+x/2!+x^2/3!+\cdots\). For \(0<|x|\le1\) and \(k\ge2\), we have \(|x|^{k-1}\le|x|\). The error therefore satisfies
+\[
+\left|\frac{e^x-1}{x}-1\right|
+\le |x|\sum_{k=2}^{\infty}\frac1{k!}=(e-2)|x|\longrightarrow0.
+\]
+
+\vfill
+\topic{The difference of powers}
+\(\displaystyle \lim_{x\to a}\frac{x^n-a^n}{x-a}=na^{n-1}\) for positive integers \(n\) and real \(a\).
+
+When \(n\ge2\), factor the numerator and cancel \(x-a\) for \(x\ne a\).
+\[
+\frac{x^n-a^n}{x-a}=\sum_{j=0}^{n-1} x^{n-1-j}a^j
+=x^{n-1}+ax^{n-2}+\cdots+a^{n-1}.
+\]
+Multiplying the sum by \(x-a\) cancels its interior terms and gives \(x^n-a^n\). As \(x\to a\), each of the \(n\) terms tends to \(a^{n-1}\). Their sum tends to \(na^{n-1}\), including \(0\) when \(a=0\) and \(n\ge2\). For \(n=1\) the quotient is \(1\) for every \(x\ne a\), at every target.
+
+\newpage
+\pagetitle{Evaluation of Limits}{evaluation}
+The starting values are \(\lim_{x\to c} k=k\) for a constant \(k\) and \(\lim_{x\to c} x=c\). Suppose \(f(x)\to L\) and \(g(x)\to M\), with both limits finite. Use the same target and the same side or sides throughout.
+
+\topic{Limit laws}
+\begingroup\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\sffamily}p{.29\linewidth}X@{}}
+\toprule
+Sum and difference & \(f(x)\pm g(x)\to L\pm M\).\\
+Constant multiple & \(k f(x)\to kL\) for a constant \(k\).\\
+Product & \(f(x)g(x)\to LM\).\\
+Quotient & \(f(x)/g(x)\to L/M\) when \(M\ne0\).\\
+Powers and roots & \(f(x)^m\to L^m\) for positive integers \(m\). For a square root, \(\sqrt{f(x)}\to\sqrt L\) when nearby values of \(f\) are nonnegative.\\
+Composition & \(H(f(x))\to H(L)\) when \(H\) is continuous at \(L\) and nearby values of \(f\) lie in its domain.\\
+\bottomrule
+\end{tabularx}\endgroup
+
+Try substitution first. If it gives \(0/0\), factor, use a conjugate or an identity, or change variables. If the denominator tends to zero and the numerator stays away from zero, check the signs on the two sides.
+
+\vfill
+\topic{Scale the angle}
+For real \(a\ne0\), put \(u=ax\). The input \(u\) tends to zero with \(x\). Match the denominator to the angle and bring the remaining factor outside.
+\[
+\lim_{x\to0}\frac{\sin(ax)}{x}
+=a\lim_{u\to0}\frac{\sin u}{u}=a .
+\]
+For \(a=0\) the quotient is identically zero for \(x\ne0\).
+
+\vfill
+\topic{Change the exponential base}
+For \(a>0\), write \(a^x=e^{x\ln a}\). When \(a\ne1\), put \(u=x\ln a\). Then
+\[
+\lim_{x\to0}\frac{a^x-1}{x}
+=(\ln a)\lim_{u\to0}\frac{e^u-1}{u}=\ln a .
+\]
+At \(a=1\), the quotient is zero and \(\ln1=0\). For \(0<a<1\) the limit is negative.
+
+\vfill
+\topic{Extending the power limit to real exponents}
+Let \(a>0\), \(r\in\mathbb{R}\), and \(u=\ln(x/a)\) for \(x>0\) near \(a\). Then \(x=ae^u\) and \(u\to0\). For \(r\ne0\), both normalized quotients below tend to \(1\).
+\[
+\frac{x^r-a^r}{x-a}=a^{r-1}\frac{e^{ru}-1}{e^u-1}
+=ra^{r-1}\frac{(e^{ru}-1)/(ru)}{(e^u-1)/u}\longrightarrow ra^{r-1}.
+\]
+For \(r=0\), the numerator is zero and the limit is \(0\).
+
+\newpage
+\pagetitle{Worked Examples 1--5}{examples-first}
+Begin with substitution. When substitution gives an indeterminate form, look for an algebraic simplification or a familiar sine quotient. Angles are in radians.
+
+\medskip
+\problem{1}{Substitute Into a Polynomial}{\lim_{x\to2}(3x^2-x+1)}
+A polynomial is continuous everywhere. Substitute \(2\) into each term, then apply the product and sum rules.
+\[
+3(2)^2-2+1=12-2+1=11.
+\]
+
+\vfill
+\problem{2}{Check the Denominator}{\lim_{x\to-1}\frac{x^2+3}{2x-1}}
+The denominator approaches \(2(-1)-1=-3\), so the quotient rule applies directly.
+\[
+\frac{(-1)^2+3}{2(-1)-1}=\frac{4}{-3}=-\frac43.
+\]
+
+\vfill
+\problem{3}{Cancel a Common Factor}{\lim_{x\to3}\frac{x^2-9}{x-3}}
+Substitution gives \(0/0\). Factor the difference of squares. Throughout the approach \(x\ne3\), so cancelling \(x-3\) preserves every nearby value.
+\[
+\frac{(x-3)(x+3)}{x-3}=x+3\longrightarrow 6.
+\]
+
+\vfill
+\problem{4}{Multiply by the Conjugate}{\lim_{x\to4}\frac{\sqrt{x}-2}{x-4}}
+Multiply the numerator and denominator by \(\sqrt{x}+2\). The numerator becomes \(x-4\), which cancels for \(x\ne4\).
+\[
+\begin{aligned}
+&\frac{\sqrt{x}-2}{x-4}=\frac{x-4}{(x-4)(\sqrt{x}+2)} \\
+&{}=\frac{1}{\sqrt{x}+2}\longrightarrow\frac14.
+\end{aligned}
+\]
+
+\vfill
+\problem{5}{Match Two Sine Angles}{\lim_{x\to0}\frac{\sin(3x)}{\sin(5x)}}
+Divide each sine by its own angle and keep the ratio of the angles outside. Both normalized sine quotients tend to \(1\).
+\[
+\frac{\sin(3x)}{\sin(5x)}=\frac35\,\frac{\sin(3x)/(3x)}{\sin(5x)/(5x)}\longrightarrow\frac35.
+\]
+
+\newpage
+\pagetitle{Worked Examples 6--10}{examples-rest}
+Use identities and substitutions to expose standard limits. In the final two problems, identify the limit of each factor before combining them.
+
+\medskip
+\problem{6}{Use a Half-Angle Identity}{\lim_{x\to0}\frac{1-\cos(2x)}{x^2}}
+The identity \(1-\cos(2x)=2\sin^2 x\) supplies two sine factors. Pair each factor with one \(x\) from the denominator.
+\[
+\frac{1-\cos(2x)}{x^2}=2\left(\frac{\sin x}{x}\right)^2\longrightarrow 2.
+\]
+
+\vfill
+\problem{7}{Split a Difference of Exponentials}{\lim_{x\to0}\frac{3^x-2^x}{x}}
+Add and subtract \(1\) in the numerator. The change-of-base result applies separately to bases \(3\) and \(2\).
+\[
+\begin{aligned}
+&\frac{3^x-2^x}{x}=\frac{3^x-1}{x}-\frac{2^x-1}{x} \\
+&{}\longrightarrow\ln 3-\ln 2=\ln(3/2)\approx0.405465.
+\end{aligned}
+\]
+
+\vfill
+\problem{8}{Invert a Logarithm}{\lim_{x\to0}\frac{\ln(1+4x)}{x}}
+Near zero, \(1+4x\) is positive. Put \(u=\ln(1+4x)\). Then \(u\to0\) and \(4x=e^u-1\), so the reciprocal of the exponential quotient appears.
+\[
+\frac{\ln(1+4x)}{x}=4\,\frac{u}{e^u-1}\longrightarrow 4.
+\]
+
+\vfill
+\problem{9}{Shift to a Nonzero Target}{\lim_{x\to2}\frac{x^3-8}{\sin(3(x-2))}}
+Write \(h=x-2\) and factor \(x^3-8=(x-2)(x^2+2x+4)\). As \(x\to2\), the polynomial factor tends to \(12\) and \(h\to0\).
+\[
+\begin{aligned}
+&\frac{x^3-8}{\sin(3h)}=(x^2+2x+4)\frac{h}{\sin(3h)} \\
+&{}\longrightarrow 12\cdot\frac13=4.
+\end{aligned}
+\]
+
+\vfill
+\problem{10}{Combine Three Standard Factors}{\lim_{x\to0}\frac{(e^{2x}-1)\sin(3x)}{1-\cos(4x)}}
+Use \(1-\cos(4x)=2\sin^2(2x)\). Divide the numerator and denominator by \(x^2\). The three ratios involving \(e^{2x}-1\), \(\sin(3x)\), and \(\sin(2x)\) tend to \(2\), \(3\), and \(2\), respectively.
+\[
+\frac{\dfrac{e^{2x}-1}{x}\cdot\dfrac{\sin(3x)}{x}}{2\left(\dfrac{\sin(2x)}{x}\right)^2}\longrightarrow\frac{2\cdot3}{2\cdot2^2}=\frac34.
+\]
+
+\end{document}
