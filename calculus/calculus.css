@@ -27,7 +27,7 @@
   font-size: .875rem;
 }
 
-.breadcrumbs a, .reference-page a { color: var(--link); text-underline-offset: 3px; }
+.breadcrumbs a, .reference-page a, .featured-module p a { color: var(--link); text-underline-offset: 3px; }
 .breadcrumbs > :not(:first-child)::before {
   content: "/" / "";
   display: inline-block;
@@ -120,8 +120,9 @@
 .reference-page { line-height: 1.6; }
 .reference-page [id] { scroll-margin-top: 16px; }
 .lesson-card {
+  --lesson-padding: clamp(16px, 3.4vw, 36px);
   min-width: 0;
-  padding: clamp(16px, 3.4vw, 36px);
+  padding: var(--lesson-padding);
   border: 1px solid var(--rule);
   border-radius: 20px;
   background: var(--panel);
@@ -132,6 +133,17 @@
 .lesson-card h4 { margin: 0 0 6px; font-size: 1.05rem; line-height: 1.25; }
 .lesson-card p { max-width: 80ch; margin-block: .65em; color: var(--quiet); }
 .lesson-card strong { color: var(--text); }
+
+.chapter-disclosure { padding: 0; }
+.chapter-disclosure > summary {
+  padding: var(--lesson-padding);
+  border-radius: inherit;
+  cursor: pointer;
+}
+.chapter-disclosure > summary::marker { color: var(--link); }
+.chapter-disclosure > summary h2 { display: inline; }
+.chapter-disclosure > summary:hover h2 { color: var(--link); }
+.chapter-content { padding: 0 var(--lesson-padding) var(--lesson-padding); }
 
 .reference-definitions {
   display: grid;
@@ -182,7 +194,6 @@
 .reference-plot-grid figure { margin: 0; }
 .reference-plot-grid img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 10px; }
 .reference-plot-grid figcaption { margin-top: 6px; color: var(--quiet); font-size: .92rem; }
-.reference-next { margin: 24px 0 0; }
 
 @media (max-width: 640px) {
   .calculus-shell { width: calc(100% - 24px); padding-top: 19px; }
