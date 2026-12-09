@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="330" viewBox="0 0 400 330" role="img" aria-labelledby="title desc">
+  <title id="title">Doubling the Octagon to a 16-gon</title>
+  <desc id="desc">Every other vertex coincides with an octagon vertex. D is midway along arc AC. N is the midpoint of chord AC.</desc>
+  <style>
+    svg { background: #091c32; }
+    polygon, polyline, circle { stroke-linecap: round; stroke-linejoin: round; }
+    .circle { fill: none; stroke: #ffc584; stroke-width: 1.7; }
+    .current { fill: #133149; fill-opacity: .7; stroke: #8edaff; stroke-width: 2.4; }
+    .previous { fill: none; stroke: #d5aeff; stroke-width: 2; stroke-dasharray: 5 4; }
+    .radius, .apothem, .leader { fill: none; stroke: #afc2d8; stroke-width: 1.3; }
+    .apothem { stroke-dasharray: 3 3; }
+    .refined { fill: none; stroke: #99e2ff; stroke-width: 4; }
+    .old-point { fill: #d5aeff; } .new-point { fill: #a4e7ff; } .centre { fill: #f2f7ff; }
+    text { font: 650 18px system-ui, sans-serif; fill: #f2f7ff; stroke: #091c32; stroke-width: 3; paint-order: stroke; stroke-linejoin: round; }
+    .math, .new-label, .old-label { font: italic 22px Georgia, serif; }
+    .new-label { fill: #a4e7ff; } .old-label { fill: #e0c4ff; }
+  </style>
+  <circle class="circle" cx="199" cy="176" r="118"/>
+  <polygon id="current-polygon" class="current" points="115.561,92.561 153.843,66.982 199,58 244.157,66.982 282.439,92.561 308.018,130.843 317,176 308.018,221.157 282.439,259.439 244.157,285.018 199,294 153.843,285.018 115.561,259.439 89.982,221.157 81,176 89.982,130.843"/>
+  <polygon id="previous-polygon" class="previous" points="115.561,92.561 199,58 282.439,92.561 317,176 282.439,259.439 199,294 115.561,259.439 81,176"/>
+  <polyline class="radius" points="115.561,92.561 199,176 199,58"/>
+  <polyline class="apothem" points="199,176 153.843,66.982"/>
+  <polyline class="radius" points="163.748,72.602 166.427,79.069 159.959,81.748"/>
+  <polyline class="refined" points="115.561,92.561 153.843,66.982 199,58"/>
+  <circle class="old-point" cx="115.561" cy="92.561" r="3.3"/>
+  <circle class="new-point" cx="153.843" cy="66.982" r="2.6"/>
+  <circle class="old-point" cx="199" cy="58" r="3.3"/>
+  <circle class="new-point" cx="244.157" cy="66.982" r="2.6"/>
+  <circle class="old-point" cx="282.439" cy="92.561" r="3.3"/>
+  <circle class="new-point" cx="308.018" cy="130.843" r="2.6"/>
+  <circle class="old-point" cx="317" cy="176" r="3.3"/>
+  <circle class="new-point" cx="308.018" cy="221.157" r="2.6"/>
+  <circle class="old-point" cx="282.439" cy="259.439" r="3.3"/>
+  <circle class="new-point" cx="244.157" cy="285.018" r="2.6"/>
+  <circle class="old-point" cx="199" cy="294" r="3.3"/>
+  <circle class="new-point" cx="153.843" cy="285.018" r="2.6"/>
+  <circle class="old-point" cx="115.561" cy="259.439" r="3.3"/>
+  <circle class="new-point" cx="89.982" cy="221.157" r="2.6"/>
+  <circle class="old-point" cx="81" cy="176" r="3.3"/>
+  <circle class="new-point" cx="89.982" cy="130.843" r="2.6"/>
+  <circle class="centre" cx="199" cy="176" r="3.1"/>
+  <circle class="centre" cx="157.281" cy="75.281" r="2.6"/>
+  <text class="" x="199" y="198" text-anchor="middle">O</text>
+  <text class="" x="103" y="88" text-anchor="middle">A</text>
+  <text class="" x="296" y="89" text-anchor="middle">B</text>
+  <text class="math" x="212" y="135" text-anchor="middle">r</text>
+  <text class="" x="208" y="45" text-anchor="middle">C</text>
+  <text class="" x="147" y="47" text-anchor="middle">D</text>
+  <text class="math" x="156" y="146" text-anchor="middle">h₈</text>
+  <polyline class="leader" points="157.281,75.281 176,107"/>
+  <text class="" x="181" y="118" text-anchor="middle">N</text>
+  <polyline class="leader" points="134.702,79.772 97,53 79,53"/>
+  <text class="new-label" x="60" y="57" text-anchor="middle">s₁₆</text>
+  <polyline class="leader" points="178.14,66.64 236,110 246,110"/>
+  <text class="old-label" x="258" y="114" text-anchor="middle">s₈</text>
+</svg>

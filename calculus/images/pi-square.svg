@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="330" viewBox="0 0 400 330" role="img" aria-labelledby="title desc">
+  <title id="title">Square Inscribed in a Circle</title>
+  <desc id="desc">The side AB joins two radii at a right angle. OM is perpendicular to AB.</desc>
+  <style>
+    svg { background: #091c32; }
+    polygon, polyline, circle { stroke-linecap: round; stroke-linejoin: round; }
+    .circle { fill: none; stroke: #ffc584; stroke-width: 1.7; }
+    .current { fill: #133149; fill-opacity: .7; stroke: #8edaff; stroke-width: 2.4; }
+    .previous { fill: none; stroke: #d5aeff; stroke-width: 2; stroke-dasharray: 5 4; }
+    .radius, .apothem, .leader { fill: none; stroke: #afc2d8; stroke-width: 1.3; }
+    .apothem { stroke-dasharray: 3 3; }
+    .refined { fill: none; stroke: #99e2ff; stroke-width: 4; }
+    .old-point { fill: #d5aeff; } .new-point { fill: #a4e7ff; } .centre { fill: #f2f7ff; }
+    text { font: 650 18px system-ui, sans-serif; fill: #f2f7ff; stroke: #091c32; stroke-width: 3; paint-order: stroke; stroke-linejoin: round; }
+    .math, .new-label, .old-label { font: italic 22px Georgia, serif; }
+    .new-label { fill: #a4e7ff; } .old-label { fill: #e0c4ff; }
+  </style>
+  <circle class="circle" cx="199" cy="176" r="118"/>
+  <polygon id="current-polygon" class="current" points="115.561,92.561 282.439,92.561 282.439,259.439 115.561,259.439"/>
+  <polyline class="radius" points="115.561,92.561 199,176 282.439,92.561"/>
+  <polyline class="apothem" points="199,176 199,92.561"/>
+  <polyline class="radius" points="206,92.561 206,99.561 199,99.561"/>
+  <polyline class="refined" points="115.561,92.561 282.439,92.561"/>
+  <circle class="new-point" cx="115.561" cy="92.561" r="2.6"/>
+  <circle class="new-point" cx="282.439" cy="92.561" r="2.6"/>
+  <circle class="new-point" cx="282.439" cy="259.439" r="2.6"/>
+  <circle class="new-point" cx="115.561" cy="259.439" r="2.6"/>
+  <circle class="centre" cx="199" cy="176" r="3.1"/>
+  <circle class="centre" cx="199" cy="92.561" r="2.6"/>
+  <text class="" x="199" y="198" text-anchor="middle">O</text>
+  <text class="" x="103" y="88" text-anchor="middle">A</text>
+  <text class="" x="296" y="89" text-anchor="middle">B</text>
+  <text class="math" x="253" y="150" text-anchor="middle">r</text>
+  <text class="" x="211" y="115" text-anchor="middle">M</text>
+  <text class="math" x="174" y="150" text-anchor="middle">h₄</text>
+  <text class="new-label" x="199" y="80" text-anchor="middle">s₄</text>
+</svg>

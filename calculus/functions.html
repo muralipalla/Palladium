@@ -4,12 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#06162f">
-  <meta name="description" content="Explore sets and intervals, then build relations and functions with an interactive mapping diagram.">
+  <meta name="description" content="A quick reference for sets, relations, function families, domains, ranges, composition, and inverses.">
   <title>Functions | Calculus | Palladium</title>
   <link rel="stylesheet" href="../css/style.css?v=calculus-theme">
-  <link rel="stylesheet" href="calculus.css?v=mapping-sets">
-  <script src="sets.js?v=5" defer></script>
-  <script src="mapping.js" defer></script>
+  <link rel="stylesheet" href="calculus.css?v=reference">
 </head>
 <body class="calculus-page">
   <header class="site-header">
@@ -24,7 +22,7 @@
     </nav>
   </header>
 
-  <main class="calculus-shell">
+  <main class="calculus-shell reference-page">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href="../index.html#mathematics">Mathematics</a>
       <a href="index.html">Calculus</a>
@@ -33,284 +31,174 @@
 
     <header class="calculus-intro lesson-intro">
       <h1><span class="hero-dium">Functions</span></h1>
-      <p>A function assigns exactly one output to each input in its domain. Sets and intervals help us describe which inputs are allowed.</p>
+      <p>A quick reference for sets, relations, and functions, with examples of how to find domains, combine functions, and work backwards to find an inverse.</p>
       <nav class="lesson-nav" aria-label="Functions module sections">
         <a href="#sets">Sets</a>
-        <a href="#relations-and-functions">Relations and Functions</a>
+        <a href="#relations-and-functions">Relations and functions</a>
+        <a href="#families">Function families</a>
+        <a href="#operations">Operations and composition</a>
+        <a href="#inverses">Inverses</a>
       </nav>
     </header>
 
-    <section class="module-section" id="sets" aria-labelledby="sets-title">
-      <header class="section-intro">
-        <h2 id="sets-title">Sets</h2>
-        <p>A set is a collection of distinct elements. We can list its elements in braces, as in <span class="formula">A = {1, 2, 3}</span>. The order of the elements does not matter.</p>
-        <nav class="lesson-nav" aria-label="On this page">
-          <a href="#venn">Venn diagram</a>
-          <a href="#build-sets" id="build-sets-link" hidden>Build sets</a>
-          <a href="#identities">Set identities</a>
-          <a href="#intervals">Number line</a>
-          <a href="#practice">Practice</a>
-        </nav>
-      </header>
+    <section class="module-section lesson-card" id="sets" aria-labelledby="sets-title">
+      <h2 id="sets-title">Sets</h2>
+      <p>A <strong>set</strong> is a collection of distinct elements. Order and repetition do not affect membership. Write a set as a list, such as <span class="formula">{2, 4, 6}</span>, or by a rule, such as <span class="formula">{<var>x</var> ∈ ℤ | 1 ≤ <var>x</var> ≤ 3} = {1, 2, 3}</span>. The symbols ℤ and ℝ denote the integers and real numbers.</p>
+      <p class="formula"><var>x</var> ∈ <var>A</var> means <var>x</var> belongs to <var>A</var>. &nbsp; <var>A</var> ⊆ <var>B</var> means every element of <var>A</var> belongs to <var>B</var>. &nbsp; ∅ is the empty set.</p>
 
-      <section class="lesson-card" id="venn" aria-labelledby="venn-title">
-        <h3 id="venn-title">Explore a Venn diagram</h3>
-        <p>The rectangle represents the universal set <span class="formula universe-readout" id="universe-roster">U = {1, 2, 3, 4, 5, 6, 7, 8}</span>. Each circle represents a set. An element in the overlap belongs to both sets.</p>
+      <h3 id="venn">Set operations</h3>
+      <p id="build-sets">In the examples below, <span class="formula"><var>U</var> = {1, 2, 3, 4, 5, 6}</span>, <span class="formula"><var>A</var> = {1, 2, 3}</span>, and <span class="formula"><var>B</var> = {3, 4}</span>. A complement is taken relative to the stated universal set <var>U</var>.</p>
+      <div class="reference-table-wrap" tabindex="0" role="region" aria-label="Set operations table">
+        <table class="reference-table">
+          <thead><tr><th scope="col">Notation</th><th scope="col">Meaning</th><th scope="col">Example result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="formula">A ∪ B</span></th><td>Union. Elements in either set or both.</td><td class="formula">{1, 2, 3, 4}</td></tr>
+            <tr><th scope="row"><span class="formula">A ∩ B</span></th><td>Intersection. Elements shared by both sets.</td><td class="formula">{3}</td></tr>
+            <tr><th scope="row"><span class="formula">A ∖ B</span></th><td>Difference. Elements of <var>A</var> outside <var>B</var>.</td><td class="formula">{1, 2}</td></tr>
+            <tr><th scope="row"><span class="formula">A<sup>c</sup> = U ∖ A</span></th><td>Complement. Elements of <var>U</var> outside <var>A</var>.</td><td class="formula">{4, 5, 6}</td></tr>
+            <tr><th scope="row"><span class="formula">A × B</span></th><td>Cartesian product. All ordered pairs <span class="formula">(<var>a</var>, <var>b</var>)</span> with <var>a</var> in <var>A</var> and <var>b</var> in <var>B</var>.</td><td>Six pairs, including <span class="formula">(1, 3)</span> and <span class="formula">(3, 4)</span>.</td></tr>
+          </tbody>
+        </table>
+      </div>
 
-        <noscript><p>Enable JavaScript to move elements and highlight results in the diagram.</p></noscript>
-        <div class="venn-layout" id="venn-lab" hidden>
-          <div class="venn-figure">
-            <figure>
-              <div class="venn-board" id="venn-board" role="group" aria-label="Venn diagram with selectable elements" aria-describedby="venn-instructions">
-                <canvas id="venn-canvas" width="960" height="660" aria-hidden="true"></canvas>
-                <span class="venn-label venn-label-u" aria-hidden="true">U</span>
-                <span class="venn-label venn-label-a" aria-hidden="true">A</span>
-                <span class="venn-label venn-label-b" aria-hidden="true">B</span>
-              </div>
-              <figcaption id="venn-instructions">
-                Choose an element, then use A and B below to change its membership. The shaded regions show the operation you selected.
-                <span class="venn-overflow-note" id="venn-overflow-note" hidden>Number badges show extra elements in each region. Use the set editor below to work with the full lists.</span>
-              </figcaption>
-            </figure>
-            <div class="membership-controls" role="group" aria-label="Edit the selected element’s membership">
-              <strong id="selected-number">Edit 1</strong>
-              <button type="button" id="toggle-a" aria-pressed="true">In A</button>
-              <button type="button" id="toggle-b" aria-pressed="false">In B</button>
-              <button class="reset-link" type="button" id="reset-sets">Reset example</button>
-            </div>
-          </div>
+      <h3 id="identities">Counting and complements</h3>
+      <p>For finite sets, <span class="formula">|A ∪ B| = |A| + |B| − |A ∩ B|</span>. The subtraction corrects for counting the overlap twice. De Morgan’s laws link complements of unions and intersections to the complements of the individual sets.</p>
+      <p class="formula formula-line">(A ∪ B)<sup>c</sup> = A<sup>c</sup> ∩ B<sup>c</sup> &nbsp; and &nbsp; (A ∩ B)<sup>c</sup> = A<sup>c</sup> ∪ B<sup>c</sup></p>
+      <div class="worked-example" id="practice">
+        <h4>Worked example · Count unique enrolments</h4>
+        <p>A workshop has 18 students in robotics, 14 in coding, and 5 in both groups. The number enrolled in at least one group is <span class="formula">18 + 14 − 5 = 27</span>. The number in exactly one is <span class="formula">(18 − 5) + (14 − 5) = 22</span>.</p>
+      </div>
 
-          <div class="venn-controls">
-            <fieldset class="operation-picker">
-              <legend>Set operation</legend>
-              <div class="operations">
-                <label><input name="operation" type="radio" value="union" aria-label="A union B"><span>A ∪ B</span></label>
-                <label><input name="operation" type="radio" value="intersection" aria-label="A intersection B" checked><span>A ∩ B</span></label>
-                <label><input name="operation" type="radio" value="a-minus-b" aria-label="A minus B"><span>A − B</span></label>
-                <label><input name="operation" type="radio" value="b-minus-a" aria-label="B minus A"><span>B − A</span></label>
-                <label><input name="operation" type="radio" value="complement-a" aria-label="Complement of A"><span>Aᶜ</span></label>
-                <label><input name="operation" type="radio" value="complement-b" aria-label="Complement of B"><span>Bᶜ</span></label>
-              </div>
-              <div class="operations operation-complements">
-                <label><input name="operation" type="radio" value="complement-union" aria-label="Complement of A union B"><span>(A ∪ B)ᶜ</span></label>
-                <label><input name="operation" type="radio" value="complement-intersection" aria-label="Complement of A intersection B"><span>(A ∩ B)ᶜ</span></label>
-              </div>
-            </fieldset>
-            <div class="operation-result" role="status" aria-atomic="true">
-              <div class="formula" id="venn-result"></div>
-              <p id="operation-description"></p>
-            </div>
-            <dl class="set-readout">
-              <div><dt>Set A</dt><dd class="formula" id="roster-a"></dd></div>
-              <div><dt>Set B</dt><dd class="formula" id="roster-b"></dd></div>
-              <div><dt>Is A a subset of B?</dt><dd id="subset-result"></dd></div>
-            </dl>
-          </div>
-        </div>
-
-        <section class="set-builder" id="build-sets" aria-labelledby="build-sets-title" hidden>
-          <div class="set-builder-heading">
-            <h4 id="build-sets-title">Build your sets</h4>
-            <button type="button" id="start-empty">Start with empty sets and universe</button>
-          </div>
-          <p>Add one number or label at a time. A new element also joins <span class="formula">U</span>. Removing it from either set leaves it in <span class="formula">U</span>. Labels are matched exactly after trimming spaces at the ends.</p>
-          <datalist id="universe-options"></datalist>
-          <div class="set-builder-grid">
-            <form data-set="a">
-              <fieldset>
-                <legend>Set A</legend>
-                <div class="set-builder-row">
-                  <label for="add-a">Element to add</label>
-                  <input id="add-a" name="element" type="text" list="universe-options" required>
-                  <button type="submit">Add to A</button>
-                </div>
-                <div class="set-builder-row">
-                  <label for="remove-a">Element to remove</label>
-                  <select id="remove-a" name="member"></select>
-                  <button type="button" class="remove-member">Remove from A</button>
-                </div>
-                <button type="button" class="clear-set">Clear A</button>
-              </fieldset>
-            </form>
-            <form data-set="b">
-              <fieldset>
-                <legend>Set B</legend>
-                <div class="set-builder-row">
-                  <label for="add-b">Element to add</label>
-                  <input id="add-b" name="element" type="text" list="universe-options" required>
-                  <button type="submit">Add to B</button>
-                </div>
-                <div class="set-builder-row">
-                  <label for="remove-b">Element to remove</label>
-                  <select id="remove-b" name="member"></select>
-                  <button type="button" class="remove-member">Remove from B</button>
-                </div>
-                <button type="button" class="clear-set">Clear B</button>
-              </fieldset>
-            </form>
-          </div>
-          <p class="set-edit-status" id="set-edit-status" role="status"></p>
-        </section>
-
-        <dl class="notation-grid">
-          <div><dt><span class="formula">x ∈ A</span></dt><dd><em>x</em> is an element of <em>A</em>.</dd></div>
-          <div><dt><span class="formula">A ⊆ B</span></dt><dd>Every element of <em>A</em> belongs to <em>B</em>. This includes the case <span class="formula">A = B</span>.</dd></div>
-          <div><dt><span class="formula">∅</span></dt><dd>The empty set has no elements.</dd></div>
-        </dl>
-      </section>
-
-      <section class="lesson-card" id="identities" aria-labelledby="identities-title">
-        <h3 id="identities-title">Set identities and theorems</h3>
-        <p>Set identities show when two expressions describe the same set. All sets here are subsets of a common universal set <span class="formula">U</span>. The complement <span class="formula">Xᶜ</span> means <span class="formula">U − X</span>.</p>
-
-        <h4>De Morgan’s laws</h4>
-        <div class="identity-grid">
-          <div>
-            <p class="formula identity-equation">(A ∪ B)ᶜ = Aᶜ ∩ Bᶜ</p>
-            <p>An element is outside the union exactly when it is outside <strong>both</strong> sets.</p>
-            <button class="identity-action" type="button" data-venn-operation="complement-union" hidden>Show outside the union</button>
-          </div>
-          <div>
-            <p class="formula identity-equation">(A ∩ B)ᶜ = Aᶜ ∪ Bᶜ</p>
-            <p>An element is outside the overlap exactly when it is outside <strong>at least one</strong> of the sets.</p>
-            <button class="identity-action" type="button" data-venn-operation="complement-intersection" hidden>Show outside the intersection</button>
-          </div>
-        </div>
-
-        <h4>Principle of inclusion–exclusion</h4>
-        <p>For finite sets, <span class="formula">|X|</span> counts the elements of <span class="formula">X</span>. Adding the two set sizes counts each shared element twice, so subtract the size of the overlap once.</p>
-        <p class="formula identity-equation">|A ∪ B| = |A| + |B| − |A ∩ B|</p>
-        <p id="inclusion-example" hidden>Using your <a href="#venn">Venn diagram</a> sets, <output class="formula" id="inclusion-count"></output>.</p>
-
-        <details class="identity-reference">
-          <summary>More set identities</summary>
-          <dl class="identity-list">
-            <div><dt>Commutative</dt><dd>A ∪ B = B ∪ A</dd><dd>A ∩ B = B ∩ A</dd></div>
-            <div><dt>Associative</dt><dd>(A ∪ B) ∪ C = A ∪ (B ∪ C)</dd><dd>(A ∩ B) ∩ C = A ∩ (B ∩ C)</dd></div>
-            <div><dt>Distributive</dt><dd>A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)</dd><dd>A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)</dd></div>
-            <div><dt>Identity</dt><dd>A ∪ ∅ = A</dd><dd>A ∩ U = A</dd></div>
-            <div><dt>Idempotent</dt><dd>A ∪ A = A</dd><dd>A ∩ A = A</dd></div>
-            <div><dt>Absorption</dt><dd>A ∪ (A ∩ B) = A</dd><dd>A ∩ (A ∪ B) = A</dd></div>
-            <div><dt>Complement</dt><dd>A ∪ Aᶜ = U</dd><dd>A ∩ Aᶜ = ∅</dd><dd>(Aᶜ)ᶜ = A</dd></div>
-            <div><dt>Set difference</dt><dd>A − B = A ∩ Bᶜ</dd></div>
-          </dl>
-        </details>
-        <p class="identity-sources">Read more about <a href="https://open-book-project.github.io/mathematics/discrete_mathematics/sets-and-functions.html">set identities</a> and <a href="https://openstax.org/books/contemporary-mathematics/pages/1-4-set-operations-with-two-sets">counting a union</a>.</p>
-      </section>
-
-      <section class="lesson-card" id="intervals" aria-labelledby="intervals-title">
-        <h3 id="intervals-title">Build an interval</h3>
-        <p>An interval contains every real number between its endpoints. A filled dot and a square bracket include an endpoint. An open dot and a parenthesis exclude it.</p>
-
-        <noscript><p>For example, <span class="formula">[−2, 3)</span> describes every real number <em>x</em> with <span class="formula">−2 ≤ x &lt; 3</span>.</p></noscript>
-        <div id="interval-lab" hidden>
-          <div class="interval-controls">
-            <fieldset>
-              <legend>Left endpoint</legend>
-              <label>Value <select id="left-value"></select></label>
-              <label><input type="checkbox" id="left-included" checked> Include left endpoint</label>
-            </fieldset>
-            <fieldset>
-              <legend>Right endpoint</legend>
-              <label>Value <select id="right-value"></select></label>
-              <label><input type="checkbox" id="right-included"> Include right endpoint</label>
-            </fieldset>
-          </div>
-          <figure class="interval-figure">
-            <div class="number-line" aria-hidden="true">
-              <div class="number-axis"></div>
-              <div class="number-ticks" id="number-ticks"></div>
-              <div class="number-segment" id="interval-segment"></div>
-              <span class="number-endpoint" id="left-dot"></span>
-              <span class="number-endpoint" id="right-dot"></span>
-            </div>
-            <figcaption class="interval-result" role="status" aria-atomic="true">
-              <strong class="formula" id="interval-result"></strong>
-              <span id="interval-description"></span>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="lesson-card practice-card" id="practice" aria-labelledby="practice-title">
-        <h3 id="practice-title">Try it yourself</h3>
-        <p>Let <span class="formula">A = {1, 2, 3, 4}</span> and <span class="formula">B = {3, 4, 5, 6}</span>. Which numbers belong to exactly one of the two sets?</p>
-        <details>
-          <summary>Show a hint</summary>
-          <p>Find the numbers in <span class="formula">A ∪ B</span>, then remove the numbers in <span class="formula">A ∩ B</span>.</p>
-        </details>
-        <details>
-          <summary>Show the answer</summary>
-          <p><span class="formula">A ∪ B = {1, 2, 3, 4, 5, 6}</span> and <span class="formula">A ∩ B = {3, 4}</span>. Removing 3 and 4 leaves <strong class="formula">{1, 2, 5, 6}</strong>.</p>
-        </details>
-      </section>
+      <h3 id="intervals">Intervals of real numbers</h3>
+      <p>Square brackets include endpoints, and parentheses exclude them. For example, <span class="formula">[−2, 3)</span> describes <span class="formula">−2 ≤ <var>x</var> &lt; 3</span>. An infinite endpoint always takes a parenthesis, as in <span class="formula">[0, ∞)</span>.</p>
     </section>
 
-    <section class="module-section" id="relations-and-functions" aria-labelledby="relations-title">
-      <header class="section-intro">
-        <h2 id="relations-title">Relations and Functions</h2>
-        <p>A relation from <em>A</em> to <em>B</em> is a set of ordered pairs <span class="formula">(x, y)</span> with <em>x</em> in <em>A</em> and <em>y</em> in <em>B</em>. The pair <span class="formula">(x, y)</span> appears as an arrow from <em>x</em> to <em>y</em>.</p>
-        <p>A function from <em>A</em> to <em>B</em> assigns exactly one output to every input in <em>A</em>. Several inputs can share the same output.</p>
-      </header>
+    <section class="module-section lesson-card" id="relations-and-functions" aria-labelledby="relations-title">
+      <h2 id="relations-title">Relations and functions</h2>
+      <p>A <strong>relation</strong> from <var>A</var> to <var>B</var> is any subset of <span class="formula">A × B</span>. A <strong>function</strong> <span class="formula"><var>f</var>: A → B</span> is a relation where every element of <var>A</var> is paired with exactly one element of <var>B</var>. Several inputs can share an output.</p>
+      <dl class="reference-definitions">
+        <div><dt>Domain</dt><dd>The first coordinates that occur in the relation. For a function declared <span class="formula"><var>f</var>: A → B</span>, this is all of <var>A</var>.</dd></div>
+        <div><dt>Codomain</dt><dd>The declared target set <var>B</var>.</dd></div>
+        <div><dt>Range or image</dt><dd>The second coordinates that actually occur. For a function this set is written <span class="formula"><var>f</var>(A) = {<var>f</var>(<var>x</var>) | <var>x</var> ∈ A} ⊆ B</span>.</dd></div>
+      </dl>
 
-      <section class="lesson-card" aria-labelledby="mapping-title">
-        <h3 id="mapping-title">Build a mapping</h3>
-        <p id="mapping-instructions">Choose an input on the left, then select an output on the right to draw an arrow. Select the same output again to remove that arrow.</p>
-        <noscript>
-          <p>The example relation is <span class="formula">{(1, a), (2, a), (3, c)}</span>. Its domain is <span class="formula">{1, 2, 3}</span>, its codomain is <span class="formula">{a, b, c, d}</span>, and its range is <span class="formula">{a, c}</span>. Enable JavaScript to edit the arrows.</p>
-        </noscript>
-        <div class="mapping-layout" id="mapping-lab" hidden>
-          <div class="mapping-editor">
-            <p class="mapping-selection">Editing arrows from <strong id="mapping-selection">1</strong></p>
-            <div class="mapping-board" aria-describedby="mapping-instructions">
-              <canvas aria-hidden="true"></canvas>
-              <div class="mapping-column" role="group" aria-labelledby="mapping-input-title">
-                <h4 id="mapping-input-title">Input set <em>A</em></h4>
-                <div class="mapping-nodes">
-                  <button type="button" data-mapping-input="1" aria-label="Input 1" aria-pressed="true">1</button>
-                  <button type="button" data-mapping-input="2" aria-label="Input 2" aria-pressed="false">2</button>
-                  <button type="button" data-mapping-input="3" aria-label="Input 3" aria-pressed="false">3</button>
-                </div>
-              </div>
-              <div class="mapping-column" role="group" aria-labelledby="mapping-output-title">
-                <h4 id="mapping-output-title">Codomain <em>B</em></h4>
-                <div class="mapping-nodes">
-                  <button type="button" data-mapping-output="a" aria-label="Output a" aria-pressed="false"><span>a</span><small></small></button>
-                  <button type="button" data-mapping-output="b" aria-label="Output b" aria-pressed="false"><span>b</span><small></small></button>
-                  <button type="button" data-mapping-output="c" aria-label="Output c" aria-pressed="false"><span>c</span><small></small></button>
-                  <button type="button" data-mapping-output="d" aria-label="Output d" aria-pressed="false"><span>d</span><small></small></button>
-                </div>
-              </div>
-            </div>
-            <div class="mapping-actions">
-              <button type="button" id="mapping-reset">Restore example</button>
-              <button type="button" id="mapping-clear">Clear arrows</button>
-            </div>
-          </div>
-          <div class="mapping-readouts">
-            <div class="mapping-verdict" id="mapping-verdict" role="status" aria-atomic="true">
-              <strong id="mapping-function"></strong>
-              <p id="mapping-reason"></p>
-            </div>
-            <dl class="mapping-summary">
-              <div><dt>Domain</dt><dd class="formula" id="mapping-domain"></dd><dd>Inputs with at least one arrow leaving them.</dd></div>
-              <div><dt>Codomain</dt><dd class="formula" id="mapping-codomain"></dd><dd>All the allowed outputs in <em>B</em>.</dd></div>
-              <div><dt>Range</dt><dd class="formula" id="mapping-range"></dd><dd>Outputs reached by at least one arrow.</dd></div>
-              <div><dt>Relation</dt><dd class="formula" id="mapping-pairs"></dd><dd>The ordered pairs represented by the arrows.</dd></div>
-            </dl>
-          </div>
-        </div>
-      </section>
+      <div class="worked-example">
+        <h3>Worked example · Read a relation</h3>
+        <p>Take source set <span class="formula">A = {1, 2, 3}</span> and codomain <span class="formula">B = {a, b, c}</span>. The relation <span class="formula">{(1, a), (1, b), (3, b)}</span> has domain <span class="formula">{1, 3}</span> and range <span class="formula">{a, b}</span>. It fails the function rule because 1 has two outputs and 2 has zero.</p>
+        <p>For <span class="formula">{(1, a), (2, a), (3, b)}</span>, each input has exactly one output. This is a function whose range is <span class="formula">{a, b}</span> and whose codomain is still <span class="formula">{a, b, c}</span>.</p>
+      </div>
 
-      <section class="lesson-card practice-card" aria-labelledby="mapping-practice-title">
-        <h3 id="mapping-practice-title">Try it yourself</h3>
-        <p>Can a function from <span class="formula">A = {1, 2, 3}</span> to <span class="formula">B = {a, b, c, d}</span> reach all four outputs? Try building one in the diagram.</p>
-        <details>
-          <summary>Show the reasoning</summary>
-          <p>Each of the three inputs contributes exactly one arrow, so a function has three arrows. Three arrows can reach at most three distinct outputs. To reach all four, at least one input would need two arrows.</p>
-        </details>
-      </section>
+      <h3>Ways to think about a function</h3>
+      <dl class="reference-definitions">
+        <div><dt>A set of ordered pairs</dt><dd>The rule <span class="formula"><var>f</var>(<var>x</var>) = <var>x</var><sup>2</sup></span> pairs each real <var>x</var> with <span class="formula"><var>x</var><sup>2</sup></span>.</dd></div>
+        <div><dt>An input–output device</dt><dd>Feed −2 into the squaring rule and it returns 4. Feed 2 into it and it also returns 4. The notation <span class="formula"><var>x</var> ↦ <var>x</var><sup>2</sup></span> shows what the rule does to an input.</dd></div>
+        <div><dt>A table</dt><dd>A table can list all pairs for a finite domain or sample a larger domain. For squaring, three sample pairs are <span class="formula">(−2, 4), (0, 0), (2, 4)</span>.</dd></div>
+        <div><dt>A graph</dt><dd>Plot every pair <span class="formula">(<var>x</var>, <var>f</var>(<var>x</var>))</span>. The <strong>vertical line test</strong> checks that each vertical line meets the graph at most once. For a stated domain, a line at each input in that domain must meet it exactly once.</dd></div>
+      </dl>
+
+      <div class="reference-plot-grid" aria-label="Examples of the vertical line test">
+        <figure>
+          <img src="images/parabola-vertical-test.png" width="480" height="480" loading="lazy" alt="On the graph y = x squared, the dashed vertical line x = 1 crosses the parabola once, at (1, 1).">
+          <figcaption><span class="formula"><var>y</var> = <var>x</var><sup>2</sup></span> passes the vertical line test.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/circle-vertical-test.png" width="480" height="480" loading="lazy" alt="On the circle x squared plus y squared equals 5, the dashed vertical line x = 1 crosses twice, at (1, 2) and (1, −2).">
+          <figcaption>At <span class="formula"><var>x</var> = 1</span>, the circle <span class="formula"><var>x</var><sup>2</sup> + <var>y</var><sup>2</sup> = 5</span> has two <var>y</var>-values, 2 and −2.</figcaption>
+        </figure>
+      </div>
+
+      <h3>Types of mappings</h3>
+      <dl class="reference-definitions">
+        <div><dt>One-to-one (injective)</dt><dd>Distinct inputs give distinct outputs. For real graphs, this is the horizontal line test. A horizontal line meets the graph at most once.</dd></div>
+        <div><dt>Many-to-one</dt><dd>At least two inputs share an output. Squaring on ℝ is an example since <span class="formula"><var>f</var>(−2) = <var>f</var>(2) = 4</span>.</dd></div>
+        <div><dt>Onto (surjective)</dt><dd>Every element of the codomain is reached. Squaring is onto when its codomain is <span class="formula">[0, ∞)</span>. With codomain ℝ, the negative numbers are unused.</dd></div>
+        <div><dt>Bijective</dt><dd>Both one-to-one and onto. The map <span class="formula"><var>x</var> ↦ <var>x</var><sup>3</sup></span> from ℝ to ℝ is bijective.</dd></div>
+        <div><dt>Even or odd</dt><dd>On a domain symmetric about 0, an even function satisfies <span class="formula"><var>f</var>(−<var>x</var>) = <var>f</var>(<var>x</var>)</span>, as squaring does. An odd function satisfies <span class="formula"><var>f</var>(−<var>x</var>) = −<var>f</var>(<var>x</var>)</span>, as cubing does.</dd></div>
+      </dl>
+
+      <div class="worked-example">
+        <h3>Application · The domain comes from the situation</h3>
+        <p>A printing service charges ₹40 plus ₹6 per page. With <var>n</var> a nonnegative whole number, <span class="formula"><var>C</var>(<var>n</var>) = 40 + 6<var>n</var></span> is the cost in rupees. Its domain is <span class="formula">{0, 1, 2, …}</span> and its range is <span class="formula">{40, 46, 52, …}</span>. An output such as ₹41 cannot be obtained from a whole number of pages.</p>
+      </div>
     </section>
+
+    <section class="module-section lesson-card" id="families" aria-labelledby="families-title">
+      <h2 id="families-title">Function families, domains, and ranges</h2>
+      <p>For a real-valued formula, start with the inputs for which every part of the expression is defined. A stated domain or a modelling assumption can impose further restrictions. To find the range, ask which values of <var>y</var> can be written as <span class="formula"><var>y</var> = <var>f</var>(<var>x</var>)</span> for an allowed <var>x</var>. The trigonometric examples use radians.</p>
+      <div class="reference-table-wrap" tabindex="0" role="region" aria-label="Common function families">
+        <table class="reference-table">
+          <thead><tr><th scope="col">Family and example</th><th scope="col">Domain of the example</th><th scope="col">Range of the example</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Polynomial <span class="formula"><var>x</var><sup>2</sup> − 4<var>x</var> + 5</span></th><td>ℝ</td><td><span class="formula">[1, ∞)</span>, since it is <span class="formula">(<var>x</var> − 2)<sup>2</sup> + 1</span>.</td></tr>
+            <tr><th scope="row">Rational <span class="formula">1/<var>x</var></span></th><td><span class="formula">ℝ ∖ {0}</span></td><td><span class="formula">ℝ ∖ {0}</span></td></tr>
+            <tr><th scope="row">Square root <span class="formula">√<var>x</var></span></th><td><span class="formula">[0, ∞)</span></td><td><span class="formula">[0, ∞)</span></td></tr>
+            <tr><th scope="row">Absolute value <span class="formula">|<var>x</var>|</span></th><td>ℝ</td><td><span class="formula">[0, ∞)</span></td></tr>
+            <tr><th scope="row">Sine and cosine <span class="formula">sin <var>x</var>, cos <var>x</var></span></th><td>ℝ</td><td><span class="formula">[−1, 1]</span></td></tr>
+            <tr><th scope="row">Tangent <span class="formula">tan <var>x</var></span></th><td>All real <var>x</var> except <span class="formula">π/2 + <var>k</var>π</span> for integer <var>k</var>.</td><td>ℝ</td></tr>
+            <tr><th scope="row">Exponential <span class="formula"><var>a</var><sup><var>x</var></sup>, <var>a</var> &gt; 0, <var>a</var> ≠ 1</span></th><td>ℝ</td><td><span class="formula">(0, ∞)</span></td></tr>
+            <tr><th scope="row">Logarithmic <span class="formula">log<sub><var>a</var></sub> <var>x</var>, <var>a</var> &gt; 0, <var>a</var> ≠ 1</span></th><td><span class="formula">(0, ∞)</span></td><td>ℝ</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Every real polynomial is defined on ℝ. A nonconstant odd-degree polynomial has range ℝ because its values approach opposite infinities as <var>x</var> runs to the two ends of the real line. A nonconstant even-degree polynomial with a positive leading coefficient attains a global minimum and has range <span class="formula">[minimum, ∞)</span>. With a negative leading coefficient it attains a global maximum and has range <span class="formula">(−∞, maximum]</span>. A constant function has a single output on any nonempty domain.</p>
+      <p>For a real even root, the radicand must be nonnegative. Also exclude every zero of the original denominator. For example, <span class="formula">1/√<var>x</var></span> requires <span class="formula"><var>x</var> &gt; 0</span>, while <span class="formula">1/(1 + √<var>x</var>)</span> is defined for <span class="formula"><var>x</var> ≥ 0</span>. For real logarithms, the argument must be positive. For piecewise functions, check the allowed inputs and outputs branch by branch.</p>
+      <div class="worked-example">
+        <h3>Worked example · A square root with a shift</h3>
+        <p>For <span class="formula"><var>h</var>(<var>x</var>) = 1 + √(5 − 2<var>x</var>)</span>, solve <span class="formula">5 − 2<var>x</var> ≥ 0</span> to get domain <span class="formula">(−∞, 5/2]</span>. The square root is nonnegative, so every output is at least 1. For any <span class="formula"><var>y</var> ≥ 1</span>, taking <span class="formula"><var>x</var> = [5 − (<var>y</var> − 1)<sup>2</sup>]/2</span> produces <var>y</var>. The range is <span class="formula">[1, ∞)</span>.</p>
+      </div>
+      <div class="worked-example">
+        <h3>Worked example · A cancelled factor</h3>
+        <p>For <span class="formula"><var>r</var>(<var>x</var>) = (<var>x</var><sup>2</sup> − 1)/(<var>x</var> − 1)</span>, the original denominator excludes 1. The expression simplifies to <span class="formula"><var>x</var> + 1</span> on <span class="formula">ℝ ∖ {1}</span>. Every output other than 2 is reached by <span class="formula"><var>x</var> = <var>y</var> − 1</span>, so the range is <span class="formula">ℝ ∖ {2}</span>.</p>
+      </div>
+    </section>
+
+    <section class="module-section lesson-card" id="operations" aria-labelledby="operations-title">
+      <h2 id="operations-title">Operations and composition</h2>
+      <div class="reference-table-wrap" tabindex="0" role="region" aria-label="Function operation notation and domains">
+        <table class="reference-table">
+          <thead><tr><th scope="col">Operation</th><th scope="col">Equivalent notation</th><th scope="col">Allowed inputs</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Sum</th><td class="formula">(f + g)(x) = f(x) + g(x)<br>x ↦ f(x) + g(x)</td><td>Inputs in both domains.</td></tr>
+            <tr><th scope="row">Difference</th><td class="formula">(f − g)(x) = f(x) − g(x)<br>x ↦ f(x) − g(x)</td><td>Inputs in both domains.</td></tr>
+            <tr><th scope="row">Product</th><td class="formula">(f · g)(x) = (fg)(x) = f(x)g(x)<br>x ↦ f(x)g(x)</td><td>Inputs in both domains.</td></tr>
+            <tr><th scope="row">Quotient</th><td class="formula">(f/g)(x) = f(x)/g(x)<br>x ↦ f(x)/g(x)</td><td>Inputs in both domains with <span class="formula"><var>g</var>(<var>x</var>) ≠ 0</span>.</td></tr>
+            <tr><th scope="row">Composition</th><td class="formula">(f ∘ g)(x) = f(g(x))<br>x ↦ g(x) ↦ f(g(x))</td><td>Start with <var>x</var> in the domain of <var>g</var> and check that <span class="formula"><var>g</var>(<var>x</var>)</span> is in the domain of <var>f</var>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="worked-example">
+        <h3>Worked example · Combine a square root and a translation</h3>
+        <p>Let <span class="formula"><var>f</var>(<var>x</var>) = √<var>x</var></span> and <span class="formula"><var>g</var>(<var>x</var>) = <var>x</var> − 2</span>. The sum <span class="formula">√<var>x</var> + <var>x</var> − 2</span> and the product <span class="formula">(<var>x</var> − 2)√<var>x</var></span> both have domain <span class="formula">[0, ∞)</span>. The quotient <span class="formula">√<var>x</var>/(<var>x</var> − 2)</span> also excludes 2.</p>
+        <p><span class="formula">(f ∘ g)(x) = √(x − 2)</span> has domain <span class="formula">[2, ∞)</span> because the inner output <span class="formula"><var>x</var> − 2</span> must be nonnegative. In the reverse order, <span class="formula">(g ∘ f)(x) = √<var>x</var> − 2</span> has domain <span class="formula">[0, ∞)</span>. At <span class="formula"><var>x</var> = 2</span> the two outputs are 0 and <span class="formula">√2 − 2</span>.</p>
+      </div>
+    </section>
+
+    <section class="module-section lesson-card" id="inverses" aria-labelledby="inverses-title">
+      <h2 id="inverses-title">Inverse functions</h2>
+      <p>An inverse reverses each input–output pair. A function <span class="formula"><var>f</var>: A → B</span> has a two-sided inverse <span class="formula"><var>f</var><sup>−1</sup>: B → A</span> exactly when it is bijective. If <var>f</var> is one-to-one, using its range <span class="formula"><var>f</var>(A)</span> as the target gives an inverse defined on that range. The reciprocal of a value is written <span class="formula">1/<var>f</var>(<var>x</var>)</span>.</p>
+      <ol class="reference-steps">
+        <li><strong>Check one-to-one behaviour.</strong> Use a formula, monotonicity, or the horizontal line test. Restrict the original domain when a branch is needed.</li>
+        <li><strong>Reverse the rule.</strong> Write <span class="formula"><var>y</var> = <var>f</var>(<var>x</var>)</span>, solve for <var>x</var>, and choose the solution allowed by the original domain. For <span class="formula">3<var>x</var> − 5</span>, undo the subtraction first, then undo the multiplication to get <span class="formula">(<var>y</var> + 5)/3</span>.</li>
+        <li><strong>State the inverse’s domain and range.</strong> Swap the original range and domain. Check <span class="formula"><var>f</var><sup>−1</sup>(<var>f</var>(<var>x</var>)) = <var>x</var></span> and <span class="formula"><var>f</var>(<var>f</var><sup>−1</sup>(<var>y</var>)) = <var>y</var></span> on their respective domains.</li>
+      </ol>
+      <p>Graphically, swapping <span class="formula">(<var>x</var>, <var>y</var>)</span> with <span class="formula">(<var>y</var>, <var>x</var>)</span> reflects the graph across <span class="formula"><var>y</var> = <var>x</var></span>. For bijections with compatible domains and codomains, <span class="formula">(f ∘ g)<sup>−1</sup> = g<sup>−1</sup> ∘ f<sup>−1</sup></span>.</p>
+
+      <div class="worked-example">
+        <h3>Worked example · Choose the inverse branch</h3>
+        <p>Take <span class="formula"><var>f</var>(<var>x</var>) = (<var>x</var> − 2)<sup>2</sup> + 1</span> on <span class="formula">[2, ∞)</span>. This increasing branch has range <span class="formula">[1, ∞)</span>. Solving <span class="formula"><var>y</var> − 1 = (<var>x</var> − 2)<sup>2</sup></span> gives <span class="formula"><var>x</var> = 2 + √(<var>y</var> − 1)</span> since <span class="formula"><var>x</var> − 2 ≥ 0</span>.</p>
+        <p class="formula formula-line"><var>f</var><sup>−1</sup>(<var>y</var>) = 2 + √(<var>y</var> − 1), &nbsp; <var>y</var> ≥ 1</p>
+        <p>The inverse has range <span class="formula">[2, ∞)</span>. Squaring <span class="formula">√(<var>y</var> − 1)</span> returns <span class="formula"><var>y</var> − 1</span>, and <span class="formula">√((<var>x</var> − 2)<sup>2</sup>) = <var>x</var> − 2</span> on the original domain, so both compositions give back the input.</p>
+      </div>
+      <div class="worked-example">
+        <h3>Worked example · Invert a rational function</h3>
+        <p>For <span class="formula"><var>f</var>(<var>x</var>) = (2<var>x</var> + 1)/(<var>x</var> − 3)</span>, the domain excludes 3 and the output 2 is impossible, since <span class="formula">2<var>x</var> + 1 = 2(<var>x</var> − 3)</span> would give <span class="formula">1 = −6</span>. For every <span class="formula"><var>y</var> ≠ 2</span>, multiply through and collect terms to get <span class="formula">(<var>y</var> − 2)<var>x</var> = 3<var>y</var> + 1</span>.</p>
+        <p class="formula formula-line"><var>f</var><sup>−1</sup>(<var>y</var>) = (3<var>y</var> + 1)/(<var>y</var> − 2), &nbsp; <var>y</var> ≠ 2</p>
+        <p>This value is never 3. The algebra is reversible for the allowed inputs, so it recovers the unique original input. The inverse’s range is <span class="formula">ℝ ∖ {3}</span>.</p>
+      </div>
+      <p>Two useful inverse pairs are <span class="formula"><var>a</var><sup><var>x</var></sup></span> and <span class="formula">log<sub><var>a</var></sub> <var>x</var></span> for <span class="formula"><var>a</var> &gt; 0, <var>a</var> ≠ 1</span>, and sine on <span class="formula">[−π/2, π/2]</span> and <span class="formula">arcsin</span> on <span class="formula">[−1, 1]</span>.</p>
+    </section>
+
+    <p class="reference-next"><a href="functional-equations.html">Continue to Functional Equations →</a></p>
   </main>
 </body>
 </html>

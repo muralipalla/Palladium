@@ -229,28 +229,11 @@
 .tolerance-result strong { color: var(--link); font-size: 1.2rem; }
 .tolerance-result p { margin: 3px 0 0; }
 
-.polygon-stages {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-block: 14px 24px;
-}
-
-.polygon-stages figure {
-  min-width: 0;
-  margin: 0;
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--wash);
-}
-
-.polygon-stages img, .polygon-proof img { display: block; width: 100%; height: auto; }
-.polygon-stages figcaption { padding: 11px 13px; }
-.polygon-dimensions { display: grid; gap: 4px; margin: 6px 0 0; font-size: .92rem; }
-.polygon-dimensions div { display: grid; grid-template-columns: minmax(5.3rem, auto) minmax(0, 1fr); gap: 8px; }
-.polygon-dimensions dt { color: var(--quiet); }
-.polygon-dimensions dd { margin: 0; overflow-wrap: anywhere; font-family: Cambria, Georgia, serif; }
+.polygon-nav { align-items: center; justify-content: space-between; margin-block: 14px 8px; }
+#polygon-stage-status { color: var(--quiet); font-variant-numeric: tabular-nums; }
+.polygon-panel { min-width: 0; }
+.polygon-panel > h3 { margin-top: .7em; }
+.polygon-proof img { display: block; width: 100%; height: auto; }
 
 .polygon-proof {
   display: grid;
@@ -276,6 +259,7 @@
 .polygon-figure {
   --polygon-line: #7dd3fc;
   --polygon-fill: #7dd3fc26;
+  --previous-polygon: #d5aeff;
   --circle-line: #fbbf75;
   width: min(100%, 350px);
   justify-self: center;
@@ -285,6 +269,7 @@
 .polygon-figure figcaption { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
 .polygon-figure figcaption span { display: flex; align-items: center; gap: 6px; }
 .polygon-key i, .circle-key i { width: 18px; border-top: 2px solid var(--polygon-line); }
+.previous-polygon-key i { width: 18px; border-top: 2px dashed var(--previous-polygon); }
 .circle-key i { border-top-style: dashed; border-top-color: var(--circle-line); }
 .polygon-step-labels {
   grid-column: 1 / -1;
@@ -300,6 +285,47 @@
 .polygon-controls .limits-actions { margin-bottom: 16px; }
 .polygon-readings { grid-template-columns: 1fr; }
 .polygon-readings div { display: flex; justify-content: space-between; flex-wrap: wrap; column-gap: 12px; }
+.approach-lab { --from-left: #83d6ff; --from-right: #ffb786; --plot-ink: #d7e4fa; }
+.approach-controls { display: grid; grid-template-columns: 1.5fr .7fr 1fr; gap: 12px; }
+.approach-rules { margin: 12px 0; color: var(--link); }
+.approach-display { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: center; gap: 12px 24px; }
+#approach-plot { display: block; width: 100%; height: auto; }
+#approach-plot text { fill: var(--quiet); font: 13px system-ui, sans-serif; }
+#approach-plot #approach-target-label { fill: var(--text); font-weight: 700; }
+#approach-plot path { fill: none; vector-effect: non-scaling-stroke; }
+.approach-grid-line { stroke: var(--rule); stroke-dasharray: 2 5; }
+.approach-axis, .approach-track { stroke: var(--quiet); }
+.approach-target-line { stroke: var(--plot-ink); stroke-dasharray: 5 4; }
+#approach-curve { stroke: var(--plot-ink); stroke-width: 2.5; }
+.approach-open { fill: #0a1b32; stroke: var(--plot-ink); stroke-width: 2; }
+.approach-solid { fill: var(--plot-ink); }
+.approach-left { color: var(--from-left); }
+.approach-right { color: var(--from-right); }
+#approach-plot .curve-dot, .approach-lab .input-dot { fill: currentColor; stroke: var(--wash); stroke-width: 1; }
+.hop-arc, .point-guide { stroke: currentColor; }
+.hop-arc { stroke-width: 1.6; }
+.point-guide { stroke-dasharray: 2 4; opacity: .65; }
+.approach-step { font-weight: 700; }
+.approach-readings { display: grid; gap: 8px; margin: 0 0 10px; font-variant-numeric: tabular-nums; }
+.approach-readings dt { font-size: .9rem; font-weight: 700; }
+.approach-readings dd { margin: 0; overflow-wrap: anywhere; }
+.approach-lab .reference-reveal { max-width: none; }
+.approach-lab caption { text-align: start; padding: 6px 10px; }
+@media (max-width: 760px) {
+  .approach-display { grid-template-columns: 1fr; }
+  .approach-controls { grid-template-columns: 1fr 1fr; }
+  .approach-controls > :first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 440px) {
+  #approach-plot text { font-size: 17px; }
+}
+@media (forced-colors: active) {
+  .approach-lab { --from-left: LinkText; --from-right: Highlight; --plot-ink: CanvasText; }
+  #approach-plot { forced-color-adjust: none; }
+  #approach-plot text, #approach-plot #approach-target-label { fill: CanvasText; }
+  .approach-grid-line, .approach-axis, .approach-track { stroke: GrayText; }
+  .approach-open { fill: Canvas; }
+}
 .integration-lab {
   --curve: #ffc58a;
   --rect-edge: #89c7fb;
@@ -478,8 +504,8 @@
 .limits-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (max-width: 760px) {
-  .polygon-stages, .polygon-proof, .polygon-lab { grid-template-columns: 1fr; }
-  .polygon-stages figure { max-width: 430px; width: 100%; justify-self: center; }
+  .polygon-proof, .polygon-lab { grid-template-columns: 1fr; }
+  .polygon-stage-layout figure { width: min(100%, 430px); justify-self: center; }
   .integration-controls { grid-template-columns: minmax(0, 1fr) auto; }
   .integration-function { grid-column: 1 / -1; }
   .integration-comparison { grid-template-columns: 1fr; }
@@ -535,7 +561,7 @@
   .rabbit-arcs path { stroke: CanvasText; }
   .rabbit-arcs #rabbit-latest-arc { stroke: Highlight; }
   .series-match::after { border-color: Highlight; }
-  .polygon-figure { --polygon-line: CanvasText; --polygon-fill: transparent; --circle-line: Highlight; }
+  .polygon-figure { --polygon-line: CanvasText; --polygon-fill: transparent; --circle-line: Highlight; --previous-polygon: LinkText; }
   .integration-lab { --curve: CanvasText; --rect-edge: Highlight; --rect-fill: Canvas; --gap-fill: Canvas; }
   .integration-figure svg, .integration-figure figcaption i { forced-color-adjust: none; }
   .integration-figure svg text, .integration-figure .integration-axis-labels text { fill: CanvasText; }

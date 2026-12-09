@@ -200,7 +200,8 @@
     const center = polygonCanvas.width / 2;
     const radius = center - 24;
     const vertices = Array.from({ length: sides }, (_, index) => {
-      const angle = 2 * Math.PI * index / sides - Math.PI / 2 - Math.PI / sides;
+      // A is the upper-left square vertex at every stage. Doubling inserts the odd-indexed vertices.
+      const angle = 2 * Math.PI * index / sides - 3 * Math.PI / 4;
       return [center + radius * Math.cos(angle), center + radius * Math.sin(angle)];
     });
     const color = getComputedStyle(polygonCanvas);
@@ -217,6 +218,18 @@
     context.strokeStyle = polygonColor;
     context.lineWidth = 2.6;
     context.stroke();
+
+    if (sides > 4) {
+      context.beginPath();
+      context.moveTo(...vertices[0]);
+      for (let i = 2; i < sides; i += 2) context.lineTo(...vertices[i]);
+      context.closePath();
+      context.strokeStyle = color.getPropertyValue("--previous-polygon").trim();
+      context.lineWidth = 2;
+      context.setLineDash([5, 5]);
+      context.stroke();
+      context.setLineDash([]);
+    }
 
     context.beginPath();
     context.arc(center, center, radius, 0, 2 * Math.PI);
@@ -245,6 +258,8 @@
     const circumference = 2 * Math.PI * r;
     const gap = formatMetres(circumference - perimeter);
     byId("polygon-sides-value").value = n;
+    byId("polygon-previous-key").hidden = n === 4;
+    byId("polygon-previous-name").textContent = `Previous (${n / 2} sides)`;
     polygonDoublings.setAttribute("aria-valuetext", `${n} sides`);
     byId("polygon-radius-value").value = r;
     byId("polygon-side").textContent = formatMetres(side);
@@ -340,6 +355,8 @@
     const lesson = target?.closest("details.lesson-card");
     if (!lesson) return;
     lesson.open = true;
+    const panel = target.closest(".polygon-panel");
+    if (panel) showPolygonStage(panels.indexOf(panel));
     target.scrollIntoView();
   }
 
@@ -362,6 +379,20 @@
     event.preventDefault();
     showTolerance();
   });
+  const panels = [...byId("polygon-panels").children];
+  let polygonStage = 0;
+  function showPolygonStage(index) {
+    polygonStage = index;
+    panels.forEach((panel, i) => { panel.hidden = i !== index; });
+    byId("polygon-prev").disabled = index === 0;
+    byId("polygon-next").disabled = index === panels.length - 1;
+    byId("polygon-stage-status").textContent = `Step ${index + 1} of ${panels.length}`;
+  }
+  byId("polygon-prev").addEventListener("click", () => showPolygonStage(polygonStage - 1));
+  byId("polygon-next").addEventListener("click", () => showPolygonStage(polygonStage + 1));
+  showPolygonStage(0);
+  byId("polygon-nav").hidden = false;
+
   for (const input of [polygonDoublings, polygonRadius]) {
     input.addEventListener("input", () => renderPolygon());
     input.addEventListener("change", () => renderPolygon(true));

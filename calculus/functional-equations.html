@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06162f">
+  <meta name="description" content="Learn how to solve functional equations using substitutions, paired inputs, inverse functions, iteration, and worked examples.">
+  <title>Functional Equations | Calculus | Palladium</title>
+  <link rel="stylesheet" href="../css/style.css?v=calculus-theme">
+  <link rel="stylesheet" href="calculus.css?v=reference">
+</head>
+<body class="calculus-page">
+  <header class="site-header">
+    <nav class="top-nav" aria-label="Site navigation">
+      <a class="brand palladium-brand" href="../index.html" aria-label="Palladium learning lab home">
+        <span class="palladium-mark" aria-hidden="true"><span class="palladium-number">46</span><span class="palladium-symbol">Pd</span></span>
+        <span class="palladium-wordmark" aria-hidden="true">
+          <span class="palladium-name"><span class="palladium-palla">Palla</span><span class="palladium-dium">dium</span></span>
+          <span class="palladium-tagline">EXPLORE · PRACTICE · LEVEL UP</span>
+        </span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="calculus-shell reference-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html#mathematics">Mathematics</a>
+      <a href="index.html">Calculus</a>
+      <span aria-current="page">Functional Equations</span>
+    </nav>
+
+    <header class="calculus-intro lesson-intro">
+      <h1><span class="hero-dium">Functional Equations</span></h1>
+      <p>A functional equation asks for an unknown function. Its conditions link values at different inputs, such as <span class="formula"><var>x</var>, <var>y</var></span>, and <span class="formula"><var>x</var> + <var>y</var></span>. The goal is to find every function that satisfies the stated conditions.</p>
+      <nav class="lesson-nav" aria-label="Functional Equations sections">
+        <a href="#methods">Choosing a method</a>
+        <a href="#additive">Additivity</a>
+        <a href="#multiplicative">Multiplicative equations</a>
+        <a href="#paired-inputs">Paired inputs</a>
+        <a href="#nested">Nested functions</a>
+        <a href="#iteration">Iteration</a>
+        <a href="#practice">Practice</a>
+      </nav>
+    </header>
+
+    <section class="module-section lesson-card" id="methods" aria-labelledby="methods-title">
+      <h2 id="methods-title">Choosing a method</h2>
+      <p>Write down the domain, codomain, and conditions such as continuity or boundedness. Try substitutions that make an argument simple. Then derive the possible candidates and substitute each one back into the original equation for all allowed values.</p>
+      <dl class="reference-definitions">
+        <div><dt>Choose useful inputs</dt><dd>Try 0 or 1 when allowed. Try <span class="formula"><var>y</var> = −<var>x</var></span> to make a sum 0, or <span class="formula"><var>y</var> = <var>x</var></span> to connect a value to one at twice its input.</dd></div>
+        <div><dt>Pair substitutions</dt><dd>If the equation connects <var>x</var> and <span class="formula">1/<var>x</var></span> or <var>x</var> and <span class="formula">−<var>x</var></span>, apply the same change again. Solve the resulting equations as a system.</dd></div>
+        <div><dt>Use the structure of a nested function</dt><dd>An equation such as <span class="formula"><var>f</var>(<var>f</var>(<var>x</var>)) = <var>x</var></span> makes <var>f</var> its own inverse. Every real output is reached if the condition holds for every real <var>x</var>.</dd></div>
+        <div><dt>Change the unknown</dt><dd>For positive values, logarithms turn products into sums. Subtracting a useful candidate can also reveal a simpler periodic or scaling rule.</dd></div>
+        <div><dt>Iterate and use the stated conditions</dt><dd>A shift gives a recurrence, and repeated doubling can reveal growth. Use continuity or boundedness only where it is given or proved.</dd></div>
+      </dl>
+    </section>
+
+    <section class="module-section lesson-card" id="additive" aria-labelledby="additive-title">
+      <h2 id="additive-title">Additivity and rational inputs</h2>
+      <p><strong>Problem.</strong> Find all <span class="formula"><var>f</var>: ℝ → ℝ</span> continuous at 0 with <span class="formula"><var>f</var>(1) = 3</span> and <span class="formula"><var>f</var>(<var>x</var> + <var>y</var>) = <var>f</var>(<var>x</var>) + <var>f</var>(<var>y</var>)</span> for all real <var>x</var> and <var>y</var>.</p>
+      <ol class="reference-steps">
+        <li>Put <span class="formula"><var>x</var> = <var>y</var> = 0</span> to get <span class="formula"><var>f</var>(0) = 0</span>. With <span class="formula"><var>y</var> = −<var>x</var></span>, get <span class="formula"><var>f</var>(−<var>x</var>) = −<var>f</var>(<var>x</var>)</span>.</li>
+        <li>Repeated addition gives <span class="formula"><var>f</var>(<var>m</var>) = 3<var>m</var></span> for integers <var>m</var>. For a positive integer <var>n</var>, <span class="formula"><var>n</var> <var>f</var>(<var>m</var>/<var>n</var>) = <var>f</var>(<var>m</var>)</span>. Thus <span class="formula"><var>f</var>(<var>q</var>) = 3<var>q</var></span> for every rational <var>q</var>.</li>
+        <li>For a real <var>x</var>, choose rationals <var>q</var> approaching <var>x</var>. Additivity gives <span class="formula"><var>f</var>(<var>x</var>) − <var>f</var>(<var>q</var>) = <var>f</var>(<var>x</var> − <var>q</var>)</span>. Continuity at 0 makes the right side tend to 0, so <span class="formula"><var>f</var>(<var>x</var>) = 3<var>x</var></span>.</li>
+      </ol>
+      <p class="solution-check"><strong>Check.</strong> <span class="formula">3(<var>x</var> + <var>y</var>) = 3<var>x</var> + 3<var>y</var></span>, and the function has the required value and continuity. Continuity at 0 was used in the step from rational to real inputs.</p>
+    </section>
+
+    <section class="module-section lesson-card" id="multiplicative" aria-labelledby="multiplicative-title">
+      <h2 id="multiplicative-title">Turn products into sums</h2>
+      <p><strong>Problem.</strong> Find all <span class="formula"><var>f</var>: ℝ → ℝ</span> continuous at 0 with <span class="formula"><var>f</var>(1) = 2</span> and <span class="formula"><var>f</var>(<var>x</var> + <var>y</var>) = <var>f</var>(<var>x</var>)<var>f</var>(<var>y</var>)</span> for all real <var>x</var> and <var>y</var>.</p>
+      <ol class="reference-steps">
+        <li>Set <span class="formula"><var>x</var> = 1</span> and <span class="formula"><var>y</var> = 0</span>, giving <span class="formula">2 = 2<var>f</var>(0)</span>. Then <span class="formula"><var>f</var>(<var>x</var>)<var>f</var>(−<var>x</var>) = 1</span>, so <var>f</var> never vanishes. Also <span class="formula"><var>f</var>(<var>x</var>) = [<var>f</var>(<var>x</var>/2)]<sup>2</sup> &gt; 0</span>.</li>
+        <li>Set <span class="formula"><var>g</var>(<var>x</var>) = ln(<var>f</var>(<var>x</var>))</span>. Then <var>g</var> is continuous at 0, <span class="formula"><var>g</var>(1) = ln 2</span>, and <span class="formula"><var>g</var>(<var>x</var> + <var>y</var>) = <var>g</var>(<var>x</var>) + <var>g</var>(<var>y</var>)</span>.</li>
+        <li>The <a href="#additive">additive argument</a> works with any value of <span class="formula"><var>g</var>(1)</span>. It gives <span class="formula"><var>g</var>(<var>x</var>) = <var>x</var> ln 2</span>. Exponentiating gives <span class="formula"><var>f</var>(<var>x</var>) = 2<sup><var>x</var></sup></span>.</li>
+      </ol>
+      <p class="solution-check"><strong>Check.</strong> <span class="formula">2<sup><var>x</var> + <var>y</var></sup> = 2<sup><var>x</var></sup> · 2<sup><var>y</var></sup></span>. The candidate is continuous and equals 2 at 1.</p>
+    </section>
+
+    <section class="module-section lesson-card" id="paired-inputs" aria-labelledby="paired-title">
+      <h2 id="paired-title">Pair an input with its reciprocal</h2>
+      <p><strong>Problem.</strong> Find all <span class="formula"><var>f</var>: ℝ ∖ {0} → ℝ</span> satisfying <span class="formula"><var>f</var>(<var>x</var>) + 2<var>f</var>(1/<var>x</var>) = <var>x</var></span> for every nonzero real <var>x</var>.</p>
+      <ol class="reference-steps">
+        <li>Replacing <var>x</var> by <span class="formula">1/<var>x</var></span> gives the second equation <span class="formula"><var>f</var>(1/<var>x</var>) + 2<var>f</var>(<var>x</var>) = 1/<var>x</var></span>.</li>
+        <li>Double the second equation and subtract the first. This eliminates <span class="formula"><var>f</var>(1/<var>x</var>)</span> and gives <span class="formula">3<var>f</var>(<var>x</var>) = 2/<var>x</var> − <var>x</var></span>.</li>
+      </ol>
+      <p class="formula formula-line"><var>f</var>(<var>x</var>) = (2/<var>x</var> − <var>x</var>)/3, &nbsp; <var>x</var> ≠ 0</p>
+      <p class="solution-check"><strong>Check.</strong> Substitution gives <span class="formula">[(2/<var>x</var> − <var>x</var>) + 2(2<var>x</var> − 1/<var>x</var>)]/3 = <var>x</var></span>. The calculation also covers the fixed points <span class="formula"><var>x</var> = ±1</span>.</p>
+    </section>
+
+    <section class="module-section lesson-card" id="nested" aria-labelledby="nested-title">
+      <h2 id="nested-title">Unpack a nested function</h2>
+      <p><strong>Problem.</strong> Find all <span class="formula"><var>f</var>: ℝ → ℝ</span> such that <span class="formula"><var>f</var>(<var>x</var> + <var>f</var>(<var>y</var>)) = <var>x</var> + <var>y</var></span> for all real <var>x</var> and <var>y</var>.</p>
+      <ol class="reference-steps">
+        <li>Set <span class="formula"><var>x</var> = 0</span>. Then <span class="formula"><var>f</var>(<var>f</var>(<var>y</var>)) = <var>y</var></span>. This shows that <var>f</var> is onto: each real <var>y</var> is the output at input <span class="formula"><var>f</var>(<var>y</var>)</span>.</li>
+        <li>Let <span class="formula"><var>u</var> = <var>f</var>(<var>y</var>)</span>. Then <span class="formula"><var>y</var> = <var>f</var>(<var>u</var>)</span>, and the original equation gives <span class="formula"><var>f</var>(<var>x</var> + <var>u</var>) = <var>x</var> + <var>f</var>(<var>u</var>)</span> for every real <var>u</var>.</li>
+        <li>Take <span class="formula"><var>u</var> = 0</span> to get <span class="formula"><var>f</var>(<var>x</var>) = <var>x</var> + <var>c</var></span> for <span class="formula"><var>c</var> = <var>f</var>(0)</span>. Composing this rule with itself gives <span class="formula"><var>x</var> + 2<var>c</var> = <var>x</var></span>, so <var>c</var> is 0.</li>
+      </ol>
+      <p class="solution-check"><strong>Check.</strong> <span class="formula"><var>f</var>(<var>x</var>) = <var>x</var></span> gives <span class="formula"><var>f</var>(<var>x</var> + <var>f</var>(<var>y</var>)) = <var>x</var> + <var>y</var></span> for all real inputs.</p>
+    </section>
+
+    <section class="module-section lesson-card" id="iteration" aria-labelledby="iteration-title">
+      <h2 id="iteration-title">Use iteration and a bound</h2>
+      <p><strong>Problem.</strong> Find all <span class="formula"><var>f</var>: ℝ → ℝ</span> that are bounded on <span class="formula">[0, 1]</span> and satisfy <span class="formula"><var>f</var>(<var>x</var> + 1) = <var>f</var>(<var>x</var>) + 2</span> and <span class="formula"><var>f</var>(2<var>x</var>) = 2<var>f</var>(<var>x</var>)</span> for every real <var>x</var>.</p>
+      <ol class="reference-steps">
+        <li>The shift rule suggests subtracting <span class="formula">2<var>x</var></span>. For <span class="formula"><var>g</var>(<var>x</var>) = <var>f</var>(<var>x</var>) − 2<var>x</var></span>, we have <span class="formula"><var>g</var>(<var>x</var> + 1) = <var>g</var>(<var>x</var>)</span> and <span class="formula"><var>g</var>(2<var>x</var>) = 2<var>g</var>(<var>x</var>)</span>.</li>
+        <li><var>g</var> is bounded on <span class="formula">[0, 1]</span> and has period 1. Every real input can be shifted by an integer into <span class="formula">[0, 1)</span>, so one bound applies to all real inputs.</li>
+        <li>Iterating doubling gives <span class="formula"><var>g</var>(2<sup><var>n</var></sup><var>x</var>) = 2<sup><var>n</var></sup><var>g</var>(<var>x</var>)</span> for nonnegative integers <var>n</var>. For any fixed <var>x</var>, the right side can stay bounded for all <var>n</var> only if <span class="formula"><var>g</var>(<var>x</var>) = 0</span>.</li>
+      </ol>
+      <p class="solution-check"><strong>Check.</strong> The resulting rule <span class="formula"><var>f</var>(<var>x</var>) = 2<var>x</var></span> satisfies both equations and is bounded on <span class="formula">[0, 1]</span>.</p>
+    </section>
+
+    <section class="module-section lesson-card" id="practice" aria-labelledby="practice-title">
+      <h2 id="practice-title">Practice · A recurrence on the integers</h2>
+      <p>Let <span class="formula"><var>f</var>: ℤ → ℝ</span> satisfy <span class="formula"><var>f</var>(0) = 4</span> and <span class="formula"><var>f</var>(<var>n</var> + 1) − <var>f</var>(<var>n</var>) = 2<var>n</var> + 1</span> for all integers <var>n</var>. Find <span class="formula"><var>f</var>(<var>n</var>)</span>.</p>
+      <details class="reference-reveal">
+        <summary>Show a hint</summary>
+        <p>Compare the given difference with <span class="formula">(<var>n</var> + 1)<sup>2</sup> − <var>n</var><sup>2</sup></span>.</p>
+      </details>
+      <details class="reference-reveal">
+        <summary>Show the worked solution</summary>
+        <p>Since <span class="formula">(<var>n</var> + 1)<sup>2</sup> − <var>n</var><sup>2</sup> = 2<var>n</var> + 1</span>, the quantity <span class="formula"><var>f</var>(<var>n</var>) − <var>n</var><sup>2</sup></span> has the same value at adjacent integers. Stepping forward or backward from 0 gives the constant 4 on all of ℤ. Thus <span class="formula"><var>f</var>(<var>n</var>) = <var>n</var><sup>2</sup> + 4</span>. The displayed difference and <span class="formula"><var>f</var>(0) = 4</span> verify the solution.</p>
+      </details>
+    </section>
+
+    <p class="reference-next"><a href="functions.html">← Functions quick reference</a></p>
+  </main>
+</body>
+</html>

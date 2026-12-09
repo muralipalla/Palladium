@@ -4,19 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#06162f">
-  <meta name="description" content="Explore limits through series, circles, areas and the motion of a car. Use shorter time intervals to discover instantaneous speed and the slope of a curve.">
+  <meta name="description" content="Explore limits through series, polygons, left- and right-hand approaches to a function, areas, and the motion of a car.">
   <title>Limits | Calculus | Palladium</title>
   <link rel="stylesheet" href="../css/style.css?v=calculus-theme">
-  <link rel="stylesheet" href="calculus.css?v=main-theme">
-  <link rel="stylesheet" href="limits.css?v=derivative-legs">
+  <link rel="stylesheet" href="calculus.css?v=reference-limits">
+  <link rel="stylesheet" href="limits.css?v=function-limits-polygons">
   <script>
     window.MathJax = {
       options: { menuOptions: { settings: { semantics: true } } }
     };
   </script>
   <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
-  <script src="limits.js?v=integration" defer></script>
+  <script src="limits.js?v=successive-polygons" defer></script>
   <script src="limits-motion.js?v=derivative-legs" defer></script>
+  <script src="function-limits.js" defer></script>
 </head>
 <body class="calculus-page">
   <header class="site-header">
@@ -40,7 +41,7 @@
 
     <header class="calculus-intro lesson-intro">
       <h1><span class="hero-dium">Limits</span></h1>
-      <p>Follow a rabbit’s hops, find Euler’s number and π, and measure areas with rectangles. Then use a moving car to discover how a limit gives the slope at a point.</p>
+      <p>Follow a rabbit’s hops, find Euler’s number and π, and approach a point on a function from either side. Then use limits to measure areas, instantaneous speed, and the slope of a curve.</p>
     </header>
 
     <details class="module-section lesson-card" name="limits-lessons" id="rabbit" aria-labelledby="rabbit-title">
@@ -249,147 +250,217 @@
 
     <details class="module-section lesson-card" name="limits-lessons" id="circle" aria-labelledby="circle-title">
       <summary><h2 id="circle-title">Pi as a Limit</h2></summary>
-      <p>Start with a square whose vertices lie on a circle of radius <var>r</var>. Two neighbouring vertices and the centre form a right triangle with legs <var>r</var> and <var>r</var>. Its hypotenuse joins the two vertices and forms a side of the square.</p>
-      <p class="formula formula-line">
-        <span>\(s_4 = \sqrt{r^2+r^2} = r\sqrt2\)</span>
-        <span>Square perimeter \(P_4 = 4s_4 = 4r\sqrt2\)</span>
-      </p>
-
-      <h3>The First Three Polygons</h3>
-      <p>Each figure uses the same circle. The blue chord has length \(s_n\). The <strong>apothem</strong> \(h_n\) is the length of the dashed segment <var>OM</var>, the perpendicular distance from the centre <var>O</var> to the midpoint <var>M</var> of a side.</p>
-      <div class="polygon-stages">
-        <figure>
-          <img src="images/limits-square.png" width="560" height="520" loading="lazy" alt="Inscribed square. The highlighted side is s₄, each of the two drawn radii is r, the dashed perpendicular from O to the side midpoint M is h₄, and the central angle is 90 degrees.">
-          <figcaption>
-            <h4>Square · 4 Sides</h4>
-            <dl class="polygon-dimensions">
-              <div><dt>Side</dt><dd>\(r\sqrt2\)</dd></div>
-              <div><dt>Apothem</dt><dd>\(\frac{r\sqrt2}{2}\)</dd></div>
-              <div><dt>Perimeter</dt><dd>\(4r\sqrt2\)</dd></div>
-              <div><dt>For \(r=\frac12\,\mathrm{m}\)</dt><dd>≈ 2.828427 m</dd></div>
-            </dl>
-          </figcaption>
-        </figure>
-        <figure>
-          <img src="images/limits-octagon.png" width="560" height="520" loading="lazy" alt="Inscribed octagon. Side s₈ and apothem h₈ are marked. The radii r to the ends of the side make a 45-degree angle at O.">
-          <figcaption>
-            <h4>Octagon · 8 Sides</h4>
-            <dl class="polygon-dimensions">
-              <div><dt>Side</dt><dd>\(r\sqrt{2-\sqrt2}\)</dd></div>
-              <div><dt>Apothem</dt><dd>\(\frac r2\sqrt{2+\sqrt2}\)</dd></div>
-              <div><dt>Perimeter</dt><dd>\(8r\sqrt{2-\sqrt2}\)</dd></div>
-              <div><dt>For \(r=\frac12\,\mathrm{m}\)</dt><dd>≈ 3.061467 m</dd></div>
-            </dl>
-          </figcaption>
-        </figure>
-        <figure>
-          <img src="images/limits-16-gon.png" width="560" height="520" loading="lazy" alt="Inscribed 16-gon. Side s₁₆ and apothem h₁₆ are marked. The radii r to the ends of the side make a 22.5-degree angle at O.">
-          <figcaption>
-            <h4>16-gon · 16 Sides</h4>
-            <dl class="polygon-dimensions">
-              <div><dt>Side</dt><dd>\(r\sqrt{2-\sqrt{2+\sqrt2}}\)</dd></div>
-              <div><dt>Apothem</dt><dd>\(\frac r2\sqrt{2+\sqrt{2+\sqrt2}}\)</dd></div>
-              <div><dt>Perimeter</dt><dd>\(16r\sqrt{2-\sqrt{2+\sqrt2}}\)</dd></div>
-              <div><dt>For \(r=\frac12\,\mathrm{m}\)</dt><dd>≈ 3.121445 m</dd></div>
-            </dl>
-          </figcaption>
-        </figure>
+      <p>Keep the same circle of radius \(r\). At each doubling, retain every old vertex and insert a new one halfway along each intervening arc. The solid blue outline shows the current polygon. From the octagon onwards, a dashed violet outline shows the previous polygon.</p>
+      <div class="limits-actions polygon-nav" id="polygon-nav" hidden>
+        <button type="button" id="polygon-prev" aria-controls="polygon-panels">Previous</button>
+        <span id="polygon-stage-status" role="status" aria-atomic="true"></span>
+        <button type="button" id="polygon-next" aria-controls="polygon-panels">Next</button>
       </div>
-
-      <h3>Finding \(s_{2n}\) From \(s_n\)</h3>
-      <p>Take a side <var>AB</var> of length \(s_n\) in a regular <var>n</var>-gon inscribed in a circle of radius <var>r</var>, with \(n\ge3\). To make a regular <var>2n</var>-gon in the same circle, place a new vertex halfway along the minor arc between each pair of neighbouring vertices.</p>
-      <div class="polygon-proof">
-        <figure>
-          <img src="images/limits-chord-doubling.png" width="660" height="470" loading="lazy" alt="O is the circle centre. A and B are the ends of the old chord, M is its midpoint, and C is the midpoint of the minor arc AB. OC is a radius, OM is perpendicular to AB, AM is half the old side, and AC and CB are the two new sides.">
-          <figcaption>The old side <var>AB</var> is replaced by two equal chords, <var>AC</var> and <var>CB</var>.</figcaption>
-        </figure>
-        <div>
-          <ol class="reference-steps">
-            <li><strong>Locate the new vertex.</strong> Since <var>OA</var> and <var>OB</var> are equal radii, the line through <var>O</var> and the midpoint <var>M</var> is perpendicular to <var>AB</var>. Extend <var>OM</var> to meet the minor arc at its midpoint <var>C</var>. The chords <var>AC</var> and <var>CB</var> each have length \(s_{2n}\).</li>
-            <li><strong>Find the apothem.</strong> In right triangle <var>AOM</var>, the hypotenuse is <var>r</var> and \(AM=\frac{s_n}{2}\). Pythagoras gives \(OM=h_n=\sqrt{r^2-\left(\frac{s_n}{2}\right)^2}\).</li>
-            <li><strong>Find the new side.</strong> Since <var>OC</var> is a radius, \(MC=r-h_n\). In right triangle <var>AMC</var>, Pythagoras gives the length of <var>AC</var>.</li>
-          </ol>
-          <p class="formula formula-line">
-            <span>\(s_{2n}^2 = \left(\frac{s_n}{2}\right)^2 + (r-h_n)^2\)</span>
-            <span>\(= 2r(r-h_n)\)</span>
-          </p>
-        </div>
-      </div>
-      <p>The last equality uses \(\left(\frac{s_n}{2}\right)^2+h_n^2=r^2\). Substituting for \(h_n\) and taking the positive square root gives the side-doubling formula.</p>
-      <p class="formula formula-line polygon-rule">\(s_{2n} = \sqrt{2r^2-2r\sqrt{r^2-\left(\frac{s_n}{2}\right)^2}}\)</p>
-
-      <h3>Try Successive Doublings</h3>
-      <p id="polygon-steps-help">Start with a square in a circle of radius \(\frac12\,\mathrm{m}\). Move the slider one stop to the right or select <strong>Double the sides</strong> to double the number of sides.</p>
-
-      <div class="limits-lab polygon-lab" id="polygon-lab" hidden>
-        <figure class="limits-figure polygon-figure">
-          <canvas id="polygon-canvas" width="400" height="400" aria-hidden="true"></canvas>
-          <figcaption><span class="polygon-key"><i></i>Inscribed polygon</span><span class="circle-key"><i></i>Circle</span></figcaption>
-        </figure>
-        <div class="polygon-controls">
-          <div class="limits-control">
-            <label for="polygon-sides">Number of sides <var>n</var></label>
-            <output id="polygon-sides-value" for="polygon-sides" aria-live="off">4</output>
-            <input id="polygon-sides" type="range" min="0" max="6" step="1" value="0" aria-valuetext="4 sides" aria-describedby="polygon-steps-help">
-            <div class="polygon-step-labels" aria-hidden="true">
-              <span>4</span><span>8</span><span>16</span><span>32</span><span>64</span><span>128</span><span>256</span>
+      <div id="polygon-panels">
+        <section class="polygon-panel" aria-labelledby="polygon-square-title">
+          <h3 id="polygon-square-title">Square · 4 Sides</h3>
+          <div class="polygon-proof polygon-stage-layout">
+            <figure><img src="images/pi-square.svg" width="400" height="330" alt="Square inscribed in a circle. A and B are the upper vertices. O is the centre, M is the midpoint of AB, and OM is perpendicular to AB."><figcaption>The blue side \(AB=s_4\) spans a central angle of \(90^\circ\).</figcaption></figure>
+            <div><p>Two neighbouring radii \(OA=OB=r\) meet at a right angle. Pythagoras gives the side and hence the perimeter.</p>
+              <p class="formula formula-line"><span>\(s_4=\sqrt{r^2+r^2}=r\sqrt2\)</span><span>\(P_4=4s_4=4r\sqrt2\)</span></p>
+              <p>The <strong>apothem</strong> \(OM=h_4\) is the perpendicular distance from the centre to the midpoint of a side. Here \(h_4=r/\sqrt2\).</p>
+              <p>For \(r=\tfrac12\,\mathrm m\), \(P_4\approx 2.828427\,\mathrm m\).</p>
             </div>
           </div>
-          <div class="limits-actions">
-            <button type="button" id="polygon-double">Double the sides</button>
-            <button type="button" id="polygon-reset">Reset</button>
+        </section>
+        <section class="polygon-panel" aria-labelledby="polygon-octagon-title">
+          <h3 id="polygon-octagon-title">Octagon · 8 Sides</h3>
+          <div class="polygon-proof polygon-stage-layout">
+            <figure><img src="images/pi-octagon.svg" width="400" height="330" alt="The dashed square retains its position inside the solid octagon. C lies on the arc midway between A and B, directly above the midpoint M of the old side AB."><figcaption>The old side \(AB\) becomes two sides \(AC=CB=s_8\). Each spans \(45^\circ\) at \(O\).</figcaption></figure>
+            <div><p>Follow the same vertices \(A\) and \(B\). Extend \(OM\) to the new vertex \(C\). Then \(AM=s_4/2\) and \(MC=r-h_4\). In the right triangle \(AMC\),</p>
+              <p class="formula formula-line"><span>\(s_8^2=(s_4/2)^2+(r-h_4)^2\)</span><span>\(=2r(r-h_4)=r^2(2-\sqrt2)\).</span></p>
+              <p>Thus \(s_8=r\sqrt{2-\sqrt2}\), \(P_8=8s_8\), and the new apothem is \(h_8=\sqrt{r^2-(s_8/2)^2}=\tfrac r2\sqrt{2+\sqrt2}\).</p>
+              <p>For \(r=\tfrac12\,\mathrm m\), \(P_8\approx 3.061467\,\mathrm m\).</p>
+            </div>
           </div>
-          <div class="limits-control">
-            <label for="polygon-radius">Radius <var>r</var> (m)</label>
-            <output id="polygon-radius-value" for="polygon-radius" aria-live="off">0.5</output>
-            <input id="polygon-radius" type="range" min="0.5" max="3" step="0.25" value="0.5">
+        </section>
+        <section class="polygon-panel" aria-labelledby="polygon-sixteen-title">
+          <h3 id="polygon-sixteen-title">16-gon · 16 Sides</h3>
+          <div class="polygon-proof polygon-stage-layout">
+            <figure><img src="images/pi-16-gon.svg" width="400" height="330" alt="The dashed octagon retains all eight vertices within the solid 16-gon. D bisects the arc AC and N bisects the old chord AC."><figcaption>The octagon side \(AC\) becomes \(AD=DC=s_{16}\). Each new side spans \(22.5^\circ\) at \(O\).</figcaption></figure>
+            <div><p>Use \(AC\) from the last panel. Its midpoint is \(N\), so \(AN=s_8/2\) and \(ON=h_8\). Extend \(ON\) to \(D\) on the circle. Since \(ND=r-h_8\), triangle \(AND\) gives</p>
+              <p class="formula formula-line"><span>\(s_{16}^2=(s_8/2)^2+(r-h_8)^2\)</span><span>\(=2r(r-h_8)=r^2\!\left(2-\sqrt{2+\sqrt2}\right)\).</span></p>
+              <p>Take the positive square root for \(s_{16}\). The perimeter is \(P_{16}=16s_{16}\) and the apothem is \(h_{16}=\sqrt{r^2-(s_{16}/2)^2}\).</p>
+              <p>For \(r=\tfrac12\,\mathrm m\), \(P_{16}\approx 3.121445\,\mathrm m\).</p>
+            </div>
           </div>
-          <dl class="limits-readings polygon-readings" aria-label="Perimeter comparison">
-            <div><dt>Polygon side \(s_n\)</dt><dd id="polygon-side">0.707107 m</dd></div>
-            <div><dt>Polygon perimeter \(P_n\)</dt><dd id="polygon-perimeter">2.828427 m</dd></div>
-            <div><dt>Circle circumference</dt><dd id="circle-perimeter">3.141593 m</dd></div>
-            <div><dt>Perimeter gap</dt><dd id="polygon-gap">0.313166 m</dd></div>
-          </dl>
-          <p class="limits-caption">Values are rounded to six decimal places. The diagram is scaled to fit.</p>
-          <p class="limits-sr" id="polygon-announcement" role="status" aria-atomic="true"></p>
-        </div>
-      </div>
+        </section>
+        <section class="polygon-panel" aria-labelledby="polygon-rule-title">
+          <h3 id="polygon-rule-title">Finding \(s_{2n}\) From \(s_n\)</h3>
+          <p>Take a side <var>AB</var> of length \(s_n\) in a regular <var>n</var>-gon inscribed in a circle of radius <var>r</var>, with \(n\ge3\). To make a regular <var>2n</var>-gon in the same circle, place a new vertex halfway along the minor arc between each pair of neighbouring vertices.</p>
+          <div class="polygon-proof">
+            <figure>
+              <img src="images/limits-chord-doubling.png" width="660" height="470" loading="lazy" alt="O is the circle centre. A and B are the ends of the old chord, M is its midpoint, and C is the midpoint of the minor arc AB. OC is a radius, OM is perpendicular to AB, AM is half the old side, and AC and CB are the two new sides.">
+              <figcaption>The old side <var>AB</var> is replaced by two equal chords, <var>AC</var> and <var>CB</var>.</figcaption>
+            </figure>
+            <div>
+              <ol class="reference-steps">
+                <li><strong>Locate the new vertex.</strong> Since <var>OA</var> and <var>OB</var> are equal radii, the line through <var>O</var> and the midpoint <var>M</var> is perpendicular to <var>AB</var>. Extend <var>OM</var> to meet the minor arc at its midpoint <var>C</var>. The chords <var>AC</var> and <var>CB</var> each have length \(s_{2n}\).</li>
+                <li><strong>Find the apothem.</strong> In right triangle <var>AOM</var>, the hypotenuse is <var>r</var> and \(AM=\frac{s_n}{2}\). Pythagoras gives \(OM=h_n=\sqrt{r^2-\left(\frac{s_n}{2}\right)^2}\).</li>
+                <li><strong>Find the new side.</strong> Since <var>OC</var> is a radius, \(MC=r-h_n\). In right triangle <var>AMC</var>, Pythagoras gives the length of <var>AC</var>.</li>
+              </ol>
+              <p class="formula formula-line">
+                <span>\(s_{2n}^2 = \left(\frac{s_n}{2}\right)^2 + (r-h_n)^2\)</span>
+                <span>\(= 2r(r-h_n)\)</span>
+              </p>
+            </div>
+          </div>
+          <p>The last equality uses \(\left(\frac{s_n}{2}\right)^2+h_n^2=r^2\). Substituting for \(h_n\) and taking the positive square root gives the side-doubling formula.</p>
+          <p class="formula formula-line polygon-rule">\(s_{2n} = \sqrt{2r^2-2r\sqrt{r^2-\left(\frac{s_n}{2}\right)^2}}\)</p>
+        </section>
+        <section class="polygon-panel" aria-labelledby="polygon-lab-title">
+          <h3 id="polygon-lab-title">Try Successive Doublings</h3>
+          <p id="polygon-steps-help">Start with a square in a circle of radius \(\frac12\,\mathrm{m}\). Move the slider one stop to the right or select <strong>Double the sides</strong> to double the number of sides.</p>
 
-      <p>With \(r=\frac12\,\mathrm{m}\), the diameter is 1 m and the circumference is \(C=2\pi\left(\frac12\,\mathrm{m}\right)=\pi\,\mathrm{m}\). The polygon perimeters approach \(\pi\,\mathrm{m}\approx3.141593\,\mathrm{m}\) from below.</p>
-      <div class="reference-table-wrap" tabindex="0" role="region" aria-label="Approximate perimeters of polygons inscribed in a circle of radius half a metre">
-        <table class="reference-table limits-table">
-          <thead><tr><th scope="col">Sides</th><th scope="col">Polygon perimeter (m)</th><th scope="col">Perimeter gap (m)</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">4</th><td>2.828427</td><td>0.313166</td></tr>
-            <tr><th scope="row">8</th><td>3.061467</td><td>0.080125</td></tr>
-            <tr><th scope="row">16</th><td>3.121445</td><td>0.020148</td></tr>
-            <tr><th scope="row">32</th><td>3.136548</td><td>0.005044</td></tr>
-            <tr><th scope="row">64</th><td>3.140331</td><td>0.001261</td></tr>
-            <tr><th scope="row">128</th><td>3.141277</td><td>0.000315</td></tr>
-            <tr><th scope="row">256</th><td>3.141514</td><td>0.000079</td></tr>
-          </tbody>
-        </table>
-      </div>
+          <div class="limits-lab polygon-lab" id="polygon-lab" hidden>
+            <figure class="limits-figure polygon-figure">
+              <canvas id="polygon-canvas" width="400" height="400" aria-hidden="true"></canvas>
+              <figcaption><span class="polygon-key"><i></i>Inscribed polygon</span><span class="previous-polygon-key" id="polygon-previous-key" hidden><i></i><span id="polygon-previous-name">Previous polygon</span></span><span class="circle-key"><i></i>Circle</span></figcaption>
+            </figure>
+            <div class="polygon-controls">
+              <div class="limits-control">
+                <label for="polygon-sides">Number of sides <var>n</var></label>
+                <output id="polygon-sides-value" for="polygon-sides" aria-live="off">4</output>
+                <input id="polygon-sides" type="range" min="0" max="6" step="1" value="0" aria-valuetext="4 sides" aria-describedby="polygon-steps-help">
+                <div class="polygon-step-labels" aria-hidden="true">
+                  <span>4</span><span>8</span><span>16</span><span>32</span><span>64</span><span>128</span><span>256</span>
+                </div>
+              </div>
+              <div class="limits-actions">
+                <button type="button" id="polygon-double">Double the sides</button>
+                <button type="button" id="polygon-reset">Reset</button>
+              </div>
+              <div class="limits-control">
+                <label for="polygon-radius">Radius <var>r</var> (m)</label>
+                <output id="polygon-radius-value" for="polygon-radius" aria-live="off">0.5</output>
+                <input id="polygon-radius" type="range" min="0.5" max="3" step="0.25" value="0.5">
+              </div>
+              <dl class="limits-readings polygon-readings" aria-label="Perimeter comparison">
+                <div><dt>Polygon side \(s_n\)</dt><dd id="polygon-side">0.707107 m</dd></div>
+                <div><dt>Polygon perimeter \(P_n\)</dt><dd id="polygon-perimeter">2.828427 m</dd></div>
+                <div><dt>Circle circumference</dt><dd id="circle-perimeter">3.141593 m</dd></div>
+                <div><dt>Perimeter gap</dt><dd id="polygon-gap">0.313166 m</dd></div>
+              </dl>
+              <p class="limits-caption">Values are rounded to six decimal places. The diagram is scaled to fit.</p>
+              <p class="limits-sr" id="polygon-announcement" role="status" aria-atomic="true"></p>
+            </div>
+          </div>
 
-      <h3>Why the Limit Equals the Circumference</h3>
-      <div class="polygon-proof polygon-squeeze">
-        <figure>
-          <img src="images/limits-inscribed-tangent.png" width="620" height="540" loading="lazy" alt="A circle between two concentric squares. The inner square has its vertices on the circle and apothem h₄. The outer square is tangent to the circle and has apothem r.">
-          <figcaption>The inner square has its corners on the circle. The outer square touches the circle at the midpoint of each side.</figcaption>
-        </figure>
-        <div>
-          <p>Splitting each chord at the midpoint of its arc replaces it with two chords whose lengths add to more than the original. Thus \(P_n\lt P_{2n}\) by the triangle inequality.</p>
-          <p>Enlarge the inscribed polygon about <var>O</var> by the scale factor \(\frac{r}{h_n}\). Its side midpoints move out to the circle and the sides become tangent. The outer perimeter is \(Q_n=\frac r{h_n}P_n\).</p>
-          <p>The circumference <var>C</var> is the supremum of the perimeters of inscribed polygons. Each lies inside the outer polygon. Cutting a convex polygon along a straight line replaces a boundary chain with a shorter or equal chord. Applying this to the sides of any inscribed polygon gives \(C\le Q_n\). Hence \(P_n\lt C\le Q_n\).</p>
-        </div>
+          <p>With \(r=\frac12\,\mathrm{m}\), the diameter is 1 m and the circumference is \(C=2\pi\left(\frac12\,\mathrm{m}\right)=\pi\,\mathrm{m}\). The polygon perimeters approach \(\pi\,\mathrm{m}\approx3.141593\,\mathrm{m}\) from below.</p>
+          <div class="reference-table-wrap" tabindex="0" role="region" aria-label="Approximate perimeters of polygons inscribed in a circle of radius half a metre">
+            <table class="reference-table limits-table">
+              <thead><tr><th scope="col">Sides</th><th scope="col">Polygon perimeter (m)</th><th scope="col">Perimeter gap (m)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">4</th><td>2.828427</td><td>0.313166</td></tr>
+                <tr><th scope="row">8</th><td>3.061467</td><td>0.080125</td></tr>
+                <tr><th scope="row">16</th><td>3.121445</td><td>0.020148</td></tr>
+                <tr><th scope="row">32</th><td>3.136548</td><td>0.005044</td></tr>
+                <tr><th scope="row">64</th><td>3.140331</td><td>0.001261</td></tr>
+                <tr><th scope="row">128</th><td>3.141277</td><td>0.000315</td></tr>
+                <tr><th scope="row">256</th><td>3.141514</td><td>0.000079</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="polygon-panel" aria-labelledby="polygon-limit-title">
+          <h3 id="polygon-limit-title">Why the Limit Equals the Circumference</h3>
+          <div class="polygon-proof polygon-squeeze">
+            <figure>
+              <img src="images/limits-inscribed-tangent.png" width="620" height="540" loading="lazy" alt="A circle between two concentric squares. The inner square has its vertices on the circle and apothem h₄. The outer square is tangent to the circle and has apothem r.">
+              <figcaption>The inner square has its corners on the circle. The outer square touches the circle at the midpoint of each side.</figcaption>
+            </figure>
+            <div>
+              <p>Splitting each chord at the midpoint of its arc replaces it with two chords whose lengths add to more than the original. Thus \(P_n\lt P_{2n}\) by the triangle inequality.</p>
+              <p>Enlarge the inscribed polygon about <var>O</var> by the scale factor \(\frac{r}{h_n}\). Its side midpoints move out to the circle and the sides become tangent. The outer perimeter is \(Q_n=\frac r{h_n}P_n\).</p>
+              <p>The circumference <var>C</var> is the supremum of the perimeters of inscribed polygons. Each lies inside the outer polygon. Cutting a convex polygon along a straight line replaces a boundary chain with a shorter or equal chord. Applying this to the sides of any inscribed polygon gives \(C\le Q_n\). Hence \(P_n\lt C\le Q_n\).</p>
+            </div>
+          </div>
+          <p>Multiplying \(r-h_n\) by \(\frac{r+h_n}{r+h_n}\) gives \(s_{2n}^2 = s_n^2\cdot\frac{r}{2(r+h_n)}\). Each doubling reduces the squared side length by a factor smaller than 1/2. So \(s_n\) tends to 0 along the doubling sequence and \(h_n\) tends to <var>r</var>. The gap \(Q_n-P_n=P_n\left(\frac r{h_n}-1\right)\) tends to 0 because \(P_n\) is bounded above by <var>C</var>.</p>
+          <p>Let \(d_k\) be the side length divided by <var>r</var> after <var>k</var> doublings, so that the polygon has \(4\cdot2^k\) sides. Dividing the side-doubling formula by <var>r</var> gives</p>
+          <p class="formula formula-line">
+            <span>\(d_0=\sqrt2,\) \(d_{k+1}=\sqrt{2-\sqrt{4-d_k^2}}\)</span>
+            <span>\(\displaystyle C=r\lim_{k\to\infty}\left(4\cdot2^k d_k\right)\)</span>
+          </p>
+          <p>To evaluate the limit, a half side also equals \(r\sin(\pi/n)\) in the right triangle <var>AOM</var>. Thus \(P_n=2\pi r\cdot\frac{\sin(\pi/n)}{\pi/n}\). The sine ratio tends to 1 as the angle tends to 0 in radians, giving \(C=2\pi r\).</p>
+        </section>
       </div>
-      <p>Multiplying \(r-h_n\) by \(\frac{r+h_n}{r+h_n}\) gives \(s_{2n}^2 = s_n^2\cdot\frac{r}{2(r+h_n)}\). Each doubling reduces the squared side length by a factor smaller than 1/2. So \(s_n\) tends to 0 along the doubling sequence and \(h_n\) tends to <var>r</var>. The gap \(Q_n-P_n=P_n\left(\frac r{h_n}-1\right)\) tends to 0 because \(P_n\) is bounded above by <var>C</var>.</p>
-      <p>Let \(d_k\) be the side length divided by <var>r</var> after <var>k</var> doublings, so that the polygon has \(4\cdot2^k\) sides. Dividing the side-doubling formula by <var>r</var> gives</p>
-      <p class="formula formula-line">
-        <span>\(d_0=\sqrt2,\) \(d_{k+1}=\sqrt{2-\sqrt{4-d_k^2}}\)</span>
-        <span>\(\displaystyle C=r\lim_{k\to\infty}\left(4\cdot2^k d_k\right)\)</span>
-      </p>
-      <p>To evaluate the limit, a half side also equals \(r\sin(\pi/n)\) in the right triangle <var>AOM</var>. Thus \(P_n=2\pi r\cdot\frac{\sin(\pi/n)}{\pi/n}\). The sine ratio tends to 1 as the angle tends to 0 in radians, giving \(C=2\pi r\).</p>
+    </details>
+
+    <details class="module-section lesson-card" name="limits-lessons" id="limits-of-functions" aria-labelledby="function-limits-title">
+      <summary><h2 id="function-limits-title">Limits of Functions</h2></summary>
+      <p>A limit asks what happens to \(f(x)\) when \(x\) approaches a target \(a\). The inputs used in the approach are different from \(a\), so the function can have a limit even at a hole in its graph.</p>
+      <ul class="reference-steps">
+        <li><strong>Left-hand limit.</strong> \(\displaystyle\lim_{x\to a^-}f(x)=L\) means that \(f(x)\) stays as close as desired to \(L\) for all domain inputs sufficiently close to \(a\) with \(x&lt;a\).</li>
+        <li><strong>Right-hand limit.</strong> \(\displaystyle\lim_{x\to a^+}f(x)=L\) uses inputs with \(x&gt;a\) in the same way.</li>
+        <li><strong>Two-sided limit.</strong> When the domain approaches \(a\) from both sides, \(\displaystyle\lim_{x\to a}f(x)=L\) exactly when both one-sided limits exist and equal \(L\). If they differ, the two-sided limit does not exist.</li>
+      </ul>
+      <details class="reference-reveal">
+        <summary>The Precise Definition</summary>
+        <p>There must be domain points arbitrarily close to \(a\) on the side being considered. For every output tolerance \(\varepsilon&gt;0\), there must be a distance \(\delta&gt;0\) such that every domain input satisfying the corresponding condition below gives \(|f(x)-L|&lt;\varepsilon\).</p>
+        <p class="formula formula-line"><span>Left: \(0&lt;a-x&lt;\delta\)</span><span>Right: \(0&lt;x-a&lt;\delta\)</span><span>Both sides: \(0&lt;|x-a|&lt;\delta\)</span></p>
+        <p>At an endpoint, this lesson reports the limit from the available side. Continuity there is tested using that side.</p>
+      </details>
+      <h3>Approach a Point</h3>
+      <p>Choose a graph and a target. Each hop halves the remaining horizontal distance. At hop \(n\), the left input is \(a-1/2^n\) and the right input is \(a+1/2^n\). Follow their heights and predict the two limits.</p>
+      <div class="limits-lab approach-lab" id="approach-lab" hidden>
+        <div class="approach-controls">
+          <div class="slope-select"><label for="approach-graph">Graph</label><select id="approach-graph">
+            <option value="square">Continuous parabola</option><option value="hole">Line with a hole</option><option value="reassigned">Reassigned point</option><option value="jump">Jump discontinuity</option><option value="root">Square-root endpoint</option>
+          </select></div>
+          <div class="slope-select"><label for="approach-target">Target \(a\)</label><select id="approach-target"></select></div>
+          <div class="slope-select"><label for="approach-side">Approach from</label><select id="approach-side"><option value="both">Both sides</option><option value="left">Left only</option><option value="right">Right only</option></select></div>
+        </div>
+        <div class="approach-rules">
+          <p data-approach-rule="square">\(f(x)=x^2\)</p>
+          <p data-approach-rule="hole" hidden>\(\displaystyle f(x)=\frac{x^2-1}{x-1}=x+1,\quad x\ne1\)</p>
+          <p data-approach-rule="reassigned" hidden>\(\displaystyle f(x)=\begin{cases}x+1,&amp; x\ne1\\3,&amp; x=1\end{cases}\)</p>
+          <p data-approach-rule="jump" hidden>\(\displaystyle f(x)=\begin{cases}x-1,&amp; x&lt;0\\x+1,&amp; x\ge0\end{cases}\)</p>
+          <p data-approach-rule="root" hidden>\(f(x)=\sqrt{x},\quad x\ge0\)</p>
+        </div>
+        <div class="approach-display">
+          <figure class="limits-figure">
+            <svg id="approach-plot" viewBox="0 0 460 244" role="img" aria-labelledby="approach-plot-title approach-plot-desc">
+              <title id="approach-plot-title">Approaching a Function From Either Side</title><desc id="approach-plot-desc"></desc>
+              <defs><clipPath id="approach-clip"><rect x="70" y="22" width="366" height="146"/></clipPath></defs>
+              <g id="approach-grid"></g><path class="approach-target-line" d="M253 22V168"/>
+              <text x="70" y="15">f(x)</text><text x="253" y="15" text-anchor="middle" id="approach-target-label"></text>
+              <g clip-path="url(#approach-clip)"><path id="approach-curve"/><g id="approach-special"></g></g>
+              <path class="approach-track" d="M70 213H436 M253 208v10"/><text x="253" y="239" text-anchor="middle">Input x</text>
+              <g class="approach-left" id="approach-left-marks"><path class="hop-arc"/><path class="point-guide"/><circle class="input-dot" r="3.5"/><circle class="curve-dot" r="5"/></g>
+              <g class="approach-right" id="approach-right-marks"><path class="hop-arc"/><path class="point-guide"/><circle class="input-dot" r="3.5"/><path class="curve-dot" d="M0 -6 6 0 0 6 -6 0Z"/></g>
+            </svg>
+            <figcaption>The dot and diamond follow the curve. The arcs below show the input hops. An open circle marks an excluded value and a solid white dot marks an included value.</figcaption>
+          </figure>
+          <div>
+            <p class="approach-step" id="approach-step"></p>
+            <dl class="approach-readings">
+              <div class="approach-left" id="approach-left-reading"><dt>● From the left</dt><dd></dd></div>
+              <div class="approach-right" id="approach-right-reading"><dt>◆ From the right</dt><dd></dd></div>
+              <div><dt>Value at the target</dt><dd id="approach-at"></dd></div>
+            </dl>
+            <div class="limits-actions"><button type="button" id="approach-next">Next hop</button><button type="button" id="approach-play">Play hops</button><button type="button" id="approach-reset">Reset</button></div>
+            <label class="tangent-control"><input type="checkbox" id="approach-zoom" checked> Zoom after every three hops</label>
+          </div>
+        </div>
+        <details class="reference-reveal"><summary>Compare the Hops</summary>
+          <div class="reference-table-wrap" role="region" aria-label="Input and output pairs by hop" tabindex="0">
+            <table class="reference-table limits-table"><caption>Pairs \((x,f(x))\), with outputs rounded to eight decimal places where needed</caption>
+              <thead><tr><th scope="col">Hop</th><th scope="col" id="approach-head-left">From the left</th><th scope="col" id="approach-head-right">From the right</th></tr></thead><tbody id="approach-history"></tbody>
+            </table>
+          </div>
+        </details>
+        <details class="reference-reveal"><summary>Check the Limits</summary>
+          <dl class="limits-readings"><div><dt>Left-hand limit</dt><dd id="approach-limit-left"></dd></div><div><dt>Right-hand limit</dt><dd id="approach-limit-right"></dd></div><div><dt>Two-sided limit</dt><dd id="approach-limit-both"></dd></div></dl>
+          <p id="approach-reason"></p>
+        </details>
+        <p class="limits-sr" id="approach-status" role="status" aria-atomic="true"></p>
+      </div>
+      <p>For the line with a hole, every \(x\ne1\) gives \(f(x)=x+1\). Thus \(|f(x)-2|=|x-1|\): choosing \(\delta=\varepsilon\) proves that the limit at 1 is 2. The hops illustrate the approach. This calculation covers every sufficiently close input.</p>
     </details>
 
     <details class="module-section lesson-card" name="limits-lessons" id="integration" aria-labelledby="integration-title">
