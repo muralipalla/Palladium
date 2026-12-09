@@ -8,7 +8,7 @@
   <title>Limits | Calculus | Palladium</title>
   <link rel="stylesheet" href="../css/style.css?v=calculus-theme">
   <link rel="stylesheet" href="calculus.css?v=main-theme">
-  <link rel="stylesheet" href="limits.css?v=drive-dashboard">
+  <link rel="stylesheet" href="limits.css?v=derivative-legs">
   <script>
     window.MathJax = {
       options: { menuOptions: { settings: { semantics: true } } }
@@ -16,7 +16,7 @@
   </script>
   <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
   <script src="limits.js?v=integration" defer></script>
-  <script src="limits-motion.js?v=dashboard" defer></script>
+  <script src="limits-motion.js?v=derivative-legs" defer></script>
 </head>
 <body class="calculus-page">
   <header class="site-header">
@@ -44,7 +44,7 @@
     </header>
 
     <details class="module-section lesson-card" name="limits-lessons" id="rabbit" aria-labelledby="rabbit-title">
-      <summary><h2 id="rabbit-title">The rabbit and the carrot</h2></summary>
+      <summary><h2 id="rabbit-title">The Rabbit and the Carrot</h2></summary>
       <p>The rabbit starts 2 metres from a carrot. Each hop covers half the distance still left. How far can the rabbit travel under this rule?</p>
 
       <div class="limits-lab" id="rabbit-lab" hidden>
@@ -78,7 +78,7 @@
         <p class="limits-sr" id="rabbit-announcement" role="status" aria-atomic="true"></p>
       </div>
 
-      <h3>Sum of the first <var>n</var> hops</h3>
+      <h3>Sum of the First <var>n</var> Hops</h3>
       <p>The first hop covers 1 m. Each hop covers half the current gap and leaves the other half, so the next hop is half as long. The hop lengths form a geometric sequence with common ratio \(\frac12\). Let \(S_n\) be the total distance travelled in metres after <var>n</var> hops.</p>
       <div class="series-derivation" id="rabbit-derivation">
         <div class="limits-actions" id="series-controls" hidden>
@@ -126,7 +126,7 @@
           </tbody>
         </table>
       </div>
-      <h3>From partial sums to the limit</h3>
+      <h3>From Partial Sums to the Limit</h3>
       <p>The fraction \(\frac{1}{2^n}\) tends to zero because its denominator doubles at every step and grows without bound. The sum of the infinite series is the limit of its finite partial sums.</p>
       <p class="formula formula-line">
         <span>\(\displaystyle \lim_{n\to\infty} S_n = \lim_{n\to\infty} 2\left(1 - \frac{1}{2^n}\right)\)</span>
@@ -136,7 +136,7 @@
       <p>Every finite gap is positive, so every finite partial sum is less than 2 m. The rabbit gets arbitrarily close to 2 m, the least upper bound of the distances it travels.</p>
 
       <div class="tolerance-card">
-        <h3>How many hops are enough?</h3>
+        <h3>How Many Hops Are Enough?</h3>
         <p id="tolerance-help">Choose a positive tolerance ε in metres, such as <span class="formula">0.001</span> or <span class="formula">1e−1000</span>. Find the fewest hops for which the remaining gap is strictly less than ε.</p>
         <form id="tolerance-form" hidden>
           <label for="rabbit-tolerance">Tolerance ε (m)</label>
@@ -153,30 +153,30 @@
         <p>For a general tolerance, look for the smallest nonnegative integer <var>n</var> with \(\frac{2}{2^n} \lt \varepsilon\). When at least one hop is needed, compare with the gap after one fewer hop.</p>
       </div>
 
-      <h3>More convergent series</h3>
+      <h3>More Convergent Series</h3>
       <p>For a geometric series with first term 1 and common ratio \(q\ne1\), the same subtraction gives the partial sum \(\frac{1-q^n}{1-q}\). When \(\lvert q\rvert \lt 1\), the power \(q^n\) tends to zero, so the series sums to \(\frac{1}{1-q}\).</p>
 
-      <h4>Positive geometric series</h4>
+      <h4>Positive Geometric Series</h4>
       <p>With \(q=\frac13\), all the terms are positive, so the partial sums increase towards the limit.</p>
       <p class="formula formula-line">
         \(\displaystyle 1 + \frac13 + \frac19 + \frac1{27} + \cdots\)
         \(\displaystyle = \frac{1}{1-\frac13} = \frac32\)
       </p>
 
-      <h4>Alternating geometric series</h4>
+      <h4>Alternating Geometric Series</h4>
       <p>With \(q=-\frac12\), the partial sums alternate above and below the limit.</p>
       <p class="formula formula-line">
         \(\displaystyle 1 - \frac12 + \frac14 - \frac18 + \cdots\)
         \(\displaystyle = \frac{1}{1+\frac12} = \frac23\)
       </p>
 
-      <h4>Telescoping series</h4>
+      <h4>Telescoping Series</h4>
       <p>Rewrite the <var>k</var>th term as \(\frac{1}{k(k+1)} = \frac1k - \frac1{k+1}\). When you add the first <var>n</var> terms, the middle fractions cancel, leaving \(1-\frac{1}{n+1}\). This approaches 1.</p>
       <p class="formula formula-line">\(\displaystyle \frac12 + \frac16 + \frac1{12} + \frac1{20} + \cdots = 1\)</p>
     </details>
 
     <details class="module-section lesson-card" name="limits-lessons" id="euler" aria-labelledby="euler-title">
-      <summary><h2 id="euler-title">Euler’s number</h2></summary>
+      <summary><h2 id="euler-title">Euler’s Number</h2></summary>
       <p>Define Euler’s number \(e\) as the limit of the partial sums of the reciprocals of the factorials. Here \(k!\) is the product of the integers from 1 to \(k\), with \(0!=1\).</p>
       <p class="formula formula-line">
         <span>
@@ -189,12 +189,12 @@
         </span>
       </p>
 
-      <h3>Why \(e\) lies between 2 and 3</h3>
+      <h3>Why \(e\) Lies Between 2 and 3</h3>
       <p>The first two terms add to 2. The remaining terms begin with \(\frac12\). After that, each term is the previous one divided by 3, 4, 5, and so on. Replacing those divisors by 3 gives a geometric series that bounds every finite remainder from above.</p>
       <p class="formula formula-line">\(\displaystyle \frac12\left(1+\frac13+\frac19+\cdots\right)=\frac34\)</p>
       <p>The partial sums increase and are bounded above by \(2+\frac34=\frac{11}{4}\), so their limit exists. Since \(E_2=\frac52\) and later terms are positive, \(2\lt\frac52\lt e\le\frac{11}{4}\lt3\).</p>
 
-      <h3>Tighter bounds from the factorial series</h3>
+      <h3>Tighter Bounds From the Factorial Series</h3>
       <p>Add the terms through \(\frac1{m!}\) to get the lower bound \(E_m\). The first omitted term is \(\frac{1}{(m+1)!}\). Thereafter the divisors are \(m+2\), \(m+3\), and so on. Using \(m+2\) for every divisor bounds the omitted sum by a geometric series.</p>
       <p class="formula formula-line">
         <span>\(\displaystyle R_m = \frac{1}{(m+1)!}\cdot\frac{1}{1-\frac{1}{m+2}}\)</span>
@@ -215,7 +215,7 @@
       </div>
       <p>Both bounds in the last row round to <strong>2.718281828</strong> at nine decimal places.</p>
 
-      <h3>Why \(\left(1+\frac1n\right)^n\) approaches \(e\)</h3>
+      <h3>Why \(\left(1+\frac1n\right)^n\) Approaches \(e\)</h3>
       <p>Let \(A_n=\left(1+\frac1n\right)^n\) for each positive integer \(n\). For \(n\ge4\), the first four terms of the binomial expansion take the following form.</p>
       <p class="formula formula-line">
         <span>
@@ -235,7 +235,7 @@
       <p>Now fix an index \(m\). As \(n\) grows, the first \(m+1\) terms of the binomial expansion tend to \(E_m\), because each of their factors tends to 1. Every later term is positive. For any \(\varepsilon>0\), choose \(m\) so that \(e-E_m\lt\frac{\varepsilon}{2}\). Then take \(n\) large enough that those first \(m+1\) terms add to more than \(E_m-\frac{\varepsilon}{2}\). This gives \(e-\varepsilon\lt A_n\lt e\).</p>
       <p class="formula formula-line">\(\displaystyle \lim_{n\to\infty}\left(1+\frac1n\right)^n=e\)</p>
 
-      <h4>A bound from the binomial expansion</h4>
+      <h4>A Bound From the Binomial Expansion</h4>
       <p>In a product of factors \(\left(1-\frac jn\right)\) starting from 1, multiplying by each factor removes at most \(\frac jn\). For the term of index \(k\) the total removed from the product is at most \(\frac{0+1+\cdots+(k-1)}{n}=\frac{k(k-1)}{2n}\). Dividing by \(k!\) and adding the bounds for \(k=2\) through \(n\) gives</p>
       <p class="formula formula-line">
         <span>
@@ -248,20 +248,20 @@
     </details>
 
     <details class="module-section lesson-card" name="limits-lessons" id="circle" aria-labelledby="circle-title">
-      <summary><h2 id="circle-title">Pi as a limit</h2></summary>
+      <summary><h2 id="circle-title">Pi as a Limit</h2></summary>
       <p>Start with a square whose vertices lie on a circle of radius <var>r</var>. Two neighbouring vertices and the centre form a right triangle with legs <var>r</var> and <var>r</var>. Its hypotenuse joins the two vertices and forms a side of the square.</p>
       <p class="formula formula-line">
         <span>\(s_4 = \sqrt{r^2+r^2} = r\sqrt2\)</span>
         <span>Square perimeter \(P_4 = 4s_4 = 4r\sqrt2\)</span>
       </p>
 
-      <h3>The first three polygons</h3>
+      <h3>The First Three Polygons</h3>
       <p>Each figure uses the same circle. The blue chord has length \(s_n\). The <strong>apothem</strong> \(h_n\) is the length of the dashed segment <var>OM</var>, the perpendicular distance from the centre <var>O</var> to the midpoint <var>M</var> of a side.</p>
       <div class="polygon-stages">
         <figure>
           <img src="images/limits-square.png" width="560" height="520" loading="lazy" alt="Inscribed square. The highlighted side is s₄, each of the two drawn radii is r, the dashed perpendicular from O to the side midpoint M is h₄, and the central angle is 90 degrees.">
           <figcaption>
-            <h4>Square · 4 sides</h4>
+            <h4>Square · 4 Sides</h4>
             <dl class="polygon-dimensions">
               <div><dt>Side</dt><dd>\(r\sqrt2\)</dd></div>
               <div><dt>Apothem</dt><dd>\(\frac{r\sqrt2}{2}\)</dd></div>
@@ -273,7 +273,7 @@
         <figure>
           <img src="images/limits-octagon.png" width="560" height="520" loading="lazy" alt="Inscribed octagon. Side s₈ and apothem h₈ are marked. The radii r to the ends of the side make a 45-degree angle at O.">
           <figcaption>
-            <h4>Octagon · 8 sides</h4>
+            <h4>Octagon · 8 Sides</h4>
             <dl class="polygon-dimensions">
               <div><dt>Side</dt><dd>\(r\sqrt{2-\sqrt2}\)</dd></div>
               <div><dt>Apothem</dt><dd>\(\frac r2\sqrt{2+\sqrt2}\)</dd></div>
@@ -285,7 +285,7 @@
         <figure>
           <img src="images/limits-16-gon.png" width="560" height="520" loading="lazy" alt="Inscribed 16-gon. Side s₁₆ and apothem h₁₆ are marked. The radii r to the ends of the side make a 22.5-degree angle at O.">
           <figcaption>
-            <h4>16-gon · 16 sides</h4>
+            <h4>16-gon · 16 Sides</h4>
             <dl class="polygon-dimensions">
               <div><dt>Side</dt><dd>\(r\sqrt{2-\sqrt{2+\sqrt2}}\)</dd></div>
               <div><dt>Apothem</dt><dd>\(\frac r2\sqrt{2+\sqrt{2+\sqrt2}}\)</dd></div>
@@ -296,7 +296,7 @@
         </figure>
       </div>
 
-      <h3>Finding \(s_{2n}\) from \(s_n\)</h3>
+      <h3>Finding \(s_{2n}\) From \(s_n\)</h3>
       <p>Take a side <var>AB</var> of length \(s_n\) in a regular <var>n</var>-gon inscribed in a circle of radius <var>r</var>, with \(n\ge3\). To make a regular <var>2n</var>-gon in the same circle, place a new vertex halfway along the minor arc between each pair of neighbouring vertices.</p>
       <div class="polygon-proof">
         <figure>
@@ -318,7 +318,7 @@
       <p>The last equality uses \(\left(\frac{s_n}{2}\right)^2+h_n^2=r^2\). Substituting for \(h_n\) and taking the positive square root gives the side-doubling formula.</p>
       <p class="formula formula-line polygon-rule">\(s_{2n} = \sqrt{2r^2-2r\sqrt{r^2-\left(\frac{s_n}{2}\right)^2}}\)</p>
 
-      <h3>Try successive doublings</h3>
+      <h3>Try Successive Doublings</h3>
       <p id="polygon-steps-help">Start with a square in a circle of radius \(\frac12\,\mathrm{m}\). Move the slider one stop to the right or select <strong>Double the sides</strong> to double the number of sides.</p>
 
       <div class="limits-lab polygon-lab" id="polygon-lab" hidden>
@@ -371,7 +371,7 @@
         </table>
       </div>
 
-      <h3>Why the limit equals the circumference</h3>
+      <h3>Why the Limit Equals the Circumference</h3>
       <div class="polygon-proof polygon-squeeze">
         <figure>
           <img src="images/limits-inscribed-tangent.png" width="620" height="540" loading="lazy" alt="A circle between two concentric squares. The inner square has its vertices on the circle and apothem h₄. The outer square is tangent to the circle and has apothem r.">
@@ -393,7 +393,7 @@
     </details>
 
     <details class="module-section lesson-card" name="limits-lessons" id="integration" aria-labelledby="integration-title">
-      <summary><h2 id="integration-title">Calculating Areas using Limits of Summations</h2></summary>
+      <summary><h2 id="integration-title">Calculating Areas Using Limits of Summations</h2></summary>
       <p>How much area lies between a curve and the \(x\)-axis? Divide the interval \([0,1]\) into \(N\) equal bins. In each bin, make a rectangle as tall as the lowest point on the curve. Try 1 to 64 bins and watch what happens to the uncovered area.</p>
 
       <div class="limits-lab integration-lab" id="integration-lab" hidden>
@@ -419,7 +419,7 @@
         <div class="integration-comparison">
           <figure class="limits-figure integration-figure">
             <svg viewBox="0 0 400 240" role="img" aria-labelledby="integration-graph-title integration-graph-desc">
-              <title id="integration-graph-title">Lower rectangles and the area under the curve</title>
+              <title id="integration-graph-title">Lower Rectangles and the Area Under the Curve</title>
               <desc id="integration-graph-desc"></desc>
               <path class="integration-grid" d="M42 24H370V208 M42 70H370 M42 116H370 M42 162H370 M124 24V208 M206 24V208 M288 24V208"/>
               <path class="integration-axes" d="M42 20V208H374"/>
@@ -458,25 +458,25 @@
           </div>
         </div>
         <div class="integration-calculation">
-          <h3>Sum for this partition</h3>
+          <h3>Sum for This Partition</h3>
           <p class="formula" id="integration-sum" role="math"></p>
         </div>
         <p class="limits-sr" id="integration-announcement" role="status" aria-atomic="true"></p>
       </div>
 
-      <h3>From one rectangle to the sum</h3>
+      <h3>From One Rectangle to the Sum</h3>
       <p>On an interval \([a,b]\), \(N\) bins have \(N+1\) boundary points, from \(x_0=a\) to \(x_N=b\). Each rectangle has the same width \(\Delta x\).</p>
       <p class="formula formula-line"><span>\(\displaystyle \Delta x=\frac{x_N-x_0}{N}=\frac{b-a}{N}\)</span><span>\(x_i=a+i\Delta x,\quad i=0,\ldots,N\)</span></p>
       <p>Write \(y_i\) for the minimum of \(f\) on \([x_i,x_{i+1}]\). On a rising curve this is \(f(x_i)\). On a falling curve it is \(f(x_{i+1})\). Try the parabola with a dip and three bins. The middle rectangle has height zero because the curve touches the axis inside that bin.</p>
       <p>Each rectangle contributes its height times its width. Adding their areas gives the <strong>lower sum</strong>.</p>
       <p class="formula formula-line"><span>\(\displaystyle L_N=\sum_{i=0}^{N-1}y_i\,\Delta x\)</span><span>\(\displaystyle {}=(y_0+y_1+\cdots+y_{N-1})\,\Delta x\)</span></p>
 
-      <h3>Why the sum approaches the area</h3>
+      <h3>Why the Sum Approaches the Area</h3>
       <p>Every function in the graphic is continuous and nonnegative. Each rectangle fits entirely under its curve, so \(0\le L_N\le A\). Doubling the bins splits each rectangle in two. The minimum on each half is at least as high as the old minimum, so \(L_{2N}\ge L_N\). For a constant function, even one rectangle covers the whole area.</p>
       <p>Let \(M_i\) be the maximum height in bin \(i\). The uncovered area in that bin is at most \((M_i-y_i)\Delta x\). If \(w_N\) is the largest of these height differences, the total uncovered area is at most \(N\Delta x\,w_N=(b-a)w_N\). Continuity on the closed interval ensures that \(w_N\) tends to zero as the bins get narrower. The lower sum therefore approaches the area, which we write as a definite integral.</p>
       <p class="formula formula-line"><span>\(\displaystyle A=\int_a^b f(x)\,dx\)</span><span>\(\displaystyle {}=\lim_{N\to\infty}\sum_{i=0}^{N-1}y_i\,\frac{b-a}{N}\)</span></p>
 
-      <h3>Finding the area under \(y=x^2\)</h3>
+      <h3>Finding the Area Under \(y=x^2\)</h3>
       <p>For the rising parabola on \([0,1]\), bin \(i\) begins at \(x_i=i/N\). Its height is \((i/N)^2\) and its width is \(1/N\). Using the sum of the first \(N-1\) squares gives</p>
       <p class="formula formula-line">
         <span>\(\displaystyle L_N=\frac{1}{N^3}\sum_{i=0}^{N-1}i^2\)</span>
@@ -488,7 +488,7 @@
     </details>
 
     <details class="module-section lesson-card" name="limits-lessons" id="instant-speed" aria-labelledby="speed-title">
-      <summary><h2 id="speed-title">Instant speed at a point using Limits</h2></summary>
+      <summary><h2 id="speed-title">Instant Speed at a Point Using Limits</h2></summary>
       <p>What would the car’s speedometer read at one particular instant? Choose how the car moves, pick a time \(t_0\), and compare readings taken closer and closer to it. The car travels on a straight road. Each equation gives its displacement \(s(t)\) in metres from the starting point when \(t\) is entered in seconds. Rightward motion is positive.</p>
 
       <div class="limits-lab slope-lab" id="speed-lab" hidden>
@@ -555,7 +555,7 @@
             <div><dt>Average speed</dt><dd id="motion-mean-speed"></dd></div>
           </dl>
         </div>
-        <h3>Compare shrinking intervals</h3>
+        <h3>Compare Shrinking Intervals</h3>
         <p id="motion-measure"></p>
         <div class="reference-table-wrap" tabindex="0" role="region" aria-label="Speeds over shrinking time intervals">
           <table class="reference-table limits-table motion-table">
@@ -565,26 +565,26 @@
           </table>
         </div>
         <details class="reference-reveal">
-          <summary>Check the instantaneous speed</summary>
+          <summary>Check the Instantaneous Speed</summary>
           <p><span data-motion-rate="accelerating">\(v(t)=2t\)</span><span data-motion-rate="steady" hidden>\(v(t)=8\)</span><span data-motion-rate="braking" hidden>\(v(t)=16-2t\)</span><span data-motion-rate="returning" hidden>\(v(t)=16-4t\)</span></p>
           <p id="motion-limit"></p>
         </details>
         <p class="limits-sr" id="drive-status" role="status" aria-atomic="true"></p>
       </div>
 
-      <h3>What the two readings measure</h3>
-      <p>The line joining P and Q is a <strong>secant</strong>. Its slope is the signed average velocity. Average speed uses the total distance the car travels during the interval.</p>
-      <p class="formula formula-line"><span>\(\displaystyle \bar v_h=\frac{s(t_0+h)-s(t_0)}{h},\qquad h\ne0\)</span><span>\(\displaystyle \text{average speed}=\frac{\text{distance travelled}}{|h|}\)</span></p>
+      <h3>What the Two Readings Measure</h3>
+      <p>The line joining P and Q is a <strong>secant</strong>. Its slope is the signed average velocity, the change in displacement \(\Delta s\) divided by the change in time \(\Delta t=h\). Average speed uses the total distance the car travels during the interval.</p>
+      <p class="formula formula-line"><span>\(\displaystyle \bar v_h=\frac{\Delta s}{\Delta t}\) \(\displaystyle {}=\frac{s(t_0+h)-s(t_0)}{h},\quad h\ne0\)</span><span>\(\displaystyle \text{average speed}=\frac{\text{distance travelled}}{|h|}\)</span></p>
       <p>Try <strong>Out and back</strong> from 3 s to 5 s. Both displacement readings are 30 m. At 4 s the speedometer reaches zero, and the car turns back from 32 m. The odometer advances from 30 m to 34 m during the interval. The car travels \(2+2=4\) metres in two seconds, so its average velocity is zero and its average speed is 2 m/s.</p>
       <p>As the interval shrinks, the secant slope approaches the <strong>instantaneous velocity</strong>. Its magnitude is the <strong>instantaneous speed</strong>. At the endpoints of this eight-second observation we can approach from only one side.</p>
       <p class="formula formula-line"><span>\(\displaystyle v(t_0)=\lim_{h\to0}\frac{s(t_0+h)-s(t_0)}{h}\)</span><span>\(\text{instantaneous speed}=|v(t_0)|\)</span></p>
       <p>For \(s(t)=t^2\) at \(t_0=3\), the slope is \(\frac{(3+h)^2-9}{h}=6+h\). A reading 0.1 s earlier gives 5.9 m/s. A reading 0.1 s later gives 6.1 m/s. Both approach 6 m/s.</p>
-      <p><a href="#derivatives">Explore the same construction on other curves →</a></p>
+      <p><a href="#derivatives">Explore Tangents of the Curves →</a></p>
     </details>
 
     <details class="module-section lesson-card" name="limits-lessons" id="derivatives" aria-labelledby="derivatives-title">
-      <summary><h2 id="derivatives-title">From curve slopes to derivatives</h2></summary>
-      <p>On the car graph, the slope told us how fast displacement changed with time. On any graph \(y=f(x)\), start at \(P=(a,f(a))\) and move a second point \(Q=(a+h,f(a+h))\) towards it. How much does the output change per unit change in the input near P?</p>
+      <summary><h2 id="derivatives-title">Tangents of the Curves</h2></summary>
+      <p>On the car graph, the slope told us how fast displacement changed with time. On any graph \(y=f(x)\), start at \(P=(a,f(a))\) and move a second point \(Q=(a+h,f(a+h))\) towards it. How much does the output change per unit change in the input near P? For smaller offsets, the graph zooms around the two points.</p>
       <div class="limits-lab slope-lab" id="derivative-lab" hidden>
         <div class="slope-controls">
           <div class="slope-select"><label for="slope-function">Function</label>
@@ -603,6 +603,7 @@
           <div>
             <dl class="limits-readings slope-readings">
               <div><dt>Point P</dt><dd id="slope-p"></dd></div><div><dt>Point Q</dt><dd id="slope-q"></dd></div>
+              <div class="slope-changes"><dt>Change from P to Q</dt><dd><span class="slope-dx">\(\Delta x\) <span id="slope-run"></span></span><span class="slope-dy">\(\Delta y\) <span id="slope-rise"></span></span></dd></div>
               <div><dt>Secant slope · rise ÷ run</dt><dd id="slope-secant-value"></dd></div>
             </dl>
             <label class="tangent-control"><input type="checkbox" id="show-tangent"> Show tangent and its slope</label>
@@ -610,11 +611,12 @@
           </div>
         </div>
       </div>
-      <h3>The slope at a point</h3>
-      <p>The difference quotient is the slope through two distinct points. If the slopes approach the same finite value from the left and the right, this limit is the <strong>derivative</strong> \(f'(a)\). The tangent line passes through P with that slope.</p>
-      <p class="formula formula-line"><span>\(\displaystyle m_h=\frac{f(a+h)-f(a)}{h},\qquad h\ne0\)</span><span>\(\displaystyle f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}\)</span><span>\(\displaystyle y=f(a)+f'(a)(x-a)\)</span></p>
+      <h3>The Slope at a Point</h3>
+      <p>The secant segment \(PQ\) is the hypotenuse of the shaded triangle. Read the changes from P to Q. The horizontal leg measures \(\Delta x=h\), and the vertical leg measures \(\Delta y=f(a+h)-f(a)\). A step left gives a negative \(\Delta x\), and a step down gives a negative \(\Delta y\). When P and Q have the same height, the secant is horizontal and its slope is zero.</p>
+      <p>If the secant slopes approach the same finite value from the left and the right, this limit is the <strong>derivative</strong> \(f'(a)\). The tangent line passes through P with that slope.</p>
+      <p class="formula formula-line"><span>\(\displaystyle m_h=\frac{\Delta y}{\Delta x}\) \(\displaystyle {}=\frac{f(a+h)-f(a)}{h},\quad h\ne0\)</span><span>\(\displaystyle f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}\)</span><span>\(\displaystyle y=f(a)+f'(a)(x-a)\)</span></p>
       <p>Try \(f(x)=x^2\). Expanding \((a+h)^2\) gives \(m_h=2a+h\), so \(f'(a)=2a\). At \(a=1\), offsets of \(-0.01\) and \(+0.01\) give slopes of 1.99 and 2.01. The tangent has slope 2. For the sine curve, \(x\) is measured in radians and decimal readings are rounded to five places where needed.</p>
-      <h3>What happens at a corner?</h3>
+      <h3>What Happens at a Corner?</h3>
       <p>Choose \(f(x)=|x|\) and set \(a=0\). Here the quotient is \(|h|/h\). Every negative offset gives a slope of \(-1\), and every positive offset gives \(+1\). The two one-sided limits differ, so \(f'(0)\) does not exist.</p>
     </details>
 
@@ -623,9 +625,18 @@
         <title></title><desc></desc>
         <defs><clipPath><rect x="44" y="24" width="352" height="160"/></clipPath></defs>
         <path class="slope-grid"/><path class="slope-axes"/><g class="slope-ticks"></g>
-        <g class="slope-lines"><path class="slope-curve"/><path class="slope-triangle"/><path class="slope-tangent"/><path class="slope-secant"/><path class="slope-clock-guide"/></g>
+        <g class="slope-lines">
+          <path class="slope-curve"/><path class="slope-guides"/><path class="slope-tangent"/><path class="slope-secant"/>
+          <g class="derivative-triangle">
+            <path class="slope-face"/><path class="slope-hypotenuse"/><path class="slope-run-leg"/><path class="slope-rise-leg"/><path class="slope-right-angle"/>
+          </g>
+          <path class="slope-clock-guide"/>
+        </g>
         <circle class="slope-clock-dot" r="7" hidden/><circle class="slope-point-p" r="3.5"/><path class="slope-point-q" d="M0 -4.5 4.5 0 0 4.5 -4.5 0Z"/>
         <text class="slope-label-p"></text><text class="slope-label-q"></text>
+        <g class="slope-leg-labels" text-anchor="middle" dominant-baseline="central">
+          <text class="slope-dx">Δx</text><text class="slope-dy">Δy</text>
+        </g>
         <text class="slope-y-label" x="44" y="15"></text><text class="slope-x-label" text-anchor="end" x="396" y="225"></text>
       </svg>
     </template>

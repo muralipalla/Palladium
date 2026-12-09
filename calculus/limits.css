@@ -429,7 +429,26 @@
 .slope-grid { stroke: var(--rule); stroke-dasharray: 3 4; }
 .slope-axes { stroke: var(--quiet); }
 .slope-curve { stroke: var(--slope-curve); stroke-width: 2.8; }
-.slope-triangle { stroke: var(--slope-secant); stroke-dasharray: 2 4; opacity: .75; }
+.slope-guides { stroke: var(--slope-secant); stroke-dasharray: 2 4; opacity: .75; }
+#derivative-lab { --slope-run: #ffda58; --slope-rise: #ff7b83; }
+.slope-svg .slope-face { fill: var(--slope-secant); fill-opacity: .12; }
+.slope-hypotenuse { stroke: var(--slope-secant); stroke-width: 2.4; }
+.slope-run-leg { stroke: var(--slope-run); stroke-width: 2.6; }
+.slope-rise-leg { stroke: var(--slope-rise); stroke-width: 2.6; }
+.slope-right-angle { stroke: var(--quiet); stroke-width: 1; }
+.slope-dx { color: var(--slope-run); }
+.slope-dy { color: var(--slope-rise); }
+.slope-leg-labels text {
+  fill: currentColor;
+  stroke: var(--wash);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-size: 15px;
+  font-weight: 700;
+}
+.slope-changes dd { display: flex; flex-wrap: wrap; gap: 0 1em; }
+.slope-changes dd > span { white-space: nowrap; }
 .slope-secant { stroke: var(--slope-secant); stroke-width: 2; stroke-dasharray: 7 4; }
 .slope-tangent { stroke: var(--slope-tangent); stroke-width: 2.3; }
 .slope-clock-guide { stroke: var(--slope-clock); stroke-dasharray: 1.5 4; opacity: .8; }
@@ -493,6 +512,8 @@
   .integration-readings div { display: block; }
   .slope-controls { grid-template-columns: minmax(0, 1fr); }
   .slope-svg text { font-size: 20px; }
+  #derivative-plot .slope-ticks text { font-size: 16px; }
+  .slope-leg-labels text { font-size: 18px; }
   .slope-readings div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1px 8px; }
   .drive-ticks { font-size: .72rem; }
   .motion-table th, .motion-table td { padding: 6px; }
@@ -522,7 +543,9 @@
   .slope-lab { --slope-curve: CanvasText; --slope-secant: Highlight; --slope-tangent: LinkText; --slope-clock: CanvasText; }
   .slope-svg, .slope-key i { forced-color-adjust: none; }
   .slope-svg text, .slope-svg .slope-y-label, .slope-svg .slope-x-label, .slope-svg .slope-label-p, .slope-svg .slope-label-q { fill: CanvasText; }
-  .slope-grid, .slope-axes { stroke: GrayText; }
+  .slope-grid, .slope-axes, .slope-right-angle { stroke: GrayText; }
+  #derivative-lab { --slope-run: LinkText; --slope-rise: CanvasText; }
+  .slope-svg .slope-leg-labels text { fill: currentColor; stroke: Canvas; }
   .slope-svg .slope-label-p, .slope-svg .slope-label-q { stroke: Canvas; }
   .slope-svg .slope-point-q { fill: Canvas; }
   .drive-dial { forced-color-adjust: none; }

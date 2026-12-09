@@ -54,7 +54,19 @@
     }
   }
 
-  function createSlopePlot(id, title, xLabel, yLabel, xTicks, defaultYTicks) {
+  function ticksBetween(low, high, step) {
+    const start = Math.ceil(low / step - 1e-9);
+    const end = Math.floor(high / step + 1e-9);
+    return Array.from({ length: end - start + 1 }, (_, i) => (start + i) * step);
+  }
+
+  function changeReading(value, scale = Math.abs(value)) {
+    const rounded = Number(value.toFixed(5));
+    const approximate = Math.abs(value - rounded) > 16 * Number.EPSILON * Math.max(1, scale);
+    return `${approximate ? "≈" : "="} ${rounded > 0 ? "+" : ""}${number(rounded)}`;
+  }
+
+  function createSlopePlot(id, title, xLabel, yLabel, xTicks, { yTicks: defaultYTicks, showTriangle = false } = {}) {
     const svg = byId("slope-plot-template").content.firstElementChild.cloneNode(true);
     const get = selector => svg.querySelector(selector);
     const desc = get("desc");
@@ -69,12 +81,25 @@
     get(".slope-y-label").textContent = yLabel;
     byId(id).append(svg);
 
-    const firstX = xTicks[0];
-    const lastX = xTicks.at(-1);
-    const px = x => 44 + 352 * (x - firstX) / (lastX - firstX);
-    let model;
-    let yTicks;
-    const py = y => 184 - 160 * (y - yTicks[0]) / (yTicks.at(-1) - yTicks[0]);
+    const triangle = get(".derivative-triangle");
+    const legLabels = get(".slope-leg-labels");
+    if (showTriangle) {
+      svg.setAttribute("viewBox", "0 0 414 242");
+      get(".slope-x-label").setAttribute("y", 235);
+    } else {
+      triangle.remove();
+      legLabels.remove();
+    }
+    const left = showTriangle ? 74 : 44;
+    const right = showTriangle ? 382 : 396;
+    const clip = get("clipPath rect");
+    clip.setAttribute("x", left);
+    clip.setAttribute("width", right - left);
+    get(".slope-y-label").setAttribute("x", left);
+    get(".slope-x-label").setAttribute("x", right);
+    let firstX, lastX, firstY, lastY, model;
+    const px = x => left + (right - left) * (x - firstX) / (lastX - firstX);
+    const py = y => 184 - 160 * (y - firstY) / (lastY - firstY);
     const point = (x, y) => `${px(x)} ${py(y)}`;
     const clockDot = get(".slope-clock-dot");
     const clockGuide = get(".slope-clock-guide");
@@ -88,16 +113,44 @@
       return node;
     }
 
-    function drawCurve(nextModel) {
+    function drawCurve(nextModel, a, b, h) {
       model = nextModel;
-      yTicks = model.ticks || defaultYTicks;
-      const verticals = xTicks.map(x => `M${px(x)} 24V184`);
-      const horizontals = yTicks.map(y => `M44 ${py(y)}H396`);
+      let xs = xTicks;
+      let ys = model.ticks || defaultYTicks;
+      firstX = xs[0];
+      lastX = xs.at(-1);
+      firstY = ys[0];
+      lastY = ys.at(-1);
+      if (showTriangle) {
+        const range = lastY - firstY;
+        if (Math.abs(h) < 1) {
+          // Both axes zoom by the same factor, keeping the plotted secant's angle.
+          const width = Math.abs(h);
+          const midX = (a + b) / 2;
+          const midY = (model.value(a) + model.value(b)) / 2;
+          firstX = midX - 2.5 * width;
+          lastX = midX + 2.5 * width;
+          firstY = midY - range * width / 2;
+          lastY = midY + range * width / 2;
+          xs = ticksBetween(firstX, lastX, 2 * width);
+          ys = ticksBetween(firstY, lastY, (ys[1] - ys[0]) * width);
+        } else {
+          firstX -= 0.5;
+          lastX += 0.5;
+          firstY -= range * 0.2;
+          lastY += range * 0.2;
+        }
+        get(".slope-x-label").textContent = model === curves.sine ? "x (rad)" : xLabel;
+      }
+      const verticals = xs.map(x => `M${px(x)} 24V184`);
+      const horizontals = ys.map(y => `M${left} ${py(y)}H${right}`);
       get(".slope-grid").setAttribute("d", [...verticals, ...horizontals].join(" "));
-      get(".slope-axes").setAttribute("d", `M${px(0)} 24V184 M44 ${py(0)}H396`);
+      const axisX = firstX <= 0 && lastX >= 0 ? `M${px(0)} 24V184` : "";
+      const axisY = firstY <= 0 && lastY >= 0 ? `M${left} ${py(0)}H${right}` : "";
+      get(".slope-axes").setAttribute("d", axisX + " " + axisY);
       get(".slope-ticks").replaceChildren(
-        ...xTicks.map(x => tick(px(x), 205, x, "middle")),
-        ...yTicks.map(y => tick(38, py(y) + 4, y, "end"))
+        ...xs.map(x => tick(px(x), showTriangle ? 215 : 205, x, "middle")),
+        ...ys.map(y => tick(showTriangle ? left - 16 : left - 6, py(y) + 4, y, "end"))
       );
       const points = Array.from({ length: 241 }, (_, i) => {
         const x = firstX + (lastX - firstX) * i / 240;
@@ -106,7 +159,35 @@
       get(".slope-curve").setAttribute("d", "M" + points.join(" L"));
     }
 
+    function drawTriangle(x1, y1, x2, y2) {
+      // The horizontal leg is always the base, even when Q lies below P.
+      const base = Math.max(y1, y2);
+      const upright = y2 <= y1 ? x2 : x1;
+      const outside = Math.sign(upright - (x1 + x2) / 2);
+      const top = Math.min(y1, y2);
+      const part = selector => triangle.querySelector(selector);
+      part(".slope-face").setAttribute("d", `M${x1} ${y1} L${upright} ${base} L${x2} ${y2} Z`);
+      part(".slope-hypotenuse").setAttribute("d", `M${x1} ${y1} L${x2} ${y2}`);
+      part(".slope-run-leg").setAttribute("d", `M${x1} ${base} H${x2}`);
+      part(".slope-rise-leg").setAttribute("d", `M${upright} ${base} V${top}`);
+      const mark = Math.min(6, Math.abs(x2 - x1) / 4, (base - top) / 4);
+      part(".slope-right-angle").setAttribute("d", mark < 2 ? "" : `M${upright - outside * mark} ${base} v${-mark} h${outside * mark}`);
+      const run = legLabels.querySelector(".slope-dx");
+      const rise = legLabels.querySelector(".slope-dy");
+      run.setAttribute("x", (x1 + x2) / 2);
+      run.setAttribute("y", base + 18);
+      rise.setAttribute("x", upright + outside * 22);
+      rise.setAttribute("y", (y1 + y2) / 2);
+    }
+
     function label(node, text, x, y, side) {
+      if (showTriangle) {
+        node.setAttribute("x", x);
+        node.setAttribute("y", y - 9);
+        node.setAttribute("text-anchor", "middle");
+        node.textContent = text;
+        return;
+      }
       if (x < 68) side = 1;
       if (x > 368) side = -1;
       node.setAttribute("x", x + 8 * side);
@@ -116,22 +197,24 @@
     }
 
     function draw(nextModel, a, h, tangent) {
-      if (model !== nextModel) drawCurve(nextModel);
       const b = offsetPoint(a, h);
+      if (showTriangle || model !== nextModel) drawCurve(nextModel, a, b, h);
       const p = model.value(a);
       const q = model.value(b);
       const slope = secantSlope(model, a, h);
       const line = m => `M${point(firstX, p + m * (firstX - a))} L${point(lastX, p + m * (lastX - a))}`;
       get(".slope-secant").setAttribute("d", line(slope));
       get(".slope-tangent").setAttribute("d", tangent === null ? "" : line(tangent));
-      get(".slope-triangle").setAttribute("d", `M${point(a, p)} H${px(b)} V${py(q)}`);
+      if (showTriangle) drawTriangle(px(a), py(p), px(b), py(q));
+      else get(".slope-guides").setAttribute("d", `M${point(a, p)} H${px(b)} V${py(q)}`);
       get(".slope-point-p").setAttribute("cx", px(a));
       get(".slope-point-p").setAttribute("cy", py(p));
       get(".slope-point-q").setAttribute("transform", `translate(${point(b, q)})`);
       const near = Math.hypot(px(b) - px(a), py(q) - py(p)) < 25;
       label(get(".slope-label-p"), near ? "P, Q" : "P", px(a), py(p), -Math.sign(h));
       label(get(".slope-label-q"), near ? "" : "Q", px(b), py(q), Math.sign(h));
-      desc.textContent = `P (${number(a)}, ${number(p)}), Q (${number(b)}, ${number(q)}). Secant slope ${number(slope)}.`
+      const changes = showTriangle ? ` Horizontal change Δx ${changeReading(h)}. Vertical change Δy ${changeReading(q - p, Math.max(Math.abs(p), Math.abs(q)))}.` : "";
+      desc.textContent = `P (${number(a)}, ${number(p)}), Q (${number(b)}, ${number(q)}).${changes} Secant slope ${number(slope)}.`
         + (tangent === null ? "" : ` Tangent slope ${number(tangent)}.`);
     }
 
@@ -151,7 +234,7 @@
   const timeOffset = byId("motion-offset");
   const pauseButton = byId("drive-pause");
   const driveStatus = byId("drive-status");
-  const motionPlot = createSlopePlot("motion-plot", "Displacement against time", "Time (s)", "Displacement (m)", [0, 2, 4, 6, 8], [0, 16, 32, 48, 64]);
+  const motionPlot = createSlopePlot("motion-plot", "Displacement Against Time", "Time (s)", "Displacement (m)", [0, 2, 4, 6, 8], { yTicks: [0, 16, 32, 48, 64] });
   populateOffsets(timeOffset, offsets, "later", "earlier", " s");
   let clockTime = 0;
   let playback = null;
@@ -245,7 +328,7 @@
     byId("motion-velocity").textContent = `${number(result.velocity)} m/s`;
     byId("motion-mean-speed").textContent = `${number(result.speed)} m/s`;
     byId("motion-measure").textContent = `Between ${number(result.start)} s and ${number(result.end)} s the car travels ${number(result.distance)} m in ${number(Math.abs(h))} s.`;
-    byId("motion-table-caption").textContent = `Intervals ${h > 0 ? "starting" : "ending"} at ${number(t)} s`;
+    byId("motion-table-caption").textContent = `Intervals ${h > 0 ? "Starting" : "Ending"} at ${number(t)} s`;
     const rows = [];
     for (const width of offsets) {
       const offset = Math.sign(h) * width;
@@ -297,7 +380,7 @@
   const anchorInput = byId("slope-anchor");
   const xOffset = byId("slope-offset");
   const showTangent = byId("show-tangent");
-  const derivativePlot = createSlopePlot("derivative-plot", "Secant and tangent on a function graph", "x", "f(x)", [-3, -2, -1, 0, 1, 2, 3]);
+  const derivativePlot = createSlopePlot("derivative-plot", "Secant and Tangent on a Function Graph", "x", "f(x)", [-3, -2, -1, 0, 1, 2, 3], { showTriangle: true });
   populateOffsets(xOffset, offsets.slice(1), "right", "left", "");
 
   function renderDerivative() {
@@ -315,6 +398,10 @@
     const reading = x => `(${number(x)}, ${number(model.value(x))})`;
     byId("slope-p").textContent = reading(a);
     byId("slope-q").textContent = reading(b);
+    const p = model.value(a);
+    const q = model.value(b);
+    byId("slope-run").textContent = changeReading(h) + (model === curves.sine ? " rad" : "");
+    byId("slope-rise").textContent = changeReading(q - p, Math.max(Math.abs(p), Math.abs(q)));
     byId("slope-secant-value").textContent = number(secantSlope(model, a, h));
     const answer = byId("slope-tangent-value");
     answer.hidden = rate !== null && tangent === null;
