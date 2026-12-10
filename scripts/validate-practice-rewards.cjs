@@ -9,6 +9,7 @@ function element() {
     children: [], textContent: "", hidden: true, isConnected: true,
     classList: { toggle() {} },
     setAttribute() {},
+    addEventListener() {},
     append(...children) { this.children.push(...children); },
     replaceChildren(...children) { this.children = children; }
   };

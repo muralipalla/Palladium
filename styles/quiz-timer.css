@@ -45,3 +45,28 @@
 .quiz-timing-option [hidden], #timer, [data-legacy-quiz-timer] {
   display: none !important;
 }
+
+.quiz-timing-option .stopwatch-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.quiz-timing-option .stopwatch-controls button {
+  width: auto;
+  min-height: 40px;
+  margin: 0;
+  padding: 6px 14px;
+  border: 1px solid #64748b;
+  border-radius: 8px;
+  background: #fff;
+  color: #1e293b;
+  font: 600 14px/1.4 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.quiz-timing-option .stopwatch-controls button:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}

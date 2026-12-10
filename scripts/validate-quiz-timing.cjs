@@ -31,14 +31,54 @@ function testTimer() {
   const checkbox = host.children[0].children[0];
   const output = host.children[2];
   const target = host.children[3];
+  const controls = host.children[4];
+  const [visibility, pause] = controls.children;
   assert.equal(checkbox.checked, false, 'Timing is opt-in');
+  assert.equal(controls.hidden, true);
   assert.match(target.textContent, /2 minutes per question/);
   timer.start(5); clock += 3500;
+  assert.equal(controls.hidden, false);
+  assert.equal(output.hidden, false);
+  visibility.events.click();
+  assert.equal(output.hidden, true);
+  assert.equal(visibility.textContent, 'Show timer');
+  clock += 1000;
+  visibility.events.click();
+  assert.equal(output.textContent, 'Stopwatch: 00:04', 'Hidden time still counts');
+  pause.events.click();
+  clock += 5000;
+  intervals.values().next().value();
+  assert.equal(output.textContent, 'Stopwatch paused: 00:04');
+  assert.equal(pause.textContent, 'Resume timer');
+  pause.events.click();
+  clock += 500;
+  pause.events.click();
+  assert.equal(output.textContent, 'Stopwatch paused: 00:05', 'Pausing preserves fractional seconds');
+  clock += 2000;
   assert.match(target.textContent, /10:00/);
   const untimed = timer.finish();
   assert.equal(untimed.durationSeconds, null, 'Untimed attempts must not record a duration');
   assert.equal(untimed.timeTargetSeconds, undefined);
-  assert.equal(output.hidden, true);
+  assert.equal(output.textContent, 'Stopwatch: 00:05', 'Finishing during a pause freezes the stopwatch');
+  assert.equal(pause.hidden, true);
+  visibility.events.click();
+  visibility.events.click();
+  assert.equal(output.hidden, false);
+  timer.start();
+  assert.equal(output.textContent, 'Stopwatch: 00:00');
+  assert.equal(pause.textContent, 'Pause timer');
+  clock += 2000;
+  pause.events.click();
+  clock += 4000;
+  checkbox.checked = true;
+  checkbox.events.change();
+  assert.equal(controls.hidden, true);
+  assert.equal(output.textContent, 'Elapsed time: 00:06', 'Recording uses full wall time, including stopwatch pauses');
+  clock += 3000;
+  checkbox.checked = false;
+  checkbox.events.change();
+  assert.equal(output.textContent, 'Stopwatch: 00:05');
+  assert.equal(timer.finish().durationSeconds, null);
   checkbox.checked = true;
   timer.start(3); clock += 12500;
   intervals.values().next().value();
@@ -225,7 +265,8 @@ function literal(text, name) {
 function testPagesAndQuestionIntegrity() {
   const pages = fs.readdirSync(path.join(root, 'quizzes')).filter(file => file.endsWith('.html') && read('quizzes/' + file).includes('../js/progress-store.js'));
   assert.equal(pages.length, 25);
-  for (const file of [...pages, 'einstein_two_mile_trap.html']) {
+  const timedPages = [...pages, 'einstein_two_mile_trap.html', 'calculus_evaluation_of_limits.html'];
+  for (const file of timedPages) {
     const html = read('quizzes/' + file);
     assert.equal((html.match(/data-quiz-timer(?=[ >])/g) || []).length, 1, file + ' needs exactly one timer control');
     assert.ok(html.includes('../styles/quiz-timer.css') && html.includes('../js/quiz-timer.js'));
@@ -249,7 +290,7 @@ function testPagesAndQuestionIntegrity() {
     const normalize = value => JSON.stringify(value).replaceAll(' ∖ ', ' − ').replace('f(x) = √(9 − x²)/(x − 1)?', 'f(x) = (√(9 − x²))/(x − 1)?');
     assert.equal(normalize(original), JSON.stringify(revised), 'Calculus changes must preserve questions, answers, and scoring apart from the notation corrections');
   }
-  return pages.length + 1;
+  return timedPages.length;
 }
 
 (async () => {

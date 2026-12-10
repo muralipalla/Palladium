@@ -8,6 +8,8 @@
   <title>Evaluation of Limits | Calculus | Palladium</title>
   <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
   <link rel="stylesheet" href="../styles/maths_vector_quiz.css?v=5">
+  <link rel="stylesheet" href="../styles/quiz-timer.css?v=stopwatch-1">
+  <script defer src="../js/quiz-timer.js?v=stopwatch-1"></script>
   <style>
     .limit-expression { font-size: clamp(0.875rem, 4.7vw, 1.25rem); margin: 24px 0; overflow-x: auto; }
     .marking-guide { line-height: 1.6; margin: 0; padding: 0 18px 14px 38px; }
@@ -29,6 +31,7 @@
       <p class="eyebrow">Skill Builders · Calculus</p>
       <h1>Evaluation of Limits</h1>
     </header>
+    <div data-quiz-timer data-quiz-timer-mode="puzzle" data-quiz-timer-description="Timing ends when you open the worked solution and marking guide."></div>
     <article class="quiz-card screen" aria-labelledby="limit-question">
       <p class="quiz-meta">Written question · 20 marks</p>
       <h2 id="limit-question">Evaluate the following limit.</h2>
@@ -53,7 +56,7 @@
         <summary>Hint 2 · Rewrite the denominator</summary>
         <p>Use \(1-\cos u=2\sin^2(u/2)\). Then divide the numerator and denominator by \(h^2\) and look for standard limits.</p>
       </details>
-      <details class="quiz-hint">
+      <details class="quiz-hint" id="solution">
         <summary>Worked solution and marking guide</summary>
         <ol class="marking-guide">
           <li><strong>Shift and rationalize (4 marks).</strong> Let \(h=x-2\). For \(h\ne0\) near 0, \(\displaystyle \frac{\sqrt{h+9}-3}{h}=\frac{1}{\sqrt{h+9}+3}\), which tends to \(\frac16\) from both sides.</li>

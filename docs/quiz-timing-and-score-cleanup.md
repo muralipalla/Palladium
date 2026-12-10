@@ -1,15 +1,18 @@
 # Optional quiz timing and score cleanup
 
-Select **Record time taken (optional)** to display elapsed time and save it with
-the completed attempt. Timing is off on a new page. It runs from the start of
-the attempt until completion, including time away from the tab. Selecting the
-option during an attempt includes time since that attempt started. New attempts
-reset the clock; completion freezes it.
+With **Record time taken (optional)** off, the stopwatch starts when the quiz
+begins. **Hide timer** hides the display while the stopwatch continues running.
+**Pause timer** stops the stopwatch until **Resume timer** is selected.
+The stopwatch freezes at completion and resets for a new attempt.
+
+Select **Record time taken (optional)** to save the full elapsed time with the
+completed attempt. Recording includes time away from the tab and any stopwatch
+pauses, even when selected partway through an attempt.
 
 The option is shared by English practice, Mathematics Skill Builders, the
 Physics and Chemistry Custom Quizzes, and the other active scored quiz pages.
-The Einstein puzzle also offers elapsed timing, stopping when its solution is
-opened; that ungraded puzzle does not create a score record.
+The Einstein puzzle and the written Evaluation of Limits assessment also offer
+a stopwatch. Opening the worked solution stops it on those pages.
 
 Saved scores and administrator results show **Time taken**. Untimed new attempts
 show **Not timed**; older attempts without duration data show **Not recorded**.
