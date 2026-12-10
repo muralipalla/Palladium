@@ -140,6 +140,7 @@ for (const route of [
   "quizzes/trigonometry_skill_builder.html",
   "quizzes/basic_arithmetic_skill_builder.html",
   "quizzes/permutations_combinations_level_1.html",
+  "quizzes/algebraic_inequalities_skill_builder.html",
   "quizzes/exponents_skill_builder.html",
   "quizzes/logarithms_skill_builder.html",
   "quizzes/calculus_skill_builder.html",
@@ -156,6 +157,7 @@ expect(
     "quizzes/trigonometry_skill_builder.html",
     "quizzes/basic_arithmetic_skill_builder.html",
     "quizzes/permutations_combinations_level_1.html",
+    "quizzes/algebraic_inequalities_skill_builder.html",
     "quizzes/exponents_skill_builder.html",
     "quizzes/logarithms_skill_builder.html",
     "quizzes/calculus_skill_builder.html",
@@ -168,6 +170,7 @@ expect(!mathsSection.includes("Foundations") && !mathsSection.includes("Maths Sk
 for (const [category, children] of [
   ["trigonometry_skill_builder.html", ["trig_angles_quiz_v1.html", "pythagorean_identities_quiz.html", "sum_difference_identities_quiz.html", "double_triple_identities_quiz.html"]],
   ["basic_arithmetic_skill_builder.html", ["multiplication_practice_v1.html"]],
+  ["algebraic_inequalities_skill_builder.html", ["algebraic_inequalities_quiz.html"]],
   ["exponents_skill_builder.html", ["exponents_quiz.html"]],
   ["logarithms_skill_builder.html", ["logarithms_quiz.html"]],
   ["calculus_skill_builder.html", ["calculus_domain_range_quiz.html", "calculus_inverse_functions_quiz.html", "calculus_functional_equations_quiz.html", "calculus_evaluation_of_limits.html"]]
@@ -187,7 +190,7 @@ expect(skillBuilders.includes("<h1>Skill Builders</h1>"), "The category overview
 expect(
   JSON.stringify([...skillBuilders.matchAll(/class="skill-card" href="([^"]+)"/g)].map(match => match[1])) === JSON.stringify([
     "vectors_skill_builder.html", "trigonometry_skill_builder.html", "basic_arithmetic_skill_builder.html",
-    "permutations_combinations_level_1.html", "exponents_skill_builder.html", "logarithms_skill_builder.html", "calculus_skill_builder.html"
+    "permutations_combinations_level_1.html", "algebraic_inequalities_skill_builder.html", "exponents_skill_builder.html", "logarithms_skill_builder.html", "calculus_skill_builder.html"
   ]),
   "The Skill Builders overview must match the Mathematics section."
 );

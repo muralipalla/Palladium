@@ -224,7 +224,7 @@ function literal(text, name) {
 
 function testPagesAndQuestionIntegrity() {
   const pages = fs.readdirSync(path.join(root, 'quizzes')).filter(file => file.endsWith('.html') && read('quizzes/' + file).includes('../js/progress-store.js'));
-  assert.equal(pages.length, 24);
+  assert.equal(pages.length, 25);
   for (const file of [...pages, 'einstein_two_mile_trap.html']) {
     const html = read('quizzes/' + file);
     assert.equal((html.match(/data-quiz-timer(?=[ >])/g) || []).length, 1, file + ' needs exactly one timer control');

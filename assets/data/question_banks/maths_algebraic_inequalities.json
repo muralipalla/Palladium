@@ -1,0 +1,372 @@
+[
+  {
+    "id": "algebraic-inequalities",
+    "quizId": "algebraic-inequalities-v1",
+    "title": "Algebraic Inequalities",
+    "questionCount": 15,
+    "marksPerQuestion": 1,
+    "showExplanations": true,
+    "questions": [
+      {
+        "id": "algebraic-inequalities-01",
+        "prompt": "Find the real solutions of 3x + 5 < 17.",
+        "mathPrompt": {
+          "before": "Find the real solutions of ",
+          "tex": "3x+5<17",
+          "after": "."
+        },
+        "options": [
+          "x < 4",
+          "x ≤ 4",
+          "x > 4",
+          "x < 6"
+        ],
+        "answer": "x < 4",
+        "mathOptions": {
+          "x < 4": "x < 4",
+          "x ≤ 4": "x \\le 4",
+          "x > 4": "x > 4",
+          "x < 6": "x < 6"
+        },
+        "hint": "Undo the addition first, then divide by the coefficient of the variable.",
+        "explanation": "Subtracting 5 gives 3x < 12. Dividing by 3 preserves the inequality, so x < 4."
+      },
+      {
+        "id": "algebraic-inequalities-02",
+        "prompt": "Solve 7 − 2x ≥ 15 over the real numbers.",
+        "mathPrompt": {
+          "before": "Solve ",
+          "tex": "7-2x\\ge 15",
+          "after": " over the real numbers."
+        },
+        "options": [
+          "x ≥ −4",
+          "x ≤ −4",
+          "x ≤ 4",
+          "x < −4"
+        ],
+        "answer": "x ≤ −4",
+        "mathOptions": {
+          "x ≥ −4": "x \\ge -4",
+          "x ≤ −4": "x \\le -4",
+          "x ≤ 4": "x \\le 4",
+          "x < −4": "x < -4"
+        },
+        "hint": "What happens to the inequality sign when you divide by a negative number?",
+        "explanation": "Subtract 7 to get −2x ≥ 8. Dividing by −2 reverses the inequality, giving x ≤ −4. Equality holds at −4."
+      },
+      {
+        "id": "algebraic-inequalities-03",
+        "prompt": "Find all real values of x for which 4(x − 2) > 2x + 6.",
+        "mathPrompt": {
+          "before": "Find all real values of x for which ",
+          "tex": "4(x-2)>2x+6",
+          "after": "."
+        },
+        "options": [
+          "x > −1",
+          "x ≥ 7",
+          "x < 7",
+          "x > 7"
+        ],
+        "answer": "x > 7",
+        "mathOptions": {
+          "x > −1": "x > -1",
+          "x ≥ 7": "x \\ge 7",
+          "x < 7": "x < 7",
+          "x > 7": "x > 7"
+        },
+        "hint": "Expand the brackets before collecting the terms involving the variable.",
+        "explanation": "Expanding gives 4x − 8 > 2x + 6. Subtracting 2x and adding 8 yields 2x > 14, so x > 7."
+      },
+      {
+        "id": "algebraic-inequalities-04",
+        "prompt": "Solve (2x − 1)/3 ≤ (x + 3)/2 over the real numbers.",
+        "mathPrompt": {
+          "before": "Solve ",
+          "tex": "\\dfrac{2x-1}{3}\\le\\dfrac{x+3}{2}",
+          "after": " over the real numbers."
+        },
+        "options": [
+          "x < 11",
+          "x ≥ 11",
+          "x ≤ 11",
+          "x ≤ 7"
+        ],
+        "answer": "x ≤ 11",
+        "mathOptions": {
+          "x < 11": "x < 11",
+          "x ≥ 11": "x \\ge 11",
+          "x ≤ 11": "x \\le 11",
+          "x ≤ 7": "x \\le 7"
+        },
+        "hint": "Multiply both sides by the least common multiple of the denominators.",
+        "explanation": "Multiplying by 6 gives 4x − 2 ≤ 3x + 9. Subtracting 3x and adding 2 gives x ≤ 11."
+      },
+      {
+        "id": "algebraic-inequalities-05",
+        "prompt": "Write the solution set of −5 < 2x + 1 ≤ 9 in interval notation.",
+        "mathPrompt": {
+          "before": "Write the solution set of ",
+          "tex": "-5<2x+1\\le 9",
+          "after": " in interval notation."
+        },
+        "options": [
+          "[−3, 4)",
+          "(−3, 4]",
+          "(−2, 5]",
+          "[−3, 4]"
+        ],
+        "answer": "(−3, 4]",
+        "mathOptions": {
+          "[−3, 4)": "[-3, 4)",
+          "(−3, 4]": "(-3, 4]",
+          "(−2, 5]": "(-2, 5]",
+          "[−3, 4]": "[-3, 4]"
+        },
+        "hint": "Apply each operation to all three parts of the inequality.",
+        "explanation": "Subtracting 1 gives −6 < 2x ≤ 8. Dividing by 2 gives −3 < x ≤ 4. Only the right endpoint is included."
+      },
+      {
+        "id": "algebraic-inequalities-06",
+        "prompt": "How many integers satisfy −7 ≤ 3x − 1 < 8?",
+        "mathPrompt": {
+          "before": "How many integers satisfy ",
+          "tex": "-7\\le 3x-1<8",
+          "after": "?"
+        },
+        "options": [
+          "4",
+          "6",
+          "3",
+          "5"
+        ],
+        "answer": "5",
+        "mathOptions": {
+          "3": "3",
+          "4": "4",
+          "5": "5",
+          "6": "6"
+        },
+        "hint": "First find the endpoints, then list the integers that are allowed.",
+        "explanation": "Add 1 to all three parts and divide by 3 to obtain −2 ≤ x < 3. The five integers are −2, −1, 0, 1 and 2."
+      },
+      {
+        "id": "algebraic-inequalities-07",
+        "prompt": "Find the solution interval for |x − 3| ≤ 5.",
+        "mathPrompt": {
+          "before": "Find the solution interval for ",
+          "tex": "\\lvert x-3\\rvert\\le 5",
+          "after": "."
+        },
+        "options": [
+          "[−2, 8]",
+          "(−2, 8)",
+          "[−8, 2]",
+          "(−∞, −2] ∪ [8, ∞)"
+        ],
+        "answer": "[−2, 8]",
+        "mathOptions": {
+          "[−2, 8]": "[-2, 8]",
+          "(−2, 8)": "(-2, 8)",
+          "[−8, 2]": "[-8, 2]",
+          "(−∞, −2] ∪ [8, ∞)": "(-\\infty, -2] \\cup [8, \\infty)"
+        },
+        "hint": "Read the absolute value as a distance from 3 on the number line.",
+        "explanation": "The distance from 3 may be at most 5. Moving 5 units left from 3 gives −2 and moving 5 units right gives 8. Both endpoints satisfy equality."
+      },
+      {
+        "id": "algebraic-inequalities-08",
+        "prompt": "Find the real solution set of |2x + 1| > 7.",
+        "mathPrompt": {
+          "before": "Find the real solution set of ",
+          "tex": "\\lvert 2x+1\\rvert>7",
+          "after": "."
+        },
+        "options": [
+          "(−4, 3)",
+          "(−∞, −4] ∪ [3, ∞)",
+          "(−∞, −4) ∪ (3, ∞)",
+          "(−∞, −3) ∪ (4, ∞)"
+        ],
+        "answer": "(−∞, −4) ∪ (3, ∞)",
+        "mathOptions": {
+          "(−4, 3)": "(-4, 3)",
+          "(−∞, −4] ∪ [3, ∞)": "(-\\infty, -4] \\cup [3, \\infty)",
+          "(−∞, −4) ∪ (3, ∞)": "(-\\infty, -4) \\cup (3, \\infty)",
+          "(−∞, −3) ∪ (4, ∞)": "(-\\infty, -3) \\cup (4, \\infty)"
+        },
+        "hint": "An absolute value larger than 7 gives two cases.",
+        "explanation": "Either 2x + 1 < −7 or 2x + 1 > 7. Subtract 1 and divide by 2 in each case to get x < −4 or x > 3."
+      },
+      {
+        "id": "algebraic-inequalities-09",
+        "prompt": "For which real values of x is x² − x − 6 < 0?",
+        "mathPrompt": {
+          "before": "For which real values of x is ",
+          "tex": "x^2-x-6<0",
+          "after": "?"
+        },
+        "options": [
+          "[−2, 3]",
+          "(−∞, −2) ∪ (3, ∞)",
+          "(−3, 2)",
+          "(−2, 3)"
+        ],
+        "answer": "(−2, 3)",
+        "mathOptions": {
+          "[−2, 3]": "[-2, 3]",
+          "(−∞, −2) ∪ (3, ∞)": "(-\\infty, -2) \\cup (3, \\infty)",
+          "(−3, 2)": "(-3, 2)",
+          "(−2, 3)": "(-2, 3)"
+        },
+        "hint": "Factor the quadratic and decide where its factors have opposite signs.",
+        "explanation": "The factors are x + 2 and x − 3. They have opposite signs strictly between −2 and 3. At either endpoint the product is zero."
+      },
+      {
+        "id": "algebraic-inequalities-10",
+        "prompt": "Find the real solution set of 5 + 4x − x² ≥ 0.",
+        "mathPrompt": {
+          "before": "Find the real solution set of ",
+          "tex": "5+4x-x^2\\ge 0",
+          "after": "."
+        },
+        "options": [
+          "(−∞, −1] ∪ [5, ∞)",
+          "[−1, 5]",
+          "(−1, 5)",
+          "[−5, 1]"
+        ],
+        "answer": "[−1, 5]",
+        "mathOptions": {
+          "(−∞, −1] ∪ [5, ∞)": "(-\\infty, -1] \\cup [5, \\infty)",
+          "[−1, 5]": "[-1, 5]",
+          "(−1, 5)": "(-1, 5)",
+          "[−5, 1]": "[-5, 1]"
+        },
+        "hint": "Rewrite the expression as a product with one increasing factor and one decreasing factor.",
+        "explanation": "The expression factors as (5 − x)(x + 1). Both factors are positive between −1 and 5, and one is negative outside that interval. The two zeros are included."
+      },
+      {
+        "id": "algebraic-inequalities-11",
+        "prompt": "What is the real solution set of (x + 2)² ≤ 0?",
+        "mathPrompt": {
+          "before": "What is the real solution set of ",
+          "tex": "(x+2)^2\\le 0",
+          "after": "?"
+        },
+        "options": [
+          "∅",
+          "(−∞, −2]",
+          "{−2}",
+          "ℝ"
+        ],
+        "answer": "{−2}",
+        "mathOptions": {
+          "∅": "\\varnothing",
+          "(−∞, −2]": "(-\\infty, -2]",
+          "{−2}": "\\{-2\\}",
+          "ℝ": "\\mathbb{R}"
+        },
+        "hint": "What is the smallest value a real square can take?",
+        "explanation": "A real square is at least zero. Here it must equal zero, which requires x + 2 = 0. The single solution is −2."
+      },
+      {
+        "id": "algebraic-inequalities-12",
+        "prompt": "Find the real solution set of (x − 2)/(x + 1) ≥ 0.",
+        "mathPrompt": {
+          "before": "Find the real solution set of ",
+          "tex": "\\dfrac{x-2}{x+1}\\ge 0",
+          "after": "."
+        },
+        "options": [
+          "(−∞, −1) ∪ [2, ∞)",
+          "(−∞, −1] ∪ [2, ∞)",
+          "(−1, 2]",
+          "(−∞, −1) ∪ (2, ∞)"
+        ],
+        "answer": "(−∞, −1) ∪ [2, ∞)",
+        "mathOptions": {
+          "(−∞, −1) ∪ [2, ∞)": "(-\\infty, -1) \\cup [2, \\infty)",
+          "(−∞, −1] ∪ [2, ∞)": "(-\\infty, -1] \\cup [2, \\infty)",
+          "(−1, 2]": "(-1, 2]",
+          "(−∞, −1) ∪ (2, ∞)": "(-\\infty, -1) \\cup (2, \\infty)"
+        },
+        "hint": "Mark the numerator's zero and the denominator's zero separately on a number line.",
+        "explanation": "The numerator and denominator have the same sign below −1 and above 2. The quotient is zero at 2 and undefined at −1."
+      },
+      {
+        "id": "algebraic-inequalities-13",
+        "prompt": "For which real values of x does (x² − 9)/(x − 3) ≤ 6 hold?",
+        "mathPrompt": {
+          "before": "For which real values of x does ",
+          "tex": "\\dfrac{x^2-9}{x-3}\\le 6",
+          "after": " hold?"
+        },
+        "options": [
+          "(−∞, 3]",
+          "[3, ∞)",
+          "(−3, 3)",
+          "(−∞, 3)"
+        ],
+        "answer": "(−∞, 3)",
+        "mathOptions": {
+          "(−∞, 3]": "(-\\infty, 3]",
+          "[3, ∞)": "[3, \\infty)",
+          "(−3, 3)": "(-3, 3)",
+          "(−∞, 3)": "(-\\infty, 3)"
+        },
+        "hint": "Record the excluded value before cancelling the common factor.",
+        "explanation": "The denominator excludes 3. At every other real value, cancelling the factor x − 3 leaves x + 3 ≤ 6. This gives x ≤ 3, and the original restriction leaves x < 3."
+      },
+      {
+        "id": "algebraic-inequalities-14",
+        "prompt": "Find the real solution set of (x − 1)²(x + 2) ≤ 0.",
+        "mathPrompt": {
+          "before": "Find the real solution set of ",
+          "tex": "(x-1)^2(x+2)\\le 0",
+          "after": "."
+        },
+        "options": [
+          "(−∞, −2]",
+          "[−2, 1]",
+          "(−∞, −2] ∪ {1}",
+          "(−∞, −2) ∪ {1}"
+        ],
+        "answer": "(−∞, −2] ∪ {1}",
+        "mathOptions": {
+          "(−∞, −2]": "(-\\infty, -2]",
+          "[−2, 1]": "[-2, 1]",
+          "(−∞, −2] ∪ {1}": "(-\\infty, -2] \\cup \\{1\\}",
+          "(−∞, −2) ∪ {1}": "(-\\infty, -2) \\cup \\{1\\}"
+        },
+        "hint": "At which points is the product zero? Away from those points, which factor determines its sign?",
+        "explanation": "The squared factor is positive except at 1. Away from 1 the product is nonpositive exactly when x ≤ −2. At 1 the product is zero as well."
+      },
+      {
+        "id": "algebraic-inequalities-15",
+        "prompt": "A rectangle has perimeter 20 cm. One side measures x cm. For which values of x is the area at least 21 cm²?",
+        "mathPrompt": {
+          "before": "A rectangle has perimeter 20 cm. One side measures ",
+          "tex": "x",
+          "after": " cm. For which values of x is the area at least 21 cm²?"
+        },
+        "options": [
+          "(3, 7)",
+          "[3, 7]",
+          "(0, 3] ∪ [7, 10)",
+          "[0, 10]"
+        ],
+        "answer": "[3, 7]",
+        "mathOptions": {
+          "(3, 7)": "(3, 7)",
+          "[3, 7]": "[3, 7]",
+          "(0, 3] ∪ [7, 10)": "(0, 3] \\cup [7, 10)",
+          "[0, 10]": "[0, 10]"
+        },
+        "hint": "Use half the perimeter to write the other side length in terms of the first.",
+        "explanation": "The sides sum to 10 cm, so the other side measures 10 − x centimetres. The area condition is x(10 − x) ≥ 21, or (x − 3)(x − 7) ≤ 0. This gives 3 ≤ x ≤ 7, with positive side lengths throughout."
+      }
+    ]
+  }
+]
