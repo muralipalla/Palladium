@@ -41,6 +41,88 @@
   let elapsedSeconds = null;
   let cloudAttemptId = null;
 
+  async function renderSimpleMath(element, source) {
+    if (!window.MathJax?.startup?.promise) return;
+    const pattern = /(?<![\p{L}\d!])([−-]?(?:\d*√\d+|\d+)\/(?:\d*√\d+|\d+)|\d*√\d+)(?![\p{L}\d!²³⁴⁵⁶])/gu;
+    const matches = [...source.matchAll(pattern)];
+    if (!matches.length) return;
+    const toTex = value => value.replace(/(\d*)√(\d+)/g, "$1\\sqrt{$2}").replaceAll("−", "-");
+    try {
+      await window.MathJax.startup.promise;
+      const parts = [];
+      let offset = 0;
+      for (const match of matches) {
+        parts.push(document.createTextNode(source.slice(offset, match.index)));
+        const terms = match[0].split("/");
+        const tex = terms.length === 2 ? `\\frac{${toTex(terms[0])}}{${toTex(terms[1])}}` : toTex(terms[0]);
+        parts.push(await window.MathJax.tex2svgPromise(tex, { display: false }));
+        offset = match.index + match[0].length;
+      }
+      parts.push(document.createTextNode(source.slice(offset)));
+      if (!element.isConnected || element.textContent !== source) return;
+      element.replaceChildren(...parts);
+    } catch (error) {
+      console.warn("Mathematical notation could not be typeset.", error);
+    }
+  }
+
+  async function renderPromptMath(item) {
+    if (!item.mathPrompt || !window.MathJax?.startup?.promise) return;
+    try {
+      await window.MathJax.startup.promise;
+      const math = await window.MathJax.tex2svgPromise(item.mathPrompt.tex, { display: false });
+      if (quiz[current] !== item || elements.quizScreen.hidden) return;
+      elements.question.setAttribute("aria-label", item.prompt);
+      elements.question.replaceChildren(
+        document.createTextNode(item.mathPrompt.before),
+        math,
+        document.createTextNode(item.mathPrompt.after)
+      );
+    } catch (error) {
+      console.warn("Question notation could not be typeset.", error);
+    }
+  }
+
+  async function renderReviewPrompt(element, item, index) {
+    if (!item.mathPrompt || !window.MathJax?.startup?.promise) return;
+    const source = String(index + 1) + ". " + item.prompt;
+    try {
+      await window.MathJax.startup.promise;
+      const math = await window.MathJax.tex2svgPromise(item.mathPrompt.tex, { display: false });
+      if (!element.isConnected || element.textContent !== source) return;
+      element.setAttribute("aria-label", source);
+      element.replaceChildren(document.createTextNode(String(index + 1) + ". " + item.mathPrompt.before), math, document.createTextNode(item.mathPrompt.after));
+    } catch (error) {
+      console.warn("Review notation could not be typeset.", error);
+    }
+  }
+
+  async function renderOptionMath(element, source, tex) {
+    if (!tex || !window.MathJax?.startup?.promise) return;
+    try {
+      await window.MathJax.startup.promise;
+      const math = await window.MathJax.tex2svgPromise(tex, { display: false });
+      if (!element.isConnected || element.textContent !== source) return;
+      element.replaceChildren(math);
+    } catch (error) {
+      console.warn("Answer notation could not be typeset.", error);
+    }
+  }
+
+  async function renderReviewAnswer(element, label, answer, tex) {
+    if (!tex || !window.MathJax?.startup?.promise) return;
+    const source = label + answer;
+    try {
+      await window.MathJax.startup.promise;
+      const math = await window.MathJax.tex2svgPromise(tex, { display: false });
+      if (!element.isConnected || element.textContent !== source) return;
+      element.setAttribute("aria-label", source);
+      element.replaceChildren(document.createTextNode(label), math);
+    } catch (error) {
+      console.warn("Review answer notation could not be typeset.", error);
+    }
+  }
+
   function shuffle(items) {
     const copy = [...items];
     for (let index = copy.length - 1; index > 0; index -= 1) {
@@ -67,7 +149,7 @@
     elements.timer.textContent = formatTime(elapsedSeconds);
   }
 
-  function createOptionButton(option, index, selectedAnswer) {
+  function createOptionButton(option, index, selectedAnswer, item) {
     const button = document.createElement("button");
     const letter = document.createElement("span");
     const text = document.createElement("span");
@@ -83,6 +165,8 @@
 
     text.textContent = option;
     button.append(letter, text);
+    if (item.mathOptions?.[option]) void renderOptionMath(text, option, item.mathOptions[option]);
+    else void renderSimpleMath(text, option);
     button.addEventListener("click", () => selectAnswer(option));
     return button;
   }
@@ -127,18 +211,22 @@
     const selectedAnswer = answers[current];
 
     elements.question.textContent = item.prompt;
+    if (window.MathJax) elements.question.removeAttribute("aria-label");
+    if (item.mathPrompt) void renderPromptMath(item);
+    else void renderSimpleMath(elements.question, item.prompt);
     const levelLabel = document.querySelector("[data-question-level]");
     if (levelLabel) {
       const marks = questionMarks(item);
       levelLabel.textContent = "Level " + String(item.level) + " · " + String(marks) + (marks === 1 ? " mark" : " marks");
     }
     elements.options.replaceChildren(
-      ...item.options.map((option, index) => createOptionButton(option, index, selectedAnswer))
+      ...item.options.map((option, index) => createOptionButton(option, index, selectedAnswer, item))
     );
     if (hintText) {
       questionHint.hidden = !item.hint;
       if (resetHint) questionHint.open = false;
       hintText.textContent = item.hint || "";
+      void renderSimpleMath(hintText, item.hint || "");
     }
 
     elements.prevBtn.disabled = current === 0;
@@ -159,7 +247,7 @@
 
     quiz = shuffle(topic.questions)
       .slice(0, topic.questionCount)
-      .map(question => ({ ...question, options: shuffle(question.options) }));
+      .map(question => ({ ...question, ...window.MathQuizNotation?.[question.id], options: shuffle(question.options) }));
     if (topic.orderByLevel) quiz.sort((a, b) => a.level - b.level);
     totalMarks = quiz.reduce((total, item) => total + questionMarks(item), 0);
     current = 0;
@@ -201,6 +289,12 @@
     userLine.textContent = "Your answer: " + (answer || "Not answered");
     correctLine.textContent = "Correct answer: " + item.answer;
     container.append(heading, userLine, correctLine);
+    if (item.mathPrompt) void renderReviewPrompt(heading, item, index);
+    else void renderSimpleMath(heading, heading.textContent);
+    if (item.mathOptions?.[answer]) void renderReviewAnswer(userLine, "Your answer: ", answer, item.mathOptions[answer]);
+    else void renderSimpleMath(userLine, userLine.textContent);
+    if (item.mathOptions?.[item.answer]) void renderReviewAnswer(correctLine, "Correct answer: ", item.answer, item.mathOptions[item.answer]);
+    else void renderSimpleMath(correctLine, correctLine.textContent);
     if (flaggedQuestionIds.has(item.id)) {
       const flag = document.createElement("span");
       flag.textContent = "Flagged as out of syllabus";
@@ -218,6 +312,7 @@
       explanation.className = "review-explanation";
       explanation.textContent = item.explanation;
       container.append(explanation);
+      void renderSimpleMath(explanation, item.explanation);
     }
     return container;
   }
@@ -296,6 +391,22 @@
   }
 
   elements.againBtn.addEventListener("click", startQuiz);
+  window.addEventListener("quiz-math-ready", () => {
+    if (!quiz[current]) return;
+    if (!elements.quizScreen.hidden) renderQuestion({ resetHint: false });
+    else elements.reviewList.querySelectorAll(".review-item").forEach((container, index) => {
+      const heading = container.querySelector("strong");
+      if (quiz[index].mathPrompt) void renderReviewPrompt(heading, quiz[index], index);
+      else void renderSimpleMath(heading, heading.textContent);
+      const lines = container.querySelectorAll("span");
+      const item = quiz[index];
+      if (item.mathOptions?.[answers[index]]) void renderReviewAnswer(lines[0], "Your answer: ", answers[index], item.mathOptions[answers[index]]);
+      else void renderSimpleMath(lines[0], lines[0].textContent);
+      if (item.mathOptions?.[item.answer]) void renderReviewAnswer(lines[1], "Correct answer: ", item.answer, item.mathOptions[item.answer]);
+      else void renderSimpleMath(lines[1], lines[1].textContent);
+      container.querySelectorAll("span:nth-of-type(n+3), p").forEach(element => void renderSimpleMath(element, element.textContent));
+    });
+  });
   elements.prevBtn.addEventListener("click", previousQuestion);
   elements.nextBtn.addEventListener("click", nextQuestion);
   elements.submitBtn.addEventListener("click", submitQuiz);

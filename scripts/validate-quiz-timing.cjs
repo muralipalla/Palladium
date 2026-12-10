@@ -237,7 +237,18 @@ function testPagesAndQuestionIntegrity() {
     const before = cp.execFileSync('git', ['show', 'HEAD:quizzes/' + file], { cwd: root, encoding: 'utf8', maxBuffer: 5e6 }).replace(/\r\n/g, '\n');
     for (const name of names) assert.equal(literal(read('quizzes/' + file), name), literal(before, name), file + ': educational data changed');
   }
-  assert.equal(cp.execFileSync('git', ['diff', '--name-only', '--diff-filter=a', 'HEAD', '--', 'assets/data', 'assets/graphs'], { cwd: root, encoding: 'utf8' }).trim(), '', 'Existing external banks and scientific graphs must remain unchanged');
+  const changedData = cp.execFileSync('git', ['diff', '--name-only', '--diff-filter=a', 'HEAD', '--', 'assets/data', 'assets/graphs'], { cwd: root, encoding: 'utf8' }).trim().split('\n').filter(Boolean);
+  assert.deepEqual(changedData.filter(file => file !== 'assets/data/question_banks/maths_calculus.json'), [], 'Other existing banks and scientific graphs must remain unchanged');
+  if (changedData.includes('assets/data/question_banks/maths_calculus.json')) {
+    const original = JSON.parse(cp.execFileSync('git', ['show', 'HEAD:assets/data/question_banks/maths_calculus.json'], { cwd: root, encoding: 'utf8' }));
+    const revised = JSON.parse(read('assets/data/question_banks/maths_calculus.json'));
+    for (const topic of revised) for (const question of topic.questions) {
+      delete question.mathPrompt;
+      delete question.mathOptions;
+    }
+    const normalize = value => JSON.stringify(value).replaceAll(' ∖ ', ' − ').replace('f(x) = √(9 − x²)/(x − 1)?', 'f(x) = (√(9 − x²))/(x − 1)?');
+    assert.equal(normalize(original), JSON.stringify(revised), 'Calculus changes must preserve questions, answers, and scoring apart from the notation corrections');
+  }
   return pages.length + 1;
 }
 

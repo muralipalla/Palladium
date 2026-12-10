@@ -1,0 +1,23 @@
+window.MathQuizNotation = {
+  "pythagorean-L2-01": { mathPrompt: { before: "For sin θ cos θ ≠ 0, simplify ", tex: "\\frac{(1-\\cos^2\\theta)(1+\\cot^2\\theta)}{\\sec^2\\theta-\\tan^2\\theta}", after: "." } },
+  "pythagorean-L2-02": { mathPrompt: { before: "Which expression is identically equal to ", tex: "\\frac{\\sec^2\\theta-1}{\\sec^2\\theta}", after: "?" } },
+  "pythagorean-L2-07": { mathPrompt: { before: "Which expression is identically equal to ", tex: "\\frac{1-\\sin^4\\theta}{\\cos^2\\theta}", after: "?" } },
+  "pythagorean-L3-01": { mathPrompt: { before: "If sin θ + cos θ = 1/2, what is ", tex: "\\frac1{1+\\sin\\theta}+\\frac1{1+\\cos\\theta}", after: "?" } },
+  "pythagorean-L3-06": { mathPrompt: { before: "Simplify ", tex: "\\frac{\\sin^6\\theta+\\cos^6\\theta-1}{\\sin^2\\theta\\cos^2\\theta}", after: "." } },
+  "sum-difference-L2-05": { mathPrompt: { before: "Simplify ", tex: "\\frac{\\sin(A+B)+\\sin(A-B)}{\\cos(A+B)+\\cos(A-B)}", after: "." } },
+  "sum-difference-L2-10": { mathPrompt: { before: "A and B are acute angles. If sin(A + B) = 4/5 and sin(A − B) = 2/5, find ", tex: "\\frac{\\tan A}{\\tan B}", after: "." } },
+  "sum-difference-L3-01": { mathPrompt: { before: "sin A = 3/5 with 0° < A < 90°, and cos B = −5/13 with 90° < B < 180°. Find ", tex: "\\frac{\\sin(A+B)}{\\cos(A-B)}", after: "." } },
+  "sum-difference-L3-08": { mathPrompt: { before: "A and B are acute angles with ", tex: "\\frac{\\cos(A+B)}{\\cos(A-B)}=-\\frac13", after: " and tan A + tan B = 3. Find |tan A − tan B|." } },
+  "sum-difference-L3-09": { mathOptions: { "(√6 + √2)/2": "\\frac{\\sqrt6+\\sqrt2}{2}", "(√6 − √2)/2": "\\frac{\\sqrt6-\\sqrt2}{2}" } },
+  "sum-difference-L3-10": { mathPrompt: { before: "Simplify ", tex: "\\frac{\\tan(A+B)-\\tan(A-B)}{\\tan(A+B)+\\tan(A-B)}", after: "." }, mathOptions: { "tan B/tan A": "\\frac{\\tan B}{\\tan A}", "sin 2B/sin 2A": "\\frac{\\sin 2B}{\\sin 2A}", "cos 2B/cos 2A": "\\frac{\\cos 2B}{\\cos 2A}", "tan 2B/tan 2A": "\\frac{\\tan 2B}{\\tan 2A}" } },
+  "double-triple-L2-06": { mathPrompt: { before: "Simplify ", tex: "\\frac{\\sin 3A+\\sin A}{\\sin 2A}", after: "." } },
+  "double-triple-L2-07": { mathPrompt: { before: "Simplify ", tex: "\\frac{\\cos 3A-\\cos A}{\\sin 2A}", after: "." } },
+  "double-triple-L2-09": { mathPrompt: { before: "Simplify ", tex: "\\frac{1-\\cos 2A}{1+\\cos 2A}", after: "." } },
+  "double-triple-L3-01": { mathPrompt: { before: "If tan A = 2 and A is acute, find ", tex: "\\frac{\\sin 3A}{\\sin A}", after: "." } },
+  "double-triple-L3-03": { mathPrompt: { before: "If ", tex: "\\frac{\\sin 3A}{\\sin A}=2", after: " and A is acute, find [tan 2A]²." } },
+  "double-triple-L3-04": { mathPrompt: { before: "If ", tex: "\\frac{\\cos 3A}{\\cos A}=-2", after: " and A is acute, find sin 2A." } },
+  "double-triple-L3-10": { mathPrompt: { before: "If ", tex: "\\frac{\\sin 3A}{\\sin A}+\\frac{\\cos 3A}{\\cos A}=2", after: " and A is acute, find tan 2A." } },
+  "permutations-combinations-L1-10": { mathPrompt: { before: "Evaluate ", tex: "\\frac{n!}{(n-r)!}", after: " when n = 7 and r = 2." } },
+  "permutations-combinations-L1-11": { mathPrompt: { before: "If ", tex: "\\frac1{5!}-\\frac1{6!}=\\frac{x}{7!}", after: ", what is x?" } },
+  "dot-product-06": { mathOptions: { "4/(3√5)": "\\frac4{3\\sqrt5}" } }
+};

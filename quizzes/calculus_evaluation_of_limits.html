@@ -6,6 +6,7 @@
   <meta name="description" content="A single 20-mark written question on evaluation of limits, with optional hints and a marking guide.">
   <meta name="theme-color" content="#ffffff">
   <title>Evaluation of Limits | Calculus | Palladium</title>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
   <link rel="stylesheet" href="../styles/maths_vector_quiz.css?v=4">
   <style>
     .limit-expression { font-size: clamp(0.875rem, 4.7vw, 1.25rem); margin: 24px 0; overflow-x: auto; }
@@ -46,19 +47,19 @@
       <p>Angles are measured in radians. Write your solution on paper, showing your steps and justifying the limits you use. Use the marking guide to score your working.</p>
       <details class="quiz-hint">
         <summary>Hint 1 · Shift the approach point</summary>
-        <p>Set <var>h</var> = <var>x</var> − 2, so <var>h</var> approaches 0. Multiply the radical difference by its conjugate to find a factor of <var>h</var>.</p>
+        <p>Set \(h=x-2\), so \(h\) approaches 0. Multiply the radical difference by its conjugate to find a factor of \(h\).</p>
       </details>
       <details class="quiz-hint">
         <summary>Hint 2 · Rewrite the denominator</summary>
-        <p>Use 1 − cos <var>u</var> = 2 sin²(<var>u</var>/2). Then divide the numerator and denominator by <var>h</var>² and look for standard limits.</p>
+        <p>Use \(1-\cos u=2\sin^2(u/2)\). Then divide the numerator and denominator by \(h^2\) and look for standard limits.</p>
       </details>
       <details class="quiz-hint">
         <summary>Worked solution and marking guide</summary>
         <ol class="marking-guide">
-          <li><strong>Shift and rationalize (4 marks).</strong> Let <var>h</var> = <var>x</var> − 2. For <var>h</var> ≠ 0 near 0, (√(<var>h</var> + 9) − 3)/<var>h</var> = 1/(√(<var>h</var> + 9) + 3), which tends to 1/6 from both sides.</li>
-          <li><strong>Evaluate the exponential factor (4 marks).</strong> The quotient (e<sup>2<var>h</var></sup> − 1)/<var>h</var> equals 2(e<sup>2<var>h</var></sup> − 1)/(2<var>h</var>), which tends to 2 by the standard exponential limit.</li>
-          <li><strong>Evaluate the cosine factor (6 marks).</strong> The quotient (1 − cos(3<var>h</var>))/<var>h</var>² equals (9/2)[sin(3<var>h</var>/2)/(3<var>h</var>/2)]², which tends to 9/2 by the standard sine limit in radians.</li>
-          <li><strong>Combine the limits (6 marks).</strong> For nonzero <var>h</var> sufficiently close to 0, divide the numerator and denominator by <var>h</var>². The numerator becomes the product of the first two quotients. The denominator tends to 9/2, so the quotient law gives (1/6 × 2)/(9/2) = <strong>2/27</strong>.</li>
+          <li><strong>Shift and rationalize (4 marks).</strong> Let \(h=x-2\). For \(h\ne0\) near 0, \(\displaystyle \frac{\sqrt{h+9}-3}{h}=\frac{1}{\sqrt{h+9}+3}\), which tends to \(\frac16\) from both sides.</li>
+          <li><strong>Evaluate the exponential factor (4 marks).</strong> The quotient \(\displaystyle \frac{e^{2h}-1}{h}=2\frac{e^{2h}-1}{2h}\) tends to 2 by the standard exponential limit.</li>
+          <li><strong>Evaluate the cosine factor (6 marks).</strong> The quotient \(\displaystyle \frac{1-\cos(3h)}{h^2}=\frac92\left[\frac{\sin(3h/2)}{3h/2}\right]^2\) tends to \(\frac92\) by the standard sine limit in radians.</li>
+          <li><strong>Combine the limits (6 marks).</strong> For nonzero \(h\) sufficiently close to 0, divide the numerator and denominator by \(h^2\). The numerator becomes the product of the first two quotients. The denominator tends to \(\frac92\), so the quotient law gives \(\displaystyle \frac{\frac16\times2}{\frac92}=\boxed{\frac{2}{27}}\).</li>
         </ol>
         <p>Give equivalent valid derivations the same credit.</p>
       </details>
