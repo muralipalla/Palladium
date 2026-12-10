@@ -140,6 +140,8 @@ for (const route of [
   "quizzes/trigonometry_skill_builder.html",
   "quizzes/basic_arithmetic_skill_builder.html",
   "quizzes/permutations_combinations_level_1.html",
+  "quizzes/exponents_skill_builder.html",
+  "quizzes/logarithms_skill_builder.html",
   "quizzes/calculus_skill_builder.html",
   "calculus/index.html"
 ]) {
@@ -154,6 +156,8 @@ expect(
     "quizzes/trigonometry_skill_builder.html",
     "quizzes/basic_arithmetic_skill_builder.html",
     "quizzes/permutations_combinations_level_1.html",
+    "quizzes/exponents_skill_builder.html",
+    "quizzes/logarithms_skill_builder.html",
     "quizzes/calculus_skill_builder.html",
     "calculus/index.html"
   ]),
@@ -164,6 +168,8 @@ expect(!mathsSection.includes("Foundations") && !mathsSection.includes("Maths Sk
 for (const [category, children] of [
   ["trigonometry_skill_builder.html", ["trig_angles_quiz_v1.html", "pythagorean_identities_quiz.html", "sum_difference_identities_quiz.html", "double_triple_identities_quiz.html"]],
   ["basic_arithmetic_skill_builder.html", ["multiplication_practice_v1.html"]],
+  ["exponents_skill_builder.html", ["exponents_quiz.html"]],
+  ["logarithms_skill_builder.html", ["logarithms_quiz.html"]],
   ["calculus_skill_builder.html", ["calculus_domain_range_quiz.html", "calculus_inverse_functions_quiz.html", "calculus_functional_equations_quiz.html", "calculus_evaluation_of_limits.html"]]
 ]) {
   const html = read(path.join("quizzes", category));
@@ -181,12 +187,55 @@ expect(skillBuilders.includes("<h1>Skill Builders</h1>"), "The category overview
 expect(
   JSON.stringify([...skillBuilders.matchAll(/class="skill-card" href="([^"]+)"/g)].map(match => match[1])) === JSON.stringify([
     "vectors_skill_builder.html", "trigonometry_skill_builder.html", "basic_arithmetic_skill_builder.html",
-    "permutations_combinations_level_1.html", "calculus_skill_builder.html"
+    "permutations_combinations_level_1.html", "exponents_skill_builder.html", "logarithms_skill_builder.html", "calculus_skill_builder.html"
   ]),
   "The Skill Builders overview must match the Mathematics section."
 );
 const permutationsQuiz = read(path.join("quizzes", "permutations_combinations_level_1.html"));
 expect(permutationsQuiz.includes('class="back-link" href="maths_skill_builders.html"'), "The Level 1 quiz must return to Skill Builders.");
+
+const exponentsQuiz = read(path.join("quizzes", "exponents_quiz.html"));
+const exponentsBank = JSON.parse(read(path.join("assets", "data", "question_banks", "maths_exponents.json")));
+const exponentsTopic = exponentsBank.find(topic => topic.id === "exponents");
+expect(exponentsTopic?.quizId === "exponents-v1", "The Exponents quiz must have a stable score identifier.");
+expect(exponentsTopic?.questionCount === 30 && exponentsTopic?.marksPerQuestion === 1, "The Exponents quiz must be graded as 30 questions worth 30 marks.");
+expect(exponentsTopic?.questions.length === 30, "The Exponents bank must contain 30 questions.");
+expect(exponentsQuiz.includes('data-quiz-topic="exponents"') && exponentsQuiz.includes('data-quiz-bank="../assets/data/question_banks/maths_exponents.json"') && exponentsQuiz.includes('Question 1 of 30') && exponentsQuiz.includes('0/30'), "The Exponents quiz page must load and display 30 questions and marks.");
+expect(exponentsQuiz.includes('href="exponents_skill_builder.html"'), "The Exponents quiz must link back to its category.");
+expect(read(path.join("js", "account.js")).includes('"exponents-v1"'), "Exponents attempts must have an account label.");
+expect(read(path.join("js", "scores.js")).includes('"exponents-v1"'), "Exponents attempts must have a score label.");
+if (exponentsTopic?.questions) {
+  const ids = new Set();
+  for (const question of exponentsTopic.questions) {
+    expect(!ids.has(question.id), `Duplicate Exponents question ID: ${question.id}`);
+    ids.add(question.id);
+    expect(question.options.length === 4 && new Set(question.options).size === 4, `${question.id} must have four distinct options.`);
+    expect(question.options.includes(question.answer), `${question.id} answer must be one of its options.`);
+    expect(Boolean(question.hint && question.explanation && question.mathPrompt?.tex), `${question.id} needs a hint, explanation, and typeset prompt.`);
+  }
+}
+
+const logarithmsQuiz = read(path.join("quizzes", "logarithms_quiz.html"));
+const logarithmsBank = JSON.parse(read(path.join("assets", "data", "question_banks", "maths_logarithms.json")));
+const logarithmsTopic = logarithmsBank.find(topic => topic.id === "logarithms-properties");
+expect(logarithmsTopic?.quizId === "logarithms-properties-v1", "The Logarithms quiz must have a stable score identifier.");
+expect(logarithmsTopic?.questionCount === 30 && logarithmsTopic?.marksPerQuestion === 1, "The Logarithms quiz must be graded as 30 questions worth 30 marks.");
+expect(logarithmsTopic?.questions.length === 30, "The Logarithms bank must contain 30 questions.");
+expect(logarithmsQuiz.includes('data-quiz-topic="logarithms-properties"') && logarithmsQuiz.includes('data-quiz-bank="../assets/data/question_banks/maths_logarithms.json"') && logarithmsQuiz.includes('Question 1 of 30') && logarithmsQuiz.includes('0/30'), "The Logarithms quiz page must load and display 30 questions and marks.");
+expect(logarithmsQuiz.includes('href="logarithms_skill_builder.html"'), "The Logarithms quiz must link back to its category.");
+expect(read(path.join("js", "account.js")).includes('"logarithms-properties-v1"'), "Logarithms attempts must have an account label.");
+expect(read(path.join("js", "scores.js")).includes('"logarithms-properties-v1"'), "Logarithms attempts must have a score label.");
+if (logarithmsTopic?.questions) {
+  const ids = new Set();
+  for (const question of logarithmsTopic.questions) {
+    expect(!ids.has(question.id), `Duplicate Logarithms question ID: ${question.id}`);
+    ids.add(question.id);
+    expect(question.options.length === 4 && new Set(question.options).size === 4, `${question.id} must have four distinct options.`);
+    expect(question.options.includes(question.answer), `${question.id} answer must be one of its options.`);
+    expect(Boolean(question.hint && question.explanation && question.mathPrompt?.tex), `${question.id} needs a hint, explanation, and typeset prompt.`);
+    for (const option of Object.keys(question.mathOptions || {})) expect(question.options.includes(option), `${question.id} has a TeX mapping for an unknown option.`);
+  }
+}
 
 if (failures.length) {
   for (const failure of failures) console.error(`- ${failure}`);

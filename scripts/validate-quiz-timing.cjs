@@ -224,7 +224,7 @@ function literal(text, name) {
 
 function testPagesAndQuestionIntegrity() {
   const pages = fs.readdirSync(path.join(root, 'quizzes')).filter(file => file.endsWith('.html') && read('quizzes/' + file).includes('../js/progress-store.js'));
-  assert.equal(pages.length, 22);
+  assert.equal(pages.length, 24);
   for (const file of [...pages, 'einstein_two_mile_trap.html']) {
     const html = read('quizzes/' + file);
     assert.equal((html.match(/data-quiz-timer(?=[ >])/g) || []).length, 1, file + ' needs exactly one timer control');
@@ -238,7 +238,7 @@ function testPagesAndQuestionIntegrity() {
     for (const name of names) assert.equal(literal(read('quizzes/' + file), name), literal(before, name), file + ': educational data changed');
   }
   const changedData = cp.execFileSync('git', ['diff', '--name-only', '--diff-filter=a', 'HEAD', '--', 'assets/data', 'assets/graphs'], { cwd: root, encoding: 'utf8' }).trim().split('\n').filter(Boolean);
-  assert.deepEqual(changedData.filter(file => file !== 'assets/data/question_banks/maths_calculus.json'), [], 'Other existing banks and scientific graphs must remain unchanged');
+  assert.deepEqual(changedData.filter(file => !['assets/data/question_banks/maths_calculus.json', 'assets/data/question_banks/maths_exponents.json', 'assets/data/question_banks/maths_logarithms.json'].includes(file)), [], 'Other existing banks and scientific graphs must remain unchanged');
   if (changedData.includes('assets/data/question_banks/maths_calculus.json')) {
     const original = JSON.parse(cp.execFileSync('git', ['show', 'HEAD:assets/data/question_banks/maths_calculus.json'], { cwd: root, encoding: 'utf8' }));
     const revised = JSON.parse(read('assets/data/question_banks/maths_calculus.json'));

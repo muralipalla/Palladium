@@ -55,6 +55,8 @@
     "sum-difference-identities-v2": "Sum and Difference of Angles · 40 marks",
     "double-triple-identities-v2": "Double and Triple Angles · 38 marks",
     "permutations-combinations-level-1": "Permutations and Combinations · Level 1",
+    "exponents-v1": "Exponents · 30 marks",
+    "logarithms-properties-v1": "Logarithms and Properties · 30 marks",
     "calculus-domain-range-v1": "Calculus · Domain and Range",
     "calculus-inverse-functions-v1": "Calculus · Inverse Functions",
     "calculus-functional-equations-v1": "Calculus · Functional Equations",

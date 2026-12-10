@@ -1,0 +1,612 @@
+[
+  {
+    "id": "logarithms-properties",
+    "quizId": "logarithms-properties-v1",
+    "title": "Logarithms and Properties",
+    "questionCount": 30,
+    "marksPerQuestion": 1,
+    "showExplanations": true,
+    "questions": [
+      {
+        "id": "logarithms-01",
+        "prompt": "Evaluate log₂ 32.",
+        "mathPrompt": {
+          "before": "Evaluate ",
+          "tex": "\\log_2 32",
+          "after": "."
+        },
+        "options": [
+          "4",
+          "5",
+          "6",
+          "8"
+        ],
+        "answer": "5",
+        "hint": "Find the exponent to which 2 must be raised to obtain 32.",
+        "explanation": "Since 2⁵ = 32, log₂ 32 = 5."
+      },
+      {
+        "id": "logarithms-02",
+        "prompt": "Evaluate log₃(1/27).",
+        "mathPrompt": {
+          "before": "Evaluate ",
+          "tex": "\\log_3\\left(\\frac{1}{27}\\right)",
+          "after": "."
+        },
+        "options": [
+          "−3",
+          "−1/3",
+          "3",
+          "27"
+        ],
+        "answer": "−3",
+        "hint": "Write 1/27 as a power of 3.",
+        "explanation": "1/27 = 3⁻³, so log₃(1/27) = −3."
+      },
+      {
+        "id": "logarithms-03",
+        "prompt": "Evaluate log₅ 1.",
+        "mathPrompt": {
+          "before": "Evaluate ",
+          "tex": "\\log_5 1",
+          "after": "."
+        },
+        "options": [
+          "−1",
+          "0",
+          "1",
+          "5"
+        ],
+        "answer": "0",
+        "hint": "A logarithm asks which power of the base gives its argument.",
+        "explanation": "Since 5⁰ = 1, log₅ 1 = 0."
+      },
+      {
+        "id": "logarithms-04",
+        "prompt": "Evaluate log₄ 8.",
+        "mathPrompt": {
+          "before": "Evaluate ",
+          "tex": "\\log_4 8",
+          "after": "."
+        },
+        "options": [
+          "3/2",
+          "2",
+          "1/2",
+          "4/3"
+        ],
+        "answer": "3/2",
+        "hint": "Write 4 and 8 as powers of 2.",
+        "explanation": "4 = 2² and 8 = 2³, so (2²)ˣ = 2³ gives x = 3/2."
+      },
+      {
+        "id": "logarithms-05",
+        "prompt": "Evaluate log₁₀ 0.001.",
+        "mathPrompt": {
+          "before": "Evaluate ",
+          "tex": "\\log_{10}(0.001)",
+          "after": "."
+        },
+        "options": [
+          "−3",
+          "−2",
+          "2",
+          "3"
+        ],
+        "answer": "−3",
+        "hint": "Write 0.001 as a power of 10.",
+        "explanation": "0.001 = 10⁻³, so log₁₀ 0.001 = −3."
+      },
+      {
+        "id": "logarithms-06",
+        "prompt": "Evaluate log₂ 12 − log₂ 3.",
+        "mathPrompt": {
+          "before": "Evaluate ",
+          "tex": "\\log_2 12-\\log_2 3",
+          "after": "."
+        },
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": "2",
+        "hint": "Use the quotient rule to combine the two logarithms.",
+        "explanation": "log₂ 12 − log₂ 3 = log₂(12/3) = log₂ 4 = 2."
+      },
+      {
+        "id": "logarithms-07",
+        "prompt": "Evaluate log₇ 14 + log₇(1/2).",
+        "mathPrompt": {
+          "before": "Evaluate ",
+          "tex": "\\log_7 14+\\log_7\\left(\\frac12\\)",
+          "after": "."
+        },
+        "options": [
+          "0",
+          "1",
+          "2",
+          "7"
+        ],
+        "answer": "1",
+        "hint": "Use the product rule to combine the arguments.",
+        "explanation": "log₇ 14 + log₇(1/2) = log₇(14 × 1/2) = log₇ 7 = 1."
+      },
+      {
+        "id": "logarithms-08",
+        "prompt": "Rewrite 2log₃ 5 as one logarithm.",
+        "mathPrompt": {
+          "before": "Rewrite ",
+          "tex": "2\\log_3 5",
+          "after": " as one logarithm."
+        },
+        "options": [
+          "log₃ 10",
+          "log₃ 25",
+          "log₃ 5",
+          "log₃ 125"
+        ],
+        "answer": "log₃ 25",
+        "hint": "Move the coefficient to the exponent of the argument.",
+        "explanation": "2log₃ 5 = log₃(5²) = log₃ 25.",
+        "mathOptions": {
+          "log₃ 10": "\\log_{3}10",
+          "log₃ 25": "\\log_{3}25",
+          "log₃ 5": "\\log_{3}5",
+          "log₃ 125": "\\log_{3}125"
+        }
+      },
+      {
+        "id": "logarithms-09",
+        "prompt": "Rewrite log₂ 3 + log₂ 5 as one logarithm.",
+        "mathPrompt": {
+          "before": "Rewrite ",
+          "tex": "\\log_2 3+\\log_2 5",
+          "after": " as one logarithm."
+        },
+        "options": [
+          "log₂ 8",
+          "log₂ 15",
+          "log₂ 2",
+          "log₂ 30"
+        ],
+        "answer": "log₂ 15",
+        "hint": "When adding logarithms with the same base, multiply their arguments.",
+        "explanation": "log₂ 3 + log₂ 5 = log₂(3 × 5) = log₂ 15.",
+        "mathOptions": {
+          "log₂ 8": "\\log_{2}8",
+          "log₂ 15": "\\log_{2}15",
+          "log₂ 2": "\\log_{2}2",
+          "log₂ 30": "\\log_{2}30"
+        }
+      },
+      {
+        "id": "logarithms-10",
+        "prompt": "Evaluate log₄ 16 + log₄ 4.",
+        "mathPrompt": {
+          "before": "Evaluate ",
+          "tex": "\\log_4 16+\\log_4 4",
+          "after": "."
+        },
+        "options": [
+          "2",
+          "3",
+          "4",
+          "6"
+        ],
+        "answer": "3",
+        "hint": "Evaluate each logarithm using powers of 4.",
+        "explanation": "log₄ 16 = 2 and log₄ 4 = 1, so their sum is 3."
+      },
+      {
+        "id": "logarithms-11",
+        "prompt": "For a > 0, a ≠ 1, and x,y > 0, choose the product rule for logₐ(xy).",
+        "mathPrompt": {
+          "before": "Choose the product rule for ",
+          "tex": "\\log_a(xy)\\quad(a>0,\\ a\\ne1,\\ x,y>0)",
+          "after": "."
+        },
+        "options": [
+          "logₐ x + logₐ y",
+          "logₐ x − logₐ y",
+          "logₐ x · logₐ y",
+          "logₐ(x + y)"
+        ],
+        "answer": "logₐ x + logₐ y",
+        "hint": "Multiplication inside one logarithm becomes addition of logarithms with the same base.",
+        "explanation": "For positive x and y, logₐ(xy) = logₐ x + logₐ y, provided a > 0 and a ≠ 1.",
+        "mathOptions": {
+          "logₐ x + logₐ y": "\\log_a x+\\log_a y",
+          "logₐ x − logₐ y": "\\log_a x-\\log_a y",
+          "logₐ x · logₐ y": "\\log_a x\\cdot\\log_a y",
+          "logₐ(x + y)": "\\log_a(x+y)"
+        }
+      },
+      {
+        "id": "logarithms-12",
+        "prompt": "For a > 0, a ≠ 1, and x,y > 0, choose the quotient rule for logₐ(x/y).",
+        "mathPrompt": {
+          "before": "Choose the quotient rule for ",
+          "tex": "\\log_a\\left(\\frac{x}{y}\\right)\\quad(a>0,\\ a\\ne1,\\ x,y>0)",
+          "after": "."
+        },
+        "options": [
+          "logₐ x + logₐ y",
+          "logₐ x − logₐ y",
+          "logₐ(xy)",
+          "logₐ(y/x)"
+        ],
+        "answer": "logₐ x − logₐ y",
+        "hint": "Division inside one logarithm becomes subtraction of logarithms with the same base.",
+        "explanation": "For positive x and y, logₐ(x/y) = logₐ x − logₐ y, provided a > 0 and a ≠ 1.",
+        "mathOptions": {
+          "logₐ x + logₐ y": "\\log_a x+\\log_a y",
+          "logₐ x − logₐ y": "\\log_a x-\\log_a y",
+          "logₐ(xy)": "\\log_a(xy)",
+          "logₐ(y/x)": "\\log_a(y/x)"
+        }
+      },
+      {
+        "id": "logarithms-13",
+        "prompt": "For a > 0, a ≠ 1, x > 0, and real r, choose the power rule for logₐ(xʳ).",
+        "mathPrompt": {
+          "before": "Choose the power rule for ",
+          "tex": "\\log_a(x^r)\\quad(a>0,\\ a\\ne1,\\ x>0,\\ r\\in\\mathbb{R})",
+          "after": "."
+        },
+        "options": [
+          "r logₐ x",
+          "logₐ x + r",
+          "logₐ r + logₐ x",
+          "logₐ(x + r)"
+        ],
+        "answer": "r logₐ x",
+        "hint": "Move the exponent of the argument to a coefficient in front of the logarithm.",
+        "explanation": "For x > 0, logₐ(xʳ) = r logₐ x. The stated conditions make the real logarithm and power valid.",
+        "mathOptions": {
+          "r logₐ x": "r\\log_a x",
+          "logₐ x + r": "\\log_a x+r",
+          "logₐ r + logₐ x": "\\log_a r+\\log_a x",
+          "logₐ(x + r)": "\\log_a(x+r)"
+        }
+      },
+      {
+        "id": "logarithms-14",
+        "prompt": "For valid bases a and b and x > 0, which change-of-base expression equals logₐ x?",
+        "mathPrompt": {
+          "before": "Choose an expression equal to ",
+          "tex": "\\log_a x\\quad(a,b>0,\\ a,b\\ne1,\\ x>0)",
+          "after": "."
+        },
+        "options": [
+          "log_b x / log_b a",
+          "log_b a / log_b x",
+          "logₐ b / log_b x",
+          "log_b x · log_b a"
+        ],
+        "answer": "log_b x / log_b a",
+        "hint": "Take logarithms to base b of the relation a^(logₐx) = x.",
+        "explanation": "By change of base, logₐ x = (log_b x)/(log_b a). Since a ≠ 1, the denominator is nonzero.",
+        "mathOptions": {
+          "log_b x / log_b a": "\\frac{\\log_b x}{\\log_b a}",
+          "log_b a / log_b x": "\\frac{\\log_b a}{\\log_b x}",
+          "logₐ b / log_b x": "\\frac{\\log_a b}{\\log_b x}",
+          "log_b x · log_b a": "\\log_b x\\cdot\\log_b a"
+        }
+      },
+      {
+        "id": "logarithms-15",
+        "prompt": "For a,b > 0 with a,b ≠ 1, which expression equals logₐ b?",
+        "mathPrompt": {
+          "before": "Choose an expression equal to ",
+          "tex": "\\log_a b\\quad(a,b>0,\\ a,b\\ne1)",
+          "after": "."
+        },
+        "options": [
+          "1 / log_b a",
+          "log_b a",
+          "logₐ(1/b)",
+          "1 / logₐ b"
+        ],
+        "answer": "1 / log_b a",
+        "hint": "Use the change-of-base formula in both directions.",
+        "explanation": "logₐ b = (ln b)/(ln a), while log_b a = (ln a)/(ln b). Their product is 1, so logₐ b = 1/log_b a.",
+        "mathOptions": {
+          "1 / log_b a": "\\frac{1}{\\log_b a}",
+          "log_b a": "\\log_b a",
+          "logₐ(1/b)": "\\log_a(1/b)",
+          "1 / logₐ b": "\\frac{1}{\\log_a b}"
+        }
+      },
+      {
+        "id": "logarithms-16",
+        "prompt": "Expand log₂(8x²/y), assuming x,y > 0.",
+        "mathPrompt": {
+          "before": "Expand ",
+          "tex": "\\log_2\\left(\\frac{8x^2}{y}\\right)\\quad(x,y>0)",
+          "after": "."
+        },
+        "options": [
+          "3 + 2log₂ x − log₂ y",
+          "3 + 2log₂ x + log₂ y",
+          "3 + log₂ x − log₂ y",
+          "log₂(8x²/y)"
+        ],
+        "answer": "3 + 2log₂ x − log₂ y",
+        "hint": "Separate the quotient, then the product and the square.",
+        "explanation": "log₂(8x²/y) = log₂ 8 + log₂(x²) − log₂ y = 3 + 2log₂ x − log₂ y."
+      },
+      {
+        "id": "logarithms-17",
+        "prompt": "Expand ln(x²√y/z³), assuming x,y,z > 0.",
+        "mathPrompt": {
+          "before": "Expand ",
+          "tex": "\\ln\\left(\\frac{x^2\\sqrt{y}}{z^3}\\right)\\quad(x,y,z>0)",
+          "after": "."
+        },
+        "options": [
+          "2ln x + (1/2)ln y − 3ln z",
+          "2ln x + (1/2)ln y + 3ln z",
+          "2ln x + ln y − 3ln z",
+          "ln(x²√y/z³)"
+        ],
+        "answer": "2ln x + (1/2)ln y − 3ln z",
+        "hint": "Use the quotient, product, and power rules; √y = y^(1/2).",
+        "explanation": "The numerator contributes 2ln x + (1/2)ln y. Dividing by z³ subtracts 3ln z."
+      },
+      {
+        "id": "logarithms-18",
+        "prompt": "Condense 2log₃ x + log₃ y − log₃ z, assuming x,y,z > 0.",
+        "mathPrompt": {
+          "before": "Condense ",
+          "tex": "2\\log_3x+\\log_3y-\\log_3z\\quad(x,y,z>0)",
+          "after": "."
+        },
+        "options": [
+          "log₃(x²y/z)",
+          "log₃(x²yz)",
+          "log₃(xy/z)",
+          "log₃(xy²/z)"
+        ],
+        "answer": "log₃(x²y/z)",
+        "hint": "Turn the coefficient into a power, combine the sum as a product, then divide by z.",
+        "explanation": "2log₃ x = log₃(x²), so the expression combines to log₃(x²y/z).",
+        "mathOptions": {
+          "log₃(x²y/z)": "\\log_3\\left(\\frac{x^2y}{z}\\right)",
+          "log₃(x²yz)": "\\log_3(x^2yz)",
+          "log₃(xy/z)": "\\log_3\\left(\\frac{xy}{z}\\right)",
+          "log₃(xy²/z)": "\\log_3\\left(\\frac{xy^2}{z}\\right)"
+        }
+      },
+      {
+        "id": "logarithms-19",
+        "prompt": "Evaluate log₅(25³).",
+        "mathPrompt": {
+          "before": "Evaluate ",
+          "tex": "\\log_5(25^3)",
+          "after": "."
+        },
+        "options": [
+          "3",
+          "5",
+          "6",
+          "15"
+        ],
+        "answer": "6",
+        "hint": "Write 25 as a power of 5 before applying the logarithm.",
+        "explanation": "25³ = (5²)³ = 5⁶, so log₅(25³) = 6."
+      },
+      {
+        "id": "logarithms-20",
+        "prompt": "Evaluate log₄ 64.",
+        "mathPrompt": {
+          "before": "Evaluate ",
+          "tex": "\\log_4 64",
+          "after": "."
+        },
+        "options": [
+          "2",
+          "3",
+          "4",
+          "6"
+        ],
+        "answer": "3",
+        "hint": "Find the exponent on 4 that gives 64.",
+        "explanation": "4³ = 64, so log₄ 64 = 3."
+      },
+      {
+        "id": "logarithms-21",
+        "prompt": "Evaluate log₉ 3.",
+        "mathPrompt": {
+          "before": "Evaluate ",
+          "tex": "\\log_9 3",
+          "after": "."
+        },
+        "options": [
+          "1/2",
+          "2",
+          "3",
+          "1/3"
+        ],
+        "answer": "1/2",
+        "hint": "Write 9 as 3².",
+        "explanation": "(3²)ˣ = 3 gives 2x = 1, so x = 1/2."
+      },
+      {
+        "id": "logarithms-22",
+        "prompt": "Evaluate log₈ 4.",
+        "mathPrompt": {
+          "before": "Evaluate ",
+          "tex": "\\log_8 4",
+          "after": "."
+        },
+        "options": [
+          "2/3",
+          "3/2",
+          "1/2",
+          "2"
+        ],
+        "answer": "2/3",
+        "hint": "Write both 8 and 4 as powers of 2.",
+        "explanation": "8 = 2³ and 4 = 2², so (2³)ˣ = 2² gives x = 2/3."
+      },
+      {
+        "id": "logarithms-23",
+        "prompt": "Solve log₂ x = 5 for real x.",
+        "mathPrompt": {
+          "before": "Solve ",
+          "tex": "\\log_2x=5\\quad(x>0)",
+          "after": " for real x."
+        },
+        "options": [
+          "16",
+          "32",
+          "64",
+          "10"
+        ],
+        "answer": "32",
+        "hint": "Rewrite the logarithmic equation in exponential form.",
+        "explanation": "log₂ x = 5 means x = 2⁵ = 32, which satisfies x > 0."
+      },
+      {
+        "id": "logarithms-24",
+        "prompt": "Solve log₃(x − 1) = 2 for real x.",
+        "mathPrompt": {
+          "before": "Solve ",
+          "tex": "\\log_3(x-1)=2\\quad(x>1)",
+          "after": " for real x."
+        },
+        "options": [
+          "8",
+          "9",
+          "10",
+          "11"
+        ],
+        "answer": "10",
+        "hint": "Convert the equation to exponential form, then solve for x.",
+        "explanation": "x − 1 = 3² = 9, so x = 10. This satisfies the required domain x > 1."
+      },
+      {
+        "id": "logarithms-25",
+        "prompt": "Solve log₂ x + log₂(x − 2) = 3, given x > 2.",
+        "mathPrompt": {
+          "before": "Solve ",
+          "tex": "\\log_2x+\\log_2(x-2)=3\\quad(x>2)",
+          "after": "."
+        },
+        "options": [
+          "4",
+          "−2",
+          "2",
+          "8"
+        ],
+        "answer": "4",
+        "hint": "Combine the logarithms and solve the resulting quadratic, then apply x > 2.",
+        "explanation": "The product rule gives log₂(x(x−2)) = 3, so x(x−2) = 8. The roots are 4 and −2; only 4 satisfies x > 2."
+      },
+      {
+        "id": "logarithms-26",
+        "prompt": "Solve log₅(x + 1) = log₅(3x − 7), with both arguments positive.",
+        "mathPrompt": {
+          "before": "Solve ",
+          "tex": "\\log_5(x+1)=\\log_5(3x-7)",
+          "after": " with both arguments positive."
+        },
+        "options": [
+          "4",
+          "3",
+          "−4",
+          "7/3"
+        ],
+        "answer": "4",
+        "hint": "Equal logarithms with the same valid base have equal arguments; check the domain afterward.",
+        "explanation": "Since base 5 is one-to-one, x + 1 = 3x − 7, giving x = 4. The arguments are then 5 and 5, both positive."
+      },
+      {
+        "id": "logarithms-27",
+        "prompt": "Solve log₄ x + log₄(x − 3) = 1, given x > 3.",
+        "mathPrompt": {
+          "before": "Solve ",
+          "tex": "\\log_4x+\\log_4(x-3)=1\\quad(x>3)",
+          "after": "."
+        },
+        "options": [
+          "4",
+          "−1",
+          "3",
+          "1"
+        ],
+        "answer": "4",
+        "hint": "Combine the logarithms, convert to an equation in x, and retain only roots above 3.",
+        "explanation": "The product rule gives x(x−3) = 4. The roots are 4 and −1; only 4 satisfies x > 3."
+      },
+      {
+        "id": "logarithms-28",
+        "prompt": "Solve log₂(x + 2) + log₂(x − 1) = 2, given x > 1.",
+        "mathPrompt": {
+          "before": "Solve ",
+          "tex": "\\log_2(x+2)+\\log_2(x-1)=2\\quad(x>1)",
+          "after": "."
+        },
+        "options": [
+          "2",
+          "−3",
+          "1",
+          "3"
+        ],
+        "answer": "2",
+        "hint": "Combine the logarithms and solve the quadratic, checking x > 1.",
+        "explanation": "The product rule gives (x+2)(x−1) = 4, or x² + x − 6 = 0. Its roots are 2 and −3; only 2 satisfies x > 1."
+      },
+      {
+        "id": "logarithms-29",
+        "prompt": "Find the real domain of ln(4 − x²).",
+        "mathPrompt": {
+          "before": "Find the real domain of ",
+          "tex": "\\ln(4-x^2)",
+          "after": "."
+        },
+        "options": [
+          "(-2, 2)",
+          "[-2, 2]",
+          "(-∞, -2) ∪ (2, ∞)",
+          "(-4, 4)"
+        ],
+        "answer": "(-2, 2)",
+        "hint": "The argument of a real logarithm must be strictly positive.",
+        "explanation": "Require 4 − x² > 0, which gives x² < 4 and therefore −2 < x < 2. Both endpoints are excluded because the logarithm of zero is undefined.",
+        "mathOptions": {
+          "(-2, 2)": "(-2,2)",
+          "[-2, 2]": "[-2,2]",
+          "(-∞, -2) ∪ (2, ∞)": "(-\\infty,-2)\\cup(2,\\infty)",
+          "(-4, 4)": "(-4,4)"
+        }
+      },
+      {
+        "id": "logarithms-30",
+        "prompt": "Find the real domain of log₃((x − 1)/(x + 2)).",
+        "mathPrompt": {
+          "before": "Find the real domain of ",
+          "tex": "\\log_3\\left(\\frac{x-1}{x+2}\\right)",
+          "after": "."
+        },
+        "options": [
+          "(-∞, -2) ∪ (1, ∞)",
+          "(-∞, -2] ∪ [1, ∞)",
+          "(-2, 1)",
+          "(-∞, 1)"
+        ],
+        "answer": "(-∞, -2) ∪ (1, ∞)",
+        "hint": "The fraction inside the logarithm must be strictly positive; check signs around −2 and 1.",
+        "explanation": "The quotient (x−1)/(x+2) is positive for x < −2 and for x > 1. Exclude x = −2 where the denominator is zero and x = 1 where the argument is zero.",
+        "mathOptions": {
+          "(-∞, -2) ∪ (1, ∞)": "(-\\infty,-2)\\cup(1,\\infty)",
+          "(-∞, -2] ∪ [1, ∞)": "(-\\infty,-2]\\cup[1,\\infty)",
+          "(-2, 1)": "(-2,1)",
+          "(-∞, 1)": "(-\\infty,1)"
+        }
+      }
+    ]
+  }
+]
