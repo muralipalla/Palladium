@@ -39,7 +39,7 @@ for (const file of vectorPages) {
     `${file} must declare the light browser theme.`
   );
   expect(
-    html.includes('href="../styles/maths_vector_quiz.css?v=2"'),
+    /href="\.\.\/styles\/maths_vector_quiz\.css\?v=[^"]+"/.test(html),
     `${file} must load the shared light vector-quiz theme.`
   );
 }
@@ -170,7 +170,7 @@ for (const [category, children] of [
   const childRoutes = [...html.matchAll(/class="skill-card" href="([^"]+)"/g)].map(match => match[1]);
   expect(JSON.stringify(childRoutes) === JSON.stringify(children), `${category} must list its quizzes exactly once.`);
   expect(html.includes('href="maths_skill_builders.html"'), `${category} must return to Skill Builders.`);
-  expect(html.includes('href="../styles/maths_vector_quiz.css?v=2"'), `${category} must use the shared maths theme.`);
+  expect(/href="\.\.\/styles\/maths_vector_quiz\.css\?v=[^"]+"/.test(html), `${category} must use the shared maths theme.`);
   for (const child of children) {
     expect(read(path.join("quizzes", child)).includes(`class="back-link" href="${category}"`), `${child} must return to its own category.`);
   }

@@ -43,18 +43,147 @@
 
   async function renderSimpleMath(element, source) {
     if (!window.MathJax?.startup?.promise) return;
-    const pattern = /(?<![\p{L}\d!])([−-]?(?:\d*√\d+|\d+)\/(?:\d*√\d+|\d+)|\d*√\d+)(?![\p{L}\d!²³⁴⁵⁶])/gu;
-    const matches = [...source.matchAll(pattern)];
+    const pattern = /(?<![\p{L}\d!])((?:\([^()]+\)\s*\/\s*\([^()]+\)|\((?:[^()]|\([^()]*\))+\)\s*\/\s*\((?:[^()]|\([^()]*\))+\)|\([^()]+\)\s*\/\s*[A-Za-z0-9]+!?|[A-Za-z0-9]+\s*\/\s*\([^()]+\)|\d+!\s*\/\s*\([^()]+\)|\d+!\s*\/\s*\d+!|\d+\s*(?:cosec|sin|cos|tan|cot|sec)\s*(?:[²³⁴⁵⁶]\s*)?(?:[A-Zθ]|\d+[A-Z])\s*\/\s*\((?:[^()]|\([^()]*\))*\)|(?:cosec|sin|cos|tan|cot|sec)\s*(?:[²³⁴⁵⁶]\s*)?(?:[A-Zθ]|\d+[A-Z])\s*\/\s*(?:cosec|sin|cos|tan|cot|sec)\s*(?:[²³⁴⁵⁶]\s*)?(?:[A-Zθ]|\d+[A-Z])|[−-]?\d+\s*\/\s*(?:cosec|sin|cos|tan|cot|sec)\s*(?:[²³⁴⁵⁶]\s*)?(?:[A-Zθ]|\d+[A-Z])|ℝ\s*[−-]\s*\{[^{}]+\}|(?:\d+)?(?:cosec|sin|cos|tan|cot|sec|ln|log)\s*(?:[²³⁴⁵⁶]\s*)?(?:\([^()]*\)|(?:\d+)?[A-Zθ]|\d+°)|[A-Za-z][²³⁴⁵⁶]|[−-]?(?:\d*√\d+|\d+)\/(?:\d*√\d+|\d+)|[−-]?[A-Za-z0-9]+[²³⁴⁵⁶]?\s*\/\s*[A-Za-z0-9]+[²³⁴⁵⁶]?|(?:√|∛)\((?:[^()]|\([^()]*\))*\)|\d*√\d+))(?![\p{L}\d!²³⁴⁵⁶])/gu;
+    const supplementalPatterns = [
+      /\((?:[^()]|\([^()]*\))+\)[²³⁴⁵⁶]?\s*\/\s*\((?:[^()]|\([^()]*\))+\)[²³⁴⁵⁶]?/gu,
+      /(?:\d+\s*)?(?:cosec|sin|cos|tan|cot|sec)\s*(?:[²³⁴⁵⁶]\s*)?(?:[A-Zθ]|\d+[A-Z])\s*\/\s*\((?:[^()]|\([^()]*\))*\)/gu,
+      /\d+\s*\/\s*(?:√|∛)\((?:[^()]|\([^()]*\))*\)/gu,
+      /\((?:√|∛)\((?:[^()]|\([^()]*\))*\)\)\s*\/\s*\d+/gu,
+      /\((?:[^()]|\([^()]*\))+\)\s*\/\s*(?:\d*√\d+|√\((?:[^()]|\([^()]*\))*\))/gu,
+      /\[(?:[^\[\]]|\([^()]*\))+\]\s*\/\s*\[(?:[^\[\]]|\([^()]*\))+\]/gu,
+      /\[(?:[^\[\]]|\([^()]*\))+\]\s*\/\s*\((?:[^()]|\([^()]*\))*\)/gu,
+      /\((?:[^()]|\([^()]*\))+\)\s*\/\s*(?:cosec|sin|cos|tan|cot|sec)\s*(?:[²³⁴⁵⁶]\s*)?(?:[A-Zθ]|\d+[A-Z])|(?:cosec|sin|cos|tan|cot|sec)\s*\([^()]*\)\s*\/\s*\((?:[^()]|\([^()]*\))*\)|(?:cosec|sin|cos|tan|cot|sec)\s*\([^()]*\)\s*\/\s*(?:cosec|sin|cos|tan|cot|sec)\s*\([^()]*\)/gu,
+      /[A-Za-z0-9]+!\s*\/\s*\([^()]+\)!?|[A-Za-z0-9]+\s*\/\s*\d+!/gu,
+      /\|[^|]+\|\s*\/\s*\((?:[^()]|\([^()]*\))*\)|\((?:[^()]|\([^()]*\))+\)\s*\/\s*\|[^|]+\||[A-Za-z0-9]+\s*\/\s*\|[^|]+\|/gu
+    ];
+    const candidates = [
+      ...source.matchAll(pattern),
+      ...supplementalPatterns.flatMap(pattern => [...source.matchAll(pattern)])
+    ].sort((a, b) => a.index - b.index || b[0].length - a[0].length);
+    const matches = [];
+    for (const match of candidates) {
+      const previous = matches.at(-1);
+      if (!previous || match.index >= previous.index + previous[0].length) matches.push(match);
+    }
     if (!matches.length) return;
-    const toTex = value => value.replace(/(\d*)√(\d+)/g, "$1\\sqrt{$2}").replaceAll("−", "-");
+    const powers = { "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6" };
+    function toTex(value) {
+      const text = value.trim();
+      const setDifference = text.match(/^ℝ\s*[−-]\s*\{([^{}]+)\}$/u);
+      if (setDifference) return `\\mathbb{R}-\\{${setDifference[1].replaceAll("−", "-")}\\}`;
+
+      if (text.startsWith("(") && text.endsWith(")")) {
+        let depth = 0;
+        let wrapsWholeExpression = true;
+        for (let index = 0; index < text.length; index += 1) {
+          if (text[index] === "(") depth += 1;
+          if (text[index] === ")") depth -= 1;
+          if (depth === 0 && index < text.length - 1) {
+            wrapsWholeExpression = false;
+            break;
+          }
+        }
+        if (wrapsWholeExpression) return toTex(text.slice(1, -1));
+      }
+
+      const absoluteNumeratorFraction = text.match(/^\|(.+)\|\s*\/\s*\((.+)\)$/u);
+      if (absoluteNumeratorFraction) return `\\frac{\\left|${toTex(absoluteNumeratorFraction[1])}\\right|}{${toTex(absoluteNumeratorFraction[2])}}`;
+
+      const absoluteProduct = text.match(/^\|([^|]+)\|\|([^|]+)\|$/u);
+      if (absoluteProduct) return `\\left|${toTex(absoluteProduct[1])}\\right|\\,\\left|${toTex(absoluteProduct[2])}\\right|`;
+      const absoluteValue = text.match(/^\|(.+)\|$/u);
+      if (absoluteValue) return `\\left|${toTex(absoluteValue[1])}\\right|`;
+
+      const bracketFraction = text.match(/^\[((?:[^\[\]]|\([^()]*\))+?)\]\s*\/\s*\[((?:[^\[\]]|\([^()]*\))+?)\]$/u)
+        || text.match(/^\[((?:[^\[\]]|\([^()]*\))+?)\]\s*\/\s*\(((?:[^()]|\([^()]*\))*?)\)$/u);
+      if (bracketFraction) return `\\frac{${toTex(bracketFraction[1])}}{${toTex(bracketFraction[2])}}`;
+
+      const fraction = text.match(/^\((.+)\)\s*\/\s*\((.+)\)$/u)
+        || text.match(/^\((.+)\)\s*\/\s*(\|.+\|)$/u)
+        || text.match(/^([A-Za-z0-9]+)\s*\/\s*(\|.+\|)$/u)
+        || text.match(/^\((.+)\)\s*\/\s*((?:cosec|sin|cos|tan|cot|sec)\s*(?:[²³⁴⁵⁶]\s*)?\([^()]*\))$/u)
+        || text.match(/^\((.+)\)\s*\/\s*((?:cosec|sin|cos|tan|cot|sec)\s*(?:[²³⁴⁵⁶]\s*)?(?:[A-Zθ]|\d+[A-Z]))$/u)
+        || text.match(/^\((.+)\)\s*\/\s*([A-Za-z0-9]+!?)$/u)
+        || text.match(/^([A-Za-z0-9]+)\s*\/\s*\((.+)\)$/u);
+      if (fraction) return `\\frac{${toTex(fraction[1])}}{${toTex(fraction[2])}}`;
+
+      const factorialRatio = text.match(/^([A-Za-z0-9]+!)\s*\/\s*\((.+)\)!?$/u)
+        || text.match(/^([A-Za-z0-9]+)\s*\/\s*(\d+!)$/u);
+      if (factorialRatio) {
+        const denominator = text.endsWith(")!") ? `\\left(${toTex(factorialRatio[2])}\\right)!` : toTex(factorialRatio[2]);
+        return `\\frac{${toTex(factorialRatio[1])}}{${denominator}}`;
+      }
+
+      const trigonometricExpressionFraction = text.match(/^((?:cosec|sin|cos|tan|cot|sec)\s*\([^()]*\))\s*\/\s*((?:cosec|sin|cos|tan|cot|sec)\s*\([^()]*\))$/u);
+      if (trigonometricExpressionFraction) return `\\frac{${toTex(trigonometricExpressionFraction[1])}}{${toTex(trigonometricExpressionFraction[2])}}`;
+
+      const trigonometricProductDenominator = text.match(/^((?:cosec|sin|cos|tan|cot|sec)\s*\([^()]*\))\s*\/\s*\((.+)\)$/u);
+      if (trigonometricProductDenominator) return `\\frac{${toTex(trigonometricProductDenominator[1])}}{${toTex(trigonometricProductDenominator[2])}}`;
+
+      const poweredFraction = text.match(/^\((.+)\)([²³⁴⁵⁶])\s*\/\s*\((.+)\)([²³⁴⁵⁶])$/u);
+      if (poweredFraction) {
+        const numeratorPower = powers[poweredFraction[2]];
+        const denominatorPower = powers[poweredFraction[4]];
+        return `\\frac{\\left(${toTex(poweredFraction[1])}\\right)^{${numeratorPower}}}{\\left(${toTex(poweredFraction[3])}\\right)^{${denominatorPower}}}`;
+      }
+
+      const groupedRadicalFraction = text.match(/^\(((?:√|∛)\((?:[^()]|\([^()]*\))*\))\)\s*\/\s*(\d+)$/u);
+      if (groupedRadicalFraction) return `\\frac{${toTex(groupedRadicalFraction[1])}}{${groupedRadicalFraction[2]}}`;
+
+      const rootDenominatorFraction = text.match(/^([−-]?\d+)\s*\/\s*((?:\d*√\d+)|(?:√|∛)\((.+)\))$/u);
+      if (rootDenominatorFraction) return `\\frac{${rootDenominatorFraction[1]}}{${toTex(rootDenominatorFraction[2])}}`;
+
+      const expressionOverRoot = text.match(/^(\((?:[^()]|\([^()]*\))+\)|[A-Za-z0-9]+)\s*\/\s*((?:\d*√\d+)|(?:√|∛)\((.+)\))$/u);
+      if (expressionOverRoot) return `\\frac{${toTex(expressionOverRoot[1])}}{${toTex(expressionOverRoot[2])}}`;
+
+      const trigonometricProductFraction = text.match(/^((?:\d+\s*)?(?:cosec|sin|cos|tan|cot|sec)\s*(?:[A-Zθ]|\d+[A-Z]))\s*\/\s*\((.+)\)$/u);
+      if (trigonometricProductFraction) return `\\frac{${toTex(trigonometricProductFraction[1])}}{${toTex(trigonometricProductFraction[2])}}`;
+
+      const trigonometricFraction = text.match(/^((?:cosec|sin|cos|tan|cot|sec)\s*(?:[²³⁴⁵⁶]\s*)?(?:[A-Zθ]|\d+[A-Z]))\s*\/\s*((?:cosec|sin|cos|tan|cot|sec)\s*(?:[²³⁴⁵⁶]\s*)?(?:[A-Zθ]|\d+[A-Z]))$/u);
+      if (trigonometricFraction) return `\\frac{${toTex(trigonometricFraction[1])}}{${toTex(trigonometricFraction[2])}}`;
+
+      const numericTrigonometricFraction = text.match(/^([−-]?\d+)\s*\/\s*((?:cosec|sin|cos|tan|cot|sec)\s*(?:[²³⁴⁵⁶]\s*)?(?:[A-Zθ]|\d+[A-Z]))$/u);
+      if (numericTrigonometricFraction) return `\\frac{${numericTrigonometricFraction[1]}}{${toTex(numericTrigonometricFraction[2])}}`;
+
+      if (text === "m/s") return "\\mathrm{m}/\\mathrm{s}";
+      const algebraicFraction = text.match(/^([−-]?[A-Za-z0-9]+[²³⁴⁵⁶]?)\s*\/\s*([A-Za-z0-9]+[²³⁴⁵⁶]?)$/u);
+      if (algebraicFraction) return `\\frac{${toTex(algebraicFraction[1])}}{${toTex(algebraicFraction[2])}}`;
+
+      const factorialFraction = text.match(/^(\d+!)\s*\/\s*\((.+)\)$/u)
+        || text.match(/^(\d+!)\s*\/\s*(\d+!)$/u);
+      if (factorialFraction) return `\\frac{${factorialFraction[1]}}{${toTex(factorialFraction[2])}}`;
+
+      const radicalFraction = text.match(/^([−-]?\d*√\d+)\s*\/\s*(\d+)$/u)
+        || text.match(/^([−-]?\d+)\s*\/\s*(\d*√\d+)$/u);
+      if (radicalFraction) return `\\frac{${toTex(radicalFraction[1])}}{${toTex(radicalFraction[2])}}`;
+
+      const root = text.match(/^(√|∛)\((.+)\)$/u);
+      if (root) return `${root[1] === "∛" ? "\\sqrt[3]" : "\\sqrt"}{${toTex(root[2])}}`;
+
+      return text
+        .replace(/([−-]?\d+)\s*\/\s*(\d+)/g, "\\frac{$1}{$2}")
+        .replace(/([A-Za-z0-9]+[²³⁴⁵⁶]?)\s*\/\s*([A-Za-z0-9]+[²³⁴⁵⁶]?)/g, "\\frac{$1}{$2}")
+        .replace(/(\d*)√(\d+)/g, "$1\\sqrt{$2}")
+        .replace(/\b(cosec|sin|cos|tan|cot|sec|ln|log)\b/gu, name => name === "cosec" ? "\\operatorname{cosec}" : `\\${name}`)
+        .replaceAll("×", "\\times ")
+        .replaceAll("·", "\\cdot ")
+        .replaceAll("−", "-")
+        .replaceAll("θ", "\\theta")
+        .replaceAll("π", "\\pi")
+        .replaceAll("∞", "\\infty")
+        .replaceAll("ℝ", "\\mathbb{R}")
+        .replaceAll("≠", "\\ne")
+        .replaceAll("≤", "\\le")
+        .replaceAll("≥", "\\ge")
+        .replace(/([A-Za-z0-9)\]])([²³⁴⁵⁶])/gu, (_, base, power) => `${base}^{${powers[power]}}`);
+    }
     try {
       await window.MathJax.startup.promise;
       const parts = [];
       let offset = 0;
       for (const match of matches) {
         parts.push(document.createTextNode(source.slice(offset, match.index)));
-        const terms = match[0].split("/");
-        const tex = terms.length === 2 ? `\\frac{${toTex(terms[0])}}{${toTex(terms[1])}}` : toTex(terms[0]);
+        const tex = toTex(match[0]);
         parts.push(await window.MathJax.tex2svgPromise(tex, { display: false }));
         offset = match.index + match[0].length;
       }
@@ -73,11 +202,17 @@
       const math = await window.MathJax.tex2svgPromise(item.mathPrompt.tex, { display: false });
       if (quiz[current] !== item || elements.quizScreen.hidden) return;
       elements.question.setAttribute("aria-label", item.prompt);
+      const before = document.createElement("span");
+      const after = document.createElement("span");
+      before.textContent = item.mathPrompt.before;
+      after.textContent = item.mathPrompt.after;
       elements.question.replaceChildren(
-        document.createTextNode(item.mathPrompt.before),
+        before,
         math,
-        document.createTextNode(item.mathPrompt.after)
+        after
       );
+      void renderSimpleMath(before, item.mathPrompt.before);
+      void renderSimpleMath(after, item.mathPrompt.after);
     } catch (error) {
       console.warn("Question notation could not be typeset.", error);
     }
@@ -91,7 +226,13 @@
       const math = await window.MathJax.tex2svgPromise(item.mathPrompt.tex, { display: false });
       if (!element.isConnected || element.textContent !== source) return;
       element.setAttribute("aria-label", source);
-      element.replaceChildren(document.createTextNode(String(index + 1) + ". " + item.mathPrompt.before), math, document.createTextNode(item.mathPrompt.after));
+      const before = document.createElement("span");
+      const after = document.createElement("span");
+      before.textContent = String(index + 1) + ". " + item.mathPrompt.before;
+      after.textContent = item.mathPrompt.after;
+      element.replaceChildren(before, math, after);
+      void renderSimpleMath(before, before.textContent);
+      void renderSimpleMath(after, item.mathPrompt.after);
     } catch (error) {
       console.warn("Review notation could not be typeset.", error);
     }

@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#ffffff" />
   <title>Trigonometric Angle Identities Quiz</title>
+  <script>window.MathJax = { startup: { typeset: false } };</script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" onload="window.dispatchEvent(new Event('quiz-math-ready'))"></script>
 
   <style>
     * {
@@ -24,6 +26,18 @@
       --red: #fb7185;
       --blue-soft: #bfdbfe;
       --violet: #a78bfa;
+    }
+
+    mjx-assistive-mml {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
     }
 
     html {
@@ -577,7 +591,7 @@
       <h1>Trigonometric Angle Identities Quiz</h1>
       <p class="subtitle">
         Practice standard trigonometric transformations such as sin(90° ± θ),
-        cos(π ± θ), tan(π/2 − θ), and related identities. Choose degree or radian notation
+        \(\cos(\pi \pm \theta)\), \(\tan(\frac{\pi}{2} - \theta)\), and related identities. Choose degree or radian notation
         before starting the randomized quiz.
       </p>
     </section>
@@ -709,9 +723,9 @@
         <h2>Memory hints</h2>
 
         <div class="formula-box">
-          90° ↔ π/2 changes sin ↔ cos<br>
-          180° ↔ π changes the quadrant sign<br>
-          360° ↔ 2π returns to the same direction
+          \(90^\circ \leftrightarrow \frac{\pi}{2}\) changes \(\sin \leftrightarrow \cos\)<br>
+          \(180^\circ \leftrightarrow \pi\) changes the quadrant sign<br>
+          \(360^\circ \leftrightarrow 2\pi\) returns to the same direction
         </div>
 
         <p>
@@ -720,8 +734,8 @@
         </p>
 
         <ul>
-          <li>90° ± θ and 270° ± θ usually change sin ↔ cos, tan ↔ cot.</li>
-          <li>180° ± θ and 360° ± θ usually keep the same function type.</li>
+          <li>\(90^\circ \pm \theta\) and \(270^\circ \pm \theta\) usually change \(\sin\leftrightarrow\cos\), \(\tan\leftrightarrow\cot\).</li>
+          <li>\(180^\circ \pm \theta\) and \(360^\circ \pm \theta\) usually keep the same function type.</li>
           <li>Use ASTC/quadrant signs to decide plus or minus.</li>
         </ul>
       </section>
@@ -814,6 +828,31 @@
       return answer;
     }
 
+    function trigMathTex(source) {
+      return source
+        .replace(/\b(cosec|sin|cos|tan|cot|sec)\b/gu, name => name === "cosec" ? "\\operatorname{cosec}" : `\\${name}`)
+        .replaceAll("π", "\\pi")
+        .replace(/\\pi\s*\/\s*(\d+)/gu, "\\frac{\\pi}{$1}")
+        .replaceAll("θ", "\\theta")
+        .replaceAll("°", "^{\\circ}")
+        .replaceAll("−", "-");
+    }
+
+    async function typesetTrigMath(element, source, prefix = "") {
+      const expected = prefix + source;
+      element.textContent = expected;
+      element.setAttribute("aria-label", expected);
+      if (!window.MathJax?.startup?.promise) return;
+      try {
+        await window.MathJax.startup.promise;
+        const math = await window.MathJax.tex2svgPromise(trigMathTex(source), { display: false });
+        if (!element.isConnected || element.textContent !== expected) return;
+        element.replaceChildren(document.createTextNode(prefix), math);
+      } catch (error) {
+        console.warn("Trigonometric notation could not be typeset.", error);
+      }
+    }
+
     function showScreen(screen) {
       [startScreen, quizScreen, resultScreen].forEach(item => item.classList.remove("active"));
       screen.classList.add("active");
@@ -861,7 +900,7 @@
 
       document.getElementById("progress").textContent = `${current + 1}/${quiz.length}`;
       document.getElementById("answeredCount").textContent = answers.filter(Boolean).length;
-      questionEl.textContent = `${q.question}`;
+      void typesetTrigMath(questionEl, q.question);
 
       optionsEl.innerHTML = "";
 
@@ -875,7 +914,9 @@
           button.classList.add("selected");
         }
 
-        button.textContent = formatAnswer(option);
+        const displayAnswer = formatAnswer(option);
+        button.setAttribute("aria-label", "Option: " + displayAnswer);
+        void typesetTrigMath(button, displayAnswer);
         button.addEventListener("click", () => {
           answers[current] = option;
           feedbackEl.textContent = "";
@@ -953,19 +994,36 @@
       quiz.forEach((q, index) => {
         const item = document.createElement("div");
         item.className = "review-item";
-
         const userAnswer = answers[index] ? formatAnswer(answers[index]) : "Not answered";
         const correctAnswer = formatAnswer(q.answer);
 
-        item.innerHTML = `
-          <strong>${index + 1}. ${q.question}</strong>
-          <span>Your answer: <span class="${answers[index] === q.answer ? "good" : "bad"}">${userAnswer}</span></span>
-          <span>Correct answer: <span class="good">${correctAnswer}</span></span>
-        `;
+        const question = document.createElement("strong");
+        void typesetTrigMath(question, q.question, String(index + 1) + ". ");
+        const userLine = document.createElement("span");
+        const userValue = document.createElement("span");
+        userValue.className = answers[index] === q.answer ? "good" : "bad";
+        userLine.append(document.createTextNode("Your answer: "), userValue);
+        if (answers[index]) void typesetTrigMath(userValue, userAnswer);
+        else userValue.textContent = userAnswer;
+        const correctLine = document.createElement("span");
+        const correctValue = document.createElement("span");
+        correctValue.className = "good";
+        correctLine.append(document.createTextNode("Correct answer: "), correctValue);
+        void typesetTrigMath(correctValue, correctAnswer);
+        item.append(question, userLine, correctLine);
 
         reviewList.appendChild(item);
       });
     }
+
+    window.addEventListener("quiz-math-ready", () => {
+      if (quiz.length && quizScreen.classList.contains("active")) showQuestion();
+      else if (quiz.length && resultScreen.classList.contains("active")) buildReview();
+      const staticMath = document.querySelectorAll(".subtitle, .formula-box, .note-card li");
+      void window.MathJax?.typesetPromise?.([...staticMath]).catch(error => {
+        console.warn("Trigonometric reference notation could not be typeset.", error);
+      });
+    });
 
     document.querySelectorAll(".mode-pill").forEach(pill => {
       pill.addEventListener("click", () => {
