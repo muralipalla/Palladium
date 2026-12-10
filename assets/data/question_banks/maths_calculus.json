@@ -1,0 +1,272 @@
+[
+  {
+    "id": "calculus-domain-range",
+    "quizId": "calculus-domain-range-v1",
+    "title": "Finding the Domain and Range",
+    "questionCount": 10,
+    "marksPerQuestion": 2,
+    "showExplanations": true,
+    "questions": [
+      {
+        "id": "domain-range-01",
+        "prompt": "What is the real domain of f(x) = √(7 − 2x)?",
+        "options": ["(−∞, 7/2]", "(−∞, 7/2)", "[7/2, ∞)", "(7/2, ∞)"],
+        "answer": "(−∞, 7/2]",
+        "hint": "The expression inside a real square root can be zero.",
+        "explanation": "A real square root requires 7 − 2x ≥ 0. Dividing by −2 reverses the inequality and gives x ≤ 7/2. The endpoint gives f(7/2) = 0."
+      },
+      {
+        "id": "domain-range-02",
+        "prompt": "What is the real domain of f(x) = (x − 1)/(x² − x − 6)?",
+        "options": ["ℝ ∖ {−2, 3}", "ℝ ∖ {−3, 2}", "ℝ ∖ {−2, 1, 3}", "ℝ ∖ {1}"],
+        "answer": "ℝ ∖ {−2, 3}",
+        "hint": "Factor the denominator and find when it is zero.",
+        "explanation": "The denominator factors as (x − 3)(x + 2). Its only zeros are −2 and 3. The numerator is allowed to be zero, so x = 1 belongs to the domain."
+      },
+      {
+        "id": "domain-range-03",
+        "prompt": "What is the real domain of f(x) = √((x − 1)/(x + 2))?",
+        "options": ["(−∞, −2) ∪ [1, ∞)", "(−2, 1]", "(−∞, −2] ∪ [1, ∞)", "[1, ∞)"],
+        "answer": "(−∞, −2) ∪ [1, ∞)",
+        "hint": "Split the real line at −2 and 1, then check the sign of the quotient.",
+        "explanation": "For x < −2 both factors are negative, and for x > 1 both are positive. Between −2 and 1 the quotient is negative. At x = 1 it is zero, and at x = −2 it is undefined."
+      },
+      {
+        "id": "domain-range-04",
+        "prompt": "What is the real domain of f(x) = ln(4 − x²)?",
+        "options": ["(−2, 2)", "[−2, 2]", "(−∞, −2) ∪ (2, ∞)", "(−4, 4)"],
+        "answer": "(−2, 2)",
+        "hint": "A real logarithm requires a strictly positive argument.",
+        "explanation": "The inequality 4 − x² > 0 is equivalent to |x| < 2. Both endpoints give an argument of zero and are excluded."
+      },
+      {
+        "id": "domain-range-05",
+        "prompt": "What is the range of f(x) = (x + 2)² − 5 for x ∈ ℝ?",
+        "options": ["[−5, ∞)", "(−5, ∞)", "[−2, ∞)", "(−∞, −5]"],
+        "answer": "[−5, ∞)",
+        "hint": "What values can the square take, and at which input is it zero?",
+        "explanation": "The square takes every value in [0, ∞), with its minimum at x = −2. Subtracting 5 shifts the range to [−5, ∞)."
+      },
+      {
+        "id": "domain-range-06",
+        "prompt": "What is the range of f(x) = √(x − 1) + 2 on the domain [1, 5)?",
+        "options": ["[2, 4)", "[2, 4]", "(2, 4]", "[0, 2)"],
+        "answer": "[2, 4)",
+        "hint": "The function is increasing. Track what happens at both ends of the given interval.",
+        "explanation": "As x goes through [1, 5), the radicand goes through [0, 4) and its square root through [0, 2). Adding 2 gives [2, 4). The lower endpoint is attained and the upper endpoint is approached."
+      },
+      {
+        "id": "domain-range-07",
+        "prompt": "What is the range of f(x) = 3 + 2/(x − 1) on the domain ℝ ∖ {1}?",
+        "options": ["ℝ ∖ {3}", "ℝ ∖ {1}", "(3, ∞)", "ℝ"],
+        "answer": "ℝ ∖ {3}",
+        "hint": "Set y = f(x) and solve for x. Which y prevents you from doing so?",
+        "explanation": "The fraction cannot be zero, so y = 3 is impossible. For every y ≠ 3, the input x = 1 + 2/(y − 3) is allowed and gives the output y."
+      },
+      {
+        "id": "domain-range-08",
+        "prompt": "What is the range of f(x) = x² − 4x on the domain (−1, 3]?",
+        "options": ["[−4, 5)", "[−4, 5]", "[−3, 5)", "[−4, −3]"],
+        "answer": "[−4, 5)",
+        "hint": "Complete the square. Include the vertex and check which endpoint gives the larger limiting value.",
+        "explanation": "Writing f(x) = (x − 2)² − 4 gives a minimum of −4 at x = 2. The distance from 2 approaches 3 as x approaches −1, but reaches only 1 on the right. The continuous branch on (−1, 2] gives all values from −4 up to, but excluding, 5."
+      },
+      {
+        "id": "domain-range-09",
+        "prompt": "Let f(x) = x + 2 for x < 0 and f(x) = x² + 4 for x ≥ 0. What is its range?",
+        "options": ["(−∞, 2) ∪ [4, ∞)", "(−∞, 2] ∪ [4, ∞)", "(−∞, 2) ∪ (4, ∞)", "ℝ"],
+        "answer": "(−∞, 2) ∪ [4, ∞)",
+        "hint": "Find the outputs for each branch and take their union.",
+        "explanation": "The first branch gives every value below 2, with 2 excluded because x < 0. The second branch gives every value at least 4, including f(0) = 4."
+      },
+      {
+        "id": "domain-range-10",
+        "prompt": "What is the real domain of f(x) = √(9 − x²)/(x − 1)?",
+        "options": ["[−3, 1) ∪ (1, 3]", "[−3, 3]", "(−3, 1) ∪ (1, 3)", "ℝ ∖ {1}"],
+        "answer": "[−3, 1) ∪ (1, 3]",
+        "hint": "Apply the square-root and denominator restrictions at the same time.",
+        "explanation": "The square root requires 9 − x² ≥ 0, giving [−3, 3]. The denominator removes x = 1. It is nonzero at both endpoints, where the function equals zero."
+      }
+    ]
+  },
+  {
+    "id": "calculus-inverse-functions",
+    "quizId": "calculus-inverse-functions-v1",
+    "title": "Finding the Inverse of a Function",
+    "questionCount": 10,
+    "marksPerQuestion": 2,
+    "showExplanations": true,
+    "questions": [
+      {
+        "id": "inverse-functions-01",
+        "prompt": "Let f(x) = 4x − 7 for x ∈ ℝ. What is f⁻¹(x)?",
+        "options": ["(x + 7)/4", "(x − 7)/4", "x/4 + 7", "4x + 7"],
+        "answer": "(x + 7)/4",
+        "hint": "Undo the last operation on the input first.",
+        "explanation": "Solving y = 4x − 7 gives x = (y + 7)/4 for every real y. Substituting that expression into f returns y."
+      },
+      {
+        "id": "inverse-functions-02",
+        "prompt": "Let f(x) = (x + 1)³ − 2 for x ∈ ℝ. What is f⁻¹(x)?",
+        "options": ["∛(x + 2) − 1", "∛(x − 2) − 1", "∛(x + 2) + 1", "∛(x + 1) − 2"],
+        "answer": "∛(x + 2) − 1",
+        "hint": "Isolate the cube before taking a cube root.",
+        "explanation": "From (x + 1)³ = y + 2, take the unique real cube root and subtract 1. Cubing maps ℝ bijectively to ℝ, so the inverse is defined for every real output y."
+      },
+      {
+        "id": "inverse-functions-03",
+        "prompt": "Let f(x) = (x − 3)² + 2 on [3, ∞). Which rule and domain give f⁻¹?",
+        "options": ["3 + √(x − 2), x ≥ 2", "3 − √(x − 2), x ≥ 2", "3 + √(x − 2), x ≥ 3", "2 + √(x − 3), x ≥ 3"],
+        "answer": "3 + √(x − 2), x ≥ 2",
+        "hint": "The original domain fixes the sign of x − 3. Use the original range for the inverse domain.",
+        "explanation": "On the given branch, x − 3 ≥ 0, so y = (x − 3)² + 2 gives x = 3 + √(y − 2). The original range is [2, ∞), and the inverse returns an original input at least 3."
+      },
+      {
+        "id": "inverse-functions-04",
+        "prompt": "Let f(x) = (x + 1)² − 4 on (−∞, −1]. Which rule and domain give f⁻¹?",
+        "options": ["−1 − √(x + 4), x ≥ −4", "−1 + √(x + 4), x ≥ −4", "−1 − √(x + 4), x ≥ −1", "−4 − √(x + 1), x ≥ −1"],
+        "answer": "−1 − √(x + 4), x ≥ −4",
+        "hint": "On the original branch, x + 1 is nonpositive.",
+        "explanation": "The original outputs fill [−4, ∞). Solving (x + 1)² = y + 4 with x + 1 ≤ 0 gives x = −1 − √(y + 4). In particular, the endpoint y = −4 returns x = −1."
+      },
+      {
+        "id": "inverse-functions-05",
+        "prompt": "Let f(x) = (3x + 2)/(x − 4), x ≠ 4. Which rule and domain give f⁻¹?",
+        "options": ["(4x + 2)/(x − 3), x ≠ 3", "(4x − 2)/(x − 3), x ≠ 3", "(4x + 2)/(x − 3), x ≠ 4", "(3x + 2)/(x − 4), x ≠ 4"],
+        "answer": "(4x + 2)/(x − 3), x ≠ 3",
+        "hint": "Multiply through by the denominator and collect all terms involving the original input.",
+        "explanation": "From y(x − 4) = 3x + 2 we get (y − 3)x = 4y + 2. At y = 3 this would say 0 = 14. For every other y there is exactly one solution, x = (4y + 2)/(y − 3), which cannot equal 4."
+      },
+      {
+        "id": "inverse-functions-06",
+        "prompt": "Let f(x) = √(2x + 6) on [−3, ∞). Which rule and domain give f⁻¹?",
+        "options": ["(x² − 6)/2, x ≥ 0", "(x² − 6)/2, x ∈ ℝ", "(x² + 6)/2, x ≥ 0", "x² − 3, x ≥ 0"],
+        "answer": "(x² − 6)/2, x ≥ 0",
+        "hint": "Square the output to solve for the input. Which outputs of the square-root function occur?",
+        "explanation": "The range of f is [0, ∞). For y in this range, y² = 2x + 6 gives x = (y² − 6)/2. Substitution gives √(y²) = y because y ≥ 0."
+      },
+      {
+        "id": "inverse-functions-07",
+        "prompt": "Let f(x) = e^(x − 2) + 5 for x ∈ ℝ. Which rule and domain give f⁻¹?",
+        "options": ["2 + ln(x − 5), x > 5", "ln(x − 5) − 2, x > 5", "2 + ln(x − 5), x ≥ 5", "2 + ln(x + 5), x > −5"],
+        "answer": "2 + ln(x − 5), x > 5",
+        "hint": "Isolate the exponential before taking a logarithm.",
+        "explanation": "The equation y − 5 = e^(x − 2) requires y > 5. Taking logarithms gives ln(y − 5) = x − 2, so x = 2 + ln(y − 5). Every y > 5 is attained."
+      },
+      {
+        "id": "inverse-functions-08",
+        "prompt": "On which interval is f(x) = x² + 2 one-to-one, so that it has an inverse defined on its range?",
+        "options": ["(−∞, 0]", "[−2, 4]", "[−3, 1]", "ℝ"],
+        "answer": "(−∞, 0]",
+        "hint": "Look for an interval where two opposite nonzero inputs cannot both occur.",
+        "explanation": "On (−∞, 0], the function is strictly decreasing. Each of the other choices contains both −1 and 1, which have the same output 3."
+      },
+      {
+        "id": "inverse-functions-09",
+        "prompt": "The domain of f is {−3, 0, 4}, with f(−3) = 4, f(0) = −1 and f(4) = 2. What is f⁻¹(4)?",
+        "options": ["−3", "0", "2", "4"],
+        "answer": "−3",
+        "hint": "Find the input whose output under f is 4.",
+        "explanation": "The three outputs are distinct, so the inverse exists on {−1, 2, 4}. Since f(−3) = 4, the inverse sends 4 back to −3."
+      },
+      {
+        "id": "inverse-functions-10",
+        "prompt": "For f(x) = 2x + 1 and g(x) = x³ on ℝ, find (f ∘ g)⁻¹(x). Here (f ∘ g)(x) = f(g(x)).",
+        "options": ["∛((x − 1)/2)", "(∛x − 1)/2", "(∛(x − 1))/2", "∛((x + 1)/2)"],
+        "answer": "∛((x − 1)/2)",
+        "hint": "Work out the composition, then undo its operations in reverse order.",
+        "explanation": "The composition is 2x³ + 1. Solving y = 2x³ + 1 gives x = ∛((y − 1)/2) for every real y. This first undoes f and then undoes g."
+      }
+    ]
+  },
+  {
+    "id": "calculus-functional-equations",
+    "quizId": "calculus-functional-equations-v1",
+    "title": "Functional Equations",
+    "questionCount": 10,
+    "marksPerQuestion": 2,
+    "showExplanations": true,
+    "questions": [
+      {
+        "id": "functional-equations-01",
+        "prompt": "If f(x + 3) = 2x − 1 for every real x, which rule gives f(x)?",
+        "options": ["2x − 7", "2x + 5", "2x − 4", "2x − 1"],
+        "answer": "2x − 7",
+        "hint": "Set t = x + 3 and express x in terms of t.",
+        "explanation": "Every real t can be written as x + 3. Substituting x = t − 3 gives f(t) = 2(t − 3) − 1 = 2t − 7. This rule gives f(x + 3) = 2x − 1 for every x."
+      },
+      {
+        "id": "functional-equations-02",
+        "prompt": "Suppose f(x + y) = f(x) + f(y) for all real x and y, and f(2) = 6. What is f(−3/2)?",
+        "options": ["−9/2", "9/2", "−3/2", "−6"],
+        "answer": "−9/2",
+        "hint": "First find f(0) and f(−2). Then link −3/2 and −2 through a common integer multiple.",
+        "explanation": "Additivity gives f(0) = 0 and f(−2) = −6. By repeated addition, 4f(−3/2) = f(−6) = 3f(−2) = −18, so f(−3/2) = −9/2. The given conditions are consistent, for example with f(x) = 3x."
+      },
+      {
+        "id": "functional-equations-03",
+        "prompt": "Suppose f(x + y) = f(x) + f(y) + 2xy for all real x and y, and f(1) = 4. What is f(3)?",
+        "options": ["18", "12", "14", "20"],
+        "answer": "18",
+        "hint": "Set y = 1 twice, starting with x = 1.",
+        "explanation": "At x = y = 1, f(2) = 4 + 4 + 2 = 10. At x = 2 and y = 1, f(3) = 10 + 4 + 4 = 18. For example, f(x) = x² + 3x satisfies the equation and the initial value."
+      },
+      {
+        "id": "functional-equations-04",
+        "prompt": "If 2f(x) + f(−x) = 3x + 6 for every real x, what is f(x)?",
+        "options": ["3x + 2", "x + 2", "−3x + 2", "3x + 6"],
+        "answer": "3x + 2",
+        "hint": "Replace x by −x to get a second equation in the same two function values.",
+        "explanation": "The second equation is 2f(−x) + f(x) = −3x + 6. Doubling the original and subtracting the second gives 3f(x) = 9x + 6. Substitution of f(x) = 3x + 2 gives the required 3x + 6."
+      },
+      {
+        "id": "functional-equations-05",
+        "prompt": "Let f be defined for all nonzero real x. If f(x) + 3f(1/x) = 4x for every x in its domain, what is f(x)?",
+        "options": ["(3/x − x)/2", "(3x − 1/x)/2", "(x + 3/x)/2", "(x − 3/x)/2"],
+        "answer": "(3/x − x)/2",
+        "hint": "Apply the given equation at 1/x and eliminate f(1/x).",
+        "explanation": "At 1/x the equation is f(1/x) + 3f(x) = 4/x. Triple it and subtract the original to get 8f(x) = 12/x − 4x. The resulting rule gives f(x) + 3f(1/x) = (3/x − x + 9x − 3/x)/2 = 4x for every nonzero x, including ±1."
+      },
+      {
+        "id": "functional-equations-06",
+        "prompt": "For every integer n, f(n + 1) − f(n) = 2n, and f(0) = 3. What is f(n)?",
+        "options": ["n(n − 1) + 3", "n² + 3", "n(n + 1) + 3", "2n + 3"],
+        "answer": "n(n − 1) + 3",
+        "hint": "What is the difference between (n + 1)n and n(n − 1)?",
+        "explanation": "The consecutive difference of n(n − 1) is 2n. Thus f(n) − n(n − 1) is the same at adjacent integers and equals its value 3 at n = 0, including when stepping backward to negative integers. The rule has the given difference and initial value."
+      },
+      {
+        "id": "functional-equations-07",
+        "prompt": "Suppose f(x + y) = f(x)f(y) for all real x and y, and f(1) = 3. What is f(−2)?",
+        "options": ["1/9", "−9", "1/6", "9"],
+        "answer": "1/9",
+        "hint": "Find f(0) using 1 + 0, then use 2 + (−2).",
+        "explanation": "From f(1) = f(1)f(0) and f(1) = 3 we get f(0) = 1. Also f(2) = f(1)² = 9. Thus 1 = f(0) = 9f(−2). The function f(x) = 3^x is one example satisfying the givens."
+      },
+      {
+        "id": "functional-equations-08",
+        "prompt": "Let f: ℝ → ℝ satisfy f(f(x)) = x + 2 for every real x. Which identity must hold for every real x?",
+        "options": ["f(x + 2) = f(x) + 2", "f(x + 2) = f(x)", "f(x − 2) = f(x) + 2", "f(f(x)) = f(x) + 2"],
+        "answer": "f(x + 2) = f(x) + 2",
+        "hint": "Write f(f(f(x))) in two ways using the given equation.",
+        "explanation": "Applying f to f(f(x)) = x + 2 gives f(f(f(x))) = f(x + 2). Applying the given equation at the input f(x) gives f(f(f(x))) = f(x) + 2. The example f(x) = x + 1 satisfies the given equation and rules out all three other identities."
+      },
+      {
+        "id": "functional-equations-09",
+        "prompt": "Let f: ℝ → ℝ be bounded on [0, 2]. For every real x, f(x + 2) = f(x) + 4 and f(3x) = 3f(x). Which rule gives f(x)?",
+        "options": ["2x", "4x", "2x + 4", "2x + sin(πx)"],
+        "answer": "2x",
+        "hint": "Subtract a linear function so the shift by 2 gives a periodic function.",
+        "explanation": "Set g(x) = f(x) − 2x. It has period 2, so its bound on [0, 2] applies everywhere. Also g(3x) = 3g(x), giving g(3ⁿx) = 3ⁿg(x) for all nonnegative integers n. Boundedness forces g(x) = 0 at every x. The rule f(x) = 2x satisfies both equations and the bound."
+      },
+      {
+        "id": "functional-equations-10",
+        "prompt": "Suppose f(x + y) + f(x − y) = 2f(x) + 2f(y) for all real x and y, and f(1) = 2. What is f(3)?",
+        "options": ["18", "8", "16", "20"],
+        "answer": "18",
+        "hint": "Find f(0) first. Then use (x, y) = (1, 1) and (2, 1).",
+        "explanation": "Putting y = 0 gives f(0) = 0. The pair (1, 1) gives f(2) = 4f(1) = 8. The pair (2, 1) gives f(3) + 2 = 2(8) + 2(2) = 20, so f(3) = 18. The example f(x) = 2x² satisfies the givens by expansion."
+      }
+    ]
+  }
+]

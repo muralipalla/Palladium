@@ -140,6 +140,7 @@ for (const route of [
   "quizzes/trigonometry_skill_builder.html",
   "quizzes/basic_arithmetic_skill_builder.html",
   "quizzes/permutations_combinations_level_1.html",
+  "quizzes/calculus_skill_builder.html",
   "calculus/index.html"
 ]) {
   expect(index.includes(`href="${route}"`), `Mathematics section is missing active route: ${route}`);
@@ -153,15 +154,17 @@ expect(
     "quizzes/trigonometry_skill_builder.html",
     "quizzes/basic_arithmetic_skill_builder.html",
     "quizzes/permutations_combinations_level_1.html",
+    "quizzes/calculus_skill_builder.html",
     "calculus/index.html"
   ]),
-  "Mathematics must list each skill builder and Calculus once, in the expected order."
+  "Mathematics must list each skill builder and the Calculus lessons in the expected order."
 );
 expect(!mathsSection.includes("Foundations") && !mathsSection.includes("Maths Skill Builders"), "Mathematics retains a duplicate navigation layer.");
 
 for (const [category, children] of [
   ["trigonometry_skill_builder.html", ["trig_angles_quiz_v1.html", "pythagorean_identities_quiz.html", "sum_difference_identities_quiz.html", "double_triple_identities_quiz.html"]],
-  ["basic_arithmetic_skill_builder.html", ["multiplication_practice_v1.html"]]
+  ["basic_arithmetic_skill_builder.html", ["multiplication_practice_v1.html"]],
+  ["calculus_skill_builder.html", ["calculus_domain_range_quiz.html", "calculus_inverse_functions_quiz.html", "calculus_functional_equations_quiz.html", "calculus_evaluation_of_limits.html"]]
 ]) {
   const html = read(path.join("quizzes", category));
   const childRoutes = [...html.matchAll(/class="skill-card" href="([^"]+)"/g)].map(match => match[1]);
@@ -178,7 +181,7 @@ expect(skillBuilders.includes("<h1>Skill Builders</h1>"), "The category overview
 expect(
   JSON.stringify([...skillBuilders.matchAll(/class="skill-card" href="([^"]+)"/g)].map(match => match[1])) === JSON.stringify([
     "vectors_skill_builder.html", "trigonometry_skill_builder.html", "basic_arithmetic_skill_builder.html",
-    "permutations_combinations_level_1.html"
+    "permutations_combinations_level_1.html", "calculus_skill_builder.html"
   ]),
   "The Skill Builders overview must match the Mathematics section."
 );
