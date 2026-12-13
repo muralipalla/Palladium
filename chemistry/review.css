@@ -128,14 +128,12 @@
 }
 
 .sidebar-details {
-  margin-top: 12px;
+  margin: 12px 0 0;
   padding: 10px 5px 0;
   border-top: 1px solid var(--border);
   color: var(--muted);
   font-size: .82rem;
 }
-
-.sidebar-details p { margin: 0 0 7px; }
 
 .collection-header {
   padding: clamp(13px, 2vw, 19px);
