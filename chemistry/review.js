@@ -1,7 +1,13 @@
 "use strict";
 
 const groups = JSON.parse(document.querySelector("#study-data").textContent);
-const stateKey = "ncert-chemistry-review-v1";
+const stateKey = "ncert-chemistry-review-v2";
+const legacyStateKey = "ncert-chemistry-review-v1";
+const stages = [
+  { key: "firstRead", label: "1st read" },
+  { key: "revision", label: "Revision" },
+  { key: "secondRevision", label: "Second revision" },
+];
 const nav = document.querySelector("#collections");
 const list = document.querySelector("#chapters");
 const search = document.querySelector("#search");
@@ -22,7 +28,7 @@ const openTopics = new Set();
 const allItems = [...new Set(groups.flatMap(group => group.chapters.flatMap(chapter =>
   chapter.topics.flatMap(topic => itemIds(chapter, topic))
 )))];
-progress.max = allItems.length;
+progress.max = allItems.length * stages.length;
 
 function storageUnavailable() {
   document.querySelector("#storage-note").textContent =
@@ -30,12 +36,19 @@ function storageUnavailable() {
 }
 
 function loadState() {
+  const marks = Object.fromEntries(stages.map(({ key }) => [key, {}]));
   try {
     const saved = JSON.parse(localStorage.getItem(stateKey));
-    return { reviewed: saved?.reviewed ?? {}, notes: saved?.notes ?? {} };
+    if (saved) {
+      for (const { key } of stages) marks[key] = saved.marks?.[key] ?? {};
+      return { marks, notes: saved.notes ?? {} };
+    }
+    const previous = JSON.parse(localStorage.getItem(legacyStateKey));
+    marks.firstRead = previous?.reviewed ?? {};
+    return { marks, notes: previous?.notes ?? {} };
   } catch {
     storageUnavailable();
-    return { reviewed: {}, notes: {} };
+    return { marks, notes: {} };
   }
 }
 
@@ -83,20 +96,29 @@ function itemIds(chapter, topic) {
   return topic.subtopics.length ? topic.subtopics.map((_, index) => parent + "." + index) : [parent];
 }
 
-function checkbox(ids, name) {
-  const input = make("input");
-  input.type = "checkbox";
-  input.setAttribute("aria-label", name);
-  input.reviewIds = ids;
-  input.addEventListener("change", () => {
-    for (const id of ids) {
-      if (input.checked) state.reviewed[id] = true;
-      else delete state.reviewed[id];
-    }
-    saveState();
-    updateProgress();
-  });
-  return input;
+function stageControls(ids, name) {
+  const controls = make("div", "stage-controls");
+  for (const { key, label } of stages) {
+    const control = make("label");
+    control.title = label;
+    const input = make("input");
+    input.type = "checkbox";
+    input.setAttribute("aria-label", label + " · " + name);
+    input.reviewIds = ids;
+    input.reviewStage = key;
+    input.addEventListener("change", () => {
+      const marks = state.marks[key];
+      for (const id of ids) {
+        if (input.checked) marks[id] = true;
+        else delete marks[id];
+      }
+      saveState();
+      updateProgress();
+    });
+    control.append(input, make("span", "stage-label", label));
+    controls.append(control);
+  }
+  return controls;
 }
 
 function renderTopic(group, chapter, topic, matches) {
@@ -105,13 +127,13 @@ function renderTopic(group, chapter, topic, matches) {
   const ids = itemIds(chapter, topic);
   const number = make("span", "section-number", topic.section);
   const label = make("span", "", topic.topic);
+  const controls = stageControls(ids, topic.topic);
   const page = pageReference(group, topic.page);
-  row.append(checkbox(ids, "Review " + topic.topic));
 
   if (!topic.subtopics.length) {
     const name = make("span", "topic-label");
     name.append(number, label);
-    row.append(name, page);
+    row.append(name, controls, page);
     wrapper.append(row);
     return wrapper;
   }
@@ -139,14 +161,12 @@ function renderTopic(group, chapter, topic, matches) {
 
   for (const index of matches) {
     const subtopic = topic.subtopics[index];
-    const item = make("li");
-    const itemLabel = make("label");
-    itemLabel.append(checkbox([ids[index]], "Review " + subtopic.label), make("span", "", subtopic.label));
-    item.append(itemLabel);
+    const item = make("li", "subtopic-row");
+    item.append(make("span", "subtopic-label", subtopic.label), stageControls([ids[index]], subtopic.label));
     if (subtopic.page && subtopic.page !== topic.page) item.append(pageReference(group, subtopic.page));
     children.append(item);
   }
-  row.append(disclosure, page);
+  row.append(disclosure, controls, page);
   wrapper.append(row, children);
   return wrapper;
 }
@@ -161,7 +181,7 @@ function chapterCard(group, chapter, filtered, query) {
     make("span", "chapter-name", chapter.title));
   const count = make("span", "chapter-count");
   count.reviewIds = chapter.topics.flatMap(topic => itemIds(chapter, topic));
-  count.title = "Reviewed items in this chapter";
+  count.title = "Completed study ticks in this chapter";
   summary.append(make("span", "chevron"), name, count);
   summary.addEventListener("click", () => {
     if (card.open) openChapters.delete(id);
@@ -169,10 +189,13 @@ function chapterCard(group, chapter, filtered, query) {
   });
 
   const body = make("div", "chapter-body");
-  const links = make("div", "chapter-actions");
+  const tools = make("div", "chapter-tools");
   const pdfLabel = pdfs.has(group) ? "Open chapter · PDF p. " + chapter.first + " ↗" : "Starts on collection PDF p. " + chapter.first;
-  links.append(pageReference(group, chapter.first, pdfLabel));
-  body.append(links);
+  const headings = make("div", "stage-headings");
+  headings.setAttribute("aria-hidden", "true");
+  for (const { label } of stages) headings.append(make("span", "", label));
+  tools.append(pageReference(group, chapter.first, pdfLabel), headings);
+  body.append(tools);
   for (const [topic, matches] of filtered) body.append(renderTopic(group, chapter, topic, matches));
 
   const notes = make("label", "notes", "Planning notes");
@@ -211,16 +234,17 @@ function render() {
 }
 
 function updateProgress() {
-  const count = ids => ids.reduce((done, id) => done + Number(Boolean(state.reviewed[id])), 0);
+  const count = (ids, marks) => ids.reduce((done, id) => done + Number(Boolean(marks[id])), 0);
+  const countAllStages = ids => stages.reduce((done, { key }) => done + count(ids, state.marks[key]), 0);
   for (const input of list.querySelectorAll('input[type="checkbox"]')) {
-    const done = count(input.reviewIds);
+    const done = count(input.reviewIds, state.marks[input.reviewStage]);
     input.checked = done === input.reviewIds.length;
     input.indeterminate = done > 0 && done < input.reviewIds.length;
   }
   for (const badge of list.querySelectorAll(".chapter-count")) {
-    badge.textContent = count(badge.reviewIds) + " / " + badge.reviewIds.length;
+    badge.textContent = countAllStages(badge.reviewIds) + " / " + badge.reviewIds.length * stages.length;
   }
-  progress.value = count(allItems);
+  progress.value = countAllStages(allItems);
   totalCount.textContent = progress.value + " / " + progress.max;
 }
 
