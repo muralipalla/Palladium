@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06162f">
+  <meta name="description" content="Plan CBSE Physics study for Classes XI and XII with a searchable skills checklist, suggested prerequisites and revision tracking.">
+  <title>CBSE Physics Skills | Palladium</title>
+  <link rel="canonical" href="https://muralipalla.github.io/Palladium/physics/skills.html">
+  <link rel="stylesheet" href="../css/style.css?v=skills-planner">
+  <link rel="stylesheet" href="../css/skills-planner.css">
+  <script src="skills.js?v=skills-planner" type="module"></script>
+</head>
+<body class="skills-planner-page physics-skills-page">
+  <header class="site-header">
+    <nav class="top-nav" aria-label="Site navigation">
+      <a class="brand palladium-brand" href="../index.html" aria-label="Palladium learning lab home">
+        <span class="palladium-mark" aria-hidden="true"><span class="palladium-number">46</span><span class="palladium-symbol">Pd</span></span>
+        <span class="palladium-wordmark" aria-hidden="true">
+          <span class="palladium-name"><span class="palladium-palla">Palla</span><span class="palladium-dium">dium</span></span>
+          <span class="palladium-tagline">EXPLORE · PRACTICE · LEVEL UP</span>
+        </span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="skills-shell">
+    <nav class="skills-breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html#physics">Physics</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">CBSE Physics Skills</span>
+    </nav>
+
+    <header class="skills-hero">
+      <div>
+        <p class="skills-level">Classes XI and XII · Physics 042</p>
+        <h1><span class="hero-dium">CBSE Physics Skills</span></h1>
+        <p>Work through physics skills by area, review their prerequisites, and track three study passes.</p>
+      </div>
+      <div class="skills-progress" id="skills-progress" hidden>
+        <div>
+          <span id="progress-label">Overall progress</span>
+          <span id="total-count" aria-live="polite"></span>
+        </div>
+        <progress id="total-progress" aria-labelledby="progress-label" value="0" max="1"></progress>
+      </div>
+    </header>
+
+    <noscript>Enable JavaScript to use the skills planner.</noscript>
+    <div class="skills-layout" id="skills-layout" hidden>
+      <aside class="skills-sidebar subject-card">
+        <h2>Skill areas</h2>
+        <nav class="skills-nav" id="skills-nav" aria-label="Skill areas"></nav>
+        <p id="storage-note">Progress and notes are saved in this browser.</p>
+      </aside>
+
+      <section class="skills-content" aria-label="Skill checklist">
+        <div class="skills-filter" role="search" aria-label="Filter skills">
+          <label class="skill-search">Search skills and prerequisites
+            <input type="search" id="skill-search" placeholder="Try force diagrams or circuits" autocomplete="off">
+          </label>
+          <label>Class
+            <select id="skill-grade">
+              <option value="">XI and XII</option>
+              <option value="XI">Class XI</option>
+              <option value="XII">Class XII</option>
+            </select>
+          </label>
+        </div>
+        <div id="skill-groups" class="skill-groups"></div>
+        <p id="skills-empty" role="status" hidden>No skills match these filters.</p>
+        <p class="syllabus-note">Covers theory and selected practical skills from CBSE Physics (042), 2026–27. Prerequisites are suggested study steps.</p>
+      </section>
+    </div>
+  </main>
+
+  <template id="skill-template">
+    <article class="skill-row" tabindex="-1">
+      <div class="skill-description">
+        <header class="skill-title">
+          <h3></h3>
+          <span class="skill-grade"></span>
+          <span class="skill-scope" hidden></span>
+        </header>
+        <p class="skill-goal"></p>
+        <div class="skill-requirements">
+          <strong>Prerequisites</strong>
+          <ul></ul>
+        </div>
+        <a class="skill-resource" hidden></a>
+      </div>
+      <div class="skill-stages">
+        <label><input type="checkbox" data-stage="first-read"><span>1st read</span></label>
+        <label><input type="checkbox" data-stage="revision"><span>Revision</span></label>
+        <label><input type="checkbox" data-stage="second-revision"><span>Second revision</span></label>
+      </div>
+    </article>
+  </template>
+</body>
+</html>

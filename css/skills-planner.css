@@ -1,9 +1,11 @@
-.math-skills-page {
+.skills-planner-page {
   --skills-accent: #c4b5fd;
   --skills-link: #bae6fd;
   --skills-surface: #0b213c;
   accent-color: var(--skills-accent);
 }
+
+.physics-skills-page { --skills-accent: #93c5fd; }
 
 .skills-shell {
   width: min(1180px, calc(100% - 48px));
@@ -157,9 +159,9 @@
 .skill-row:target { background: rgba(124, 58, 237, .12); }
 .skill-title { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 4px; }
 .skill-title h3 { margin: 0; font-size: 1rem; line-height: 1.35; }
-.skill-grade, .skill-formative { padding: 1px 7px; border: 1px solid var(--border); border-radius: 999px; font-size: .71rem; font-weight: 650; }
+.skill-grade, .skill-scope { padding: 1px 7px; border: 1px solid var(--border); border-radius: 999px; font-size: .71rem; font-weight: 650; }
 .skill-grade { color: var(--skills-accent); }
-.skill-formative { color: #fde68a; }
+.skill-scope { color: #fde68a; }
 .skill-goal, .skill-requirements { color: var(--muted); font-size: .89rem; }
 .skill-requirements { margin-top: 7px; }
 .skill-requirements strong { color: var(--text); }
