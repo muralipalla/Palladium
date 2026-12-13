@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06162f">
+  <meta name="description" content="Review NCERT Chemistry for Classes XI and XII. Search chapter checklists, track what you have reviewed, and save notes for your next study session.">
+  <title>NCERT Chemistry Review | Palladium</title>
+  <link rel="canonical" href="https://muralipalla.github.io/Palladium/chemistry/review.html">
+  <link rel="stylesheet" href="../css/style.css?v=chemistry-review">
+  <link rel="stylesheet" href="review.css">
+  <script src="review.js" defer></script>
+</head>
+<body class="chemistry-review-page">
+  <header class="site-header">
+    <nav class="top-nav" aria-label="Site navigation">
+      <a class="brand palladium-brand" href="../index.html" aria-label="Palladium learning lab home">
+        <span class="palladium-mark" aria-hidden="true"><span class="palladium-number">46</span><span class="palladium-symbol">Pd</span></span>
+        <span class="palladium-wordmark" aria-hidden="true">
+          <span class="palladium-name"><span class="palladium-palla">Palla</span><span class="palladium-dium">dium</span></span>
+          <span class="palladium-tagline">EXPLORE · PRACTICE · LEVEL UP</span>
+        </span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="review-shell">
+    <nav class="review-breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html#chemistry">Chemistry</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">NCERT Review</span>
+    </nav>
+
+    <header class="review-hero">
+      <div>
+        <p class="review-level">Classes XI and XII</p>
+        <h1><span class="hero-dium">NCERT Chemistry Review</span></h1>
+        <p class="review-description">Tick the topics you’ve reviewed and make a note of what to revisit.</p>
+      </div>
+      <div class="review-progress" id="progress-panel" hidden>
+        <div class="progress-heading">
+          <span id="progress-label">Overall progress</span>
+          <span id="total-count" aria-live="polite"></span>
+        </div>
+        <progress id="total-progress" aria-labelledby="progress-label" value="0" max="1"></progress>
+      </div>
+    </header>
+
+    <noscript>Enable JavaScript to use the checklist.</noscript>
+    <div class="review-layout" id="review-layout" hidden>
+      <aside class="review-sidebar subject-card">
+        <h2>Study collections</h2>
+        <nav class="collection-nav" aria-label="Study collections" id="collections"></nav>
+        <div class="sidebar-details">
+          <p id="storage-note">Progress and notes are saved in this browser.</p>
+          <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener">NCERT textbook catalogue ↗</a>
+        </div>
+      </aside>
+
+      <section class="collection" aria-labelledby="group-title">
+        <header class="collection-header">
+          <h2 id="group-title"></h2>
+          <div class="review-controls">
+            <input type="search" id="search" placeholder="Search this collection" aria-label="Search this collection" autocomplete="off">
+            <div class="expand-controls">
+              <label><input type="checkbox" id="show-topics"> Expand chapters</label>
+              <label><input type="checkbox" id="show-subtopics"> Expand subtopics</label>
+            </div>
+          </div>
+          <div class="pdf-tools">
+            <div class="pdf-actions">
+              <input type="file" id="pdf-file" accept=".pdf,application/pdf" hidden>
+              <button class="pdf-button" id="choose-pdf" type="button" aria-describedby="pdf-status">Select local PDF</button>
+              <a class="review-link" id="group-pdf" target="_blank" rel="noopener" hidden>Open PDF ↗</a>
+            </div>
+            <p id="pdf-status" role="status"></p>
+          </div>
+        </header>
+        <div class="chapters" id="chapters"></div>
+        <p id="empty" role="status" hidden>No matching chapters, topics or subtopics.</p>
+      </section>
+    </div>
+  </main>
+
+  <script id="study-data" type="application/json">
+    [
+      {
+        "title": "Organic Chemistry",
+        "pdf": "01 Organic Chemistry.pdf",
+        "chapters": [
+          {
+            "key": "organic",
+            "grade": "XI",
+            "unit": 8,
+            "title": "Organic Chemistry – Some Basic Principles and Techniques",
+            "edition": "NCERT 2026–27",
+            "first": 2,
+            "topics": [
+              {"section":"8.1","topic":"Introduction to organic chemistry","page":2,"subtopics":[
+                {"label":"Scope of organic chemistry","page":null},
+                {"label":"Carbon compounds and catenation","page":null}
+              ]},
+              {"section":"8.2","topic":"Tetravalence of carbon and molecular shapes","page":3,"subtopics":[
+                {"label":"The shapes of carbon compounds","page":3},
+                {"label":"Some characteristic features of bonds","page":3},
+                {"label":"Carbon hybridisation (sp, sp² and sp³)","page":null},
+                {"label":"Geometry of methane, ethene and ethyne","page":null},
+                {"label":"Sigma and pi bonds","page":null}
+              ]},
+              {"section":"8.3","topic":"Representing organic structures","page":4,"subtopics":[
+                {"label":"Complete, condensed and bond-line structural formulas","page":4},
+                {"label":"Three-dimensional representation of organic molecules","page":6},
+                {"label":"Wedge–dash notation","page":null},
+                {"label":"Ball-and-stick and space-filling models","page":null}
+              ]},
+              {"section":"8.4","topic":"Classification of organic compounds","page":7,"subtopics":[
+                {"label":"Functional group","page":8},
+                {"label":"Homologous series","page":8},
+                {"label":"Open-chain and cyclic compounds","page":null},
+                {"label":"Carbocyclic and heterocyclic compounds","page":null},
+                {"label":"Aromatic and alicyclic compounds","page":null}
+              ]},
+              {"section":"8.5","topic":"Nomenclature of organic compounds","page":8,"subtopics":[
+                {"label":"The IUPAC system of nomenclature","page":8},
+                {"label":"IUPAC nomenclature of alkanes","page":9},
+                {"label":"Naming compounds with functional groups","page":11},
+                {"label":"Naming substituted benzene compounds","page":14},
+                {"label":"Parent chain, numbering and substituents","page":null},
+                {"label":"Common names and IUPAC names","page":null},
+                {"label":"Naming with multiple functional groups","page":null}
+              ]},
+              {"section":"8.6","topic":"Isomerism","page":16,"subtopics":[
+                {"label":"Structural isomerism","page":16},
+                {"label":"Stereoisomerism","page":17},
+                {"label":"Chain, position, functional and metameric isomerism","page":null}
+              ]},
+              {"section":"8.7","topic":"Fundamentals of organic reaction mechanisms","page":17,"subtopics":[
+                {"label":"Fission of a covalent bond","page":17},
+                {"label":"Substrate and reagent","page":18},
+                {"label":"Electron movement and curved-arrow notation","page":19},
+                {"label":"Electron displacement effects in covalent bonds","page":20},
+                {"label":"Inductive effect","page":20},
+                {"label":"Resonance structure","page":21},
+                {"label":"Resonance effect","page":22},
+                {"label":"Electromeric effect","page":23},
+                {"label":"Hyperconjugation","page":23},
+                {"label":"Types of organic reactions and mechanisms","page":24},
+                {"label":"Homolytic and heterolytic cleavage","page":null},
+                {"label":"Radicals, carbocations and carbanions","page":null},
+                {"label":"Electrophiles and nucleophiles","page":null},
+                {"label":"Substitution, addition, elimination and rearrangement","page":null}
+              ]},
+              {"section":"8.8","topic":"Purification of organic compounds","page":24,"subtopics":[
+                {"label":"Sublimation","page":25},
+                {"label":"Crystallisation","page":25},
+                {"label":"Distillation","page":25},
+                {"label":"Differential extraction","page":27},
+                {"label":"Chromatography","page":27},
+                {"label":"Simple, fractional and steam distillation","page":null},
+                {"label":"Distillation under reduced pressure","page":null},
+                {"label":"Adsorption and partition chromatography","page":null}
+              ]},
+              {"section":"8.9","topic":"Qualitative analysis","page":30,"subtopics":[
+                {"label":"Detection of carbon and hydrogen","page":30},
+                {"label":"Detection of other elements","page":30},
+                {"label":"Lassaigne’s test for nitrogen, sulphur and halogens","page":null},
+                {"label":"Phosphorus detection","page":null}
+              ]},
+              {"section":"8.10","topic":"Quantitative analysis","page":31,"subtopics":[
+                {"label":"Carbon and hydrogen","page":31},
+                {"label":"Nitrogen","page":32},
+                {"label":"Halogen estimation by the Carius method","page":35},
+                {"label":"Sulphur","page":35},
+                {"label":"Phosphorus","page":36},
+                {"label":"Oxygen","page":36},
+                {"label":"Estimation of carbon and hydrogen","page":null},
+                {"label":"Dumas and Kjeldahl methods","page":null},
+                {"label":"Estimation of halogens, sulphur, phosphorus and oxygen","page":null}
+              ]}
+            ]
+          },
+          {
+            "key": "hydrocarbons",
+            "grade": "XI",
+            "unit": 9,
+            "title": "Hydrocarbons",
+            "edition": "NCERT 2026–27",
+            "first": 41,
+            "topics": [
+              {"section":"9.1","topic":"Classification of hydrocarbons","page":41,"subtopics":[
+                {"label":"Saturated, unsaturated and aromatic hydrocarbons","page":null}
+              ]},
+              {"section":"9.2","topic":"Alkanes","page":42,"subtopics":[
+                {"label":"Nomenclature and isomerism","page":42},
+                {"label":"Preparation","page":46},
+                {"label":"Properties","page":47},
+                {"label":"Conformations","page":51},
+                {"label":"Wurtz reaction and decarboxylation","page":null},
+                {"label":"Physical properties","page":null},
+                {"label":"Radical halogenation, combustion, isomerisation, aromatisation and cracking","page":null},
+                {"label":"Staggered and eclipsed ethane conformations","page":null}
+              ]},
+              {"section":"9.3","topic":"Alkenes","page":52,"subtopics":[
+                {"label":"Structure of double bond","page":52},
+                {"label":"Nomenclature","page":52},
+                {"label":"Isomerism","page":53},
+                {"label":"Preparation","page":55},
+                {"label":"Properties","page":56},
+                {"label":"Geometrical isomerism","page":null},
+                {"label":"Preparation by elimination","page":null},
+                {"label":"Electrophilic addition and Markovnikov’s rule","page":null},
+                {"label":"Peroxide effect","page":null},
+                {"label":"Oxidation, ozonolysis and polymerisation","page":null}
+              ]},
+              {"section":"9.4","topic":"Alkynes","page":60,"subtopics":[
+                {"label":"Nomenclature and isomerism","page":60},
+                {"label":"Structure of triple bond","page":61},
+                {"label":"Preparation","page":61},
+                {"label":"Properties","page":62},
+                {"label":"Terminal alkyne acidity","page":null},
+                {"label":"Addition and polymerisation reactions","page":null}
+              ]},
+              {"section":"9.5","topic":"Aromatic hydrocarbons","page":64,"subtopics":[
+                {"label":"Nomenclature and isomerism","page":64},
+                {"label":"Structure of benzene","page":65},
+                {"label":"Aromaticity","page":67},
+                {"label":"Preparation of benzene","page":67},
+                {"label":"Properties","page":68},
+                {"label":"Directive influence of a functional group in monosubstituted benzene","page":70},
+                {"label":"Benzene structure, resonance and Hückel’s rule","page":null},
+                {"label":"Electrophilic aromatic substitution","page":null},
+                {"label":"Ortho/para and meta directing effects","page":null}
+              ]},
+              {"section":"9.6","topic":"Carcinogenicity and toxicity","page":71,"subtopics":[
+                {"label":"Polycyclic aromatic hydrocarbons","page":null}
+              ]}
+            ]
+          },
+          {
+            "key": "halo",
+            "grade": "XII",
+            "unit": 6,
+            "title": "Haloalkanes and Haloarenes",
+            "edition": "NCERT 2026–27",
+            "first": 74,
+            "topics": [
+              {"section":"6.1","topic":"Classification of haloalkanes and haloarenes","page":75,"subtopics":[
+                {"label":"On the basis of number of halogen atoms","page":75},
+                {"label":"Halogen attached to sp³ carbon","page":75},
+                {"label":"Halogen attached to sp² carbon","page":76},
+                {"label":"Primary, secondary and tertiary alkyl halides","page":null},
+                {"label":"Allylic, benzylic, vinylic and aryl halides","page":null},
+                {"label":"Geminal and vicinal dihalides","page":null}
+              ]},
+              {"section":"6.2","topic":"Nomenclature","page":76,"subtopics":[
+                {"label":"Common and IUPAC names","page":null}
+              ]},
+              {"section":"6.3","topic":"Nature of the carbon–halogen bond","page":78,"subtopics":[
+                {"label":"Bond polarity, lengths and strengths","page":null}
+              ]},
+              {"section":"6.4","topic":"Preparation of haloalkanes","page":79,"subtopics":[
+                {"label":"From alcohols","page":79},
+                {"label":"From hydrocarbons","page":79},
+                {"label":"Halogen exchange","page":80},
+                {"label":"Alcohols and hydrocarbons as starting materials","page":null},
+                {"label":"Finkelstein and Swarts reactions","page":null}
+              ]},
+              {"section":"6.5","topic":"Preparation of haloarenes","page":81,"subtopics":[
+                {"label":"Electrophilic substitution","page":null},
+                {"label":"Preparation from diazonium salts","page":null}
+              ]},
+              {"section":"6.6","topic":"Physical properties","page":82,"subtopics":[
+                {"label":"Boiling point, density and solubility","page":null}
+              ]},
+              {"section":"6.7","topic":"Chemical reactions","page":84,"subtopics":[
+                {"label":"Reactions of haloalkanes","page":84},
+                {"label":"Reactions of haloarenes","page":96},
+                {"label":"SN1 and SN2","page":null},
+                {"label":"Chirality, optical activity, inversion and racemisation","page":null},
+                {"label":"Elimination and substitution","page":null},
+                {"label":"Grignard reagents and metal coupling","page":null},
+                {"label":"Nucleophilic and electrophilic substitution of haloarenes","page":null}
+              ]},
+              {"section":"6.8","topic":"Polyhalogen compounds","page":102,"subtopics":[
+                {"label":"Dichloromethane","page":102},
+                {"label":"Chloroform","page":102},
+                {"label":"Iodoform","page":102},
+                {"label":"Carbon tetrachloride","page":102},
+                {"label":"Freons","page":103},
+                {"label":"DDT","page":103},
+                {"label":"Uses and environmental effects of freons and DDT","page":null}
+              ]}
+            ]
+          },
+          {
+            "key": "alcohol",
+            "grade": "XII",
+            "unit": 7,
+            "title": "Alcohols, Phenols and Ethers",
+            "edition": "NCERT 2026–27",
+            "first": 108,
+            "topics": [
+              {"section":"7.1","topic":"Classification of alcohols, phenols and ethers","page":109,"subtopics":[
+                {"label":"Alcohols— mono, di, tri or polyhydric alcohols","page":109},
+                {"label":"Phenols— mono, di and trihydric phenols","page":110},
+                {"label":"Ethers","page":110},
+                {"label":"Primary, secondary and tertiary alcohols","page":null},
+                {"label":"Mono-, di- and polyhydric compounds","page":null}
+              ]},
+              {"section":"7.2","topic":"Nomenclature","page":110,"subtopics":[
+                {"label":"Common names and IUPAC naming","page":null}
+              ]},
+              {"section":"7.3","topic":"Structures of functional groups","page":113,"subtopics":[
+                {"label":"Carbon–oxygen bond lengths, angles and resonance in phenol","page":null}
+              ]},
+              {"section":"7.4","topic":"Alcohols and phenols","page":114,"subtopics":[
+                {"label":"Preparation of alcohols","page":114},
+                {"label":"Preparation of phenols","page":116},
+                {"label":"Physical properties","page":118},
+                {"label":"Chemical reactions","page":119},
+                {"label":"Hydration and hydroboration of alkenes","page":null},
+                {"label":"Reduction of carbonyl compounds and Grignard addition","page":null},
+                {"label":"Phenol from chlorobenzene, sulphonates, diazonium salts and cumene","page":null},
+                {"label":"Hydrogen bonding and solubility","page":null},
+                {"label":"Acidity and substituent effects","page":null},
+                {"label":"Esterification, dehydration, substitution and oxidation","page":null},
+                {"label":"Kolbe and Reimer–Tiemann reactions","page":null},
+                {"label":"Electrophilic substitution of phenol","page":null}
+              ]},
+              {"section":"7.5","topic":"Commercially important alcohols","page":129,"subtopics":[
+                {"label":"Methanol","page":null},
+                {"label":"Ethanol","page":null}
+              ]},
+              {"section":"7.6","topic":"Ethers","page":130,"subtopics":[
+                {"label":"Preparation of ethers","page":130},
+                {"label":"Physical properties","page":132},
+                {"label":"Chemical reactions","page":132},
+                {"label":"Dehydration of alcohols","page":null},
+                {"label":"Williamson ether synthesis","page":null},
+                {"label":"Boiling points and solubility","page":null},
+                {"label":"Cleavage by hydrogen halides","page":null},
+                {"label":"Electrophilic substitution","page":null}
+              ]}
+            ]
+          },
+          {
+            "key": "carbonyl",
+            "grade": "XII",
+            "unit": 8,
+            "title": "Aldehydes, Ketones and Carboxylic Acids",
+            "edition": "NCERT 2026–27",
+            "first": 142,
+            "topics": [
+              {"section":"8.1","topic":"Carbonyl nomenclature and structure","page":143,"subtopics":[
+                {"label":"Nomenclature of aldehydes and ketones","page":143},
+                {"label":"Structure of the carbonyl group","page":146},
+                {"label":"Common names and IUPAC names","page":null},
+                {"label":"Carbonyl geometry and polarity","page":null}
+              ]},
+              {"section":"8.2","topic":"Preparation of aldehydes and ketones","page":146,"subtopics":[
+                {"label":"Preparation of aldehydes and ketones","page":146},
+                {"label":"Preparation of aldehydes","page":147},
+                {"label":"Preparation of ketones","page":148},
+                {"label":"Oxidation and dehydrogenation of alcohols","page":null},
+                {"label":"Ozonolysis and hydration of alkynes","page":null},
+                {"label":"Rosenmund, Stephen and Etard reactions","page":null},
+                {"label":"Gattermann–Koch reaction","page":null},
+                {"label":"Ketones from acyl chlorides, nitriles and Friedel–Crafts acylation","page":null}
+              ]},
+              {"section":"8.3","topic":"Physical properties of aldehydes and ketones","page":150,"subtopics":[
+                {"label":"Boiling points and solubility","page":null}
+              ]},
+              {"section":"8.4","topic":"Reactions of aldehydes and ketones","page":151,"subtopics":[
+                {"label":"Nucleophilic addition of cyanide, bisulphite, Grignard reagents, alcohols and ammonia derivatives","page":null},
+                {"label":"Reductions to alcohols and hydrocarbons","page":null},
+                {"label":"Oxidation, Tollens’ reagent, Fehling’s solution and haloform test","page":null},
+                {"label":"Aldol and cross-aldol reactions","page":null},
+                {"label":"Cannizzaro reaction","page":null},
+                {"label":"Aromatic substitution","page":null}
+              ]},
+              {"section":"8.5","topic":"Uses of aldehydes and ketones","page":158,"subtopics":[]},
+              {"section":"8.6","topic":"Carboxyl nomenclature and structure","page":159,"subtopics":[
+                {"label":"Nomenclature of carboxylic acids","page":159},
+                {"label":"Structure of carboxyl group","page":160},
+                {"label":"Common and IUPAC names","page":null},
+                {"label":"Geometry and resonance of the carboxyl group","page":null}
+              ]},
+              {"section":"8.7","topic":"Preparation of carboxylic acids","page":160,"subtopics":[
+                {"label":"Oxidation of alcohols, aldehydes and alkylbenzenes","page":null},
+                {"label":"Hydrolysis of nitriles, amides and acid derivatives","page":null},
+                {"label":"Grignard reagents and carbon dioxide","page":null}
+              ]},
+              {"section":"8.8","topic":"Physical properties of carboxylic acids","page":164,"subtopics":[
+                {"label":"Hydrogen bonding, dimers, boiling points and solubility","page":null}
+              ]},
+              {"section":"8.9","topic":"Reactions of carboxylic acids","page":164,"subtopics":[
+                {"label":"Reactions involving cleavage of the O–H bond","page":164},
+                {"label":"Reactions involving cleavage of the C–OH bond","page":166},
+                {"label":"Reactions involving the –COOH group","page":168},
+                {"label":"Substitution reactions in the hydrocarbon part","page":168},
+                {"label":"Acidity and substituent effects","page":null},
+                {"label":"Esterification, acid chlorides and amides","page":null},
+                {"label":"Reduction and decarboxylation","page":null},
+                {"label":"Hell–Volhard–Zelinsky reaction","page":null},
+                {"label":"Aromatic substitution","page":null}
+              ]},
+              {"section":"8.10","topic":"Uses of carboxylic acids","page":169,"subtopics":[]}
+            ]
+          },
+          {
+            "key": "amines",
+            "grade": "XII",
+            "unit": 9,
+            "title": "Amines",
+            "edition": "NCERT 2026–27",
+            "first": 174,
+            "topics": [
+              {"section":"9.1","topic":"Structure of amines","page":174,"subtopics":[
+                {"label":"Pyramidal nitrogen and lone pair","page":null}
+              ]},
+              {"section":"9.2","topic":"Classification of amines","page":175,"subtopics":[
+                {"label":"Primary, secondary and tertiary amines","page":null},
+                {"label":"Aliphatic and aromatic amines","page":null}
+              ]},
+              {"section":"9.3","topic":"Nomenclature of amines","page":175,"subtopics":[
+                {"label":"Common names and IUPAC naming","page":null}
+              ]},
+              {"section":"9.4","topic":"Preparation of amines","page":177,"subtopics":[
+                {"label":"Reduction of nitro compounds, nitriles and amides","page":null},
+                {"label":"Ammonolysis","page":null},
+                {"label":"Gabriel phthalimide synthesis","page":null},
+                {"label":"Hofmann bromamide reaction","page":null}
+              ]},
+              {"section":"9.5","topic":"Physical properties of amines","page":180,"subtopics":[
+                {"label":"Hydrogen bonding, boiling point and solubility","page":null}
+              ]},
+              {"section":"9.6","topic":"Chemical reactions of amines","page":181,"subtopics":[
+                {"label":"Basicity and comparison of aliphatic and aromatic amines","page":null},
+                {"label":"Alkylation and acylation","page":null},
+                {"label":"Carbylamine test","page":null},
+                {"label":"Nitrous acid reactions","page":null},
+                {"label":"Hinsberg test","page":null},
+                {"label":"Aromatic substitution","page":null}
+              ]},
+              {"section":"9.7","topic":"Preparation of diazonium salts","page":189,"subtopics":[
+                {"label":"Diazotisation","page":null}
+              ]},
+              {"section":"9.8","topic":"Physical properties of diazonium salts","page":190,"subtopics":[
+                {"label":"Stability of aromatic diazonium salts","page":null}
+              ]},
+              {"section":"9.9","topic":"Chemical reactions of diazonium salts","page":190,"subtopics":[
+                {"label":"Replacement of the diazonium group","page":null},
+                {"label":"Sandmeyer and Gattermann reactions","page":null},
+                {"label":"Reactions retaining nitrogen","page":null},
+                {"label":"Azo coupling","page":null}
+              ]},
+              {"section":"9.10","topic":"Synthetic importance of diazonium salts","page":191,"subtopics":[
+                {"label":"Preparation of substituted aromatic compounds","page":null}
+              ]}
+            ]
+          },
+          {
+            "key": "biomolecules",
+            "grade": "XII",
+            "unit": 10,
+            "title": "Biomolecules",
+            "edition": "NCERT 2026–27",
+            "first": 196,
+            "topics": [
+              {"section":"10.1","topic":"Carbohydrates","page":196,"subtopics":[
+                {"label":"Classification of carbohydrates","page":197},
+                {"label":"Monosaccharides","page":197},
+                {"label":"Glucose","page":197},
+                {"label":"Fructose","page":201},
+                {"label":"Disaccharides","page":202},
+                {"label":"Polysaccharides","page":203},
+                {"label":"Importance of carbohydrates","page":204},
+                {"label":"Reducing and non-reducing sugars","page":null},
+                {"label":"Open-chain and cyclic structures of glucose and fructose","page":null},
+                {"label":"Sucrose, maltose and lactose","page":null},
+                {"label":"Starch, cellulose and glycogen","page":null}
+              ]},
+              {"section":"10.2","topic":"Proteins","page":205,"subtopics":[
+                {"label":"Amino acids","page":205},
+                {"label":"Classification of amino acids","page":206},
+                {"label":"Structure of proteins","page":207},
+                {"label":"Denaturation of proteins","page":209},
+                {"label":"Essential and non-essential amino acids","page":null},
+                {"label":"Zwitterions","page":null},
+                {"label":"Peptide bonds","page":null},
+                {"label":"Fibrous and globular proteins","page":null},
+                {"label":"Primary, secondary, tertiary and quaternary structures","page":null}
+              ]},
+              {"section":"10.3","topic":"Enzymes","page":210,"subtopics":[
+                {"label":"Mechanism of enzyme action","page":210},
+                {"label":"Enzyme specificity and catalysis","page":null}
+              ]},
+              {"section":"10.4","topic":"Vitamins","page":210,"subtopics":[
+                {"label":"Classification of vitamins","page":211},
+                {"label":"Water-soluble and fat-soluble vitamins","page":null},
+                {"label":"Sources and deficiency diseases","page":null}
+              ]},
+              {"section":"10.5","topic":"Nucleic acids","page":212,"subtopics":[
+                {"label":"Chemical composition of nucleic acids","page":212},
+                {"label":"Structure of nucleic acids","page":213},
+                {"label":"Biological functions of nucleic acids","page":215},
+                {"label":"Nucleosides and nucleotides","page":null},
+                {"label":"DNA and RNA","page":null},
+                {"label":"Base pairing and biological functions","page":null}
+              ]},
+              {"section":"10.6","topic":"Hormones","page":215,"subtopics":[
+                {"label":"Hormonal regulation and biological roles","page":null}
+              ]}
+            ]
+          },
+          {
+            "key": "polymers",
+            "grade": "XII",
+            "unit": 15,
+            "title": "Polymers",
+            "edition": "Earlier NCERT",
+            "first": 218,
+            "topics": [
+              {"section":"15.1","topic":"Classification of polymers","page":218,"subtopics":[
+                {"label":"Natural, semi-synthetic and synthetic","page":null},
+                {"label":"Linear, branched and cross-linked","page":null},
+                {"label":"Addition and condensation polymers","page":null},
+                {"label":"Thermoplastics, thermosets, fibres and elastomers","page":null}
+              ]},
+              {"section":"15.2","topic":"Polymerisation reactions","page":219,"subtopics":[
+                {"label":"Addition or chain-growth polymerisation","page":219},
+                {"label":"Free-radical mechanism","page":219},
+                {"label":"Preparation of common addition polymers","page":220},
+                {"label":"Condensation or step-growth polymerisation","page":222},
+                {"label":"Preparation of common condensation polymers","page":222},
+                {"label":"Copolymerisation","page":224},
+                {"label":"Rubber","page":225},
+                {"label":"Free-radical chain growth","page":null},
+                {"label":"Low- and high-density polyethylene, PTFE and PAN","page":null},
+                {"label":"Nylons, polyesters, Bakelite and melamine polymers","page":null},
+                {"label":"Natural and synthetic rubbers and vulcanisation","page":null}
+              ]},
+              {"section":"15.3","topic":"Molecular mass of polymers","page":227,"subtopics":[
+                {"label":"Distribution of chain lengths and average molecular masses","page":null}
+              ]},
+              {"section":"15.4","topic":"Biodegradable polymers","page":227,"subtopics":[
+                {"label":"PHBV and nylon-2–nylon-6","page":null}
+              ]},
+              {"section":"15.5","topic":"Commercially important polymers","page":228,"subtopics":[
+                {"label":"Monomers, properties and uses","page":null}
+              ]}
+            ]
+          },
+          {
+            "key": "everyday",
+            "grade": "XII",
+            "unit": 16,
+            "title": "Chemistry in Everyday Life",
+            "edition": "Earlier NCERT",
+            "first": 232,
+            "topics": [
+              {"section":"16.1","topic":"Drugs and their classification","page":232,"subtopics":[
+                {"label":"Bases for classifying drugs","page":233},
+                {"label":"Pharmacological effect, drug action, chemical structure and molecular targets","page":null}
+              ]},
+              {"section":"16.2","topic":"Drug–target interaction","page":233,"subtopics":[
+                {"label":"Enzymes as drug targets","page":233},
+                {"label":"Receptors as drug targets","page":235},
+                {"label":"Enzyme inhibitors","page":null},
+                {"label":"Competitive and non-competitive inhibition","page":null},
+                {"label":"Receptor signalling","page":null},
+                {"label":"Agonists and antagonists","page":null}
+              ]},
+              {"section":"16.3","topic":"Therapeutic action of drug classes","page":236,"subtopics":[
+                {"label":"Antacids","page":236},
+                {"label":"Antihistamines","page":236},
+                {"label":"Neurologically active drugs","page":237},
+                {"label":"Antimicrobials","page":239},
+                {"label":"Antifertility drugs","page":241},
+                {"label":"Tranquillisers and analgesics","page":null},
+                {"label":"Antibiotics, antiseptics and disinfectants","page":null}
+              ]},
+              {"section":"16.4","topic":"Chemicals in food","page":242,"subtopics":[
+                {"label":"Artificial sweetening agents","page":242},
+                {"label":"Food preservatives","page":243},
+                {"label":"Antioxidants in food","page":243},
+                {"label":"Sweeteners, preservatives and antioxidants","page":null}
+              ]},
+              {"section":"16.5","topic":"Cleansing agents","page":243,"subtopics":[
+                {"label":"Soaps","page":243},
+                {"label":"Synthetic detergents","page":245},
+                {"label":"Soaps, hard water and scum","page":null},
+                {"label":"Anionic, cationic and non-ionic detergents","page":null},
+                {"label":"Biodegradability","page":null}
+              ]}
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Atomic Structure, Periodicity and Bonding",
+        "pdf": "02 Atom and Bonding.pdf",
+        "chapters": [
+          {
+            "key": "atom",
+            "grade": "XI",
+            "unit": 2,
+            "title": "Structure of Atom",
+            "edition": "NCERT 2026–27",
+            "first": 2,
+            "topics": [
+              {"section":"2.1","topic":"Discovery of subatomic particles","page":3,"subtopics":[
+                {"label":"Discovery of electron","page":3},
+                {"label":"Charge to mass ratio of electron","page":4},
+                {"label":"Charge on the electron","page":4},
+                {"label":"Discovery of protons and neutrons","page":5},
+                {"label":"Cathode rays and the electron","page":null},
+                {"label":"Charge-to-mass ratio","page":null},
+                {"label":"Millikan oil-drop experiment","page":null},
+                {"label":"Protons and neutrons","page":null}
+              ]},
+              {"section":"2.2","topic":"Atomic models","page":5,"subtopics":[
+                {"label":"Thomson model of atom","page":6},
+                {"label":"Rutherford’s nuclear model of atom","page":7},
+                {"label":"Atomic number and mass number","page":8},
+                {"label":"Isobars and isotopes","page":8},
+                {"label":"Drawbacks of Rutherford model","page":9},
+                {"label":"Thomson model","page":null},
+                {"label":"Rutherford scattering and nuclear model","page":null},
+                {"label":"Atomic and mass numbers","page":null},
+                {"label":"Isotopes and isobars","page":null}
+              ]},
+              {"section":"2.3","topic":"Developments leading to Bohr’s atomic model","page":10,"subtopics":[
+                {"label":"Wave nature of electromagnetic radiation","page":10},
+                {"label":"Particle nature of electromagnetic radiation: Planck’s quantum theory","page":12},
+                {"label":"Evidence for quantised electronic energy levels","page":17},
+                {"label":"Electromagnetic radiation","page":null},
+                {"label":"Planck’s quantum theory","page":null},
+                {"label":"Black-body radiation","page":null},
+                {"label":"Photoelectric effect","page":null},
+                {"label":"Emission and absorption spectra","page":null}
+              ]},
+              {"section":"2.4","topic":"Bohr’s model for the hydrogen atom","page":19,"subtopics":[
+                {"label":"Explanation of line spectrum of hydrogen","page":21},
+                {"label":"Limitations of Bohr’s model","page":22},
+                {"label":"Postulates","page":null},
+                {"label":"Radii and energies of hydrogen-like atoms","page":null},
+                {"label":"Spectral transitions and hydrogen spectral series","page":null}
+              ]},
+              {"section":"2.5","topic":"Towards the quantum mechanical model","page":22,"subtopics":[
+                {"label":"Dual behaviour of matter","page":22},
+                {"label":"Heisenberg’s uncertainty principle","page":23},
+                {"label":"de Broglie wavelength","page":null},
+                {"label":"Heisenberg uncertainty principle","page":null}
+              ]},
+              {"section":"2.6","topic":"Quantum mechanical model of the atom","page":26,"subtopics":[
+                {"label":"Orbitals and quantum numbers","page":27},
+                {"label":"Shapes of atomic orbitals","page":30},
+                {"label":"Energies of orbitals","page":32},
+                {"label":"Filling of orbitals in atom","page":34},
+                {"label":"Electronic configuration of atoms","page":36},
+                {"label":"Stability of completely filled and half filled subshells","page":37},
+                {"label":"Probability and wavefunctions","page":null},
+                {"label":"Principal, azimuthal, magnetic and spin quantum numbers","page":null},
+                {"label":"Nodes and orbital shapes","page":null},
+                {"label":"Aufbau principle, Pauli exclusion principle and Hund’s rule","page":null},
+                {"label":"Exceptions to orbital filling","page":null}
+              ]}
+            ]
+          },
+          {
+            "key": "periodic",
+            "grade": "XI",
+            "unit": 3,
+            "title": "Classification of Elements and Periodicity in Properties",
+            "edition": "NCERT 2026–27",
+            "first": 47,
+            "topics": [
+              {"section":"3.1","topic":"Why classify elements?","page":47,"subtopics":[
+                {"label":"Organising elements by recurring properties","page":null}
+              ]},
+              {"section":"3.2","topic":"Development of periodic classification","page":48,"subtopics":[
+                {"label":"Döbereiner’s triads","page":null},
+                {"label":"Newlands’ law of octaves","page":null},
+                {"label":"Mendeleev’s periodic law and table","page":null}
+              ]},
+              {"section":"3.3","topic":"Modern periodic law and the periodic table","page":51,"subtopics":[
+                {"label":"Atomic number, periods and groups","page":null},
+                {"label":"Long form of the periodic table","page":null}
+              ]},
+              {"section":"3.4","topic":"Naming elements with atomic numbers above 100","page":51,"subtopics":[
+                {"label":"IUPAC systematic names and symbols","page":null}
+              ]},
+              {"section":"3.5","topic":"Electronic configurations and the periodic table","page":54,"subtopics":[
+                {"label":"Period number, valence shell and group relationships","page":null}
+              ]},
+              {"section":"3.6","topic":"Electronic configurations and types of elements","page":55,"subtopics":[
+                {"label":"The s-block elements","page":55},
+                {"label":"The p-block elements","page":57},
+                {"label":"The d-block elements (transition elements)","page":57},
+                {"label":"The f-block elements (inner-transition elements)","page":57},
+                {"label":"Metals, non-metals and metalloids","page":58},
+                {"label":"s-, p-, d- and f-blocks","page":null}
+              ]},
+              {"section":"3.7","topic":"Periodic trends in properties","page":58,"subtopics":[
+                {"label":"Trends in physical properties","page":58},
+                {"label":"Periodic trends in chemical properties","page":65},
+                {"label":"Periodic trends and chemical reactivity","page":67},
+                {"label":"Atomic and ionic radii","page":null},
+                {"label":"Isoelectronic species","page":null},
+                {"label":"Shielding and effective nuclear charge","page":null},
+                {"label":"Ionisation enthalpy, electron gain enthalpy and electronegativity","page":null},
+                {"label":"Valence and oxidation states","page":null},
+                {"label":"First-member anomalies and diagonal relationships","page":null},
+                {"label":"Trends in reactivity","page":null}
+              ]}
+            ]
+          },
+          {
+            "key": "bonding",
+            "grade": "XI",
+            "unit": 4,
+            "title": "Chemical Bonding and Molecular Structure",
+            "edition": "NCERT 2026–27",
+            "first": 73,
+            "topics": [
+              {"section":"4.1","topic":"Kössel–Lewis approach to chemical bonding","page":74,"subtopics":[
+                {"label":"Octet rule","page":75},
+                {"label":"Covalent bond","page":75},
+                {"label":"Lewis structures of simple molecules","page":76},
+                {"label":"Formal charge","page":77},
+                {"label":"Limitations of the octet rule","page":78}
+              ]},
+              {"section":"4.2","topic":"Ionic or electrovalent bond","page":79,"subtopics":[
+                {"label":"Lattice enthalpy","page":80},
+                {"label":"Ion formation","page":null},
+                {"label":"Factors favouring ionic bonding","page":null}
+              ]},
+              {"section":"4.3","topic":"Bond parameters","page":80,"subtopics":[
+                {"label":"Bond length","page":80},
+                {"label":"Bond angle","page":81},
+                {"label":"Bond enthalpy","page":81},
+                {"label":"Bond order","page":82},
+                {"label":"Resonance structures","page":82},
+                {"label":"Polarity of bonds","page":83},
+                {"label":"Dipole moment and bond polarity","page":null},
+                {"label":"Fajans’ rules and covalent character of ionic bonds","page":null}
+              ]},
+              {"section":"4.4","topic":"Valence shell electron pair repulsion (VSEPR)","page":85,"subtopics":[
+                {"label":"Bond pairs and lone pairs","page":null},
+                {"label":"Electron-pair geometry and molecular shape","page":null}
+              ]},
+              {"section":"4.5","topic":"Valence bond theory","page":90,"subtopics":[
+                {"label":"Orbital overlap concept","page":91},
+                {"label":"Directional properties of bonds","page":92},
+                {"label":"Overlapping of atomic orbitals","page":92},
+                {"label":"Types of overlapping and nature of covalent bonds","page":93},
+                {"label":"Strength of sigma and pi bonds","page":93},
+                {"label":"Orbital overlap and directionality","page":null},
+                {"label":"Sigma and pi bonds","page":null}
+              ]},
+              {"section":"4.6","topic":"Hybridisation","page":93,"subtopics":[
+                {"label":"Types of hybridisation","page":94},
+                {"label":"Other examples of hybridisation","page":96},
+                {"label":"Hybridisation involving d orbitals","page":97},
+                {"label":"sp, sp², sp³, sp³d and sp³d² hybridisation","page":null},
+                {"label":"Molecular examples","page":null}
+              ]},
+              {"section":"4.7","topic":"Molecular orbital theory","page":98,"subtopics":[
+                {"label":"Formation of molecular orbitals linear combination of atomic orbitals (LCAO)","page":99},
+                {"label":"Conditions for the combination of atomic orbitals","page":100},
+                {"label":"Types of molecular orbitals","page":100},
+                {"label":"Energy level diagram for molecular orbitals","page":100},
+                {"label":"Electronic configuration and molecular behaviour","page":102},
+                {"label":"LCAO","page":null},
+                {"label":"Bonding and antibonding orbitals","page":null},
+                {"label":"Energy ordering, bond order and magnetic behaviour","page":null}
+              ]},
+              {"section":"4.8","topic":"Bonding in homonuclear diatomic molecules","page":102,"subtopics":[
+                {"label":"Configurations and magnetic behaviour of selected diatomic molecules","page":null}
+              ]},
+              {"section":"4.9","topic":"Hydrogen bonding","page":104,"subtopics":[
+                {"label":"Cause of formation of hydrogen bond","page":104},
+                {"label":"Types of hydrogen bonds","page":105},
+                {"label":"Intermolecular and intramolecular hydrogen bonding","page":null}
+              ]}
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Thermodynamics, Gases, Equilibrium and Kinetics",
+        "pdf": "03 Thermo and Kinetics.pdf",
+        "chapters": [
+          {
+            "key": "thermo",
+            "grade": "XI",
+            "unit": 5,
+            "title": "Thermodynamics",
+            "edition": "NCERT 2026–27",
+            "first": 2,
+            "topics": [
+              {"section":"5.1","topic":"Thermodynamic terms","page":3,"subtopics":[
+                {"label":"System and surroundings","page":3},
+                {"label":"Types of the system","page":3},
+                {"label":"The state of the system","page":4},
+                {"label":"The internal energy as a state function","page":4},
+                {"label":"Open, closed and isolated systems","page":null},
+                {"label":"State variables","page":null},
+                {"label":"Intensive and extensive properties","page":null},
+                {"label":"Heat, work and internal energy","page":null},
+                {"label":"State and path functions","page":null},
+                {"label":"First law and sign conventions","page":null}
+              ]},
+              {"section":"5.2","topic":"Applications of the first law","page":6,"subtopics":[
+                {"label":"Work","page":6},
+                {"label":"Enthalpy (H)","page":9},
+                {"label":"Pressure–volume work","page":null},
+                {"label":"Reversible and irreversible expansion","page":null},
+                {"label":"Enthalpy","page":null},
+                {"label":"Heat capacity and relation between Cp and Cv","page":null}
+              ]},
+              {"section":"5.3","topic":"Calorimetry","page":11,"subtopics":[
+                {"label":"Measurement of internal energy and enthalpy","page":null},
+                {"label":"Constant-volume and constant-pressure calorimetry","page":null}
+              ]},
+              {"section":"5.4","topic":"Reaction enthalpy","page":12,"subtopics":[
+                {"label":"Standard states","page":null},
+                {"label":"Thermochemical equations","page":null},
+                {"label":"Enthalpy as an extensive property","page":null},
+                {"label":"Hess’s law","page":null}
+              ]},
+              {"section":"5.5","topic":"Enthalpies of different reactions and processes","page":18,"subtopics":[
+                {"label":"Formation, combustion and phase transitions","page":null},
+                {"label":"Atomisation and bond dissociation","page":null},
+                {"label":"Lattice enthalpy","page":null},
+                {"label":"Solution and dilution enthalpies","page":null}
+              ]},
+              {"section":"5.6","topic":"Spontaneity","page":23,"subtopics":[
+                {"label":"Entropy and the second law","page":null},
+                {"label":"Gibbs energy and criteria for spontaneity","page":null},
+                {"label":"Temperature dependence","page":null}
+              ]},
+              {"section":"5.7","topic":"Gibbs energy and equilibrium","page":28,"subtopics":[
+                {"label":"Standard Gibbs energy, equilibrium constant and reaction direction","page":null}
+              ]}
+            ]
+          },
+          {
+            "key": "gas",
+            "grade": "XI",
+            "unit": 5,
+            "title": "States of Matter (Gases and Liquids)",
+            "edition": "Earlier NCERT",
+            "first": 34,
+            "topics": [
+              {"section":"5.1","topic":"Intermolecular forces","page":35,"subtopics":[
+                {"label":"Dispersion forces or London forces","page":35},
+                {"label":"Dipole–dipole forces","page":36},
+                {"label":"Dipole–induced dipole forces","page":36},
+                {"label":"Hydrogen bond","page":36}
+              ]},
+              {"section":"5.2","topic":"Thermal energy","page":37,"subtopics":[
+                {"label":"Temperature and molecular motion","page":null}
+              ]},
+              {"section":"5.3","topic":"Intermolecular forces and thermal energy","page":37,"subtopics":[
+                {"label":"Competition between attraction and thermal motion","page":null}
+              ]},
+              {"section":"5.4","topic":"Gaseous state","page":37,"subtopics":[
+                {"label":"Characteristic properties of gases","page":null}
+              ]},
+              {"section":"5.5","topic":"Gas laws","page":38,"subtopics":[
+                {"label":"Boyle’s law (pressure–volume relationship)","page":38},
+                {"label":"Charles’ law (temperature–volume relationship)","page":40},
+                {"label":"Gay-Lussac’s law (pressure–temperature relationship)","page":41},
+                {"label":"Avogadro’s law (volume–amount relationship)","page":42}
+              ]},
+              {"section":"5.6","topic":"Ideal gas equation","page":43,"subtopics":[
+                {"label":"Density and molar mass of a gaseous substance","page":44},
+                {"label":"Dalton’s law of partial pressures","page":44},
+                {"label":"Gas constant and combined gas law","page":null}
+              ]},
+              {"section":"5.7","topic":"Kinetic energy and molecular speeds","page":45,"subtopics":[
+                {"label":"Speed distribution","page":null},
+                {"label":"Most probable, mean and root-mean-square speeds","page":null}
+              ]},
+              {"section":"5.8","topic":"Kinetic molecular theory of gases","page":47,"subtopics":[
+                {"label":"Postulates and explanation of gas laws","page":null}
+              ]},
+              {"section":"5.9","topic":"Real gases and deviations from ideal behaviour","page":48,"subtopics":[
+                {"label":"Compressibility factor","page":null},
+                {"label":"van der Waals equation","page":null},
+                {"label":"Effects of pressure and temperature","page":null}
+              ]},
+              {"section":"5.10","topic":"Liquefaction of gases","page":50,"subtopics":[
+                {"label":"Critical temperature, pressure and volume","page":null},
+                {"label":"Continuity between gaseous and liquid states","page":null}
+              ]},
+              {"section":"5.11","topic":"Liquid state","page":52,"subtopics":[
+                {"label":"Vapour pressure","page":52},
+                {"label":"Surface tension","page":53},
+                {"label":"Viscosity","page":54}
+              ]}
+            ]
+          },
+          {
+            "key": "equilibrium",
+            "grade": "XI",
+            "unit": 6,
+            "title": "Equilibrium",
+            "edition": "NCERT 2026–27",
+            "first": 58,
+            "topics": [
+              {"section":"6.1","topic":"Equilibrium in physical processes","page":59,"subtopics":[
+                {"label":"Solid-liquid equilibrium","page":59},
+                {"label":"Liquid-vapour equilibrium","page":59},
+                {"label":"Solid – vapour equilibrium","page":60},
+                {"label":"Equilibrium involving dissolution of solid or gases in liquids","page":61},
+                {"label":"General characteristics of equilibria involving physical processes","page":62},
+                {"label":"Dynamic balance in phase changes and saturated solutions","page":null}
+              ]},
+              {"section":"6.2","topic":"Dynamic chemical equilibrium","page":62,"subtopics":[
+                {"label":"Reversible reactions and equal forward and reverse rates","page":null}
+              ]},
+              {"section":"6.3","topic":"Law of chemical equilibrium and equilibrium constant","page":64,"subtopics":[
+                {"label":"Concentration-based equilibrium expression and law of mass action","page":null}
+              ]},
+              {"section":"6.4","topic":"Homogeneous equilibria","page":67,"subtopics":[
+                {"label":"Equilibrium constant in gaseous systems","page":67},
+                {"label":"Kc, Kp and their relation","page":null}
+              ]},
+              {"section":"6.5","topic":"Heterogeneous equilibria","page":69,"subtopics":[
+                {"label":"Excluding pure solids and liquids from equilibrium expressions","page":null}
+              ]},
+              {"section":"6.6","topic":"Applications of equilibrium constants","page":71,"subtopics":[
+                {"label":"Predicting the extent of a reaction","page":71},
+                {"label":"Predicting the direction of the reaction","page":72},
+                {"label":"Calculating equilibrium concentrations","page":73},
+                {"label":"Reaction quotient and comparison with K","page":null}
+              ]},
+              {"section":"6.7","topic":"Equilibrium constant, reaction quotient and Gibbs energy","page":74,"subtopics":[]},
+              {"section":"6.8","topic":"Factors affecting equilibria","page":74,"subtopics":[
+                {"label":"Effect of concentration change","page":75},
+                {"label":"Effect of pressure change","page":76},
+                {"label":"Effect of inert gas addition","page":77},
+                {"label":"Effect of temperature change","page":77},
+                {"label":"Effect of a catalyst","page":78},
+                {"label":"Le Chatelier’s principle","page":null}
+              ]},
+              {"section":"6.9","topic":"Ionic equilibrium in solution","page":78,"subtopics":[
+                {"label":"Strong and weak electrolytes","page":null}
+              ]},
+              {"section":"6.10","topic":"Acids, Bases and Salts","page":79,"subtopics":[
+                {"label":"Arrhenius concept of acids and bases","page":80},
+                {"label":"The Brønsted–Lowry acids and bases","page":80},
+                {"label":"Lewis acids and bases","page":82},
+                {"label":"Conjugate acid–base pairs","page":null},
+                {"label":"Amphiprotic species","page":null},
+                {"label":"Electron-pair donation and acceptance","page":null}
+              ]},
+              {"section":"6.11","topic":"Ionisation of acids and bases","page":82,"subtopics":[
+                {"label":"The ionization constant of water and its ionic product","page":83},
+                {"label":"The pH scale","page":83},
+                {"label":"Ionization constants of weak acids","page":85},
+                {"label":"Ionization of weak bases","page":87},
+                {"label":"Relation between Ka and Kb","page":88},
+                {"label":"Di- and polybasic acids and di- and polyacidic bases","page":89},
+                {"label":"Factors affecting acid strength","page":90},
+                {"label":"Common ion effect in the ionization of acids and bases","page":90},
+                {"label":"Hydrolysis of salts and the pH of their solutions","page":91},
+                {"label":"Ionic product of water (Kw)","page":null},
+                {"label":"pH and pOH","page":null},
+                {"label":"Ka, Kb and degree of ionisation","page":null},
+                {"label":"Polyprotic acids","page":null},
+                {"label":"Salt hydrolysis and solution pH","page":null}
+              ]},
+              {"section":"6.12","topic":"Buffer solutions","page":92,"subtopics":[
+                {"label":"Designing buffer solution","page":93},
+                {"label":"Acidic and basic buffers","page":null},
+                {"label":"Buffer action","page":null},
+                {"label":"Henderson–Hasselbalch equation","page":null}
+              ]},
+              {"section":"6.13","topic":"Solubility equilibria","page":94,"subtopics":[
+                {"label":"Solubility product constant","page":94},
+                {"label":"Common ion effect on solubility of ionic salts","page":96},
+                {"label":"Relation between solubility and Ksp","page":null},
+                {"label":"Ionic product and precipitation","page":null}
+              ]}
+            ]
+          },
+          {
+            "key": "kinetics",
+            "grade": "XII",
+            "unit": 3,
+            "title": "Chemical Kinetics",
+            "edition": "NCERT 2026–27",
+            "first": 111,
+            "topics": [
+              {"section":"3.1","topic":"Rate of a chemical reaction","page":112,"subtopics":[
+                {"label":"Average and instantaneous rates","page":null},
+                {"label":"Stoichiometric rate expressions","page":null}
+              ]},
+              {"section":"3.2","topic":"Factors influencing reaction rate","page":116,"subtopics":[
+                {"label":"Dependence of rate on concentration","page":116},
+                {"label":"Rate expression and rate constant","page":116},
+                {"label":"Order of a reaction","page":118},
+                {"label":"Molecularity of a reaction","page":119},
+                {"label":"Concentration, temperature and catalyst","page":null},
+                {"label":"Rate law, rate constant and units","page":null},
+                {"label":"Experimental order and molecularity","page":null}
+              ]},
+              {"section":"3.3","topic":"Integrated rate equations","page":121,"subtopics":[
+                {"label":"Zero order reactions","page":121},
+                {"label":"First order reactions","page":122},
+                {"label":"Half-life of a reaction","page":126},
+                {"label":"Zero- and first-order graphs","page":null},
+                {"label":"Half-life","page":null},
+                {"label":"Pseudo-first-order reactions","page":null}
+              ]},
+              {"section":"3.4","topic":"Temperature dependence of reaction rates","page":128,"subtopics":[
+                {"label":"Effect of catalyst","page":132},
+                {"label":"Arrhenius equation","page":null},
+                {"label":"Activation energy","page":null},
+                {"label":"Arrhenius plots","page":null},
+                {"label":"Catalyst effect","page":null}
+              ]},
+              {"section":"3.5","topic":"Collision theory of chemical reactions","page":132,"subtopics":[
+                {"label":"Collision frequency, orientation and effective collisions","page":null}
+              ]}
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Quantitative Chemistry and Electrochemistry",
+        "pdf": "04 Quantitative Chemistry.pdf",
+        "chapters": [
+          {
+            "key": "basic",
+            "grade": "XI",
+            "unit": 1,
+            "title": "Some Basic Concepts of Chemistry",
+            "edition": "NCERT 2026–27",
+            "first": 2,
+            "topics": [
+              {"section":"1.1","topic":"Importance of chemistry","page":5,"subtopics":[]},
+              {"section":"1.2","topic":"Nature of matter","page":5,"subtopics":[
+                {"label":"States of matter","page":5},
+                {"label":"Classification of matter","page":6},
+                {"label":"Elements, compounds and mixtures","page":null}
+              ]},
+              {"section":"1.3","topic":"Measurement and properties of matter","page":7,"subtopics":[
+                {"label":"Physical and chemical properties","page":7},
+                {"label":"Measurement of physical properties","page":8},
+                {"label":"The international system of units (SI)","page":8},
+                {"label":"Mass and weight","page":10},
+                {"label":"Volume","page":10},
+                {"label":"Density","page":11},
+                {"label":"Temperature","page":11},
+                {"label":"SI base units, prefixes and derived units","page":null}
+              ]},
+              {"section":"1.4","topic":"Uncertainty in measurement","page":11,"subtopics":[
+                {"label":"Scientific notation","page":12},
+                {"label":"Significant figures","page":13},
+                {"label":"Dimensional analysis","page":14},
+                {"label":"Accuracy and precision","page":null},
+                {"label":"Rules for significant figures and rounding","page":null},
+                {"label":"Unit conversion","page":null}
+              ]},
+              {"section":"1.5","topic":"Laws of chemical combination","page":15,"subtopics":[
+                {"label":"Law of conservation of mass","page":15},
+                {"label":"Law of definite proportions","page":16},
+                {"label":"Law of multiple proportions","page":16},
+                {"label":"Gay-Lussac’s law of gaseous volumes","page":16},
+                {"label":"Avogadro’s law","page":16}
+              ]},
+              {"section":"1.6","topic":"Dalton’s atomic theory","page":17,"subtopics":[
+                {"label":"Postulates","page":null}
+              ]},
+              {"section":"1.7","topic":"Atomic and molecular masses","page":17,"subtopics":[
+                {"label":"Atomic mass","page":17},
+                {"label":"Average atomic mass","page":18},
+                {"label":"Molecular mass","page":18},
+                {"label":"Formula mass","page":18}
+              ]},
+              {"section":"1.8","topic":"Mole concept and molar masses","page":19,"subtopics":[
+                {"label":"Avogadro constant","page":null},
+                {"label":"Particle counts, masses and mole conversions","page":null}
+              ]},
+              {"section":"1.9","topic":"Percentage composition","page":19,"subtopics":[
+                {"label":"Empirical and molecular formulae","page":20},
+                {"label":"Mass percentage and calculation of empirical and molecular formulae","page":null}
+              ]},
+              {"section":"1.10","topic":"Stoichiometry and stoichiometric calculations","page":21,"subtopics":[
+                {"label":"Limiting reagent","page":21},
+                {"label":"Reactions in solutions","page":22},
+                {"label":"Balanced equations","page":null},
+                {"label":"Mass, mole and volume ratios","page":null},
+                {"label":"Limiting and excess reagents","page":null},
+                {"label":"Mass percentage, mole fraction, molarity and molality","page":null}
+              ]}
+            ]
+          },
+          {
+            "key": "equilibrium",
+            "grade": "XI",
+            "unit": 6,
+            "title": "Equilibrium",
+            "edition": "NCERT 2026–27",
+            "first": 30,
+            "topics": [
+              {"section":"6.1","topic":"Equilibrium in physical processes","page":31,"subtopics":[
+                {"label":"Solid-liquid equilibrium","page":31},
+                {"label":"Liquid-vapour equilibrium","page":31},
+                {"label":"Solid – vapour equilibrium","page":32},
+                {"label":"Equilibrium involving dissolution of solid or gases in liquids","page":33},
+                {"label":"General characteristics of equilibria involving physical processes","page":34},
+                {"label":"Dynamic balance in phase changes and saturated solutions","page":null}
+              ]},
+              {"section":"6.2","topic":"Dynamic chemical equilibrium","page":34,"subtopics":[
+                {"label":"Reversible reactions and equal forward and reverse rates","page":null}
+              ]},
+              {"section":"6.3","topic":"Law of chemical equilibrium and equilibrium constant","page":36,"subtopics":[
+                {"label":"Concentration-based equilibrium expression and law of mass action","page":null}
+              ]},
+              {"section":"6.4","topic":"Homogeneous equilibria","page":39,"subtopics":[
+                {"label":"Equilibrium constant in gaseous systems","page":39},
+                {"label":"Kc, Kp and their relation","page":null}
+              ]},
+              {"section":"6.5","topic":"Heterogeneous equilibria","page":41,"subtopics":[
+                {"label":"Excluding pure solids and liquids from equilibrium expressions","page":null}
+              ]},
+              {"section":"6.6","topic":"Applications of equilibrium constants","page":43,"subtopics":[
+                {"label":"Predicting the extent of a reaction","page":43},
+                {"label":"Predicting the direction of the reaction","page":44},
+                {"label":"Calculating equilibrium concentrations","page":45},
+                {"label":"Reaction quotient and comparison with K","page":null}
+              ]},
+              {"section":"6.7","topic":"Equilibrium constant, reaction quotient and Gibbs energy","page":46,"subtopics":[]},
+              {"section":"6.8","topic":"Factors affecting equilibria","page":46,"subtopics":[
+                {"label":"Effect of concentration change","page":47},
+                {"label":"Effect of pressure change","page":48},
+                {"label":"Effect of inert gas addition","page":49},
+                {"label":"Effect of temperature change","page":49},
+                {"label":"Effect of a catalyst","page":50},
+                {"label":"Le Chatelier’s principle","page":null}
+              ]},
+              {"section":"6.9","topic":"Ionic equilibrium in solution","page":50,"subtopics":[
+                {"label":"Strong and weak electrolytes","page":null}
+              ]},
+              {"section":"6.10","topic":"Acids, Bases and Salts","page":51,"subtopics":[
+                {"label":"Arrhenius concept of acids and bases","page":52},
+                {"label":"The Brønsted–Lowry acids and bases","page":52},
+                {"label":"Lewis acids and bases","page":54},
+                {"label":"Conjugate acid–base pairs","page":null},
+                {"label":"Amphiprotic species","page":null},
+                {"label":"Electron-pair donation and acceptance","page":null}
+              ]},
+              {"section":"6.11","topic":"Ionisation of acids and bases","page":54,"subtopics":[
+                {"label":"The ionization constant of water and its ionic product","page":55},
+                {"label":"The pH scale","page":55},
+                {"label":"Ionization constants of weak acids","page":57},
+                {"label":"Ionization of weak bases","page":59},
+                {"label":"Relation between Ka and Kb","page":60},
+                {"label":"Di- and polybasic acids and di- and polyacidic bases","page":61},
+                {"label":"Factors affecting acid strength","page":62},
+                {"label":"Common ion effect in the ionization of acids and bases","page":62},
+                {"label":"Hydrolysis of salts and the pH of their solutions","page":63},
+                {"label":"Ionic product of water (Kw)","page":null},
+                {"label":"pH and pOH","page":null},
+                {"label":"Ka, Kb and degree of ionisation","page":null},
+                {"label":"Polyprotic acids","page":null},
+                {"label":"Salt hydrolysis and solution pH","page":null}
+              ]},
+              {"section":"6.12","topic":"Buffer solutions","page":64,"subtopics":[
+                {"label":"Designing buffer solution","page":65},
+                {"label":"Acidic and basic buffers","page":null},
+                {"label":"Buffer action","page":null},
+                {"label":"Henderson–Hasselbalch equation","page":null}
+              ]},
+              {"section":"6.13","topic":"Solubility equilibria","page":66,"subtopics":[
+                {"label":"Solubility product constant","page":66},
+                {"label":"Common ion effect on solubility of ionic salts","page":68},
+                {"label":"Relation between solubility and Ksp","page":null},
+                {"label":"Ionic product and precipitation","page":null}
+              ]}
+            ]
+          },
+          {
+            "key": "redox",
+            "grade": "XI",
+            "unit": 7,
+            "title": "Redox Reactions",
+            "edition": "NCERT 2026–27",
+            "first": 83,
+            "topics": [
+              {"section":"7.1","topic":"Classical concepts of oxidation and reduction","page":83,"subtopics":[
+                {"label":"Oxygen, hydrogen and electronegative-element transfer","page":null},
+                {"label":"Oxidising and reducing agents","page":null}
+              ]},
+              {"section":"7.2","topic":"Redox reactions as electron transfer","page":85,"subtopics":[
+                {"label":"Competitive electron transfer reactions","page":86},
+                {"label":"Oxidation and reduction half-reactions","page":null}
+              ]},
+              {"section":"7.3","topic":"Oxidation numbers","page":87,"subtopics":[
+                {"label":"Types of redox reactions","page":90},
+                {"label":"Balancing of redox reactions","page":94},
+                {"label":"Redox reactions as the basis for titrations","page":97},
+                {"label":"Limitations of concept of oxidation number","page":97},
+                {"label":"Assigning oxidation numbers","page":null},
+                {"label":"Combination, decomposition, displacement and disproportionation","page":null},
+                {"label":"Oxidation-number and ion–electron methods","page":null},
+                {"label":"Balancing in acidic and basic solutions","page":null},
+                {"label":"Redox titrations","page":null}
+              ]},
+              {"section":"7.4","topic":"Redox reactions and electrode processes","page":97,"subtopics":[
+                {"label":"Redox couples","page":null},
+                {"label":"Electrodes and half-cells","page":null},
+                {"label":"Salt bridge","page":null}
+              ]}
+            ]
+          },
+          {
+            "key": "solutions",
+            "grade": "XII",
+            "unit": 1,
+            "title": "Solutions",
+            "edition": "NCERT 2026–27",
+            "first": 104,
+            "topics": [
+              {"section":"1.1","topic":"Types of solutions","page":104,"subtopics":[
+                {"label":"Solute and solvent","page":null},
+                {"label":"Solid, liquid and gaseous solutions","page":null}
+              ]},
+              {"section":"1.2","topic":"Expressing the concentration of solutions","page":105,"subtopics":[
+                {"label":"Mass percentage, volume percentage and mass-by-volume percentage","page":null},
+                {"label":"Parts per million","page":null},
+                {"label":"Mole fraction","page":null},
+                {"label":"Molarity and molality","page":null}
+              ]},
+              {"section":"1.3","topic":"Solubility","page":108,"subtopics":[
+                {"label":"Solubility of a solid in a liquid","page":109},
+                {"label":"Solubility of a gas in a liquid","page":109},
+                {"label":"Temperature and pressure effects","page":null},
+                {"label":"Henry’s law","page":null}
+              ]},
+              {"section":"1.4","topic":"Vapour pressure of liquid solutions","page":112,"subtopics":[
+                {"label":"Vapour pressure of liquid–liquid solutions","page":112},
+                {"label":"Raoult’s law as a special case of Henry’s law","page":115},
+                {"label":"Vapour pressure of solutions of solids in liquids","page":115},
+                {"label":"Raoult’s law","page":null},
+                {"label":"Volatile and non-volatile solutes","page":null}
+              ]},
+              {"section":"1.5","topic":"Ideal and non-ideal solutions","page":116,"subtopics":[
+                {"label":"Ideal solutions","page":116},
+                {"label":"Non-ideal solutions","page":116},
+                {"label":"Positive and negative deviations from Raoult’s law","page":null},
+                {"label":"Azeotropes","page":null}
+              ]},
+              {"section":"1.6","topic":"Colligative properties and molar mass","page":118,"subtopics":[
+                {"label":"Relative lowering of vapour pressure","page":118},
+                {"label":"Elevation of boiling point","page":119},
+                {"label":"Depression of freezing point","page":121},
+                {"label":"Osmosis and osmotic pressure","page":123},
+                {"label":"Reverse osmosis and water purification","page":126},
+                {"label":"Deriving molar mass from colligative properties","page":null},
+                {"label":"Isotonic, hypertonic and hypotonic solutions","page":null}
+              ]},
+              {"section":"1.7","topic":"Abnormal molar masses","page":126,"subtopics":[
+                {"label":"Association and dissociation","page":null},
+                {"label":"van ’t Hoff factor","page":null}
+              ]}
+            ]
+          },
+          {
+            "key": "electro",
+            "grade": "XII",
+            "unit": 2,
+            "title": "Electrochemistry",
+            "edition": "NCERT 2026–27",
+            "first": 134,
+            "topics": [
+              {"section":"2.1","topic":"Electrochemical cells","page":135,"subtopics":[
+                {"label":"Chemical and electrical energy conversion","page":null}
+              ]},
+              {"section":"2.2","topic":"Galvanic cells","page":136,"subtopics":[
+                {"label":"Measurement of electrode potential","page":137},
+                {"label":"Daniell cell, cell notation and salt bridge","page":null},
+                {"label":"Electrode potentials","page":null},
+                {"label":"Standard hydrogen electrode and standard cell potential","page":null}
+              ]},
+              {"section":"2.3","topic":"Nernst equation","page":139,"subtopics":[
+                {"label":"Equilibrium constant from the Nernst equation","page":142},
+                {"label":"Electrochemical cell potential and Gibbs energy","page":143},
+                {"label":"Cell potential under non-standard conditions","page":null}
+              ]},
+              {"section":"2.4","topic":"Conductance of electrolytic solutions","page":144,"subtopics":[
+                {"label":"Measurement of the conductivity of ionic solutions","page":146},
+                {"label":"Variation of conductivity and molar conductivity with concentration","page":149},
+                {"label":"Resistance, conductivity and cell constant","page":null},
+                {"label":"Molar conductivity and dilution","page":null},
+                {"label":"Kohlrausch’s law and weak electrolyte dissociation","page":null}
+              ]},
+              {"section":"2.5","topic":"Electrolytic cells and electrolysis","page":154,"subtopics":[
+                {"label":"Products of electrolysis","page":155},
+                {"label":"Faraday’s laws","page":null},
+                {"label":"Quantitative electrolysis","page":null}
+              ]},
+              {"section":"2.6","topic":"Batteries","page":157,"subtopics":[
+                {"label":"Primary batteries","page":157},
+                {"label":"Secondary batteries","page":158},
+                {"label":"Dry and mercury cells","page":null},
+                {"label":"Lead accumulator and nickel–cadmium cell","page":null}
+              ]},
+              {"section":"2.7","topic":"Fuel cells","page":159,"subtopics":[
+                {"label":"Hydrogen–oxygen fuel cell","page":null}
+              ]},
+              {"section":"2.8","topic":"Corrosion","page":160,"subtopics":[
+                {"label":"Electrochemical rusting and prevention","page":null}
+              ]}
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Inorganic and Coordination Chemistry",
+        "pdf": "05 Inorganic Chemistry.pdf",
+        "chapters": [
+          {
+            "key": "sblock",
+            "grade": "XI",
+            "unit": 10,
+            "title": "The s-Block Elements",
+            "edition": "Earlier NCERT",
+            "first": 2,
+            "topics": [
+              {"section":"10.1","topic":"Group 1 elements (alkali metals)","page":3,"subtopics":[
+                {"label":"Electronic configuration","page":3},
+                {"label":"Atomic and ionic radii","page":3},
+                {"label":"Ionization enthalpy","page":3},
+                {"label":"Hydration enthalpy","page":3},
+                {"label":"Physical properties","page":3},
+                {"label":"Chemical properties","page":4},
+                {"label":"Uses","page":5},
+                {"label":"Reactions with oxygen, water, hydrogen and halogens","page":null},
+                {"label":"Reducing character and solutions in liquid ammonia","page":null}
+              ]},
+              {"section":"10.2","topic":"Compounds of the alkali metals","page":6,"subtopics":[
+                {"label":"Oxides and hydroxides","page":6},
+                {"label":"Halides","page":6},
+                {"label":"Salts of oxo-acids","page":6},
+                {"label":"Oxides, peroxides and superoxides","page":null},
+                {"label":"Hydroxides, halides and oxoacid salts","page":null}
+              ]},
+              {"section":"10.3","topic":"Anomalous properties of lithium","page":7,"subtopics":[
+                {"label":"Points of difference between lithium and other alkali metals","page":7},
+                {"label":"Points of similarities between lithium and magnesium","page":7}
+              ]},
+              {"section":"10.4","topic":"Important sodium compounds","page":7,"subtopics":[
+                {"label":"Sodium carbonate","page":null},
+                {"label":"Sodium chloride","page":null},
+                {"label":"Sodium hydroxide","page":null},
+                {"label":"Sodium hydrogencarbonate","page":null}
+              ]},
+              {"section":"10.5","topic":"Biological importance of sodium and potassium","page":9,"subtopics":[]},
+              {"section":"10.6","topic":"Group 2 elements (alkaline earth metals)","page":9,"subtopics":[
+                {"label":"Electronic configuration","page":9},
+                {"label":"Atomic and ionic radii","page":9},
+                {"label":"Ionization enthalpies","page":10},
+                {"label":"Hydration enthalpies","page":10},
+                {"label":"Physical properties","page":10},
+                {"label":"Chemical properties","page":11},
+                {"label":"Uses","page":11},
+                {"label":"Reactivity with air, water, hydrogen, halogens and acids","page":null},
+                {"label":"Reducing character","page":null}
+              ]},
+              {"section":"10.7","topic":"Compounds of the alkaline earth metals","page":12,"subtopics":[
+                {"label":"Oxides and hydroxides","page":null},
+                {"label":"Halides","page":null},
+                {"label":"Carbonates, sulphates and nitrates","page":null}
+              ]},
+              {"section":"10.8","topic":"Anomalous behaviour of beryllium","page":13,"subtopics":[
+                {"label":"Diagonal relationship between beryllium and aluminium","page":13}
+              ]},
+              {"section":"10.9","topic":"Important calcium compounds","page":13,"subtopics":[
+                {"label":"Calcium oxide and hydroxide","page":null},
+                {"label":"Calcium carbonate","page":null},
+                {"label":"Plaster of Paris and gypsum","page":null},
+                {"label":"Cement","page":null}
+              ]},
+              {"section":"10.10","topic":"Biological importance of magnesium and calcium","page":15,"subtopics":[]}
+            ]
+          },
+          {
+            "key": "pblock11",
+            "grade": "XI",
+            "unit": 11,
+            "title": "The p-Block Elements (Groups 13–14)",
+            "edition": "Earlier NCERT",
+            "first": 18,
+            "topics": [
+              {"section":"11.1","topic":"Group 13 elements (boron family)","page":20,"subtopics":[
+                {"label":"Electronic configuration","page":20},
+                {"label":"Atomic radii","page":20},
+                {"label":"Ionization enthalpy","page":20},
+                {"label":"Electronegativity","page":21},
+                {"label":"Physical properties","page":21},
+                {"label":"Chemical properties","page":21},
+                {"label":"General p-block trends","page":null},
+                {"label":"Valence configurations and oxidation states","page":null},
+                {"label":"Inert-pair effect","page":null},
+                {"label":"Metallic character","page":null}
+              ]},
+              {"section":"11.2","topic":"Anomalous properties of boron","page":23,"subtopics":[
+                {"label":"Small size and electron deficiency","page":null},
+                {"label":"Comparison with aluminium","page":null}
+              ]},
+              {"section":"11.3","topic":"Important boron compounds","page":23,"subtopics":[
+                {"label":"Borax","page":23},
+                {"label":"Orthoboric acid","page":23},
+                {"label":"Diborane (B₂H₆)","page":24}
+              ]},
+              {"section":"11.4","topic":"Uses of boron, aluminium and their compounds","page":25,"subtopics":[]},
+              {"section":"11.5","topic":"Group 14 elements (carbon family)","page":25,"subtopics":[
+                {"label":"Electronic configuration","page":26},
+                {"label":"Covalent radius","page":26},
+                {"label":"Ionization enthalpy","page":26},
+                {"label":"Electronegativity","page":26},
+                {"label":"Physical properties","page":27},
+                {"label":"Chemical properties","page":27},
+                {"label":"Oxidation states and inert-pair effect","page":null}
+              ]},
+              {"section":"11.6","topic":"Anomalous behaviour of carbon","page":28,"subtopics":[
+                {"label":"Catenation, multiple bonding and comparison with silicon","page":null}
+              ]},
+              {"section":"11.7","topic":"Allotropes of carbon","page":28,"subtopics":[
+                {"label":"Diamond","page":28},
+                {"label":"Graphite","page":29},
+                {"label":"Fullerenes","page":29},
+                {"label":"Uses of carbon","page":30}
+              ]},
+              {"section":"11.8","topic":"Important compounds of carbon and silicon","page":30,"subtopics":[
+                {"label":"Carbon monoxide","page":30},
+                {"label":"Carbon dioxide","page":31},
+                {"label":"Silicon dioxide (SiO₂)","page":31},
+                {"label":"Silicones","page":32},
+                {"label":"Silicates","page":33},
+                {"label":"Zeolites","page":33}
+              ]}
+            ]
+          },
+          {
+            "key": "pblock12",
+            "grade": "XII",
+            "unit": 7,
+            "title": "The p-Block Elements (Groups 15–18)",
+            "edition": "Earlier NCERT",
+            "first": 37,
+            "topics": [
+              {"section":"7.1","topic":"Group 15 elements (nitrogen family)","page":37,"subtopics":[
+                {"label":"Occurrence","page":37},
+                {"label":"Electronic configuration","page":38},
+                {"label":"Atomic and ionic radii","page":38},
+                {"label":"Ionisation enthalpy","page":38},
+                {"label":"Electronegativity","page":39},
+                {"label":"Physical properties","page":39},
+                {"label":"Chemical properties","page":39},
+                {"label":"Hydrides, oxides and halides","page":null},
+                {"label":"Oxidation states","page":null},
+                {"label":"Anomalous behaviour of nitrogen","page":null}
+              ]},
+              {"section":"7.2","topic":"Dinitrogen","page":41,"subtopics":[
+                {"label":"Preparation, properties and uses","page":null}
+              ]},
+              {"section":"7.3","topic":"Ammonia","page":42,"subtopics":[
+                {"label":"Preparation, properties and uses","page":null}
+              ]},
+              {"section":"7.4","topic":"Oxides of nitrogen","page":44,"subtopics":[
+                {"label":"Structures and oxidation states","page":null}
+              ]},
+              {"section":"7.5","topic":"Nitric acid","page":46,"subtopics":[
+                {"label":"Preparation, properties and uses","page":null}
+              ]},
+              {"section":"7.6","topic":"Allotropes of phosphorus","page":47,"subtopics":[
+                {"label":"White, red and black phosphorus","page":null}
+              ]},
+              {"section":"7.7","topic":"Phosphine","page":48,"subtopics":[
+                {"label":"Preparation, properties and uses","page":null}
+              ]},
+              {"section":"7.8","topic":"Phosphorus halides","page":49,"subtopics":[
+                {"label":"Phosphorus trichloride","page":49},
+                {"label":"Phosphorus pentachloride","page":49}
+              ]},
+              {"section":"7.9","topic":"Oxoacids of phosphorus","page":51,"subtopics":[
+                {"label":"Structures, basicity and reducing character","page":null}
+              ]},
+              {"section":"7.10","topic":"Group 16 elements (oxygen family)","page":52,"subtopics":[
+                {"label":"Occurrence","page":53},
+                {"label":"Electronic configuration","page":53},
+                {"label":"Atomic and ionic radii","page":53},
+                {"label":"Ionisation enthalpy","page":54},
+                {"label":"Electron gain enthalpy","page":54},
+                {"label":"Electronegativity","page":54},
+                {"label":"Physical properties","page":54},
+                {"label":"Chemical properties","page":54},
+                {"label":"Hydrides, oxides and halides","page":null},
+                {"label":"Oxidation states","page":null},
+                {"label":"Anomalous behaviour of oxygen","page":null}
+              ]},
+              {"section":"7.11","topic":"Dioxygen","page":56,"subtopics":[
+                {"label":"Preparation, properties and uses","page":null}
+              ]},
+              {"section":"7.12","topic":"Simple oxides","page":57,"subtopics":[
+                {"label":"Acidic, basic, amphoteric and neutral oxides","page":null}
+              ]},
+              {"section":"7.13","topic":"Ozone","page":58,"subtopics":[
+                {"label":"Formation, properties and uses","page":null}
+              ]},
+              {"section":"7.14","topic":"Allotropes of sulphur","page":59,"subtopics":[
+                {"label":"Rhombic and monoclinic sulphur","page":null}
+              ]},
+              {"section":"7.15","topic":"Sulphur dioxide","page":60,"subtopics":[
+                {"label":"Preparation, properties and uses","page":null}
+              ]},
+              {"section":"7.16","topic":"Oxoacids of sulphur","page":61,"subtopics":[
+                {"label":"Structures and oxidation states","page":null}
+              ]},
+              {"section":"7.17","topic":"Sulphuric acid","page":62,"subtopics":[
+                {"label":"Contact process, properties and uses","page":null}
+              ]},
+              {"section":"7.18","topic":"Group 17 elements (halogens)","page":64,"subtopics":[
+                {"label":"Occurrence","page":64},
+                {"label":"Electronic configuration","page":65},
+                {"label":"Atomic and ionic radii","page":65},
+                {"label":"Ionisation enthalpy","page":65},
+                {"label":"Electron gain enthalpy","page":65},
+                {"label":"Electronegativity","page":66},
+                {"label":"Physical properties","page":66},
+                {"label":"Chemical properties","page":66},
+                {"label":"Anomalous fluorine","page":null},
+                {"label":"Oxidising strength","page":null},
+                {"label":"Reactions with hydrogen, oxygen, metals and other halogens","page":null}
+              ]},
+              {"section":"7.19","topic":"Chlorine","page":69,"subtopics":[
+                {"label":"Preparation, properties and uses","page":null}
+              ]},
+              {"section":"7.20","topic":"Hydrogen chloride","page":71,"subtopics":[
+                {"label":"Preparation, properties and uses","page":null}
+              ]},
+              {"section":"7.21","topic":"Oxoacids of halogens","page":72,"subtopics":[
+                {"label":"Structures and trends","page":null}
+              ]},
+              {"section":"7.22","topic":"Interhalogen compounds","page":73,"subtopics":[
+                {"label":"Types, structures, properties and uses","page":null}
+              ]},
+              {"section":"7.23","topic":"Group 18 elements (noble gases)","page":75,"subtopics":[
+                {"label":"Occurrence","page":75},
+                {"label":"Electronic configuration","page":76},
+                {"label":"Ionisation enthalpy","page":76},
+                {"label":"Atomic radii","page":76},
+                {"label":"Electron gain enthalpy","page":76},
+                {"label":"Chemical inertness","page":null},
+                {"label":"Xenon fluorides, oxides and oxyfluorides","page":null},
+                {"label":"Uses of the noble gases","page":null}
+              ]}
+            ]
+          },
+          {
+            "key": "dfblock",
+            "grade": "XII",
+            "unit": 4,
+            "title": "The d- and f-Block Elements",
+            "edition": "NCERT 2026–27",
+            "first": 82,
+            "topics": [
+              {"section":"4.1","topic":"Position in the periodic table","page":83,"subtopics":[
+                {"label":"The transition and inner-transition series","page":null}
+              ]},
+              {"section":"4.2","topic":"Electronic configurations of d-block elements","page":83,"subtopics":[
+                {"label":"General configuration and exceptions","page":null}
+              ]},
+              {"section":"4.3","topic":"General properties of transition elements","page":85,"subtopics":[
+                {"label":"Physical properties","page":85},
+                {"label":"Variation in atomic and ionic sizes of transition metals","page":86},
+                {"label":"Ionisation enthalpies","page":88},
+                {"label":"Oxidation states","page":89},
+                {"label":"Trends in M²⁺/M standard electrode potentials","page":91},
+                {"label":"Trends in M³⁺/M²⁺ standard electrode potentials","page":92},
+                {"label":"Trends in stability of higher oxidation states","page":92},
+                {"label":"Chemical reactivity and standard electrode potentials","page":94},
+                {"label":"Magnetic properties","page":94},
+                {"label":"Formation of coloured ions","page":96},
+                {"label":"Formation of complex compounds","page":96},
+                {"label":"Catalytic properties","page":97},
+                {"label":"Formation of interstitial compounds","page":97},
+                {"label":"Alloy formation","page":97},
+                {"label":"Physical and chemical trends","page":null},
+                {"label":"Electrode potentials","page":null},
+                {"label":"Unpaired electrons and magnetism","page":null},
+                {"label":"Colour, catalysis and complex formation","page":null}
+              ]},
+              {"section":"4.4","topic":"Important compounds of transition elements","page":98,"subtopics":[
+                {"label":"Oxides and oxoanions of metals","page":98},
+                {"label":"Oxides and oxoanions","page":null},
+                {"label":"Potassium dichromate and permanganate","page":null},
+                {"label":"Preparation, colour and redox reactions","page":null}
+              ]},
+              {"section":"4.5","topic":"Lanthanoids","page":101,"subtopics":[
+                {"label":"Electronic configurations","page":102},
+                {"label":"Atomic and ionic sizes","page":102},
+                {"label":"Oxidation states","page":102},
+                {"label":"General characteristics","page":103},
+                {"label":"Lanthanoid contraction and its consequences","page":null}
+              ]},
+              {"section":"4.6","topic":"Actinoids","page":104,"subtopics":[
+                {"label":"Electronic configurations","page":105},
+                {"label":"Ionic sizes","page":105},
+                {"label":"Oxidation states","page":105},
+                {"label":"General characteristics and comparison with lanthanoids","page":105},
+                {"label":"Actinoid contraction","page":null},
+                {"label":"Comparison with lanthanoids","page":null}
+              ]},
+              {"section":"4.7","topic":"Applications of d- and f-block elements","page":106,"subtopics":[]}
+            ]
+          },
+          {
+            "key": "coordination",
+            "grade": "XII",
+            "unit": 5,
+            "title": "Coordination Compounds",
+            "edition": "NCERT 2026–27",
+            "first": 111,
+            "topics": [
+              {"section":"5.1","topic":"Werner’s theory of coordination compounds","page":111,"subtopics":[
+                {"label":"Primary and secondary valencies","page":null},
+                {"label":"Coordination sphere","page":null}
+              ]},
+              {"section":"5.2","topic":"Definitions used in coordination chemistry","page":114,"subtopics":[
+                {"label":"Coordination entity, central metal and ligands","page":null},
+                {"label":"Denticity and chelation","page":null},
+                {"label":"Coordination number, oxidation number and coordination polyhedra","page":null},
+                {"label":"Homoleptic and heteroleptic complexes","page":null}
+              ]},
+              {"section":"5.3","topic":"Nomenclature of coordination compounds","page":115,"subtopics":[
+                {"label":"Formulas of mononuclear coordination entities","page":116},
+                {"label":"Naming of mononuclear coordination compounds","page":116}
+              ]},
+              {"section":"5.4","topic":"Isomerism in coordination compounds","page":118,"subtopics":[
+                {"label":"Geometric isomerism","page":118},
+                {"label":"Optical isomerism","page":119},
+                {"label":"Linkage isomerism","page":120},
+                {"label":"Coordination isomerism","page":120},
+                {"label":"Ionisation isomerism","page":120},
+                {"label":"Solvate isomerism","page":121},
+                {"label":"Cis–trans and fac–mer isomerism","page":null},
+                {"label":"Optical activity","page":null}
+              ]},
+              {"section":"5.5","topic":"Bonding in coordination compounds","page":121,"subtopics":[
+                {"label":"Valence bond theory","page":121},
+                {"label":"Magnetic properties of coordination compounds","page":123},
+                {"label":"Limitations of valence bond theory","page":124},
+                {"label":"Crystal field theory","page":124},
+                {"label":"Colour in coordination compounds","page":126},
+                {"label":"Limitations of crystal field theory","page":128},
+                {"label":"Inner- and outer-orbital complexes","page":null},
+                {"label":"Octahedral and tetrahedral crystal-field splitting","page":null},
+                {"label":"Spectrochemical series","page":null},
+                {"label":"High-spin and low-spin complexes","page":null},
+                {"label":"Colour and magnetism","page":null}
+              ]},
+              {"section":"5.6","topic":"Bonding in metal carbonyls","page":128,"subtopics":[
+                {"label":"Metal–carbon bonding and synergic backbonding","page":null}
+              ]},
+              {"section":"5.7","topic":"Importance and applications of coordination compounds","page":129,"subtopics":[
+                {"label":"Analytical chemistry, metallurgy, biological systems and medicine","page":null}
+              ]}
+            ]
+          }
+        ]
+      }
+    ]
+  </script>
+</body>
+</html>
