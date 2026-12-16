@@ -1,0 +1,500 @@
+[data-ionic-solid] .ionic-explanation,
+[data-ionic-solid] .ionic-sources {
+  margin: 0;
+  color: var(--bond-muted);
+}
+
+[data-ionic-solid] .ionic-stepper {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.45rem;
+  padding: 0;
+  margin: 1rem 0 0.85rem;
+  list-style: none;
+}
+
+.ionic-stepper .ionic-step {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.45rem;
+  width: 100%;
+  height: 100%;
+  min-height: 2.75rem;
+  text-align: left;
+  padding: 0.45rem 0.6rem;
+}
+
+.ionic-step-number {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: var(--bond-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.ionic-stepper .ionic-step[aria-current="step"] {
+  color: var(--bond-ink);
+  border-color: var(--bond-accent);
+  background: color-mix(in srgb, var(--bond-accent) 12%, var(--bond-well));
+}
+
+.ionic-step[aria-current="step"] .ionic-step-number {
+  background: var(--bond-accent);
+  border-color: var(--bond-accent);
+  color: var(--bond-well);
+}
+
+.ionic-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(17rem, 1fr);
+  grid-template-areas: "scene plot" "actions plot";
+  gap: 0.65rem clamp(0.75rem, 1.5vw, 1.25rem);
+  margin-bottom: 1rem;
+}
+
+.ionic-visual,
+.ionic-energy {
+  margin: 0;
+  min-width: 0;
+}
+
+.ionic-visual {
+  grid-area: scene;
+  overflow: hidden;
+  border-color: #426078;
+}
+
+.ionic-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.9;
+  max-height: min(49svh, 27rem);
+  background: #000;
+}
+
+.ionic-scene-caption,
+.ionic-plot-key {
+  min-height: 2.9rem;
+  margin: 0;
+  padding: 0.55rem 0.8rem;
+  color: var(--bond-muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.ionic-scene-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  border-top: 1px solid var(--bond-border);
+  color: #e1eefc;
+  font-size: 0.9rem;
+}
+
+.ionic-scene-caption [data-ionic-caption-text] {
+  flex: 1 1 13rem;
+}
+
+.ionic-energy-direction {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #d2e1ef;
+  font-size: 0.92rem;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ionic-energy-direction[data-direction="in"] { color: var(--bond-input); }
+.ionic-energy-direction[data-direction="out"] {
+  color: var(--bond-release);
+}
+
+.ionic-delta-arrow {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.ionic-delta-arrow:empty { display: none; }
+
+.ionic-energy-direction small {
+  display: block;
+  font-size: 0.74rem;
+}
+
+.ionic-energy.bond-stage {
+  grid-area: plot;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: #000;
+  color: #f4f8ff;
+  border-color: #426078;
+}
+
+.ionic-energy .ionic-plot-key,
+.ionic-graph-caption span {
+  color: #c0cfdf;
+}
+
+.ionic-graph-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.3rem 0.6rem;
+  padding: 0.6rem 0.8rem 0;
+}
+
+.ionic-graph-caption span {
+  font-size: 0.8rem;
+}
+
+.ionic-plot {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  min-height: 7.5rem;
+  margin: 1.35rem 0.65rem 1.15rem 2.75rem;
+  border-left: 1px solid #607486;
+  font-variant-numeric: tabular-nums;
+}
+
+.ionic-guide {
+  position: absolute;
+  top: var(--level);
+  inset-inline: 0;
+  border-top: 1px dashed #3d4b5a;
+  color: #bdccda;
+  font-size: 0.72rem;
+}
+
+.ionic-guide.ionic-reference {
+  border-top-style: solid;
+  border-color: #68798a;
+}
+
+.ionic-guide span {
+  position: absolute;
+  right: 100%;
+  padding-right: 0.4rem;
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+
+.ionic-column {
+  position: relative;
+  color: #b7c6d5;
+}
+
+.ionic-column.ionic-reached {
+  color: #9fd8ff;
+}
+
+.ionic-level {
+  position: absolute;
+  top: var(--level);
+  left: 0;
+  right: 0;
+  z-index: 1;
+  padding: 0 0 0.12rem;
+  transform: translateY(-100%);
+  border-bottom: 1px solid currentColor;
+  font-size: clamp(0.68rem, 1.4vw, 0.8rem);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.ionic-current .ionic-level {
+  border-bottom-width: 3px;
+  background: #123651;
+  color: #f1fbff;
+  font-weight: 850;
+}
+
+.ionic-plot-connector {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  top: var(--connector-top);
+  height: var(--connector-height);
+  border-right: 1px solid currentColor;
+  color: #8294a5;
+}
+
+.ionic-column:has(+ .ionic-reached) .ionic-plot-connector {
+  color: #9fd8ff;
+}
+
+.ionic-plot-connector:has(.ionic-active-arrow:not([hidden])) {
+  z-index: 3;
+  border-right: 1px dashed #64778b;
+}
+
+.ionic-active-arrow {
+  position: absolute;
+  inset: 0;
+  color: var(--bond-input);
+  pointer-events: none;
+}
+
+.ionic-plot-connector[data-direction="out"] .ionic-active-arrow {
+  color: var(--bond-release);
+}
+
+.ionic-arrow-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  height: var(--drawn, 0%);
+  transform: translateX(-50%);
+  background: currentColor;
+}
+
+.ionic-arrow-line::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 7px;
+  max-height: 100%;
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.ionic-plot-connector[data-direction="out"] .ionic-arrow-line {
+  inset-block: 0 auto;
+}
+
+.ionic-plot-connector[data-direction="out"] .ionic-arrow-line::after {
+  inset-block: auto 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.ionic-arrow-label {
+  position: absolute;
+  /* Keep the value near the tail, clear of the plateau it is approaching. */
+  top: 75%;
+  left: calc(100% + 4px);
+  padding: 0.1rem 0.3rem;
+  border: 1px solid currentColor;
+  border-radius: 0.3rem;
+  background: #131008;
+  font: 700 0.77rem/1.2 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ionic-plot-connector[data-direction="out"] .ionic-arrow-label {
+  top: 25%;
+  inset-inline: auto calc(100% + 4px);
+  background: #071812;
+}
+
+.ionic-plot-index {
+  position: absolute;
+  top: 100%;
+  width: 100%;
+  font-size: 0.73rem;
+  text-align: center;
+}
+
+.ionic-actions {
+  grid-area: actions;
+}
+
+.ionic-actions [data-ionic-action="next"] {
+  margin-inline-start: auto;
+}
+
+.ionic-actions [aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.ionic-actions .bond-button[aria-disabled="true"]:hover {
+  border-color: var(--bond-border);
+}
+
+.ionic-actions .bond-button-primary[aria-disabled="true"]:hover {
+  border-color: transparent;
+  background: var(--bond-accent);
+}
+
+.ionic-step-readout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.5fr);
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: clamp(0.85rem, 2vw, 1.25rem);
+  border: 1px solid var(--bond-border);
+  border-radius: 0.8rem;
+  background: var(--bond-well);
+}
+
+.ionic-step-title {
+  margin: 0;
+}
+
+.ionic-equation {
+  margin: 0.3rem 0;
+  color: var(--bond-accent);
+  font-weight: 750;
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+}
+
+.ionic-step-detail {
+  margin: 0;
+  color: var(--bond-muted);
+}
+
+dl.ionic-values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  margin: 0;
+}
+
+.ionic-values dt,
+.ionic-values dd {
+  margin: 0;
+}
+
+.ionic-values dt {
+  color: var(--bond-muted);
+  font-size: 0.8rem;
+}
+
+.ionic-values dd {
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.ionic-totals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.ionic-total {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--bond-border);
+  border-radius: 0.65rem;
+  background: var(--bond-well);
+}
+
+.ionic-total p {
+  margin: 0;
+}
+
+.ionic-total p + p {
+  margin-top: 0.35rem;
+}
+
+.ionic-total p:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.18rem 0.75rem;
+}
+
+.ionic-total p:first-child span {
+  color: var(--bond-release);
+  white-space: nowrap;
+}
+
+[data-ionic-solid] .ionic-explanation,
+[data-ionic-solid] .ionic-sources {
+  margin-top: 0.55rem;
+  font-size: 0.83rem;
+}
+
+.ionic-sources a {
+  color: var(--bond-accent);
+  text-underline-offset: 0.15em;
+}
+
+@media (max-width: 850px) {
+  [data-ionic-solid] .ionic-stepper {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .ionic-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "scene" "plot" "actions";
+  }
+
+  .ionic-plot {
+    height: clamp(7.5rem, 14svh, 9rem);
+  }
+
+  .ionic-step-readout,
+  .ionic-totals {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  #born-haber-cycle .bond-section-head {
+    margin-bottom: 0.55rem;
+  }
+
+  [data-ionic-solid] .ionic-stepper {
+    margin: 0.55rem 0 0.5rem;
+  }
+
+  .ionic-scene {
+    aspect-ratio: 1.4;
+  }
+
+  .ionic-stepper .ionic-step {
+    gap: 0.25rem;
+    padding: 0.25rem 0.35rem;
+    font-size: 0.85rem;
+    line-height: 1.15;
+  }
+
+  .ionic-scene-caption {
+    font-size: 0.84rem;
+  }
+
+  .ionic-energy-direction > span:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.5rem;
+  }
+
+  .ionic-plot-key {
+    min-height: 0;
+  }
+
+  .ionic-actions.bond-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 0.35rem;
+  }
+
+  .ionic-actions .bond-button {
+    margin: 0;
+    padding-inline: 0.25rem;
+    font-size: 0.85rem;
+  }
+}

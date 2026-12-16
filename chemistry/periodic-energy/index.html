@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06162f">
+  <meta name="description" content="Explore ionization energy, electron affinity, electron gain enthalpy, and electronegativity across periods and down groups.">
+  <title>Periodic Trends | Palladium</title>
+  <link rel="canonical" href="https://muralipalla.github.io/Palladium/chemistry/periodic-energy/">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="periodic-energy.css">
+  <script src="energy-data.js" defer></script>
+  <script src="periodic-energy.js" defer></script>
+</head>
+<body class="pe-page midnight-theme" data-metric="ionization">
+  <header class="site-header">
+    <nav class="top-nav" aria-label="Site navigation">
+      <a class="brand palladium-brand" href="../../index.html" aria-label="Palladium learning lab home">
+        <span class="palladium-mark" aria-hidden="true"><span class="palladium-number">46</span><span class="palladium-symbol">Pd</span></span>
+        <span class="palladium-wordmark" aria-hidden="true">
+          <span class="palladium-name"><span class="palladium-palla">Palla</span><span class="palladium-dium">dium</span></span>
+          <span class="palladium-tagline">EXPLORE · PRACTICE · LEVEL UP</span>
+        </span>
+      </a>
+      <a class="pe-back" href="../../index.html#chemistry"><span aria-hidden="true">←</span> Back to Chemistry</a>
+    </nav>
+  </header>
+
+  <main class="pe-shell">
+    <header class="pe-hero">
+      <div class="pe-hero-copy">
+        <p class="pe-kicker">Class XI Chemistry · Periodicity</p>
+        <h1>Periodic Trends</h1>
+        <p class="pe-intro">Compare how atoms lose, gain, and share electrons. See what changes across a period or down a group.</p>
+      </div>
+      <div class="pe-hero-signs">
+        <div class="pe-sign-path">
+          <span class="pe-sign-arrow" aria-hidden="true">↑</span>
+          <div><strong>Remove an electron</strong><small>Ionization always needs energy</small></div>
+        </div>
+        <div class="pe-sign-path">
+          <span class="pe-sign-arrow" aria-hidden="true">↓</span>
+          <div><strong>Bind an electron</strong><small>EA is positive, Δ<sub>eg</sub>H is negative</small></div>
+        </div>
+        <div class="pe-sign-path">
+          <span class="pe-sign-arrow" aria-hidden="true">χ</span>
+          <div><strong>Share electrons in a bond</strong><small>Electronegativity measures the pull</small></div>
+        </div>
+      </div>
+    </header>
+
+    <noscript><p>Enable JavaScript to explore the periodic table and check your prediction.</p></noscript>
+
+    <section class="pe-panel pe-explorer" id="explore" aria-labelledby="pe-explorer-title">
+      <header class="pe-panel-head">
+        <div>
+          <h2 id="pe-explorer-title">Explore the periodic table</h2>
+          <p id="pe-instructions">Pick a property and an element, then compare its row or column.</p>
+        </div>
+        <div class="pe-metrics" role="group" aria-label="Periodic property">
+          <button class="pe-metric" type="button" data-metric="ionization" aria-pressed="true">Ionization energy</button>
+          <button class="pe-metric" type="button" data-metric="affinity" aria-pressed="false">Electron affinity</button>
+          <button class="pe-metric" type="button" data-metric="gain" aria-pressed="false">Electron gain enthalpy</button>
+          <button class="pe-metric" type="button" data-metric="electronegativity" aria-pressed="false">Electronegativity</button>
+        </div>
+      </header>
+      <div class="pe-board-tools">
+        <div class="pe-slice">
+          <div class="pe-segment" role="group" aria-label="Comparison direction">
+            <button type="button" data-scope="period" aria-pressed="true"><span aria-hidden="true">→</span> Across a period</button>
+            <button type="button" data-scope="group" aria-pressed="false"><span aria-hidden="true">↓</span> Down a group</button>
+          </div>
+          <label class="pe-slice-select">
+            <span id="pe-slice-label" class="pe-sr-only">Period</span>
+            <select id="pe-slice"></select>
+          </label>
+        </div>
+        <a class="pe-selection-link" href="#pe-atom-title">
+          <strong id="pe-quick-selection">Oxygen</strong><span aria-hidden="true">↓</span>
+          <span class="pe-sr-only">Jump to selected atom details</span>
+        </a>
+        <div class="pe-heat-legend" aria-label="Table color scale">
+          <span id="pe-heat-min">0</span><span class="pe-ramp" aria-hidden="true"></span><span id="pe-heat-max">2,500</span>
+          <span id="pe-heat-unit">kJ/mol</span>
+        </div>
+      </div>
+      <p class="pe-scroll-hint">Scroll sideways to see all 18 groups.</p>
+      <div class="pe-table-scroll" role="region" aria-label="Scrollable periodic table" tabindex="0">
+        <div class="pe-table" role="group" aria-label="Elements. Use the arrow keys to move and Enter to select." aria-describedby="pe-instructions"></div>
+      </div>
+      <p class="pe-board-note" id="pe-board-note"></p>
+    </section>
+
+    <div class="pe-results">
+      <section class="pe-panel pe-plot-panel" aria-labelledby="pe-plot-title">
+        <header class="pe-panel-head">
+          <div>
+            <h2 id="pe-plot-title">Across period 2</h2>
+            <p id="pe-plot-scale"></p>
+          </div>
+        </header>
+        <div class="pe-plot-scroll" role="region" aria-label="Scrollable comparison chart" tabindex="0">
+          <div class="pe-plot" role="group" aria-labelledby="pe-plot-title"></div>
+        </div>
+        <p class="pe-trend" id="pe-trend"></p>
+      </section>
+
+      <section class="pe-panel pe-atom-panel" aria-labelledby="pe-atom-title">
+        <header class="pe-atom-heading">
+          <span class="pe-atom-symbol" id="pe-atom-symbol" aria-hidden="true">O</span>
+          <div>
+            <h2 id="pe-atom-title" tabindex="-1">Oxygen</h2>
+            <p id="pe-atom-location">Atomic number 8 · Period 2 · Group 16</p>
+          </div>
+        </header>
+        <dl class="pe-atom-metrics">
+          <div data-value-for="ionization"><dt>First ionization</dt><dd id="pe-atom-ionization"></dd></div>
+          <div data-value-for="affinity"><dt>Electron affinity</dt><dd id="pe-atom-affinity"></dd></div>
+          <div data-value-for="gain"><dt>Gain enthalpy</dt><dd id="pe-atom-gain"></dd></div>
+          <div data-value-for="electronegativity"><dt>Electronegativity</dt><dd id="pe-atom-electronegativity"></dd></div>
+        </dl>
+        <div class="pe-reaction">
+          <strong id="pe-reaction-equation"></strong>
+          <span id="pe-reaction-energy"></span>
+        </div>
+        <p class="pe-atom-explanation" id="pe-atom-explanation"></p>
+      </section>
+    </div>
+
+    <section class="pe-panel pe-examples" aria-labelledby="pe-examples-title">
+      <h2 id="pe-examples-title">Guided comparisons</h2>
+      <div class="pe-example-buttons" role="group" aria-label="Choose a comparison">
+        <button class="pe-example" type="button" data-example="periodTwo" aria-pressed="true">Period 2 ionization dips</button>
+        <button class="pe-example" type="button" data-example="periodThree" aria-pressed="false">Period 3 attachment</button>
+        <button class="pe-example" type="button" data-example="alkalis" aria-pressed="false">Alkali metals</button>
+        <button class="pe-example" type="button" data-example="halogens" aria-pressed="false">F and Cl</button>
+        <button class="pe-example" type="button" data-example="chalcogens" aria-pressed="false">O and S</button>
+        <button class="pe-example" type="button" data-example="pauling" aria-pressed="false">Electronegativity of F and Cl</button>
+      </div>
+      <div class="pe-example-insight" aria-live="polite">
+        <strong id="pe-example-title"></strong>
+        <p id="pe-example-text"></p>
+        <a href="#explore">View in the explorer <span aria-hidden="true">↑</span></a>
+      </div>
+    </section>
+
+    <section class="pe-panel pe-challenge" aria-labelledby="pe-challenge-title">
+      <h2 id="pe-challenge-title">Check your prediction</h2>
+      <form id="pe-challenge-form">
+        <fieldset>
+          <legend>Which isolated gaseous atom has the most negative first electron gain enthalpy at 0 K?</legend>
+          <div class="pe-answers">
+            <label><input type="radio" name="prediction" value="O" required> Oxygen</label>
+            <label><input type="radio" name="prediction" value="S"> Sulfur</label>
+            <label><input type="radio" name="prediction" value="F"> Fluorine</label>
+            <label><input type="radio" name="prediction" value="Cl"> Chlorine</label>
+          </div>
+        </fieldset>
+        <div class="pe-challenge-actions">
+          <button class="pe-action" type="submit">Check answer</button>
+          <button class="pe-action pe-secondary" type="button" id="pe-hint-toggle" aria-controls="pe-hint" aria-expanded="false">Show hint</button>
+        </div>
+        <p class="pe-hint" id="pe-hint" hidden>The most negative enthalpy corresponds to the greatest energy release. Compare the compact 2p subshell with the larger 3p subshell.</p>
+        <p class="pe-feedback" id="pe-feedback" role="status" hidden></p>
+      </form>
+    </section>
+
+    <details class="pe-sources">
+      <summary>Definitions, data and sources</summary>
+      <dl>
+        <div><dt>First ionization energy</dt><dd>The minimum energy needed to remove one electron from an isolated, neutral, ground-state atom in the gas phase.</dd></div>
+        <div><dt>Electron affinity (EA)</dt><dd>Using the IUPAC convention, EA is the energy released when a free electron attaches to a neutral gaseous atom to form a bound anion. Some textbooks use “electron affinity” for the signed attachment energy instead.</dd></div>
+        <div><dt>First electron gain enthalpy (Δ<sub>eg</sub>H)</dt><dd>The enthalpy change for that same gas-phase attachment, products minus reactants. At 0 K and in the same units, Δ<sub>eg</sub>H(0 K) = −EA.</dd></div>
+        <div><dt>Electronegativity (χ)</dt><dd>How strongly an atom attracts shared electron density in a chemical bond. This explorer uses the relative, dimensionless Pauling scale, which is based on bond energies.</dd></div>
+      </dl>
+      <p>An attachment that requires energy has positive Δ<sub>eg</sub>H and negative EA under these conventions. Textbooks sometimes give estimates for energetically unfavourable attachment. This chart plots attachment values for bound ground-state anions and marks known unbound cases separately from gaps in the data.</p>
+      <p>Energy values are in kJ/mol. Electronegativity has no units. The chart uses a fixed range for each property. The two detached rows belong to periods 6 and 7.</p>
+      <ul id="pe-data-sources"></ul>
+    </details>
+
+    <footer class="pe-footer">
+      <a href="../../index.html#chemistry"><span aria-hidden="true">←</span> Back to Chemistry</a>
+      <a href="../chemical-bonding/">From Atoms to Ionic Solids <span aria-hidden="true">→</span></a>
+    </footer>
+    <p class="pe-sr-only" id="pe-announcement" role="status"></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06162f">
+  <meta name="description" content="Explore ionization energies, electron affinities, ion polarization with Fajans’ rules, and the formation of a sodium chloride crystal.">
+  <title>From Atoms to Ionic Solids | Palladium</title>
+  <link rel="canonical" href="https://muralipalla.github.io/Palladium/chemistry/chemical-bonding/">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="bonding.css">
+  <link rel="stylesheet" href="ionization.css">
+  <link rel="stylesheet" href="affinity.css">
+  <link rel="stylesheet" href="ionic.css">
+  <link rel="stylesheet" href="fajans.css">
+  <script type="module" src="bonding.js"></script>
+  <script src="fajans.js" defer></script>
+</head>
+<body class="bond-page midnight-theme">
+  <header class="site-header bond-site-header">
+    <nav class="top-nav" aria-label="Site navigation">
+      <a class="brand palladium-brand" href="../../index.html" aria-label="Palladium learning lab home">
+        <span class="palladium-mark" aria-hidden="true"><span class="palladium-number">46</span><span class="palladium-symbol">Pd</span></span>
+        <span class="palladium-wordmark" aria-hidden="true">
+          <span class="palladium-name"><span class="palladium-palla">Palla</span><span class="palladium-dium">dium</span></span>
+          <span class="palladium-tagline">EXPLORE · PRACTICE · LEVEL UP</span>
+        </span>
+      </a>
+      <a class="bond-back" href="../../index.html#chemistry"><span aria-hidden="true">←</span> <span>Back to Chemistry</span></a>
+    </nav>
+  </header>
+
+  <main class="bond-shell">
+    <header class="bond-hero">
+      <div>
+        <p class="bond-course">Chemistry · Class XI</p>
+        <h1>From Atoms to Ionic Solids</h1>
+        <p class="bond-intro">Ion formation, polarization, and crystal formation</p>
+      </div>
+      <div class="bond-hero-equation" role="img" aria-label="The gaseous ions sodium plus and chloride minus form solid sodium chloride">
+        <span class="bond-hero-ion bond-hero-cation" aria-hidden="true">Na<sup>+</sup><small>(g)</small></span>
+        <span class="bond-hero-operator" aria-hidden="true">+</span>
+        <span class="bond-hero-ion bond-hero-anion" aria-hidden="true">Cl<sup>−</sup><small>(g)</small></span>
+        <span class="bond-hero-operator" aria-hidden="true">→</span>
+        <span class="bond-hero-ion bond-hero-solid" aria-hidden="true">NaCl<small>(s)</small></span>
+      </div>
+    </header>
+
+    <nav class="bond-jump" aria-label="In this module">
+      <a href="#ionization-energy">
+        <span class="bond-jump-icon bond-jump-input" aria-hidden="true">↑</span>
+        <span><strong>Ionization energy</strong><small>Remove an electron</small></span>
+      </a>
+      <a href="#electron-affinity">
+        <span class="bond-jump-icon bond-jump-release" aria-hidden="true">↓</span>
+        <span><strong>Electron affinity</strong><small>Attach an electron</small></span>
+      </a>
+      <a href="#fajans-rules">
+        <span class="bond-jump-icon bond-jump-polarize" aria-hidden="true">↔</span>
+        <span><strong>Fajans’ rules</strong><small>Distort electron clouds</small></span>
+      </a>
+      <a href="#hypothetical-ions">
+        <span class="bond-jump-icon bond-jump-hypothetical" aria-hidden="true">±</span>
+        <span><strong>Hypothetical atoms and ions</strong><small>Set size and charge</small></span>
+      </a>
+      <a href="#born-haber-cycle">
+        <span class="bond-jump-icon bond-jump-lattice" aria-hidden="true">▦</span>
+        <span><strong>Born–Haber cycle</strong><small>Form a sodium chloride crystal</small></span>
+      </a>
+    </nav>
+
+    <noscript><p class="bond-note">Enable JavaScript to use the interactive models.</p></noscript>
+
+    <section class="bond-section" id="ionization-energy" aria-labelledby="ionization-title">
+      <header class="bond-section-head">
+        <h2 id="ionization-title">Ionization energy</h2>
+        <p>Start the beam and raise the photon energy to remove electrons one at a time. Try magnesium at 1,500 kJ/mol, then increase the energy until a third electron leaves. Which shell does it come from?</p>
+      </header>
+      <div data-ionization></div>
+    </section>
+
+    <section class="bond-section" id="electron-affinity" aria-labelledby="affinity-title">
+      <header class="bond-section-head">
+        <h2 id="affinity-title">Electron affinity</h2>
+        <p>See which gaseous atoms bind an extra electron and how much energy they release when they do.</p>
+      </header>
+      <div data-affinity></div>
+    </section>
+
+    <section class="bond-section pe-fajans" id="fajans-rules" aria-labelledby="pe-fajans-title" tabindex="-1">
+      <header class="bond-section-head">
+        <div>
+          <h2 id="pe-fajans-title">Fajans’ rules</h2>
+          <p>Each ion plays two roles. Its charge creates an electric field that can distort its neighbor. Its own polarizability tells you how readily its electron cloud responds to the neighbor’s field.</p>
+        </div>
+      </header>
+      <div class="pe-fajans-workbench">
+        <div class="pe-fajans-controls">
+          <label class="pe-fajans-ion is-cation">
+            <span>Cation</span>
+            <select id="pe-fajans-cation" aria-describedby="pe-fajans-cation-detail"></select>
+            <small class="pe-fajans-ion-detail" id="pe-fajans-cation-detail"></small>
+          </label>
+          <label class="pe-fajans-ion is-anion">
+            <span>Anion</span>
+            <select id="pe-fajans-anion" aria-describedby="pe-fajans-anion-detail"></select>
+            <small class="pe-fajans-ion-detail" id="pe-fajans-anion-detail"></small>
+          </label>
+          <label class="pe-fajans-distance">
+            <span>Edge gap</span><output id="pe-fajans-gap-value" for="pe-fajans-gap" aria-live="off">85 pm</output>
+            <input id="pe-fajans-gap" type="range" min="25" max="260" step="1" value="85" aria-describedby="pe-fajans-gap-help">
+          </label>
+          <p id="pe-fajans-gap-help">Drag either ion sideways or use the slider. The gap is the distance between the undistorted clouds’ facing edges.</p>
+        </div>
+        <div class="pe-fajans-display">
+          <div class="pe-fajans-stage">
+            <canvas class="pe-fajans-canvas" id="pe-fajans-canvas" width="720" height="320" role="img" aria-label="Schematic of two ion electron clouds" aria-describedby="pe-fajans-diagram-note"></canvas>
+          </div>
+          <div class="pe-fajans-figure-tools">
+            <div class="pe-fajans-legend" aria-hidden="true">
+              <span class="is-cation">Cation cloud</span><span class="is-anion">Anion cloud</span>
+              <span class="is-nucleus">Nucleus</span><span class="is-centroid">Electron center</span>
+            </div>
+            <label class="pe-contour-option"><input type="checkbox" id="pe-fajans-contour" aria-controls="pe-fajans-canvas"> Show cloud contours</label>
+          </div>
+          <div class="pe-fajans-readouts">
+            <div class="pe-fajans-readout is-cation">
+              <div><strong>Cation induced dipole</strong><output id="pe-fajans-cation-response" for="pe-fajans-cation pe-fajans-anion pe-fajans-gap" aria-live="off"></output></div>
+              <meter id="pe-fajans-cation-meter" min="0" max="12" value="0" aria-label="Estimated cation induced dipole in debye"></meter>
+            </div>
+            <div class="pe-fajans-readout is-anion">
+              <div><strong>Anion induced dipole</strong><output id="pe-fajans-anion-response" for="pe-fajans-cation pe-fajans-anion pe-fajans-gap" aria-live="off"></output></div>
+              <meter id="pe-fajans-anion-meter" min="0" max="12" value="0" aria-label="Estimated anion induced dipole in debye"></meter>
+            </div>
+          </div>
+          <p id="pe-fajans-diagram-note">Each arrow points from the electron center (−) toward the nucleus (+). Both use the same scale in debye (D). Bring the ions closer and watch both arrows grow. <span id="pe-fajans-separation"></span> Cloud shifts are magnified. Where signs overlap, a short line connects the − label to its center.</p>
+        </div>
+      </div>
+      <table class="pe-ion-properties">
+        <caption>Properties of the selected ions</caption>
+        <thead><tr><th scope="col">Property</th><th scope="col" class="is-cation" id="pe-fajans-cation-symbol">Cation</th><th scope="col" class="is-anion" id="pe-fajans-anion-symbol">Anion</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Electronic polarizability volume (Å³)</th><td id="pe-fajans-cation-alpha"></td><td id="pe-fajans-anion-alpha"></td></tr>
+          <tr><th scope="row">Polarizing power index (Å⁻²)</th><td id="pe-fajans-cation-power"></td><td id="pe-fajans-anion-power"></td></tr>
+        </tbody>
+      </table>
+      <p class="pe-property-note">Polarizability volumes are published estimates for each ion. The polarizing power index is calculated as |<i>z</i>|/<i>r</i>² from its charge number and radius. Try Li⁺ and K⁺ beside Cl⁻. The smaller Li⁺ exerts the stronger field, while the larger K⁺ has the more easily distorted cloud.</p>
+      <div class="pe-fajans-comparisons">
+        <h3>Compare one factor</h3>
+        <div class="pe-example-buttons" role="group" aria-label="Fajans’ rules comparisons">
+          <button class="pe-example" type="button" data-fajans-example="cation-size" aria-pressed="true">Cation size</button>
+          <button class="pe-example" type="button" data-fajans-example="cation-charge" aria-pressed="false">Cation charge</button>
+          <button class="pe-example" type="button" data-fajans-example="anion-size" aria-pressed="false">Anion size</button>
+        </div>
+        <div class="pe-fajans-insight">
+          <strong id="pe-fajans-comparison-title"></strong>
+          <p id="pe-fajans-comparison-text"></p>
+          <div class="pe-fajans-pair-buttons" role="group" aria-label="Choose the ion pair">
+            <button class="pe-example" type="button" data-fajans-pair="0" aria-pressed="true"></button>
+            <button class="pe-example" type="button" data-fajans-pair="1" aria-pressed="false"></button>
+          </div>
+        </div>
+      </div>
+      <details class="pe-fajans-model">
+        <summary>How the toy model works</summary>
+        <p>The power index ranks the strength of an ion’s field at its own radius. To find the field at its neighbor, use the distance <i>d</i> between nuclei (both radii plus the gap). The field from a point charge falls as 1/<i>d</i>². Both radii use Shannon’s six-coordinate convention. <a href="https://doi.org/10.1006/jcis.1996.0457">Polarizing power index</a> · <a href="https://www.wipp.energy.gov/library/CRA/2009_CRA/references/Others/Shannon_1976_Revised_Effective_Ionic_Radii_and_Systematic_Studies_of_Interatomic_Distances.pdf">Shannon radii</a></p>
+        <p>In a weak field <i>E</i>, the induced dipole is <i>p</i> = <i>αE</i>. Using the tabulated polarizability volume <i>α</i><sub>vol</sub> in Å³ and <i>d</i> in Å, the estimated magnitude in debye is 4.8032 × <i>α</i><sub>vol</sub> × |<i>z</i><sub>neighbor</sub>| / <i>d</i>². For a fixed pair, halving the center distance quadruples both moments. Their ratio stays constant. <a href="https://openstax.org/books/university-physics-volume-2/pages/5-7-electric-dipoles">Electric dipoles</a> · <a href="https://goldbook.iupac.org/terms/view/D01533">The debye</a></p>
+        <p>For an ion with <i>N</i> electrons, a shift of the electron center by Δ<i>x</i> relative to the nucleus gives an induced moment of magnitude <i>p</i> = <i>N e</i> Δ<i>x</i>, where <i>e</i> is the elementary charge. The reported center shift uses all the ion’s electrons, including its core electrons. <a href="https://www2.physics.ox.ac.uk/sites/default/files/profiles/terquem/em-lecturenotes-45580.pdf#page=19">Dipole moment of a charge distribution</a></p>
+        <p>The electronic polarizabilities come from the Pauling estimates in the CRC Handbook. Real values depend on the surrounding material. The calculation uses only each neighbor’s net charge, and the linear response becomes less reliable at short distances. Stronger anion polarization generally indicates more covalent character. <a href="https://fap.if.usp.br/~jhsevero/Fisica_Experimental_C_Semestral_2022/crc.pdf#page=1963">CRC Handbook, Table 1, p. 12-18</a> · <a href="https://egyankosh.ac.in/bitstream/123456789/53150/1/BCHCT%20131%20Block-2E.pdf#page=25">Fajans’ rules</a></p>
+      </details>
+      <p class="pe-sr-only" id="pe-fajans-announcement" role="status"></p>
+    </section>
+
+    <section class="bond-section pe-fajans pe-fajans-hypothetical" id="hypothetical-ions" aria-labelledby="pe-hypothetical-title" tabindex="-1">
+      <header class="bond-section-head">
+        <h2 id="pe-hypothetical-title">Hypothetical atoms and ions</h2>
+        <p>Give either particle zero charge to make it a neutral atom. Keep the other particle charged and watch the neutral atom’s electrons move in its neighbor’s field.</p>
+      </header>
+      <div class="pe-fajans-workbench">
+        <div class="pe-fajans-controls">
+          <fieldset class="pe-fajans-ion pe-fajans-custom-ion is-cation">
+            <legend id="pe-hypothetical-cation-name">Left cation</legend>
+            <label class="pe-fajans-distance">
+              <span>Radius</span><output id="pe-hypothetical-cation-radius-value" for="pe-hypothetical-cation-radius" aria-live="off">90 pm</output>
+              <input id="pe-hypothetical-cation-radius" type="range" min="40" max="240" step="5" value="90" aria-label="Left particle radius">
+            </label>
+            <label class="pe-fajans-distance">
+              <span>Charge</span><output id="pe-hypothetical-cation-charge-value" for="pe-hypothetical-cation-charge" aria-live="off">+2</output>
+              <input id="pe-hypothetical-cation-charge" type="range" min="0" max="4" step="1" value="2" aria-label="Left particle charge">
+            </label>
+            <small class="pe-fajans-ion-detail">Model polarizability α = <output id="pe-hypothetical-cation-polarizability" for="pe-hypothetical-cation-radius" aria-live="off">0.729</output></small>
+          </fieldset>
+          <fieldset class="pe-fajans-ion pe-fajans-custom-ion is-anion">
+            <legend id="pe-hypothetical-anion-name">Right anion</legend>
+            <label class="pe-fajans-distance">
+              <span>Radius</span><output id="pe-hypothetical-anion-radius-value" for="pe-hypothetical-anion-radius" aria-live="off">180 pm</output>
+              <input id="pe-hypothetical-anion-radius" type="range" min="40" max="240" step="5" value="180" aria-label="Right particle radius">
+            </label>
+            <label class="pe-fajans-distance">
+              <span>Charge</span><output id="pe-hypothetical-anion-charge-value" for="pe-hypothetical-anion-charge" aria-live="off">−1</output>
+              <input id="pe-hypothetical-anion-charge" type="range" min="0" max="4" step="1" value="1" aria-label="Right particle charge magnitude, negative when charged">
+            </label>
+            <small class="pe-fajans-ion-detail">Model polarizability α = <output id="pe-hypothetical-anion-polarizability" for="pe-hypothetical-anion-radius" aria-live="off">5.832</output></small>
+          </fieldset>
+          <label class="pe-fajans-distance">
+            <span>Edge gap</span><output id="pe-hypothetical-gap-value" for="pe-hypothetical-gap" aria-live="off">85 pm</output>
+            <input id="pe-hypothetical-gap" type="range" min="25" max="260" step="1" value="85" aria-describedby="pe-hypothetical-gap-help">
+          </label>
+          <p id="pe-hypothetical-gap-help">Drag either particle sideways or use the slider. The gap is the distance between the undistorted clouds’ facing edges.</p>
+        </div>
+        <div class="pe-fajans-display">
+          <div class="pe-fajans-stage">
+            <canvas class="pe-fajans-canvas" id="pe-hypothetical-canvas" width="720" height="320" role="img" aria-label="Schematic electron clouds of two hypothetical particles" aria-describedby="pe-hypothetical-diagram-note"></canvas>
+          </div>
+          <div class="pe-fajans-figure-tools">
+            <div class="pe-fajans-legend" aria-hidden="true">
+              <span class="is-cation">Left cloud</span><span class="is-anion">Right cloud</span>
+              <span class="is-nucleus">Nucleus</span><span class="is-centroid">Electron center</span>
+            </div>
+            <label class="pe-contour-option"><input type="checkbox" id="pe-hypothetical-contour" aria-controls="pe-hypothetical-canvas"> Show cloud contours</label>
+          </div>
+          <div class="pe-fajans-readouts">
+            <div class="pe-fajans-readout is-cation">
+              <div><strong>Left induced dipole</strong><output id="pe-hypothetical-cation-response" for="pe-hypothetical-cation-radius pe-hypothetical-anion-charge pe-hypothetical-anion-radius pe-hypothetical-gap" aria-live="off"></output></div>
+              <meter id="pe-hypothetical-cation-meter" min="0" max="6" value="0" aria-label="Left induced dipole in model units"></meter>
+            </div>
+            <div class="pe-fajans-readout is-anion">
+              <div><strong>Right induced dipole</strong><output id="pe-hypothetical-anion-response" for="pe-hypothetical-anion-radius pe-hypothetical-cation-charge pe-hypothetical-anion-radius pe-hypothetical-gap" aria-live="off"></output></div>
+              <meter id="pe-hypothetical-anion-meter" min="0" max="6" value="0" aria-label="Right induced dipole in model units"></meter>
+            </div>
+          </div>
+          <p id="pe-hypothetical-diagram-note">Each particle’s arrow points from its electron center (−) toward its nucleus (+). Both use the same scale in model units. An arrow disappears when its moment reaches zero. Cloud shifts are magnified. Where signs overlap, a short line connects the − label to its center.</p>
+        </div>
+      </div>
+      <div class="pe-fajans-insight pe-fajans-custom-trial">
+        <strong>What is polarizing each cloud?</strong>
+        <p id="pe-hypothetical-observation">Each ion produces a field that polarizes its neighbor. Set either charge to zero to explore an ion beside a neutral atom.</p>
+        <p><strong>Try shrinking the cation.</strong> Set the left charge to +2 and keep the right particle and gap fixed. Reduce the left radius from 200 to 60 pm. The cation is now closer to the right nucleus. Watch how far the right cloud shifts.</p>
+      </div>
+      <details class="pe-fajans-model">
+        <summary>How the hypothetical model works</summary>
+        <p>The model assigns every particle a relative polarizability α = (radius / 100 pm)³, including neutral atoms and cations. The induced dipole response is proportional to α times the electric field at its nucleus. Here the field comes solely from the neighbor’s net charge. The numerical values are in model units.</p>
+        <p>The model omits feedback from induced dipoles and the electron fluctuations that give rise to London dispersion forces between neutral atoms.</p>
+        <p><a href="https://openstax.org/books/university-physics-volume-2/pages/5-7-electric-dipoles">OpenStax · Induced dipoles in neutral atoms</a></p>
+      </details>
+      <p class="pe-sr-only" id="pe-hypothetical-announcement" role="status"></p>
+    </section>
+
+    <section class="bond-section" id="born-haber-cycle" aria-labelledby="ionic-title">
+      <header class="bond-section-head" id="ionic-solids">
+        <h2 id="ionic-title">Born–Haber cycle</h2>
+        <p>By Hess’s law, the five steps add up to the enthalpy of formation of NaCl.</p>
+      </header>
+      <div data-ionic-solid></div>
+    </section>
+
+    <footer class="bond-footer">
+      <a href="../../index.html#chemistry"><span aria-hidden="true">←</span> Back to Chemistry</a>
+      <a href="../review.html">CBSE Chemistry Exam Planner <span aria-hidden="true">→</span></a>
+    </footer>
+  </main>
+</body>
+</html>
