@@ -2,10 +2,10 @@
   box-sizing: border-box;
   margin: 16px 0;
   padding: 14px 16px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--pd-control-border, #cbd5e1);
   border-radius: 12px;
-  background: #f8fafc;
-  color: #1e293b;
+  background: var(--pd-well, #f8fafc);
+  color: var(--pd-text, #1e293b);
   font: 400 16px/1.5 system-ui, sans-serif;
   text-align: left;
 }
@@ -25,12 +25,12 @@
   width: 18px;
   height: 18px;
   margin: 0;
-  accent-color: #1d4ed8;
+  accent-color: var(--pd-link, #1d4ed8);
 }
 
 .quiz-timing-option p {
   margin: 6px 0 0;
-  color: #475569;
+  color: var(--pd-muted, #475569);
   font: 400 14px/1.5 system-ui, sans-serif;
 }
 
@@ -58,15 +58,15 @@
   min-height: 40px;
   margin: 0;
   padding: 6px 14px;
-  border: 1px solid #64748b;
+  border: 1px solid var(--pd-control-border, #64748b);
   border-radius: 8px;
-  background: #fff;
-  color: #1e293b;
+  background: var(--pd-panel, #fff);
+  color: var(--pd-text, #1e293b);
   font: 600 14px/1.4 system-ui, sans-serif;
   cursor: pointer;
 }
 
 .quiz-timing-option .stopwatch-controls button:focus-visible {
-  outline: 3px solid #1d4ed8;
+  outline: 3px solid var(--pd-link, #1d4ed8);
   outline-offset: 2px;
 }

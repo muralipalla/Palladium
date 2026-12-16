@@ -1,0 +1,43 @@
+/* Shared by the main site and the standalone lessons, which have their own layouts. */
+:root {
+  --pd-navy: #06162f;
+  --pd-background:
+    radial-gradient(circle at 8% 20%, rgba(37, 99, 235, 0.22), transparent 30rem),
+    radial-gradient(circle at 92% 66%, rgba(124, 58, 237, 0.14), transparent 34rem),
+    linear-gradient(180deg, #071426 0%, #081a32 48%, #061225 100%);
+  --pd-panel: #0d2746;
+  --pd-header:
+    radial-gradient(circle at 18% 20%, rgba(59, 130, 246, 0.30), transparent 28rem),
+    radial-gradient(circle at 82% 42%, rgba(14, 165, 233, 0.12), transparent 24rem),
+    linear-gradient(145deg, rgba(6, 18, 37, 0.98), rgba(9, 27, 52, 0.96));
+  --pd-well: #091a32;
+  --pd-selected: #193d67;
+  --pd-text: #f8fafc;
+  --pd-muted: #c0cee0;
+  --pd-link: #93c5fd;
+  --pd-button: #245bc0;
+  --pd-button-hover: #1b4da5;
+  --pd-border: rgba(148, 197, 255, 0.22);
+  --pd-control-border: #6785aa;
+  --pd-focus: #67e8f9;
+  --pd-good: #83e5b2;
+  --pd-good-bg: #113b30;
+  --pd-warn: #ffd584;
+  --pd-warn-bg: #443316;
+  --pd-bad: #ffaab9;
+  --pd-bad-bg: #492530;
+  --pd-shadow: 0 20px 55px rgba(0, 5, 18, 0.42);
+}
+
+body:is(.midnight-theme, .home-page, .calculus-page, .chemistry-review-page, .skills-planner-page),
+html.midnight-theme body {
+  min-height: 100vh;
+  color-scheme: dark;
+  color: var(--pd-text);
+  background: var(--pd-background);
+}
+
+.midnight-theme :where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--pd-focus);
+  outline-offset: 3px;
+}

@@ -3,16 +3,18 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Virtual Acid–Base Titration Lab</title>
+<meta name="theme-color" content="#06162f">
+  <title>Virtual Acid–Base Titration Lab</title>
+  <link rel="stylesheet" href="../../css/midnight.css">
 <style>
   :root {
-    --bg1: #07111f;
-    --bg2: #10213b;
-    --panel: rgba(15, 23, 42, 0.94);
-    --panel2: rgba(30, 41, 59, 0.88);
-    --ink: #e5eefc;
-    --muted: #9fb3d9;
-    --line: rgba(148, 163, 184, 0.20);
+    --bg1: var(--pd-navy);
+    --bg2: var(--pd-well);
+    --panel: var(--pd-panel);
+    --panel2: var(--pd-well);
+    --ink: var(--pd-text);
+    --muted: var(--pd-muted);
+    --line: var(--pd-border);
     --accent: #60a5fa;
     --accent-dark: #3b82f6;
     --good: #34d399;
@@ -28,10 +30,7 @@
     margin: 0;
     min-height: 100vh;
     font-family: "Segoe UI", Arial, sans-serif;
-    background:
-      radial-gradient(circle at 18% 12%, rgba(96, 165, 250, 0.16), transparent 28rem),
-      radial-gradient(circle at 86% 82%, rgba(52, 211, 153, 0.10), transparent 28rem),
-      linear-gradient(135deg, var(--bg1), var(--bg2));
+    background: var(--pd-background);
     color: var(--ink);
   }
 
@@ -129,7 +128,7 @@
     align-items: center;
     gap: 8px;
     border: 1px solid rgba(148, 163, 184, 0.28);
-    background: rgba(30, 41, 59, 0.82);
+    background: var(--pd-well);
     color: #d7e7ff;
     padding: 10px 12px;
     border-radius: 999px;
@@ -180,7 +179,7 @@
   }
 
   .stat {
-    background: rgba(30, 41, 59, 0.82);
+    background: var(--pd-well);
     border: 1px solid rgba(148, 163, 184, 0.16);
     border-radius: 16px;
     padding: 12px;
@@ -397,7 +396,7 @@
   }
 
   .readout-box {
-    background: rgba(15, 23, 42, 0.82);
+    background: var(--pd-panel);
     border: 1px solid rgba(148, 163, 184, 0.16);
     border-radius: 16px;
     padding: 12px;
@@ -529,12 +528,12 @@
   }
 
   .mini-table th {
-    background: rgba(30, 41, 59, 0.95);
+    background: var(--pd-well);
     color: #dbeafe;
   }
 
   .mini-table td {
-    background: rgba(15, 23, 42, 0.62);
+    background: var(--pd-panel);
     color: #cbd5e1;
   }
 
@@ -558,7 +557,7 @@
   </script>
   <link rel="stylesheet" href="../../css/reading.css">
 </head>
-<body>
+<body class="midnight-theme">
 
 <header>
 

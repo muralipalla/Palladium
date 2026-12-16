@@ -2,20 +2,22 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Trig Speed Quiz</title>
+<meta name="theme-color" content="#06162f">
+  <title>Trig Speed Quiz</title>
+  <link rel="stylesheet" href="../../css/midnight.css">
 
 <style>
 
 body{
 font-family:Arial;
-background:#f4f4f4;
+background:var(--pd-background);
 padding:30px;
 }
 
 .container{
 max-width:800px;
 margin:auto;
-background:white;
+background:var(--pd-panel);
 padding:25px;
 border-radius:10px;
 }
@@ -23,12 +25,12 @@ border-radius:10px;
 .timer{
 font-size:24px;
 font-weight:bold;
-color:darkred;
+color:var(--pd-bad);
 margin-bottom:20px;
 }
 
 .questionBox{
-border:1px solid #ddd;
+border:1px solid var(--pd-border);
 padding:20px;
 border-radius:10px;
 min-height:220px;
@@ -58,7 +60,7 @@ font-weight:bold;
   </script>
 </head>
 
-<body>
+<body class="midnight-theme">
 
 <div class="container">
 

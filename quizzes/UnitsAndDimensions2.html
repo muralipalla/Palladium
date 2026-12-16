@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06162f">
   <title>Units and Dimensions Quiz</title>
+  <link rel="stylesheet" href="../css/midnight.css">
 
   <script>
     window.MathJax = {
@@ -17,14 +19,14 @@
     body {
       margin: 0;
       font-family: "Segoe UI", Arial, sans-serif;
-      background: linear-gradient(135deg, #eef2ff, #f8fafc);
-      color: #1e293b;
+      background: var(--pd-background);
+      color: var(--pd-text);
     }
 
     .container {
       max-width: 850px;
       margin: 30px auto;
-      background: white;
+      background: var(--pd-panel);
       padding: 28px;
       border-radius: 18px;
       box-shadow: 0 12px 30px rgba(0,0,0,0.12);
@@ -32,28 +34,28 @@
 
     h1 {
       text-align: center;
-      color: #1d4ed8;
+      color: var(--pd-link);
       margin-bottom: 8px;
     }
 
     .subtitle {
       text-align: center;
-      color: #475569;
+      color: var(--pd-muted);
       margin-bottom: 25px;
     }
 
     .progress {
       font-weight: 600;
       margin-bottom: 10px;
-      color: #334155;
+      color: var(--pd-text);
     }
 
     .category {
       display: inline-block;
       padding: 6px 12px;
       border-radius: 999px;
-      background: #dbeafe;
-      color: #1e40af;
+      background: var(--pd-selected);
+      color: var(--pd-link);
       font-size: 0.9rem;
       margin-bottom: 15px;
     }
@@ -66,7 +68,7 @@
 
     .hint-box {
       display: none;
-      background: #fff7ed;
+      background: var(--pd-warn-bg);
       border-left: 5px solid #f97316;
       padding: 12px 15px;
       margin: 15px 0;
@@ -81,16 +83,16 @@
       display: block;
       padding: 13px 15px;
       margin: 10px 0;
-      border: 2px solid #cbd5e1;
+      border: 2px solid var(--pd-control-border);
       border-radius: 10px;
       cursor: pointer;
       transition: 0.2s;
-      background: #f8fafc;
+      background: var(--pd-well);
     }
 
     .option:hover {
-      border-color: #2563eb;
-      background: #eff6ff;
+      border-color: var(--pd-link);
+      background: var(--pd-selected);
     }
 
     .option input {
@@ -106,12 +108,12 @@
     }
 
     .correct {
-      background: #dcfce7;
+      background: var(--pd-good-bg);
       border-left: 5px solid #16a34a;
     }
 
     .wrong {
-      background: #fee2e2;
+      background: var(--pd-bad-bg);
       border-left: 5px solid #dc2626;
     }
 
@@ -133,24 +135,24 @@
     }
 
     .hint-btn {
-      background: #f97316;
-      color: white;
+      background: var(--pd-warn-bg);
+      color: var(--pd-text);
     }
 
     .check-btn {
-      background: #2563eb;
-      color: white;
+      background: var(--pd-button);
+      color: var(--pd-text);
     }
 
     .next-btn {
-      background: #16a34a;
-      color: white;
+      background: var(--pd-good-bg);
+      color: var(--pd-text);
       display: none;
     }
 
     .restart-btn {
-      background: #475569;
-      color: white;
+      background: var(--pd-selected);
+      color: var(--pd-text);
     }
 
     .result {
@@ -168,14 +170,14 @@
 
     .summary-table th,
     .summary-table td {
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--pd-control-border);
       padding: 8px;
       text-align: left;
       vertical-align: top;
     }
 
     .summary-table th {
-      background: #e0f2fe;
+      background: var(--pd-selected);
     }
 
     /* Cheat warning shown to student */
@@ -189,9 +191,9 @@
       width: calc(100% - 40px);
       padding: 14px 18px;
       border-radius: 12px;
-      background: #fee2e2;
+      background: var(--pd-bad-bg);
       border-left: 6px solid #dc2626;
-      color: #7f1d1d;
+      color: var(--pd-bad);
       font-weight: 700;
       z-index: 9998;
       box-shadow: 0 8px 22px rgba(0,0,0,0.2);
@@ -227,7 +229,7 @@
       max-width: calc(100% - 40px);
       max-height: 70vh;
       overflow-y: auto;
-      background: #ffffff;
+      background: var(--pd-panel);
       border: 2px solid #334155;
       border-radius: 14px;
       padding: 16px;
@@ -237,7 +239,7 @@
 
     .teacher-report h3 {
       margin-top: 0;
-      color: #1e3a8a;
+      color: var(--pd-link);
     }
 
     .teacher-report table {
@@ -249,18 +251,18 @@
 
     .teacher-report th,
     .teacher-report td {
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--pd-control-border);
       padding: 6px;
       text-align: left;
     }
 
     .teacher-report th {
-      background: #dbeafe;
+      background: var(--pd-selected);
     }
 
     .close-report-btn {
-      background: #dc2626;
-      color: white;
+      background: var(--pd-bad-bg);
+      color: var(--pd-text);
       padding: 8px 12px;
       margin-top: 12px;
     }
@@ -298,11 +300,11 @@
 
     gtag('config', 'G-97Q24MY5MH');
   </script>
-  <link rel="stylesheet" href="../styles/quiz-timer.css?v=stopwatch-1">
-  <link rel="stylesheet" href="../css/practice-rewards.css?v=mugambo-comic-1">
+  <link rel="stylesheet" href="../styles/quiz-timer.css?v=midnight-1">
+  <link rel="stylesheet" href="../css/practice-rewards.css?v=midnight-1">
 </head>
 
-<body>
+<body class="midnight-theme">
   <div id="cheatWarning" class="cheat-warning"></div>
 
   <div id="teacherReport" class="teacher-report"></div>

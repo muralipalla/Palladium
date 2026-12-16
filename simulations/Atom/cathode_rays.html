@@ -3,13 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>J. J. Thomson Cathode Ray Experiment</title>
+<meta name="theme-color" content="#06162f">
+  <title>J. J. Thomson Cathode Ray Experiment</title>
+  <link rel="stylesheet" href="../../css/midnight.css">
 <style>
-:root{--bg:#07111f;--panel:#0f172a;--text:#e5eefc;--muted:#9fb3d9;--blue:#60a5fa;--green:#34d399;--amber:#fbbf24;--red:#fb7185}
+:root{--bg:var(--pd-navy);--panel:var(--pd-panel);--text:var(--pd-text);--muted:var(--pd-muted);--blue:#60a5fa;--green:#34d399;--amber:#fbbf24;--red:#fb7185}
 *{box-sizing:border-box}
-body{margin:0;font-family:Segoe UI,Arial,sans-serif;color:var(--text);background:radial-gradient(circle at 20% 15%,rgba(96,165,250,.16),transparent 28rem),linear-gradient(135deg,#07111f,#10213b);min-height:100vh}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;color:var(--text);background:var(--pd-background);min-height:100vh}
 .wrap{max-width:1240px;margin:24px auto;padding:0 16px 30px}
-.hero,.card{background:rgba(15,23,42,.94);border:1px solid rgba(148,163,184,.22);border-radius:20px;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.hero,.card{background:var(--pd-panel);border:1px solid rgba(148,163,184,.22);border-radius:20px;box-shadow:0 14px 34px rgba(0,0,0,.28)}
 .hero{padding:22px 24px;margin-bottom:18px}
 h1{margin:0 0 10px;color:#dbeafe;font-size:clamp(1.8rem,3vw,2.7rem)}
 .subtitle,.note{color:var(--muted);line-height:1.6;margin:0}
@@ -29,7 +31,7 @@ button.tab{background:#1e293b;color:#dbeafe;border:1px solid rgba(148,163,184,.2
 button.tab.active{background:#2563eb;color:#fff}
 canvas{width:100%;height:auto;display:block;background:radial-gradient(circle at center,rgba(30,41,59,.55),rgba(2,6,23,.92)),#020617;border:1px solid rgba(148,163,184,.18);border-radius:16px}
 .status{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
-.pill{background:rgba(30,41,59,.88);border:1px solid rgba(148,163,184,.16);border-radius:13px;padding:10px;text-align:center}
+.pill{background: var(--pd-well);border:1px solid rgba(148,163,184,.16);border-radius:13px;padding:10px;text-align:center}
 .pill b{display:block;color:#f8fafc;font-variant-numeric:tabular-nums;margin-bottom:4px}
 .pill span{color:var(--muted);font-size:.86rem}
 .legend{display:grid;gap:8px;margin-top:15px;padding-top:14px;border-top:1px solid rgba(148,163,184,.22);color:var(--muted);font-size:.92rem}
@@ -53,7 +55,7 @@ th{background:rgba(96,165,250,.15);color:#bfdbfe}
   <link rel="stylesheet" href="../../css/reading.css">
   <link rel="stylesheet" href="../../css/chemistry-lesson-nav.css">
 </head>
-<body>
+<body class="midnight-theme">
 <div class="wrap">
 <nav class="chem-lesson-nav" aria-label="Chemistry lesson navigation">
   <a href="../../chemistry/modules.html#chemistry-atomic-models"><span aria-hidden="true">←</span> Chemistry modules</a>

@@ -1,18 +1,18 @@
 :root {
-  color-scheme: light;
-  --page: #ffffff;
-  --panel: #ffffff;
-  --panel-soft: #f6f4fb;
-  --border: #d8d8d8;
-  --control-border: #767676;
-  --text: #111111;
-  --muted: #555555;
-  --accent: #6d28d9;
-  --accent-strong: #5b21b6;
-  --accent-soft: #f3efff;
-  --success: #15803d;
-  --danger: #b42318;
-  --surface-soft: #f4f4f4;
+  color-scheme: dark;
+  --page: var(--pd-navy);
+  --panel: var(--pd-panel);
+  --panel-soft: var(--pd-well);
+  --border: var(--pd-border);
+  --control-border: var(--pd-control-border);
+  --text: var(--pd-text);
+  --muted: var(--pd-muted);
+  --accent: var(--pd-link);
+  --accent-strong: var(--pd-link);
+  --accent-soft: var(--pd-selected);
+  --success: var(--pd-good);
+  --danger: var(--pd-bad);
+  --surface-soft: var(--pd-well);
 }
 
 * {
@@ -44,7 +44,7 @@ body {
   min-height: 100vh;
   margin: 0;
   color: var(--text);
-  background: var(--page);
+  background: var(--pd-background);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
 }
 
@@ -239,14 +239,14 @@ h1 {
   height: 6px;
   margin-bottom: 30px;
   overflow: hidden;
-  background: #ececec;
+  background: var(--pd-well);
   border-radius: 999px;
 }
 
 .progress-bar {
   width: 0;
   height: 100%;
-  background: linear-gradient(90deg, var(--accent-strong), var(--accent));
+  background: linear-gradient(90deg, var(--pd-button), var(--accent));
   border-radius: inherit;
   transition: width 180ms ease;
 }
@@ -280,7 +280,7 @@ h1 {
 
 .option:hover {
   border-color: var(--accent);
-  background: #faf8ff;
+  background: var(--pd-selected);
 }
 
 .option.is-selected {
@@ -368,8 +368,8 @@ h1 {
   min-height: 44px;
   padding: 10px 18px;
   color: #fff;
-  background: var(--accent-strong);
-  border: 1px solid var(--accent-strong);
+  background: var(--pd-button);
+  border: 1px solid var(--pd-control-border);
   border-radius: 8px;
   font-weight: 800;
   cursor: pointer;
@@ -392,9 +392,9 @@ h1 {
 
 .bank-error {
   padding: 14px 16px;
-  color: #7f1d1d;
-  background: #fff1f2;
-  border: 1px solid #fecdd3;
+  color: var(--pd-bad);
+  background: var(--pd-bad-bg);
+  border: 1px solid var(--pd-bad);
   border-radius: 8px;
 }
 

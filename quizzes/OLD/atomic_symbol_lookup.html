@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06162f">
   <title>Atomic Symbol Lookup</title>
+  <link rel="stylesheet" href="../../css/midnight.css">
   <style>
     * {
       box-sizing: border-box;
@@ -13,8 +15,8 @@
       margin: 0;
       min-height: 100vh;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: linear-gradient(135deg, #edf2ff, #f8fafc);
-      color: #1e293b;
+      background: var(--pd-background);
+      color: var(--pd-text);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -23,7 +25,7 @@
 
     .container {
       width: min(720px, 100%);
-      background: white;
+      background: var(--pd-panel);
       border-radius: 24px;
       box-shadow: 0 20px 50px rgba(15, 23, 42, 0.15);
       padding: 32px;
@@ -33,13 +35,13 @@
       margin: 0 0 8px;
       text-align: center;
       font-size: clamp(1.8rem, 4vw, 2.6rem);
-      color: #0f172a;
+      color: var(--pd-text);
     }
 
     .subtitle {
       margin: 0 0 28px;
       text-align: center;
-      color: #64748b;
+      color: var(--pd-muted);
       font-size: 1rem;
     }
 
@@ -52,7 +54,7 @@
     input {
       flex: 1;
       padding: 16px 18px;
-      border: 2px solid #cbd5e1;
+      border: 2px solid var(--pd-control-border);
       border-radius: 14px;
       font-size: 1.15rem;
       outline: none;
@@ -60,7 +62,7 @@
     }
 
     input:focus {
-      border-color: #2563eb;
+      border-color: var(--pd-link);
       box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
     }
 
@@ -68,23 +70,23 @@
       padding: 0 22px;
       border: none;
       border-radius: 14px;
-      background: #2563eb;
-      color: white;
+      background: var(--pd-button);
+      color: var(--pd-text);
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
     }
 
     button:hover {
-      background: #1d4ed8;
+      background: var(--pd-button-hover);
     }
 
     .result {
       display: none;
       border-radius: 20px;
       padding: 24px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: var(--pd-well);
+      border: 1px solid var(--pd-border);
       animation: fadeIn 0.25s ease-in;
     }
 
@@ -99,8 +101,8 @@
       width: 120px;
       height: 120px;
       border-radius: 20px;
-      background: #2563eb;
-      color: white;
+      background: var(--pd-button);
+      color: var(--pd-text);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -123,7 +125,7 @@
       font-size: 2rem;
       font-weight: 800;
       margin-bottom: 14px;
-      color: #0f172a;
+      color: var(--pd-text);
     }
 
     .facts {
@@ -137,18 +139,18 @@
       justify-content: space-between;
       gap: 16px;
       padding: 10px 12px;
-      background: white;
+      background: var(--pd-panel);
       border-radius: 12px;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--pd-border);
     }
 
     .label {
-      color: #64748b;
+      color: var(--pd-muted);
       font-weight: 600;
     }
 
     .value {
-      color: #0f172a;
+      color: var(--pd-text);
       font-weight: 800;
       text-align: right;
     }
@@ -157,16 +159,16 @@
       display: none;
       padding: 16px;
       border-radius: 14px;
-      background: #fff1f2;
-      color: #be123c;
-      border: 1px solid #fecdd3;
+      background: var(--pd-bad-bg);
+      color: var(--pd-bad);
+      border: 1px solid var(--pd-bad);
       font-weight: 650;
       text-align: center;
     }
 
     .hint {
       margin-top: 22px;
-      color: #64748b;
+      color: var(--pd-muted);
       font-size: 0.95rem;
       text-align: center;
       line-height: 1.5;
@@ -181,9 +183,9 @@
     }
 
     .chip {
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #334155;
+      border: 1px solid var(--pd-control-border);
+      background: var(--pd-well);
+      color: var(--pd-text);
       padding: 6px 10px;
       border-radius: 999px;
       cursor: pointer;
@@ -191,7 +193,7 @@
     }
 
     .chip:hover {
-      background: #e0e7ff;
+      background: var(--pd-selected);
       border-color: #818cf8;
     }
 
@@ -245,7 +247,7 @@
     gtag('config', 'G-97Q24MY5MH');
   </script>
 </head>
-<body>
+<body class="midnight-theme">
   <main class="container">
     <h1>Atomic Symbol Lookup</h1>
     <p class="subtitle">Type an atomic symbol to get atomic number and atomic weight.</p>

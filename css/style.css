@@ -1,3 +1,5 @@
+@import url("midnight.css");
+
 * {
   box-sizing: border-box;
 }
@@ -747,26 +749,16 @@ a {
 
 /* Midnight theme for the homepage and subject resources. */
 :is(.home-page, .calculus-page, .chemistry-review-page, .skills-planner-page, .midnight-theme) {
-  --bg: #06162f;
-  --text: #f8fafc;
-  --muted: #c0cee0;
-  --panel: #0d2746;
-  --border: rgba(148, 197, 255, 0.22);
-  --shadow: 0 20px 55px rgba(0, 5, 18, 0.42);
-  min-height: 100vh;
-  color: #f8fafc;
-  color-scheme: dark;
-  background:
-    radial-gradient(circle at 8% 20%, rgba(37, 99, 235, 0.22), transparent 30rem),
-    radial-gradient(circle at 92% 66%, rgba(124, 58, 237, 0.14), transparent 34rem),
-    linear-gradient(180deg, #071426 0%, #081a32 48%, #061225 100%);
+  --bg: var(--pd-navy);
+  --text: var(--pd-text);
+  --muted: var(--pd-muted);
+  --panel: var(--pd-panel);
+  --border: var(--pd-border);
+  --shadow: var(--pd-shadow);
 }
 
 :is(.home-page, .calculus-page, .chemistry-review-page, .skills-planner-page, .midnight-theme) .site-header {
-  background:
-    radial-gradient(circle at 18% 20%, rgba(59, 130, 246, 0.30), transparent 28rem),
-    radial-gradient(circle at 82% 42%, rgba(14, 165, 233, 0.12), transparent 24rem),
-    linear-gradient(145deg, rgba(6, 18, 37, 0.98), rgba(9, 27, 52, 0.96));
+  background: var(--pd-header);
   border-bottom: 1px solid rgba(148, 163, 184, 0.14);
 }
 

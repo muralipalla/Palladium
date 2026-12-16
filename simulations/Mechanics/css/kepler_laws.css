@@ -1,11 +1,11 @@
 :root {
   color-scheme: dark;
-  --background: #0c1423;
-  --panel: #131e30;
+  --background: var(--pd-navy);
+  --panel: var(--pd-panel);
   --plot: #0a1424;
-  --line: #2c3c52;
-  --text: #eff4fb;
-  --muted: #adbdd2;
+  --line: var(--pd-border);
+  --text: var(--pd-text);
+  --muted: var(--pd-muted);
   --cyan: #8be0e7;
   --gold: #ffce79;
   --lavender: #beb8ff;

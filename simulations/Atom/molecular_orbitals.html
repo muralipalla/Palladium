@@ -3,20 +3,22 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Molecular Orbital Simulator</title>
+<meta name="theme-color" content="#06162f">
+  <title>Molecular Orbital Simulator</title>
+  <link rel="stylesheet" href="../../css/midnight.css">
 <style>
   :root{
-    --bg:#080b12;
-    --panel:#111827;
-    --panel2:#0d1422;
-    --ink:#e9f0ff;
-    --muted:#9fb0d0;
+    --bg:var(--pd-navy);
+    --panel:var(--pd-panel);
+    --panel2:var(--pd-well);
+    --ink:var(--pd-text);
+    --muted:var(--pd-muted);
     --accent:#65d6ff;
     --accent2:#ffb86b;
     --good:#69f0ae;
     --bad:#ff6b9d;
-    --line:#25324a;
-    --card:#151f33;
+    --line:var(--pd-border);
+    --card:var(--pd-panel);
     --shadow: 0 18px 50px rgba(0,0,0,.35);
   }
   *{box-sizing:border-box}
@@ -24,10 +26,7 @@
     margin:0;
     font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     color:var(--ink);
-    background:
-      radial-gradient(circle at 18% 12%, rgba(101,214,255,.22), transparent 28%),
-      radial-gradient(circle at 90% 8%, rgba(255,184,107,.16), transparent 26%),
-      linear-gradient(135deg, #06070b 0%, #0b1020 45%, #090b12 100%);
+    background: var(--pd-background);
     min-height:100vh;
   }
   header{
@@ -56,7 +55,7 @@
     margin:auto;
   }
   .panel{
-    background:linear-gradient(180deg, rgba(21,31,51,.92), rgba(12,18,30,.92));
+    background:var(--pd-panel);
     border:1px solid rgba(159,176,208,.14);
     border-radius:20px;
     box-shadow:var(--shadow);
@@ -217,7 +216,7 @@
   <link rel="stylesheet" href="../../css/reading.css">
   <link rel="stylesheet" href="../../css/chemistry-lesson-nav.css">
 </head>
-<body>
+<body class="midnight-theme">
 <header>
   <nav class="chem-lesson-nav" aria-label="Chemistry lesson navigation">
     <a href="../../chemistry/modules.html#chemistry-ionic-and-molecular"><span aria-hidden="true">←</span> Chemistry modules</a>

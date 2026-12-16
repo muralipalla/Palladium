@@ -35,35 +35,35 @@ const foundationPages = [
 for (const file of vectorPages) {
   const html = read(path.join("quizzes", file));
   expect(
-    html.includes('<meta name="theme-color" content="#ffffff">'),
-    `${file} must declare the light browser theme.`
+    html.includes('<meta name="theme-color" content="#06162f">') && html.includes('href="../css/midnight.css"'),
+    `${file} must load the shared midnight palette and declare its browser color.`
   );
   expect(
     /href="\.\.\/styles\/maths_vector_quiz\.css\?v=[^"]+"/.test(html),
-    `${file} must load the shared light vector-quiz theme.`
+    `${file} must load the shared vector-quiz theme.`
   );
 }
 
 for (const file of foundationPages) {
   const html = read(path.join("quizzes", file));
   expect(
-    html.includes('<meta name="theme-color" content="#ffffff" />'),
-    `${file} must declare the light browser theme.`
+    html.includes('<meta name="theme-color" content="#06162f" />') && html.includes('href="../css/midnight.css"'),
+    `${file} must load the shared midnight palette and declare its browser color.`
   );
-  const themeLinkPosition = html.indexOf('href="../styles/maths_foundation_light.css?v=1"');
-  expect(themeLinkPosition > html.lastIndexOf("</style>"), `${file} light overrides must load after its legacy inline theme.`);
-  expect(themeLinkPosition < html.indexOf("</head>"), `${file} light theme must load inside the document head.`);
+  const themeLinkPosition = html.indexOf('href="../styles/maths_foundation_light.css');
+  expect(themeLinkPosition > html.lastIndexOf("</style>"), `${file} foundation styles must follow its inline layout styles.`);
+  expect(themeLinkPosition < html.indexOf("</head>"), `${file} theme must load inside the document head.`);
 }
 
 const vectorTheme = read(path.join("styles", "maths_vector_quiz.css"));
 for (const snippet of [
-  "color-scheme: light",
-  "--page: #ffffff",
-  "--panel: #ffffff",
-  "--text: #111111",
-  "--control-border: #767676",
-  "--surface-soft: #f4f4f4",
-  "background: var(--page)",
+  "color-scheme: dark",
+  "--page: var(--pd-navy)",
+  "--panel: var(--pd-panel)",
+  "--text: var(--pd-text)",
+  "--control-border: var(--pd-control-border)",
+  "--surface-soft: var(--pd-well)",
+  "background: var(--pd-background)",
   "outline: 3px solid var(--accent)",
   ".option.is-selected",
   ".review-item.is-correct",
@@ -72,15 +72,11 @@ for (const snippet of [
 ]) {
   expect(vectorTheme.includes(snippet), `Shared vector theme is missing: ${snippet}`);
 }
-for (const staleDarkToken of ["#06162f", "#0d2746", "#071a31", "#0a203a", "rgba(13, 39, 70"] ) {
-  expect(!vectorTheme.includes(staleDarkToken), `Shared vector theme retains dark token: ${staleDarkToken}`);
-}
-
 const foundationTheme = read(path.join("styles", "maths_foundation_light.css"));
 for (const snippet of [
-  "color-scheme: light",
+  "color-scheme: dark",
   "body {",
-  "background: #ffffff",
+  "background: var(--pd-background)",
   ".quiz-card",
   ".practice-card",
   ".option.selected",
@@ -93,7 +89,7 @@ for (const snippet of [
   expect(foundationTheme.includes(snippet), `Foundation theme is missing: ${snippet}`);
 }
 expect(
-  (foundationTheme.match(/border(?:-color)?:[^;]*#767676/g) ?? []).length >= 4,
+  (foundationTheme.match(/border(?:-color)?:[^;]*var\(--pd-control-border\)/g) ?? []).length >= 4,
   "Foundation quiz inputs and choices need persistent high-contrast boundaries."
 );
 
@@ -132,7 +128,7 @@ expect(
     multiplication.includes("submitButton.disabled = false"),
   "Multiplication must announce the next question after correct-answer feedback."
 );
-expect(foundationTheme.includes("color: #6b6b6b"), "Input placeholder text needs sufficient contrast.");
+expect(foundationTheme.includes("input::placeholder {\n  color: var(--pd-muted)"), "Input placeholders must use the readable secondary text color.");
 
 const index = read("index.html");
 const mathsSection = index.match(/<article\b[^>]*\bid="mathematics"[^>]*>[\s\S]*?<\/article>/)?.[0] || "";
@@ -225,5 +221,5 @@ if (failures.length) {
   for (const failure of failures) console.error(`- ${failure}`);
   process.exitCode = 1;
 } else {
-  console.log("Maths theme and navigation passed: expected skill builders, correct quiz parents, and the light quiz palette.");
+  console.log("Maths theme and navigation passed: expected skill builders, correct quiz parents, and the shared midnight palette.");
 }

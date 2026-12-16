@@ -3,17 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Multiplication Tables Speed Practice: 21-Day Challenge</title>
+    <meta name="theme-color" content="#06162f">
+  <title>Multiplication Tables Speed Practice: 21-Day Challenge</title>
+  <link rel="stylesheet" href="../../css/midnight.css">
     <style>
         :root {
-            --primary: #2563eb;
-            --secondary: #7c3aed;
-            --bg: #f8fafc;
-            --text: #1e293b;
+            --primary: var(--pd-button);
+            --secondary: var(--pd-button-hover);
+            --bg: var(--pd-navy);
+            --text: var(--pd-text);
         }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: var(--bg);
+            background: var(--pd-background);
             color: var(--text);
             display: flex;
             flex-direction: column;
@@ -23,7 +25,8 @@
             padding: 20px;
         }
         .container {
-            background: white;
+            box-sizing: border-box;
+            background: var(--pd-panel);
             padding: 2rem;
             border-radius: 1rem;
             box-shadow: 0 10px 25px rgba(0,0,0,0.1);
@@ -37,7 +40,7 @@
             margin-bottom: 1rem;
             font-weight: bold;
             font-size: 0.9rem;
-            color: var(--primary);
+            color: var(--pd-link);
         }
         #question {
             font-size: 3rem;
@@ -48,16 +51,16 @@
             width: 80%;
             padding: 1rem;
             font-size: 1.5rem;
-            border: 2px solid #e2e8f0;
+            border: 2px solid var(--pd-border);
             border-radius: 0.5rem;
             text-align: center;
             outline: none;
             transition: border-color 0.2s;
         }
-        input:focus { border-color: var(--primary); }
+        input:focus { border-color: var(--pd-link); }
         .btn {
             background: var(--primary);
-            color: white;
+            color: var(--pd-text);
             border: none;
             padding: 1rem 2rem;
             border-radius: 0.5rem;
@@ -75,11 +78,11 @@
             width: 100%;
             max-width: 500px;
         }
-        table { width: 100%; border-collapse: collapse; background: white; border-radius: 0.5rem; overflow: hidden; }
-        th, td { padding: 10px; border-bottom: 1px solid #e2e8f0; text-align: left; }
-        th { background: #f1f5f9; }
-        .correct { color: #059669; }
-        .wrong { color: #dc2626; }
+        table { width: 100%; border-collapse: collapse; background: var(--pd-panel); border-radius: 0.5rem; overflow: hidden; }
+        th, td { padding: 10px; border-bottom: 1px solid var(--pd-border); text-align: left; }
+        th { background: var(--pd-well); }
+        .correct { color: var(--pd-good); }
+        .wrong { color: var(--pd-bad); }
     </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-97Q24MY5MH"></script>
@@ -91,7 +94,7 @@
     gtag('config', 'G-97Q24MY5MH');
   </script>
 </head>
-<body>
+<body class="midnight-theme">
 
     <div class="container" id="game-container">
         <h1>🚀 Multiplication Tables Practice</h1>

@@ -396,8 +396,20 @@
 
     gtag('config', 'G-97Q24MY5MH');
   </script>
-  <link rel="stylesheet" href="../styles/quiz-timer.css?v=stopwatch-1">
-  <link rel="stylesheet" href="../css/practice-rewards.css?v=mugambo-comic-1">
+  <link rel="stylesheet" href="../styles/quiz-timer.css?v=midnight-1">
+  <link rel="stylesheet" href="../css/practice-rewards.css?v=midnight-1">
+  <link id="physicsTheme" rel="stylesheet" href="../styles/physics-quiz.css" media="not all">
+  <script>
+    const isPhysicsQuiz = new URLSearchParams(window.location.search).get("subject")?.toLowerCase() === "physics";
+    if (isPhysicsQuiz) {
+      document.documentElement.classList.add("midnight-theme");
+      document.getElementById("physicsTheme").media = "all";
+      const themeColor = document.createElement("meta");
+      themeColor.name = "theme-color";
+      themeColor.content = "#06162f";
+      document.head.append(themeColor);
+    }
+  </script>
 </head>
 
 <body>
@@ -516,10 +528,10 @@
           <div class="palette-grid" id="questionPalette"></div>
 
           <div class="palette-legend">
-            <div><span class="legend-dot" style="background:#dcfce7;"></span>Attempted</div>
-            <div><span class="legend-dot" style="background:#fee2e2;"></span>Visited, not attempted</div>
-            <div><span class="legend-dot" style="background:#fef3c7;"></span>Marked for later</div>
-            <div><span class="legend-dot" style="background:#e2e8f0;"></span>Not visited</div>
+            <div><span class="legend-dot" style="background:var(--pd-good-bg, #dcfce7);"></span>Attempted</div>
+            <div><span class="legend-dot" style="background:var(--pd-bad-bg, #fee2e2);"></span>Visited, not attempted</div>
+            <div><span class="legend-dot" style="background:var(--pd-warn-bg, #fef3c7);"></span>Marked for later</div>
+            <div><span class="legend-dot" style="background:var(--pd-selected, #e2e8f0);"></span>Not visited</div>
           </div>
         </aside>
       </div>
@@ -7748,7 +7760,6 @@
 
     const LOCAL_MATHJAX = "../vendor/mathjax/tex-mml-chtml.js";
     const CDN_MATHJAX = "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js";
-    const isPhysicsQuiz = new URLSearchParams(window.location.search).get("subject")?.toLowerCase() === "physics";
     const quizSubject = isPhysicsQuiz ? "Physics" : "Chemistry";
 
     if (isPhysicsQuiz) {

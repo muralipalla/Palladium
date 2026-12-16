@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06162f">
   <title>Atomic Symbol Lookup</title>
+  <link rel="stylesheet" href="../css/midnight.css">
 
   <style>
     * {
@@ -11,12 +13,12 @@
     }
 
     :root {
-      --dark: #020617;
-      --dark-panel: rgba(15, 23, 42, 0.90);
-      --dark-panel-2: rgba(30, 41, 59, 0.76);
-      --dark-border: rgba(148, 163, 184, 0.25);
-      --text: #e5e7eb;
-      --muted: #94a3b8;
+      --dark: var(--pd-navy);
+      --dark-panel: var(--pd-panel);
+      --dark-panel-2: var(--pd-well);
+      --dark-border: var(--pd-border);
+      --text: var(--pd-text);
+      --muted: var(--pd-muted);
       --cyan: #38bdf8;
       --amber: #f59e0b;
       --green: #34d399;
@@ -35,9 +37,7 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at top left, rgba(37, 99, 235, 0.22), transparent 32rem),
-        radial-gradient(circle at bottom right, rgba(245, 158, 11, 0.14), transparent 30rem),
-        linear-gradient(135deg, #020617, #0f172a 55%, #111827);
+        var(--pd-background);
     }
 
     a {
@@ -65,8 +65,7 @@
 
     .hero {
       background:
-        linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.62)),
-        radial-gradient(circle at 25% 25%, rgba(56, 189, 248, 0.22), transparent 20rem);
+        var(--pd-header);
       border: 1px solid var(--dark-border);
       border-radius: 28px;
       padding: clamp(22px, 4vw, 38px);
@@ -211,7 +210,7 @@
 
     .chip {
       border: 1px solid rgba(148, 163, 184, 0.25);
-      background: rgba(30, 41, 59, 0.72);
+      background: var(--pd-well);
       color: #dbeafe;
       padding: 8px 11px;
       border-radius: 999px;
@@ -483,7 +482,7 @@
   <link rel="stylesheet" href="../css/chemistry-lesson-nav.css">
 </head>
 
-<body>
+<body class="midnight-theme">
   <header class="site-header">
     <nav class="chem-lesson-nav" aria-label="Chemistry lesson navigation">
       <a href="../chemistry/modules.html#chemistry-periodicity"><span aria-hidden="true">←</span> Chemistry modules</a>

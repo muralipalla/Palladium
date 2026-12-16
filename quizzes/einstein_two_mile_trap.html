@@ -4,15 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Explore Max Wertheimer’s hill puzzle with three optional hints and a worked solution about average speed.">
+  <meta name="theme-color" content="#06162f">
   <title>The Hill Puzzle That Delighted Einstein | Palladium</title>
-  <link rel="stylesheet" href="../styles/maths_vector_quiz.css?v=5">
+  <link rel="stylesheet" href="../css/midnight.css">
+  <link rel="stylesheet" href="../styles/maths_vector_quiz.css?v=midnight-1">
   <style>
-    :root {
-      --accent: #215b9c;
-      --accent-strong: #174678;
-      --accent-soft: #edf5fc;
-    }
-
     .quiz-heading h1 {
       text-wrap: balance;
     }
@@ -59,7 +55,8 @@
       flex-wrap: wrap;
       gap: 12px 22px;
       padding: clamp(16px, 3vw, 24px) clamp(22px, 5vw, 42px);
-      border-top: 1px solid #ebdfce;
+      border-top: 1px solid var(--border);
+      background: var(--panel);
     }
 
     .trip-details {
@@ -152,7 +149,7 @@
     .calculation {
       padding: 12px 14px;
       border-radius: 6px;
-      background: white;
+      background: var(--pd-well);
       overflow-wrap: anywhere;
     }
 
@@ -190,11 +187,11 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="../styles/quiz-timer.css?v=stopwatch-1">
+  <link rel="stylesheet" href="../styles/quiz-timer.css?v=midnight-1">
   <script defer src="../js/quiz-timer.js?v=stopwatch-1"></script>
   <link rel="stylesheet" href="../css/reading.css">
 </head>
-<body>
+<body class="midnight-theme">
   <header>
     <nav class="quiz-topbar" aria-label="Quiz navigation">
       <a class="palladium-brand" href="../index.html" aria-label="Palladium learning lab — Home">

@@ -4,11 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore why a photon carries energy E = hν and how photon energy depends on frequency.">
+  <meta name="theme-color" content="#06162f">
   <title>Light quanta · Palladium</title>
+  <link rel="stylesheet" href="../../css/midnight.css">
   <style>
-    :root { color-scheme: dark; font-family: "Segoe UI", system-ui, sans-serif; --bg:#07101a; --panel:#0d1b2a; --line:#3f5972; --text:#f2f7ff; --muted:#b8c9dd; --cyan:#78e9fa; --gold:#ffd275; --pink:#ff8f9f; }
+    :root { color-scheme: dark; font-family: "Segoe UI", system-ui, sans-serif; --bg:var(--pd-navy); --panel:var(--pd-panel); --line:var(--pd-border); --text:var(--pd-text); --muted:var(--pd-muted); --cyan:#78e9fa; --gold:#ffd275; --pink:#ff8f9f; }
     * { box-sizing: border-box; }
-    body { margin: 0; background: radial-gradient(circle at 20% 0%, #132a41, var(--bg) 48%); color: var(--text); line-height: 1.6; }
+    body { margin: 0; background: var(--pd-background); color: var(--text); line-height: 1.6; }
     a { color: var(--cyan); }
     .wrap { width: min(1100px, calc(100% - 2rem)); margin: 0 auto; }
     header { padding: 1.2rem 0 3.2rem; }
@@ -18,7 +20,7 @@
     h1 span { color: var(--gold); font-family: Georgia, serif; font-style: italic; font-weight: 400; }
     h2 { margin-top: 0; }
     .lede { max-width: 65ch; color: var(--muted); font-size: 1.15rem; }
-    .panel { background: rgba(13,27,42,.9); border: 1px solid var(--line); border-radius: 16px; padding: clamp(1rem, 3vw, 2rem); margin: 1.2rem 0; }
+    .panel { background: var(--pd-panel); border: 1px solid var(--line); border-radius: 16px; padding: clamp(1rem, 3vw, 2rem); margin: 1.2rem 0; }
     .equation { color: var(--gold); font-size: clamp(2.5rem, 7vw, 5rem); font-weight: 700; letter-spacing: .02em; text-align: center; padding: .3rem; }
     .equation-note { text-align: center; color: var(--muted); }
     .controls { display: grid; gap: .6rem; }
@@ -38,7 +40,7 @@
   </style>
   <link rel="stylesheet" href="../../css/reading.css">
 </head>
-<body>
+<body class="midnight-theme">
   <header class="wrap">
     <a class="brand" href="../../index.html">← Palladium</a>
     <p class="eyebrow">Quantum mechanics · Light</p>

@@ -3,31 +3,33 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Daily Vocabulary Practice Quiz</title>
+<meta name="theme-color" content="#06162f">
+  <title>Daily Vocabulary Practice Quiz</title>
+  <link rel="stylesheet" href="../../css/midnight.css">
 <style>
 :root {
-  --bg:#f6f7fb; --card:#fff; --text:#202230; --muted:#6b7280; --line:#e5e7eb;
-  --accent:#3b5bfd; --soft:#eef2ff; --good:#118a4f; --bad:#c0392b; --shadow:0 12px 28px rgba(20,25,50,.10);
+  --bg:var(--pd-navy); --card:var(--pd-panel); --text:var(--pd-text); --muted:var(--pd-muted); --line:var(--pd-border);
+  --accent:var(--pd-button); --soft:var(--pd-selected); --good:var(--pd-good); --bad:var(--pd-bad); --shadow:var(--pd-shadow);
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(circle at top left,#eef2ff,var(--bg) 38%,#fdfdfd);color:var(--text);line-height:1.5}
+body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--pd-background);color:var(--text);line-height:1.5}
 .wrap{max-width:1100px;margin:0 auto;padding:22px}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
 h1{margin:0;font-size:clamp(1.7rem,3vw,2.6rem);letter-spacing:-.04em}.subtitle{color:var(--muted);margin-top:6px;max-width:760px}
-.pillbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.pill{background:var(--card);border:1px solid var(--line);padding:8px 12px;border-radius:999px;font-weight:800;color:#374151;box-shadow:0 3px 8px rgba(0,0,0,.03)}
+.pillbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.pill{background:var(--card);border:1px solid var(--line);padding:8px 12px;border-radius:999px;font-weight:800;color:var(--pd-text);box-shadow:0 3px 8px rgba(0,0,0,.03)}
 .appgrid{display:grid;grid-template-columns:1fr 330px;gap:18px;align-items:start}@media(max-width:900px){.appgrid{grid-template-columns:1fr}header{display:block}}
-.card{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px;backdrop-filter:blur(10px)}
-.smallcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;background:#edf0ff;color:#24307a;padding:10px 14px;border-radius:12px;font-weight:800;cursor:pointer;transition:transform .08s ease,background .15s ease,opacity .15s ease}
-button:hover,.tab:hover{transform:translateY(-1px)}button:disabled{opacity:.5;cursor:not-allowed;transform:none}.tab.active{background:var(--accent);color:white}.primary{background:var(--accent);color:white}.secondary{background:#f3f4f6;color:#111827}.danger{background:#ffe4e6;color:#9f1239}.success{background:#dcfce7;color:#14532d}
-.question-area{min-height:420px}.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px}.progress{height:12px;background:#e8ecff;border-radius:999px;overflow:hidden;margin:14px 0 22px}.bar{height:100%;width:0%;background:linear-gradient(90deg,#3b5bfd,#7c3aed);transition:width .35s}
+.card{background:var(--pd-panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px;backdrop-filter:blur(10px)}
+.smallcard{background:var(--pd-panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab,button{border:0;background:var(--pd-selected);color:var(--pd-link);padding:10px 14px;border-radius:12px;font-weight:800;cursor:pointer;transition:transform .08s ease,background .15s ease,opacity .15s ease}
+button:hover,.tab:hover{transform:translateY(-1px)}button:disabled{opacity:.5;cursor:not-allowed;transform:none}.tab.active{background:var(--accent);color:var(--pd-text)}.primary{background:var(--accent);color:var(--pd-text)}.secondary{background:var(--pd-well);color:var(--pd-text)}.danger{background:var(--pd-bad-bg);color:var(--pd-bad)}.success{background:var(--pd-good-bg);color:var(--pd-good)}
+.question-area{min-height:420px}.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px}.progress{height:12px;background:var(--pd-selected);border-radius:999px;overflow:hidden;margin:14px 0 22px}.bar{height:100%;width:0%;background:linear-gradient(90deg,#3b5bfd,var(--pd-button));transition:width .35s}
 .type-tag{color:var(--accent);font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem}.word{font-size:clamp(2rem,5vw,4rem);font-weight:950;letter-spacing:-.05em;margin:6px 0 8px}
-.sentence{background:#f8fafc;border-left:5px solid #c7d2fe;padding:14px 16px;border-radius:12px;font-size:1.08rem}.options{display:grid;gap:10px;margin-top:18px}.option{text-align:left;background:white;color:var(--text);border:1.5px solid #dbe1ff;padding:14px 16px;border-radius:14px;font-weight:750}.option.correct{background:#dcfce7;border-color:#86efac;color:#14532d}.option.wrong{background:#fee2e2;border-color:#fca5a5;color:#7f1d1d}
-.feedback{margin-top:16px;padding:14px 16px;border-radius:14px;display:none;background:#f8fafc;border:1px solid var(--line)}.feedback.show{display:block}.feedback.good{border-color:#bbf7d0;background:#f0fdf4}.feedback.bad{border-color:#fecaca;background:#fff1f2}.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.muted{color:var(--muted)}
-.statrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{border-radius:14px;padding:12px;background:#f8fafc;border:1px solid var(--line)}.stat b{display:block;font-size:1.5rem}
-table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:.85rem;color:#4b5563;background:#f9fafb}.scroll{overflow-x:auto}
-.badge{display:inline-block;padding:8px 10px;border-radius:999px;background:#fff0b8;margin:4px;font-weight:900;border:1px solid #fde68a}.locked{filter:grayscale(1);opacity:.55}.reviewword{display:inline-flex;align-items:center;gap:6px;margin:4px;padding:7px 9px;border-radius:999px;background:#fff7ed;border:1px solid #fed7aa;font-weight:750}.masterword{display:inline-flex;margin:4px;padding:7px 9px;border-radius:999px;background:#ecfdf5;border:1px solid #bbf7d0;font-weight:750}
-.hidden{display:none!important}textarea{width:100%;min-height:140px;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}.confetti span{position:absolute;top:-30px;font-size:24px;animation:fall 1.8s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(500deg);opacity:0}}.footer{margin-top:18px;color:var(--muted);font-size:.9rem}.kbd{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#f3f4f6;padding:2px 6px;border-radius:6px}
+.sentence{background:var(--pd-well);border-left:5px solid var(--pd-control-border);padding:14px 16px;border-radius:12px;font-size:1.08rem}.options{display:grid;gap:10px;margin-top:18px}.option{text-align:left;background:var(--pd-panel);color:var(--text);border:1.5px solid #dbe1ff;padding:14px 16px;border-radius:14px;font-weight:750}.option.correct{background:var(--pd-good-bg);border-color:#86efac;color:var(--pd-good)}.option.wrong{background:var(--pd-bad-bg);border-color:var(--pd-bad);color:var(--pd-bad)}
+.feedback{margin-top:16px;padding:14px 16px;border-radius:14px;display:none;background:var(--pd-well);border:1px solid var(--line)}.feedback.show{display:block}.feedback.good{border-color:var(--pd-good);background:var(--pd-good-bg)}.feedback.bad{border-color:var(--pd-bad);background:var(--pd-bad-bg)}.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.muted{color:var(--muted)}
+.statrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{border-radius:14px;padding:12px;background:var(--pd-well);border:1px solid var(--line)}.stat b{display:block;font-size:1.5rem}
+table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:.85rem;color:var(--pd-muted);background:var(--pd-well)}.scroll{overflow-x:auto}
+.badge{display:inline-block;padding:8px 10px;border-radius:999px;background:var(--pd-warn-bg);margin:4px;font-weight:900;border:1px solid var(--pd-warn)}.locked{filter:grayscale(1);opacity:.55}.reviewword{display:inline-flex;align-items:center;gap:6px;margin:4px;padding:7px 9px;border-radius:999px;background:var(--pd-warn-bg);border:1px solid var(--pd-warn);font-weight:750}.masterword{display:inline-flex;margin:4px;padding:7px 9px;border-radius:999px;background:var(--pd-good-bg);border:1px solid var(--pd-good);font-weight:750}
+.hidden{display:none!important}textarea{width:100%;min-height:140px;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}.confetti span{position:absolute;top:-30px;font-size:24px;animation:fall 1.8s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(500deg);opacity:0}}.footer{margin-top:18px;color:var(--muted);font-size:.9rem}.kbd{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--pd-well);padding:2px 6px;border-radius:6px}
 </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-97Q24MY5MH"></script>
@@ -39,7 +41,7 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px s
     gtag('config', 'G-97Q24MY5MH');
   </script>
 </head>
-<body>
+<body class="midnight-theme">
 <div class="wrap">
 <header><div><h1>Daily Vocabulary Practice</h1><div class="subtitle">25 context-based questions a day. Missed words return automatically until you master them three times.</div></div><div class="pillbar"><span class="pill" id="todayPill">Today</span><span class="pill">299 words</span></div></header>
 <div class="appgrid">

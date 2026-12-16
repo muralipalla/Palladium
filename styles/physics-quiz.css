@@ -1,0 +1,95 @@
+@import url("../css/midnight.css");
+
+/* Enabled only by the Physics entry of the shared custom quiz. */
+:root {
+  color-scheme: dark;
+  --ink: var(--pd-text);
+  --muted: var(--pd-muted);
+  --line: var(--pd-control-border);
+  --soft-line: var(--pd-border);
+  --surface: var(--pd-panel);
+  --surface-soft: var(--pd-well);
+  --brand: var(--pd-link);
+  --brand-dark: var(--pd-link);
+  --brand-soft: var(--pd-selected);
+  --accent: var(--pd-link);
+  --accent-soft: var(--pd-selected);
+  --warn: var(--pd-warn);
+  --warn-soft: var(--pd-warn-bg);
+  --good: var(--pd-good);
+  --good-soft: var(--pd-good-bg);
+  --bad: var(--pd-bad);
+  --bad-soft: var(--pd-bad-bg);
+  --shadow: var(--pd-shadow);
+}
+
+.container, .teacher-report, .motion-graph-dialog {
+  background: var(--pd-panel);
+  color: var(--pd-text);
+  border-color: var(--pd-border);
+  box-shadow: var(--pd-shadow);
+}
+
+h1, .topic-title, .result h2, .nav-status-pill b { color: var(--pd-text); }
+.subtitle, .topic-meta, .score-strip, .palette-legend, .tool-card p { color: var(--pd-muted); }
+.back-link, .tool-card h3, .quiz-options-panel h3, .palette-panel h3, .teacher-report h3 { color: var(--pd-link); }
+
+.question, .option, .topic-row, .progress, .category, .topic-count, .score-pill,
+.setup-note, .status-note, .question-instructions, .quiz-options-panel, .hint-box,
+.tool-card, .tool-row input, .tool-result, .palette-panel, .nav-status-pill, .physics-review details {
+  background: var(--pd-well);
+  color: var(--pd-text);
+  border-color: var(--pd-border);
+}
+
+.topic-count, .tool-row input, .option, .legend-dot, .motion-graph-scroll { border-color: var(--pd-control-border); }
+.option input, .quiz-option-line input { accent-color: var(--pd-link); }
+.option:hover { background: var(--pd-selected); border-color: var(--pd-link); }
+.status-note.ok, .tool-result.ok, .correct, .option.selected-correct, .qnav-btn.attempted {
+  background: var(--pd-good-bg);
+  color: var(--pd-good);
+  border-color: var(--pd-good);
+}
+
+.status-note.error, .tool-result.error, .wrong, .option.selected-wrong, .qnav-btn.not-attempted {
+  background: var(--pd-bad-bg);
+  color: var(--pd-bad);
+  border-color: var(--pd-bad);
+}
+
+.cheat-warning, .qnav-btn.marked {
+  background: var(--pd-warn-bg);
+  color: var(--pd-warn);
+  border-color: var(--pd-warn);
+}
+
+.qnav-btn.attempted.marked {
+  background: linear-gradient(135deg, var(--pd-good-bg) 50%, var(--pd-warn-bg) 50%);
+  color: var(--pd-text);
+}
+
+button, .secondary-btn, .restart-btn, .hint-btn, .qnav-btn.not-visited, .neutral {
+  background: var(--pd-selected);
+  color: var(--pd-text);
+  border-color: var(--pd-control-border);
+}
+
+.check-btn, .setup-btn, .next-btn, .finish-btn, .tools-toggle-btn, .tool-row button, .close-report-btn {
+  background: var(--pd-button);
+  color: white;
+  border-color: var(--pd-link);
+}
+
+.mark-btn { background: var(--pd-warn-bg); color: var(--pd-warn); border-color: var(--pd-warn); }
+.check-btn:disabled, .setup-btn:disabled { background: var(--pd-well); color: var(--pd-muted); border-color: var(--pd-control-border); }
+.container button:hover:not(:disabled), .teacher-report button:hover:not(:disabled) {
+  background: var(--pd-button-hover);
+  color: white;
+  border-color: var(--pd-link);
+}
+
+.qnav-btn.current, .topic-count:focus { outline-color: var(--pd-focus); }
+.hint-box, .question-instructions { border-left-color: var(--pd-link); }
+.summary-table th, .teacher-report th { background: var(--pd-well); color: var(--pd-text); }
+.summary-table, .summary-table td, .summary-table th, .teacher-report td, .teacher-report th,
+#quizArea, #resultArea { border-color: var(--pd-border); }
