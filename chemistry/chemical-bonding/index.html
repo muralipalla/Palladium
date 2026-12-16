@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#06162f">
-  <meta name="description" content="Explore ionization energies, electron affinities, ion polarization with Fajans’ rules, and the formation of a sodium chloride crystal.">
+  <meta name="description" content="Explore ionization energies, electron affinities, ion polarization with Fajans’ rules, and Born–Haber cycles for NaCl and MgO.">
   <title>From Atoms to Ionic Solids | Palladium</title>
   <link rel="canonical" href="https://muralipalla.github.io/Palladium/chemistry/chemical-bonding/">
   <link rel="stylesheet" href="../../css/style.css">
@@ -26,7 +26,7 @@
           <span class="palladium-tagline">EXPLORE · PRACTICE · LEVEL UP</span>
         </span>
       </a>
-      <a class="bond-back" href="../../index.html#chemistry"><span aria-hidden="true">←</span> <span>Back to Chemistry</span></a>
+      <a class="bond-back" href="../modules.html#chemistry-ionic-and-molecular"><span aria-hidden="true">←</span> <span>Chemistry modules</span></a>
     </nav>
   </header>
 
@@ -65,7 +65,7 @@
       </a>
       <a href="#born-haber-cycle">
         <span class="bond-jump-icon bond-jump-lattice" aria-hidden="true">▦</span>
-        <span><strong>Born–Haber cycle</strong><small>Form a sodium chloride crystal</small></span>
+        <span><strong>Born–Haber cycle</strong><small>Compare NaCl and MgO crystals</small></span>
       </a>
     </nav>
 
@@ -248,14 +248,20 @@
 
     <section class="bond-section" id="born-haber-cycle" aria-labelledby="ionic-title">
       <header class="bond-section-head" id="ionic-solids">
-        <h2 id="ionic-title">Born–Haber cycle</h2>
-        <p>By Hess’s law, the five steps add up to the enthalpy of formation of NaCl.</p>
+        <div class="ionic-heading">
+          <h2 id="ionic-title">Born–Haber cycle</h2>
+          <div class="ionic-compounds" role="group" aria-label="Choose an ionic solid">
+            <button type="button" data-ionic-compound="NaCl" aria-pressed="true">NaCl</button>
+            <button type="button" data-ionic-compound="MgO" aria-pressed="false">MgO</button>
+          </div>
+        </div>
+        <p>Compare the cost of forming gaseous ions with the energy released by crystallization.</p>
       </header>
       <div data-ionic-solid></div>
     </section>
 
     <footer class="bond-footer">
-      <a href="../../index.html#chemistry"><span aria-hidden="true">←</span> Back to Chemistry</a>
+      <a href="../modules.html#chemistry-ionic-and-molecular"><span aria-hidden="true">←</span> Chemistry modules</a>
       <a href="../review.html">CBSE Chemistry Exam Planner <span aria-hidden="true">→</span></a>
       <a href="../../simulations/Atom/molecular_orbitals.html">Next <span aria-hidden="true">→</span> Molecular Orbitals</a>
     </footer>

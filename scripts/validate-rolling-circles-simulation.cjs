@@ -1,11 +1,11 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const { expectPhysicsModule } = require("./physics-module-navigation.cjs");
 
 const root = path.resolve(__dirname, "..");
 const htmlPath = path.join(root, "simulations", "Mechanics", "rolling_circles.html");
 const stylePath = path.join(root, "simulations", "Mechanics", "css", "rolling_circles.css");
 const scriptPath = path.join(root, "simulations", "Mechanics", "js", "rolling_circles.mjs");
-const indexPath = path.join(root, "index.html");
 const failures = [];
 const TAU = Math.PI * 2;
 
@@ -75,7 +75,6 @@ function geometryAt(rollerRadius, orbitAngle) {
 const html = requireFile(htmlPath);
 const style = requireFile(stylePath);
 const script = requireFile(scriptPath);
-const index = requireFile(indexPath);
 
 expect(
   /<link\b(?=[^>]*\bhref\s*=\s*(["'])css\/rolling_circles\.css(?:\?[^"']+)?\1)[^>]*>/i.test(html),
@@ -90,14 +89,7 @@ expect(
   "The simulation is missing its back link to Physics."
 );
 
-const physicsSection = index.match(
-  /<article\b[^>]*\bid\s*=\s*(["'])physics\1[^>]*>[\s\S]*?(?=<article\b[^>]*\bid\s*=|<\/section>)/i
-)?.[0] ?? "";
-expect(physicsSection, "The homepage Physics section is missing.");
-expect(
-  /<h3\b[^>]*>\s*Physics Puzzles\s*<\/h3>[\s\S]*?<a\b[^>]*\bhref\s*=\s*(["'])simulations\/Mechanics\/rolling_circles\.html\1[^>]*>\s*<span>Coin paradox<\/span>\s*<small>How many spins in one orbit\?<\/small>\s*<\/a>/i.test(physicsSection),
-  "Physics Puzzles does not link to the Coin paradox with its orbit question."
-);
+expectPhysicsModule(expect, "motion-puzzles", "Mechanics/rolling_circles.html");
 
 const htmlIds = [...html.matchAll(/\bid\s*=\s*(["'])([^"']+)\1/gi)].map(match => match[2]);
 const duplicates = [...new Set(htmlIds.filter((id, indexValue) => htmlIds.indexOf(id) !== indexValue))];

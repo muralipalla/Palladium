@@ -130,7 +130,7 @@ assert.match(page, /maths-vector-quiz\.js\?v=[a-z0-9-]+/);
 assert.ok(page.includes('data-quiz-bank="' + bankPath + '"'));
 assert.ok(hub.includes('href="pythagorean_identities_quiz.html"'));
 assert.match(hub, /href="pythagorean_identities_quiz.html">[\s\S]*?20 MCQs · 50 marks/);
-assert.ok(fs.readFileSync(path.join(root, "index.html"), "utf8").includes('href="quizzes/trigonometry_skill_builder.html"'));
+assert.ok(fs.readFileSync(path.join(root, "quizzes", "maths_skill_builders.html"), "utf8").includes('href="trigonometry_skill_builder.html"'));
 assert.ok(page.includes('href="trigonometry_skill_builder.html"'));
 for (const file of ["js/account.js", "js/scores.js"]) {
   assert.ok(fs.readFileSync(path.join(root, file), "utf8").includes('"pythagorean-identities-v1"'));

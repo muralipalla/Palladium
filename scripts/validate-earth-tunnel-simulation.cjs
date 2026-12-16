@@ -2,12 +2,12 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
+const { expectPhysicsModule } = require("./physics-module-navigation.cjs");
 
 const root = path.resolve(__dirname, "..");
 const htmlPath = path.join(root, "simulations", "Mechanics", "earth_tunnel.html");
 const stylePath = path.join(root, "simulations", "Mechanics", "css", "earth_tunnel.css");
 const scriptPath = path.join(root, "simulations", "Mechanics", "js", "earth_tunnel.mjs");
-const indexPath = path.join(root, "index.html");
 
 const failures = [];
 
@@ -80,7 +80,6 @@ function mediaBlocks(source) {
 const html = requireFile(htmlPath);
 const style = requireFile(stylePath);
 const script = requireFile(scriptPath);
-const index = requireFile(indexPath);
 
 expect(
   hasLinkedAsset(html, "link", "href", "css/earth_tunnel.css"),
@@ -95,14 +94,7 @@ expect(
   "The Earth-tunnel page is missing its back link to the Physics section."
 );
 
-const physicsSection = index.match(
-  /<article\b[^>]*\bid\s*=\s*(["'])physics\1[^>]*>[\s\S]*?(?=<article\b[^>]*\bid\s*=|<\/section>)/i
-)?.[0] ?? "";
-expect(physicsSection, "The homepage Physics section is missing.");
-expect(
-  /<h3\b[^>]*>\s*Mechanics\s*<\/h3>[\s\S]*?<a\b(?=[^>]*\bhref\s*=\s*(["'])simulations\/Mechanics\/earth_tunnel\.html\1)[^>]*>/i.test(physicsSection),
-  "The homepage Mechanics group does not link to the Earth-tunnel simulation."
-);
+expectPhysicsModule(expect, "mechanics", "Mechanics/earth_tunnel.html");
 
 const threeUrls = [...html.matchAll(
   /https:\/\/cdn\.jsdelivr\.net\/npm\/three@([0-9]+\.[0-9]+\.[0-9]+)\/[^"'\s]+/g

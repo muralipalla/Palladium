@@ -406,7 +406,7 @@
   <button id="secretCheatBtn" class="secret-cheat-btn" onclick="toggleCheatReport()" title="Teacher only"></button>
 
   <div class="container">
-    <a class="back-link" href="../index.html">← Back to Palladium</a>
+    <a class="back-link" id="quizCollectionLink" href="../chemistry/quizzes.html">← Chemistry quizzes</a>
 
     <h1 id="quizTitle">General Chemistry Quiz</h1>
     <div class="subtitle" id="quizSubtitle">
@@ -7752,6 +7752,9 @@
     const quizSubject = isPhysicsQuiz ? "Physics" : "Chemistry";
 
     if (isPhysicsQuiz) {
+      const collectionLink = document.getElementById("quizCollectionLink");
+      collectionLink.href = "../physics/quizzes.html";
+      collectionLink.textContent = "← Physics quizzes";
       document.title = "Physics Daily Practice Quiz | Palladium";
       document.getElementById("quizTitle").textContent = "Physics Daily Practice Quiz";
       document.getElementById("quizSubtitle").textContent = "Choose topics and the number of questions for your practice.";

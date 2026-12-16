@@ -135,37 +135,13 @@ expect(
 expect(foundationTheme.includes("color: #6b6b6b"), "Input placeholder text needs sufficient contrast.");
 
 const index = read("index.html");
-for (const route of [
-  "quizzes/vectors_skill_builder.html",
-  "quizzes/trigonometry_skill_builder.html",
-  "quizzes/basic_arithmetic_skill_builder.html",
-  "quizzes/permutations_combinations_level_1.html",
-  "quizzes/algebraic_inequalities_skill_builder.html",
-  "quizzes/exponents_skill_builder.html",
-  "quizzes/logarithms_skill_builder.html",
-  "quizzes/calculus_skill_builder.html",
-  "calculus/index.html"
-]) {
-  expect(index.includes(`href="${route}"`), `Mathematics section is missing active route: ${route}`);
+const mathsSection = index.match(/<article\b[^>]*\bid="mathematics"[^>]*>[\s\S]*?<\/article>/)?.[0] || "";
+for (const route of ["mathematics/modules.html", "quizzes/maths_skill_builders.html", "mathematics/skills.html"]) {
+  expect(mathsSection.includes(`href="${route}"`), `Mathematics must link to ${route}.`);
 }
 
-const mathsSection = index.match(/<article class="subject-card mathematics"[\s\S]*?<\/article>/)?.[0] || "";
-const categoryRoutes = [...mathsSection.matchAll(/class="app-link" href="([^"]+)"/g)].map(match => match[1]);
-expect(
-  JSON.stringify(categoryRoutes) === JSON.stringify([
-    "quizzes/vectors_skill_builder.html",
-    "quizzes/trigonometry_skill_builder.html",
-    "quizzes/basic_arithmetic_skill_builder.html",
-    "quizzes/permutations_combinations_level_1.html",
-    "quizzes/algebraic_inequalities_skill_builder.html",
-    "quizzes/exponents_skill_builder.html",
-    "quizzes/logarithms_skill_builder.html",
-    "quizzes/calculus_skill_builder.html",
-    "calculus/index.html"
-  ]),
-  "Mathematics must list each skill builder and the Calculus lessons in the expected order."
-);
-expect(!mathsSection.includes("Foundations") && !mathsSection.includes("Maths Skill Builders"), "Mathematics retains a duplicate navigation layer.");
+const modules = read("mathematics/modules.html");
+expect(modules.includes('href="../calculus/index.html"'), "Mathematics Interactive Modules must link to the Calculus chapter.");
 
 for (const [category, children] of [
   ["trigonometry_skill_builder.html", ["trig_angles_quiz_v1.html", "pythagorean_identities_quiz.html", "sum_difference_identities_quiz.html", "double_triple_identities_quiz.html"]],
@@ -186,13 +162,18 @@ for (const [category, children] of [
 }
 
 const skillBuilders = read(path.join("quizzes", "maths_skill_builders.html"));
-expect(skillBuilders.includes("<h1>Skill Builders</h1>"), "The category overview has the wrong title.");
+expect(skillBuilders.includes("<h1>Mathematics Quizzes</h1>"), "The quiz collection is missing its title.");
+const expectedTopics = [
+  "basic_arithmetic_skill_builder.html", "exponents_skill_builder.html", "logarithms_skill_builder.html",
+  "algebraic_inequalities_skill_builder.html", "permutations_combinations_level_1.html",
+  "trigonometry_skill_builder.html", "vectors_skill_builder.html", "calculus_skill_builder.html"
+];
+const topicRoutes = [...skillBuilders.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)]
+  .map(match => match[1])
+  .filter(route => expectedTopics.includes(route));
 expect(
-  JSON.stringify([...skillBuilders.matchAll(/class="skill-card" href="([^"]+)"/g)].map(match => match[1])) === JSON.stringify([
-    "vectors_skill_builder.html", "trigonometry_skill_builder.html", "basic_arithmetic_skill_builder.html",
-    "permutations_combinations_level_1.html", "algebraic_inequalities_skill_builder.html", "exponents_skill_builder.html", "logarithms_skill_builder.html", "calculus_skill_builder.html"
-  ]),
-  "The Skill Builders overview must match the Mathematics section."
+  JSON.stringify(topicRoutes) === JSON.stringify(expectedTopics),
+  "Mathematics Quizzes must list each topic once in study order."
 );
 const permutationsQuiz = read(path.join("quizzes", "permutations_combinations_level_1.html"));
 expect(permutationsQuiz.includes('class="back-link" href="maths_skill_builders.html"'), "The Level 1 quiz must return to Skill Builders.");

@@ -19,6 +19,21 @@
     gain: { label: "First electron gain enthalpy", limit: 360 },
     electronegativity: { label: "Electronegativity", limit: 4 }
   };
+  // Fractions of the displayed property range, shared by the tiles and the legend.
+  const heatStops = [
+    [0, "#cf79c1"], [0.18, "#ae88f4"], [0.28, "#81a6ff"], [0.4, "#53c4ef"],
+    [0.55, "#57dcad"], [0.74, "#b6e978"], [1, "#fff28b"]
+  ];
+
+  function heatColor(strength) {
+    const end = heatStops.findIndex(([position]) => strength <= position);
+    if (end === 0) return heatStops[0][1];
+    const [startPosition, startColor] = heatStops[end - 1];
+    const [endPosition, endColor] = heatStops[end];
+    const percent = 100 * (strength - startPosition) / (endPosition - startPosition);
+    return `color-mix(in srgb, ${startColor}, ${endColor} ${percent}%)`;
+  }
+
   const mainGroupNames = { 1: "H and alkali metals", 2: "Alkaline earth metals", 16: "Chalcogens", 17: "Halogens", 18: "Noble gases" };
   const examples = {
     periodTwo: {
@@ -131,11 +146,12 @@
     node.setAttribute("aria-hidden", "true");
     place(node, row, column);
     table.append(node);
+    return node;
   }
 
   function buildTable() {
-    for (let group = 1; group <= 18; group += 1) appendCoordinate(group, 1, group + 1);
-    for (let period = 1; period <= 7; period += 1) appendCoordinate(period, period + 1, 1);
+    for (let group = 1; group <= 18; group += 1) appendCoordinate(group, 1, group + 1).dataset.axis = "group";
+    for (let period = 1; period <= 7; period += 1) appendCoordinate(period, period + 1, 1).dataset.axis = "period";
     appendCoordinate("57–71 ↓", 7, 4, "pe-series");
     appendCoordinate("89–103 ↓", 8, 4, "pe-series");
     appendCoordinate("57–71", 9, "1 / 4", "pe-series pe-series-start");
@@ -171,6 +187,9 @@
       renderedScope = state.scope;
     }
     sliceSelect.value = state.element[state.scope];
+    for (const label of table.querySelectorAll(".pe-coordinate")) {
+      label.classList.toggle("is-current-axis", label.dataset.axis === state.scope && label.textContent === sliceSelect.value);
+    }
     for (const element of elements) {
       const button = cellButtons.get(element.number);
       const value = valueFor(element, state.metric);
@@ -183,15 +202,12 @@
       button.setAttribute("aria-pressed", selected);
       button.tabIndex = element.number === tableFocus ? 0 : -1;
       button.classList.toggle("is-in-slice", inSlice);
-      button.classList.toggle("is-outside-slice", !inSlice);
       button.classList.toggle("is-unavailable", value === null);
       if (value !== null) {
         const strength = Math.min(1, Math.abs(value) / metrics[state.metric].limit);
-        button.style.setProperty("--cell-color", `color-mix(in srgb, var(--pe-cell-base), var(--pe-accent) ${8 + 56 * strength}%)`);
-        button.style.setProperty("--cell-border", `color-mix(in srgb, var(--pe-cell-base), var(--pe-accent) ${25 + 48 * strength}%)`);
+        button.style.setProperty("--cell-color", heatColor(strength));
       } else {
         button.style.removeProperty("--cell-color");
-        button.style.removeProperty("--cell-border");
       }
     }
   }
@@ -341,9 +357,9 @@
     const isPauling = state.metric === "electronegativity";
     setText("pe-heat-unit", isPauling ? "Pauling scale" : "kJ/mol");
     const hasEstimates = elements.some(element => isEstimated(element, state.metric) && valueFor(element, state.metric) !== null);
-    const direction = state.scope === "period" ? "Selected period highlighted" : "Selected group highlighted";
-    const notation = isPauling ? "Pauling values are dimensionless" : "Values in kJ/mol";
-    setText("pe-board-note", `${direction} · ${notation} · — No value plotted${hasEstimates ? " · * Estimated" : ""}`);
+    setText("pe-slice-note", `Underlined tiles belong to ${state.scope} ${state.element[state.scope]}.`);
+    setText("pe-unit-note", isPauling ? "Pauling values are dimensionless." : "Values in kJ/mol.");
+    document.getElementById("pe-estimate-note").hidden = !hasEstimates;
     for (const button of document.querySelectorAll(".pe-metric, [data-scope]")) {
       const pressed = button.dataset.metric === state.metric || button.dataset.scope === state.scope;
       button.setAttribute("aria-pressed", pressed);
@@ -470,6 +486,8 @@
     form.addEventListener("change", () => { feedback.hidden = true; });
   }
 
+  document.querySelector(".pe-ramp").style.setProperty("--pe-heat-stops",
+    heatStops.map(([position, color]) => `${color} ${position * 100}%`).join(", "));
   buildTable();
   buildSources();
   renderExamples();

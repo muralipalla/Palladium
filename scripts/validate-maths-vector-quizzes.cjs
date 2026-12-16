@@ -11,7 +11,7 @@ const bankPath = path.join(
   "maths_vectors_matrices.json"
 );
 const enginePath = path.join(root, "js", "maths-vector-quiz.js");
-const indexPath = path.join(root, "index.html");
+const collectionPath = path.join(root, "quizzes", "maths_skill_builders.html");
 const hubPath = path.join(root, "quizzes", "vectors_skill_builder.html");
 const accountPath = path.join(root, "js", "account.js");
 const scoresPath = path.join(root, "js", "scores.js");
@@ -70,7 +70,7 @@ const expected = [
 
 const bank = JSON.parse(fs.readFileSync(bankPath, "utf8"));
 const engine = fs.readFileSync(enginePath, "utf8");
-const index = fs.readFileSync(indexPath, "utf8");
+const collection = fs.readFileSync(collectionPath, "utf8");
 const hub = fs.readFileSync(hubPath, "utf8");
 const account = fs.readFileSync(accountPath, "utf8");
 const scores = fs.readFileSync(scoresPath, "utf8");
@@ -89,7 +89,7 @@ assert.match(
   /options:\s*shuffle\(question\.options\)/,
   "Answer choices must be shuffled for every sampled question."
 );
-assert.ok(index.includes('href="quizzes/vectors_skill_builder.html"'), "Maths must link to the skill-builder hub.");
+assert.ok(collection.includes('href="vectors_skill_builder.html"'), "Mathematics Quizzes must link to Vectors.");
 assert.ok(hub.includes("<h1>Vectors</h1>"), "The Vectors category is missing its title.");
 assert.ok(hub.includes('href="maths_skill_builders.html"'), "Vectors must link back to Skill Builders.");
 

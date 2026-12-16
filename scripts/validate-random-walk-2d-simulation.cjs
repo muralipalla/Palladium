@@ -1,11 +1,11 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const { expectPhysicsModule } = require("./physics-module-navigation.cjs");
 
 const root = path.resolve(__dirname, "..");
 const htmlPath = path.join(root, "simulations", "Thermal", "random_walk_2d.html");
 const stylePath = path.join(root, "simulations", "Thermal", "css", "random_walk_2d.css");
 const scriptPath = path.join(root, "simulations", "Thermal", "js", "random_walk_2d.mjs");
-const indexPath = path.join(root, "index.html");
 const failures = [];
 
 function requireFile(filePath) {
@@ -47,15 +47,11 @@ function theoryRms(stepCount, weights) {
 const html = requireFile(htmlPath);
 const style = requireFile(stylePath);
 const script = requireFile(scriptPath);
-const index = requireFile(indexPath);
 
 expect(/href="css\/random_walk_2d\.css"/.test(html), "The page does not load its stylesheet.");
 expect(/src="js\/random_walk_2d\.mjs"/.test(html), "The page does not load its JavaScript module.");
 expect(/href="\.\.\/\.\.\/index\.html#physics"/.test(html), "The page is missing its Palladium back link.");
-expect(
-  /href="simulations\/Thermal\/random_walk_2d\.html"[\s\S]*?Biased 2D Random Walk/.test(index),
-  "The Physics → Thermal list does not link to the random-walk simulation.",
-);
+expectPhysicsModule(expect, "thermal-physics", "Thermal/random_walk_2d.html");
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
 const duplicateIds = [...new Set(ids.filter((id, indexValue) => ids.indexOf(id) !== indexValue))];

@@ -7,8 +7,24 @@
 }
 
 .ea-figure {
+  position: relative;
   margin: 0;
   overflow: hidden;
+}
+
+.ea-core-badge {
+  position: absolute;
+  inset: .25rem .4rem auto auto;
+  padding: .12rem .4rem;
+  border: 1px solid #695781;
+  border-radius: 1rem;
+  background: #171224;
+  color: #eadfff;
+  font-size: .76rem;
+  font-weight: 650;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
 }
 
 .ea-canvas {

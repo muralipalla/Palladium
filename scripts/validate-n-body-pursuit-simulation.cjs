@@ -1,11 +1,11 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const { expectPhysicsModule } = require("./physics-module-navigation.cjs");
 
 const root = path.resolve(__dirname, "..");
 const htmlPath = path.join(root, "simulations", "Mechanics", "n_body_pursuit.html");
 const stylePath = path.join(root, "simulations", "Mechanics", "css", "n_body_pursuit.css");
 const scriptPath = path.join(root, "simulations", "Mechanics", "js", "n_body_pursuit.mjs");
-const indexPath = path.join(root, "index.html");
 const failures = [];
 const TAU = Math.PI * 2;
 
@@ -105,7 +105,6 @@ function velocityComponents(count, speed, theta) {
 const html = requireFile(htmlPath);
 const style = requireFile(stylePath);
 const script = requireFile(scriptPath);
-const index = requireFile(indexPath);
 
 expect(
   /<link\b(?=[^>]*\bhref\s*=\s*(["'])css\/n_body_pursuit\.css\1)[^>]*>/i.test(html),
@@ -119,10 +118,7 @@ expect(
   /<a\b(?=[^>]*\bhref\s*=\s*(["'])\.\.\/\.\.\/index\.html#physics\1)[^>]*>/i.test(html),
   "The simulation is missing its back link to Physics."
 );
-expect(
-  /<a\b(?=[^>]*\bhref\s*=\s*(["'])simulations\/Mechanics\/n_body_pursuit\.html\1)[^>]*>[\s\S]*?N-Body Pursuit/i.test(index),
-  "Physics → Mechanics does not link to the N-body pursuit simulation."
-);
+expectPhysicsModule(expect, "motion-puzzles", "Mechanics/n_body_pursuit.html");
 
 const htmlIds = [...html.matchAll(/\bid\s*=\s*(["'])([^"']+)\1/gi)].map((match) => match[2]);
 const duplicates = [...new Set(htmlIds.filter((id, indexValue) => htmlIds.indexOf(id) !== indexValue))];

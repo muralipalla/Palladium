@@ -1,0 +1,214 @@
+.collection-page {
+  --collection-accent: #90c5ff;
+  --collection-tint: #142f50;
+  --collection-ink: #f1f6fc;
+  --collection-muted: #bbcce0;
+  --collection-border: #324b67;
+  min-height: 100vh;
+  color-scheme: dark;
+  color: var(--collection-ink);
+  background: radial-gradient(ellipse at 84% 0, var(--collection-tint), transparent 36rem), #08172a;
+}
+
+.collection-page[data-subject="chemistry"] {
+  --collection-accent: #79e6bf;
+  --collection-tint: #123a3b;
+}
+
+.collection-page[data-subject="mathematics"] {
+  --collection-accent: #cbbaff;
+  --collection-tint: #2b274a;
+}
+
+.collection-shell {
+  width: min(100% - 2.5rem, 67rem);
+  margin: 0 auto;
+  padding-block: clamp(1.2rem, 4vw, 2.8rem) 4rem;
+}
+
+.collection-breadcrumb,
+.collection-tabs,
+.collection-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.collection-breadcrumb {
+  gap: .3rem .65rem;
+  font-size: .9rem;
+  color: var(--collection-muted);
+}
+
+.collection-breadcrumb a,
+.collection-header a,
+.collection-jumps a {
+  color: var(--collection-accent);
+  text-underline-offset: .22em;
+}
+
+.collection-breadcrumb [aria-current] {
+  color: var(--collection-ink);
+}
+
+.collection-header {
+  margin-block: clamp(2rem, 5vw, 3.65rem) 1.5rem;
+}
+
+.collection-header h1 {
+  margin: 0;
+  max-width: 20ch;
+  font-size: clamp(2rem, 4.8vw, 3.65rem);
+  line-height: 1.02;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.collection-header p {
+  max-width: 67ch;
+  margin: .85rem 0 0;
+  color: var(--collection-muted);
+  line-height: 1.6;
+}
+
+.collection-tabs {
+  gap: .3rem;
+  padding-block-end: .8rem;
+  border-bottom: 1px solid var(--collection-border);
+}
+
+.collection-tabs a {
+  padding: .65rem .85rem;
+  border-radius: .55rem;
+  color: var(--collection-muted);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.collection-tabs [aria-current="page"] {
+  color: #08172a;
+  background: var(--collection-accent);
+}
+
+.collection-tabs a:not([aria-current]):hover {
+  background: var(--collection-tint);
+  color: var(--collection-ink);
+}
+
+.collection-jumps {
+  gap: .25rem 1.1rem;
+  margin-top: .7rem;
+  font-size: .9rem;
+}
+
+.collection-jumps a {
+  padding-block: .35rem;
+}
+
+.collection-group {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) minmax(0, 3.6fr);
+  gap: 1.4rem;
+  margin-top: 1.75rem;
+  scroll-margin-top: 1rem;
+}
+
+.collection-group + .collection-group {
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--collection-border);
+}
+
+.collection-group h2 {
+  margin: .2rem 0 0;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  color: var(--collection-accent);
+}
+
+.collection-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.collection-link {
+  position: relative;
+  display: block;
+  height: 100%;
+  padding: .95rem 2.15rem .95rem 1rem;
+  border: 1px solid var(--collection-border);
+  border-radius: .8rem;
+  background: #10253d;
+  text-decoration: none;
+}
+
+.collection-link::after,
+.subject-destinations .app-link::after {
+  content: "";
+  position: absolute;
+  right: 1rem;
+  top: 1.4rem;
+  width: .42rem;
+  height: .42rem;
+  border: solid var(--collection-accent, var(--accent));
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+
+.collection-link span {
+  display: block;
+  font-weight: 720;
+  line-height: 1.3;
+}
+
+.collection-link small {
+  display: block;
+  margin-top: .35rem;
+  font-size: .9rem;
+  line-height: 1.45;
+  color: var(--collection-muted);
+}
+
+.collection-link:hover,
+.collection-link:focus-visible {
+  border-color: var(--collection-accent);
+  background: var(--collection-tint);
+}
+
+.collection-page a:focus-visible {
+  outline: 3px solid var(--collection-accent);
+  outline-offset: 3px;
+}
+
+.subject-destinations .app-link {
+  position: relative;
+  display: block;
+  padding-right: 2.2rem;
+}
+
+.subject-destinations .app-link small {
+  display: block;
+  margin-top: .22rem;
+  text-align: start;
+}
+
+@media (max-width: 52rem) {
+  .collection-group {
+    grid-template-columns: 1fr;
+    gap: .8rem;
+  }
+}
+
+@media (max-width: 38rem) {
+  .collection-list {
+    grid-template-columns: 1fr;
+  }
+
+  .collection-tabs a {
+    padding: .55rem .65rem;
+    font-size: .88rem;
+  }
+}

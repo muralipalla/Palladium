@@ -16,6 +16,7 @@
   <meta name="twitter:title" content="Palladium | Interactive Learning Lab">
   <meta name="twitter:description" content="Explore interactive science simulations, mathematics practice, and vocabulary challenges.">
   <link rel="stylesheet" href="css/style.css?v=1e6ffc83c19d">
+  <link rel="stylesheet" href="css/subject-collections.css">
   <link rel="stylesheet" href="css/video-tour.css?v=82599a54f39d">
   <script type="importmap">
   {
@@ -77,8 +78,8 @@
         </p>
 
         <div class="hero-actions">
-          <a class="button primary" href="#physics">Explore Simulations</a>
-          <a class="button secondary" href="#chemistry-practice">Start a Quiz</a>
+          <a class="button primary" href="physics/modules.html">Explore Simulations</a>
+          <a class="button secondary" href="chemistry/quizzes.html">Choose a Quiz</a>
         </div>
       </div>
 
@@ -117,347 +118,74 @@
     <section class="subject-grid">
       <article class="subject-card physics" id="physics">
         <div class="subject-heading">
-          <div class="subject-icon">⚛</div>
+          <div class="subject-icon" aria-hidden="true">⚛</div>
           <div>
             <h2>Physics</h2>
-            <p>Simulations and practice quizzes</p>
+            <p>Motion, waves, heat, and quantum physics</p>
           </div>
         </div>
-
-        <div class="link-grid">
-          <div class="chapter-group">
-            <h3 class="chapter-title">Exam Planner</h3>
-            <a class="app-link" href="physics/skills.html">
-              <span>CBSE Physics Skills</span>
-              <small>Classes XI and XII · Skill checklists and prerequisites</small>
-            </a>
-          </div>
-          <div class="chapter-group">
-            <h3 class="chapter-title">Daily Practice Quiz</h3>
-            <a class="app-link" href="quizzes/universal_quiz_latex.html?subject=physics">
-              <span>Custom Physics Quiz</span>
-              <small>Distance, displacement, speed and velocity</small>
-            </a>
-          </div>
-
-          <div class="chapter-group">
-            <h3 class="chapter-title">Physics Puzzles</h3>
-            <a class="app-link" href="quizzes/einstein_two_mile_trap.html">
-              <span>Einstein puzzle</span>
-              <small>The classic hill problem with three optional hints</small>
-            </a>
-            <a class="app-link" href="simulations/Mechanics/rolling_circles.html">
-              <span>Coin paradox</span>
-              <small>How many spins in one orbit?</small>
-            </a>
-            <a class="app-link" href="simulations/Mechanics/n_body_pursuit.html">
-              <span>Pursuit problem</span>
-              <small>When every target keeps moving</small>
-            </a>
-          </div>
-
-          <div class="chapter-group">
-            <h3 class="chapter-title">Mechanics</h3>
-            <a class="app-link" href="simulations/Mechanics/projectile_trajectory_improved.html">
-              <span>Projectile Trajectory</span>
-              <small>Motion simulation</small>
-            </a>
-
-            <a class="app-link" href="simulations/Mechanics/elastic_collision.html">
-              <span>Elastic Collision</span>
-              <small>Momentum and inertia</small>
-            </a>
-
-            <a class="app-link" href="simulations/Mechanics/angular_momentum.html">
-              <span>Angular Momentum</span>
-              <small>3D rotational motion</small>
-            </a>
-
-            <a class="app-link" href="simulations/Mechanics/earth_tunnel.html">
-              <span>Gravity Tunnel Explorer</span>
-              <small>Gravity&rsquo;s underground pendulum</small>
-            </a>
-            <a class="app-link" href="simulations/Mechanics/kepler_laws.html">
-              <span>Kepler’s Laws</span>
-              <small>Explore orbit shapes, swept areas, and periods</small>
-            </a>
-            <a class="app-link" href="simulations/Mechanics/simple_pendulum.html">
-              <span>Simple Harmonic Motion</span>
-              <small>Time a pendulum and test the small-angle formula</small>
-            </a>
-          </div>
-
-          <div class="chapter-group">
-            <h3 class="chapter-title">Thermal</h3>
-            <a class="app-link" href="simulations/Thermal/lattice_vibrations_improved.html">
-              <span>Lattice Vibrations</span>
-              <small>Atomic vibration model</small>
-            </a>
-
-            <a class="app-link" href="simulations/Thermal/random_walk_2d.html">
-              <span>Biased 2D Random Walk</span>
-              <small>Diffusion and directional drift</small>
-            </a>
-          </div>
-
-          <div class="chapter-group">
-            <h3 class="chapter-title">Waves</h3>
-            <a class="app-link" href="simulations/Waves/wave_illus.html">
-              <span>Wave Phase Explorer</span>
-              <small>Wavelength, frequency, and phase</small>
-            </a>
-
-            <a class="app-link" href="simulations/Waves/wave_interference_two_waves.html">
-              <span>Two-Wave Interference</span>
-              <small>Interference of waves</small>
-            </a>
-
-            <a class="app-link" href="simulations/Waves/superposition.html">
-              <span>Superposition</span>
-              <small>Many travelling waves</small>
-            </a>
-
-            <a class="app-link" href="simulations/Waves/stationary_wave_modes.html">
-              <span>Stationary Waves and Modes</span>
-              <small>Nodes, antinodes, and modes</small>
-            </a>
-
-            <a class="app-link" href="simulations/Waves/wave_packet_superposition.html">
-              <span>Wave Packet Superposition</span>
-              <small>Wave-particle duality</small>
-            </a>
-
-            <a class="app-link" href="simulations/Waves/light_emwaves.html">
-              <span>Electromagnetic Waves</span>
-              <small>Oscillating charge fields</small>
-            </a>
-          </div>
-
-          <div class="chapter-group">
-            <h3 class="chapter-title">Quantum Mechanics</h3>
-            <a class="app-link" href="simulations/Waves/particle_wave.html">
-              <span>Particles vs. Waves</span>
-              <small>Collisions, sound, light, and quantum interference</small>
-            </a>
-            <a class="app-link" href="simulations/Quantum/quantum_of_light.html">
-              <span>Quantum of Light</span>
-              <small>Blackbody radiation, Planck’s quanta, and the photoelectric effect</small>
-            </a>
-          </div>
-        </div>
+        <nav class="link-grid subject-destinations" aria-label="Physics collections">
+          <a class="app-link" href="physics/modules.html">
+            <span>Physics Interactive Modules</span>
+            <small>Explore simulations and hands-on puzzles.</small>
+          </a>
+          <a class="app-link" href="physics/quizzes.html">
+            <span>Physics Quizzes</span>
+            <small>Practise measurements and motion, or try a puzzle.</small>
+          </a>
+          <a class="app-link" href="physics/skills.html">
+            <span>CBSE Curriculum &amp; Exam Planner</span>
+            <small>Review Class XI and XII skills and prerequisites.</small>
+          </a>
+        </nav>
       </article>
 
       <article class="subject-card chemistry" id="chemistry">
         <div class="subject-heading">
-          <div class="subject-icon">🧪</div>
+          <div class="subject-icon" aria-hidden="true">🧪</div>
           <div>
             <h2>Chemistry</h2>
-            <p>Explore atomic structure, periodic trends, and bonding.</p>
+            <p>Atoms, elements, bonding, and reactions</p>
           </div>
         </div>
-
-        <nav class="chemistry-jumps" aria-label="Chemistry sections">
-          <a href="#chemistry-lessons">Lessons</a>
-          <a href="#chemistry-practice">Practice</a>
-          <a href="#chemistry-lab">Lab</a>
-          <a href="#chemistry-planner">Exam planner</a>
+        <nav class="link-grid subject-destinations" aria-label="Chemistry collections">
+          <a class="app-link" href="chemistry/modules.html" id="chemistry-lessons">
+            <span>Chemistry Interactive Modules</span>
+            <small>Follow atomic models through to ionic solids, or visit the titration lab.</small>
+          </a>
+          <a class="app-link" href="chemistry/quizzes.html" id="chemistry-practice">
+            <span>Chemistry Quizzes</span>
+            <small>Practise stoichiometry, ionic formulae, and oxidation numbers.</small>
+          </a>
+          <a class="app-link" href="chemistry/review.html" id="chemistry-planner">
+            <span>CBSE Exam Planner</span>
+            <small>Plan chapter revision and track progress in Classes XI and XII.</small>
+          </a>
         </nav>
-
-        <div class="link-grid">
-          <div class="chapter-group chemistry-lessons">
-            <h3 class="chapter-title" id="chemistry-lessons">Interactive Lessons</h3>
-            <section class="chemistry-chapter" aria-labelledby="chemistry-atomic-models">
-              <h4 id="chemistry-atomic-models">Atomic models and spectra</h4>
-              <ol>
-                <li>
-                  <a class="app-link" href="simulations/Atom/cathode_rays.html">
-                    <span>Cathode-Ray Experiment</span>
-                    <small>Bend an electron beam with electric and magnetic fields.</small>
-                  </a>
-                </li>
-                <li>
-                  <a class="app-link" href="chemistry/rutherford/">
-                    <span>Rutherford’s Gold-Foil Experiment</span>
-                      <small>Watch detector flashes, then zoom into the gold lattice to investigate a single encounter.</small>
-                  </a>
-                </li>
-                <li>
-                  <a class="app-link" href="simulations/Atom/bohr_model.html">
-                    <span>Bohr’s Model of Hydrogen</span>
-                    <small>Follow an electron transition and the photon it emits.</small>
-                  </a>
-                </li>
-                <li>
-                  <a class="app-link" href="simulations/Atom/hydrogen_spectrum.html">
-                    <span>Hydrogen Spectrum</span>
-                    <small>Resolve hydrogen’s emission lines with a diffraction grating.</small>
-                  </a>
-                </li>
-              </ol>
-            </section>
-
-            <section class="chemistry-chapter" aria-labelledby="chemistry-orbitals">
-              <h4 id="chemistry-orbitals">Orbitals and electron configuration</h4>
-              <ol start="5">
-                <li>
-                  <a class="app-link" href="simulations/Atom/twoDhydrogen1.html">
-                    <span>2D Hydrogen Orbitals</span>
-                    <small>Find nodes and sample the electron probability density.</small>
-                  </a>
-                </li>
-                <li>
-                  <a class="app-link" href="simulations/Atom/twoDhydrogen2.html">
-                    <span>2D Hydrogen Surface Plot</span>
-                    <small>Use height to show wavefunction amplitude or probability density in a plane.</small>
-                  </a>
-                </li>
-                <li>
-                  <a class="app-link" href="simulations/Atom/quantum_orbital_suite/threeDorbitals.html">
-                    <span>3D Hydrogen Orbitals</span>
-                    <small>Change the quantum numbers and rotate the probability cloud.</small>
-                  </a>
-                </li>
-                <li>
-                  <a class="app-link" href="simulations/Atom/electron_configuration.html">
-                    <span>Electron Configuration</span>
-                    <small>Fill orbitals and build the configurations of elements 1–118.</small>
-                  </a>
-                </li>
-              </ol>
-            </section>
-
-            <section class="chemistry-chapter" aria-labelledby="chemistry-periodicity">
-              <h4 id="chemistry-periodicity">Elements and periodicity</h4>
-              <ol start="9">
-                <li>
-                  <a class="app-link" href="quizzes/atomic_symbol_lookup_v1.html">
-                    <span>Atomic Symbol Lookup</span>
-                    <small>Look up an element’s symbol, atomic number, and atomic weight.</small>
-                  </a>
-                </li>
-                <li>
-                  <a class="app-link" href="chemistry/periodic-energy/">
-                    <span>Periodic Trends</span>
-                    <small>Compare ionization energy, electron affinity, electron gain enthalpy, and electronegativity.</small>
-                  </a>
-                </li>
-              </ol>
-            </section>
-
-            <section class="chemistry-chapter" aria-labelledby="chemistry-ionic-and-molecular">
-              <h4 id="chemistry-ionic-and-molecular">Ionic solids and molecular bonding</h4>
-              <ol start="11">
-                <li>
-                  <a class="app-link" href="chemistry/chemical-bonding/">
-                    <span>From Atoms to Ionic Solids</span>
-                    <small>Ion formation, polarization, and crystal formation</small>
-                  </a>
-                </li>
-                <li>
-                  <a class="app-link" href="simulations/Atom/molecular_orbitals.html">
-                    <span>Molecular Orbitals</span>
-                    <small>Combine atomic orbitals to explore bonding and antibonding.</small>
-                  </a>
-                </li>
-              </ol>
-            </section>
-          </div>
-
-          <div class="chapter-group">
-            <h3 class="chapter-title" id="chemistry-practice">Practice</h3>
-            <a class="app-link" href="quizzes/universal_quiz_latex.html">
-              <span>Mole Concept and Stoichiometry Quiz</span>
-              <small>Choose topics, including moles, concentrations, and limiting reagents.</small>
-            </a>
-            <a class="app-link" href="quizzes/ionic_formula_quiz_v1.html">
-              <span>Ionic Formula Quiz</span>
-              <small>Write ion formulas and balance charges in ionic compounds.</small>
-            </a>
-            <a class="app-link" href="quizzes/oxidation_numbers_quiz_v1.html">
-              <span>Oxidation Numbers Quiz</span>
-              <small>Assign oxidation states to elements in compounds and ions.</small>
-            </a>
-          </div>
-
-          <div class="chapter-group">
-            <h3 class="chapter-title" id="chemistry-lab">Chemistry Lab</h3>
-            <a class="app-link" href="simulations/ChemistryLab/chemlab.html">
-              <span>Virtual Acid–Base Titration Lab</span>
-              <small>Choose an indicator and use the endpoint to find an unknown concentration.</small>
-            </a>
-          </div>
-
-          <div class="chapter-group">
-            <h3 class="chapter-title" id="chemistry-planner">Exam Planner</h3>
-            <a class="app-link" href="chemistry/review.html">
-              <span>CBSE Chemistry Exam Planner</span>
-              <small>Track textbook reading and revisions for Classes XI and XII.</small>
-            </a>
-          </div>
-        </div>
       </article>
 
       <article class="subject-card mathematics" id="mathematics">
         <div class="subject-heading">
-          <div class="subject-icon">∑</div>
+          <div class="subject-icon" aria-hidden="true">∑</div>
           <div>
             <h2>Mathematics</h2>
-            <p>Explore concepts and practice by topic</p>
+            <p>Functions, calculus, and problem solving</p>
           </div>
         </div>
-
-        <div class="link-grid">
-          <div class="chapter-group">
-            <h3 class="chapter-title">Exam Planner</h3>
-            <a class="app-link" href="mathematics/skills.html">
-              <span>CBSE Mathematics Skills</span>
-              <small>Classes XI and XII · Skill checklists and prerequisites</small>
-            </a>
-          </div>
-          <div class="chapter-group">
-            <h3 class="chapter-title">Skill Builders</h3>
-
-            <a class="app-link" href="quizzes/vectors_skill_builder.html">
-              <span>Vectors</span>
-              <small>7 practice quizzes</small>
-            </a>
-            <a class="app-link" href="quizzes/trigonometry_skill_builder.html">
-              <span>Trigonometry</span>
-              <small>Angle identities and Pythagorean identities</small>
-            </a>
-            <a class="app-link" href="quizzes/basic_arithmetic_skill_builder.html">
-              <span>Basic Arithmetic</span>
-              <small>Multiplication practice</small>
-            </a>
-            <a class="app-link" href="quizzes/permutations_combinations_level_1.html">
-              <span>Permutations and Combinations</span>
-              <small>Level 1 · 20 questions</small>
-            </a>
-            <a class="app-link" href="quizzes/algebraic_inequalities_skill_builder.html">
-              <span>Algebraic Inequalities</span>
-              <small>Solving inequalities · 15 questions</small>
-            </a>
-            <a class="app-link" href="quizzes/exponents_skill_builder.html">
-              <span>Exponents</span>
-              <small>Exponent laws and applications · 30 questions</small>
-            </a>
-            <a class="app-link" href="quizzes/logarithms_skill_builder.html">
-              <span>Logarithms</span>
-              <small>Logarithms and properties · 30 questions</small>
-            </a>
-            <a class="app-link" href="quizzes/calculus_skill_builder.html">
-              <span>Calculus</span>
-              <small>Three quizzes and a written limits question</small>
-            </a>
-          </div>
-          <div class="chapter-group">
-            <h3 class="chapter-title">Interactive Lessons</h3>
-            <a class="app-link" href="calculus/index.html">
-              <span>Calculus</span>
-              <small>Functions, equations, and limits</small>
-            </a>
-          </div>
-        </div>
+        <nav class="link-grid subject-destinations" aria-label="Mathematics collections">
+          <a class="app-link" href="mathematics/modules.html">
+            <span>Mathematics Interactive Modules</span>
+            <small>Explore sets, functions, and limits graphically.</small>
+          </a>
+          <a class="app-link" href="quizzes/maths_skill_builders.html">
+            <span>Mathematics Quizzes</span>
+            <small>Choose a skill builder for algebra, trigonometry, vectors, or calculus.</small>
+          </a>
+          <a class="app-link" href="mathematics/skills.html">
+            <span>CBSE Curriculum &amp; Exam Planner</span>
+            <small>Review Class XI and XII skills and prerequisites.</small>
+          </a>
+        </nav>
       </article>
 
       <article class="subject-card english" id="english">
@@ -535,5 +263,14 @@
   <script defer src="js/supabase-client.js"></script>
   <script defer src="js/home-auth.js"></script>
   <script type="module" src="js/solar-system-hero.mjs"></script>
+  <script>
+    // Chapter bookmarks from the original homepage now open the same topic in the catalogue.
+    function openChemistryChapter() {
+      const chapters = ["#chemistry-atomic-models", "#chemistry-orbitals", "#chemistry-periodicity", "#chemistry-ionic-and-molecular", "#chemistry-lab"];
+      if (chapters.includes(location.hash)) location.replace("chemistry/modules.html" + location.hash);
+    }
+    openChemistryChapter();
+    window.addEventListener("hashchange", openChemistryChapter);
+  </script>
 </body>
 </html>

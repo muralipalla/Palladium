@@ -1,11 +1,11 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const { expectPhysicsModule } = require("./physics-module-navigation.cjs");
 
 const root = path.resolve(__dirname, "..");
 const htmlPath = path.join(root, "simulations", "Mechanics", "angular_momentum.html");
 const scriptPath = path.join(root, "simulations", "Mechanics", "js", "angular_momentum.mjs");
 const stylePath = path.join(root, "simulations", "Mechanics", "css", "angular_momentum.css");
-const indexPath = path.join(root, "index.html");
 
 const failures = [];
 
@@ -28,12 +28,8 @@ function expectClose(actual, expected, message, tolerance = 1e-10) {
 const html = requireFile(htmlPath);
 const script = requireFile(scriptPath);
 const style = requireFile(stylePath);
-const index = requireFile(indexPath);
 
-expect(
-  index.includes('href="simulations/Mechanics/angular_momentum.html"'),
-  "The Mechanics section does not link to the angular momentum simulation."
-);
+expectPhysicsModule(expect, "mechanics", "Mechanics/angular_momentum.html");
 expect(html.includes('href="../../index.html#physics"'), "The simulation back link is missing or incorrect.");
 expect(html.includes('src="js/angular_momentum.mjs"'), "The simulation module path is missing or incorrect.");
 expect(html.includes('href="css/angular_momentum.css"'), "The simulation stylesheet path is missing or incorrect.");

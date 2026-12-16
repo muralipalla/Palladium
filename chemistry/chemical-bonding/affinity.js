@@ -62,6 +62,7 @@ export function initAffinity(root) {
       <div>
         <figure class="bond-stage ea-figure">
           <canvas class="bond-diagram ea-canvas" width="510" height="245" aria-hidden="true"></canvas>
+          <span class="ea-core-badge" data-ea-core-badge aria-hidden="true"></span>
           <figcaption id="ea-model-note"><span class="ea-kernel-description" data-ea-kernel></span> The gold ring marks the attachment site for atoms that bind the electron. For a slow electron, the released binding energy sets the photon wavelength (λ = hc/E). Both wave packet shapes have the same width. Atom size, electron positions and timing are schematic.</figcaption>
         </figure>
         <p class="bond-status ea-status" role="status" data-ea-status></p>
@@ -134,6 +135,7 @@ export function initAffinity(root) {
     readouts.wavelength.textContent = binds ? `${Math.round(wavelengthNm(atom.energy * 10)).toLocaleString('en')} nm` : '—';
     shapeSelect.disabled = !binds;
     const coreCount = atom.protons - atom.valence;
+    root.querySelector('[data-ea-core-badge]').textContent = `+${atom.valence}e core`;
     const coreShells = coreCount === 2 ? '2 in the first shell' : '2 in the first shell and 8 in the second';
     root.querySelector('[data-ea-kernel]').textContent = `${atom.name}’s kernel consists of the nucleus (${atom.protons} protons) and the ${coreCount} core electrons marked on the violet cloud (${coreShells}). Its net charge is +${atom.valence}e.`;
     readouts.explanation.textContent = atom.explanation;
@@ -273,21 +275,6 @@ function drawKernel(context, atom) {
   context.textBaseline = 'middle';
   context.font = '700 15px system-ui, sans-serif';
   context.fillText(`+${atom.protons}`, x, y);
-
-  // Point between valence sites so the label never covers a bound electron.
-  context.beginPath();
-  context.moveTo(x + cloudRadius * 0.84, y - cloudRadius * 0.35);
-  context.lineTo(403, 81);
-  context.lineTo(415, 81);
-  context.strokeStyle = '#c2aff0';
-  context.lineWidth = 1.3;
-  context.stroke();
-  context.textAlign = 'left';
-  context.fillStyle = '#e7dfff';
-  context.font = '700 17px system-ui, sans-serif';
-  context.fillText('Kernel', 421, 81);
-  context.font = '600 15px system-ui, sans-serif';
-  context.fillText(`+${atom.protons - coreCount}e net`, 421, 101);
 }
 
 function drawStage(context, symbol, phase, elapsed, lightModel, shape) {
@@ -306,6 +293,7 @@ function drawStage(context, symbol, phase, elapsed, lightModel, shape) {
   context.setLineDash([]);
   drawKernel(context, atom);
   context.fillStyle = '#fff';
+  context.textAlign = 'left';
   context.font = '700 19px system-ui, sans-serif';
   context.fillText(captured ? `${symbol}⁻(g)` : `${symbol}(g)`, 15, 21);
 

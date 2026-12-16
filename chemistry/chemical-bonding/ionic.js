@@ -1,59 +1,5 @@
 import { drawBornHaberScene, particleActionProgress } from './born-haber-scene.js';
-
-const formationEnthalpy = -411;
-const stepsBeforeLattice = [
-  {
-    title: "Starting materials",
-    label: "Start",
-    equation: "Na(s) + ½Cl₂(g)",
-    change: 0,
-    detail: "The particles represent samples of solid sodium and chlorine gas in their standard states. Each enthalpy is quoted per mole of NaCl formed. Distances and motion are schematic.",
-    caption: "A sodium metal lattice and several molecules of chlorine gas in their standard states.",
-  },
-  {
-    title: "Atomize sodium",
-    label: "Atomize Na",
-    equation: "Na(s) → Na(g)",
-    change: 108,
-    detail: "Energy is absorbed as an atom separates from solid sodium, becoming an isolated gas-phase atom.",
-    caption: "One surface atom leaves the sodium lattice and becomes Na(g).",
-  },
-  {
-    title: "Atomize chlorine",
-    label: "Split Cl₂",
-    equation: "½Cl₂(g) → Cl(g)",
-    change: 121,
-    detail: "Breaking one mole of Cl–Cl bonds makes two moles of chlorine atoms. Count half that bond dissociation enthalpy to supply one mole of Cl atoms.",
-    caption: "One Cl₂ molecule splits into two atoms. Follow one Cl atom through the rest of the cycle.",
-  },
-  {
-    title: "Ionize sodium",
-    label: "Make Na⁺",
-    equation: "Na(g) → Na⁺(g) + e⁻",
-    change: 496,
-    detail: "Sodium’s first ionization energy removes its outer 3s electron. The gas-phase cation Na⁺ has the electron configuration [Ne].",
-    caption: "The isolated sodium atom loses its 3s electron, forming Na⁺(g).",
-  },
-  {
-    title: "Add an electron to chlorine",
-    label: "Make Cl⁻",
-    equation: "Cl(g) + e⁻ → Cl⁻(g)",
-    change: -349,
-    detail: "Chlorine gains the electron and forms Cl⁻ with the configuration [Ar]. Making both separated ions from gaseous atoms still costs 496 − 349 = 147 kJ mol⁻¹.",
-    caption: "One of the chlorine atoms captures the electron, forming Cl⁻(g).",
-  },
-];
-
-const ionsEnthalpy = stepsBeforeLattice.reduce((sum, step) => sum + step.change, 0);
-const latticeEnthalpy = formationEnthalpy - ionsEnthalpy;
-const steps = [...stepsBeforeLattice, {
-  title: "Assemble the ionic lattice",
-  label: "Form NaCl",
-  equation: "Na⁺(g) + Cl⁻(g) → NaCl(s)",
-  change: latticeEnthalpy,
-  detail: "Many Na⁺ and Cl⁻ ions assemble into a three-dimensional crystal in a 1:1 ratio. The drawing shows one layer. In the bulk, each ion has six nearest neighbors of the opposite charge.",
-  caption: "The two ions take neighboring sites in a layer of the NaCl crystal.",
-}];
+import { cycles } from './born-haber-data.js';
 
 const units = "kJ mol⁻¹";
 const energyFlow = {
@@ -61,13 +7,7 @@ const energyFlow = {
   out: { arrow: "↓", label: "Energy released" },
   reference: { arrow: "", label: "Reference state" },
 };
-const lastStep = steps.length - 1;
-const cumulative = steps.reduce((totals, step) => {
-  totals.push((totals.at(-1) ?? 0) + step.change);
-  return totals;
-}, []);
-
-const motionDuration = [0, 3000, 4200, 3000, 3000, 3600]; // schematic milliseconds per step
+const motionDuration = { metal: 3000, dissociation: 4200, ionization: 3000, attachment: 3000, lattice: 3600 };
 
 function signed(value) {
   if (value < 0) return `−${Math.abs(value)}`;
@@ -75,12 +15,10 @@ function signed(value) {
   return "0";
 }
 
-function plotPosition(value) {
-  return `${(800 - value) * 100 / 1300}%`;
-}
-
-function plotMarkup() {
-  const guides = [800, 400, 0, -400].map(value =>
+function plotMarkup({ cumulative, scale }) {
+  const range = scale.max - scale.min;
+  const plotPosition = value => `${(scale.max - value) * 100 / range}%`;
+  const guides = scale.guides.map(value =>
     `<div class="ionic-guide ${value === 0 ? "ionic-reference" : ""}" style="--level:${plotPosition(value)};">
       <span>${signed(value)}</span>
     </div>`
@@ -88,29 +26,17 @@ function plotMarkup() {
   const columns = cumulative.map((value, index) => {
     const nextValue = cumulative[index + 1] ?? value;
     const connectorTop = plotPosition(Math.max(value, nextValue));
-    const connectorHeight = `${Math.abs(nextValue - value) * 100 / 1300}%`;
-    return `<div class="ionic-column" style="--level:${plotPosition(value)};--connector-top:${connectorTop};--connector-height:${connectorHeight};">
+    const connectorHeight = `${Math.abs(nextValue - value) * 100 / range}%`;
+    return `<div class="ionic-column" data-level-index="${index}" style="--level:${plotPosition(value)};--connector-top:${connectorTop};--connector-height:${connectorHeight};">
       <span class="ionic-level">${signed(value)}</span>
       <span class="ionic-plot-connector" data-direction="${nextValue < value ? "out" : "in"}"></span>
       <span class="ionic-plot-index">${index || "Start"}</span>
     </div>`;
   }).join("");
-  return `<figure class="ionic-energy bond-stage">
-    <figcaption class="ionic-graph-caption">
-      <strong>Cumulative enthalpy</strong>
-      <span>${units}</span>
-    </figcaption>
-    <div class="ionic-plot" aria-hidden="true">
-      ${guides}${columns}
-      <span class="ionic-active-arrow" hidden>
-        <span class="ionic-arrow-line"><span class="ionic-arrow-label"></span></span>
-      </span>
-    </div>
-    <p class="ionic-plot-key">Values between the two levels are illustrative.</p>
-  </figure>`;
+  return guides + columns;
 }
 
-function stepperMarkup() {
+function stepperMarkup({ steps, cumulative }) {
   return steps.map((step, index) =>
     `<li>
       <button class="bond-button ionic-step" type="button" data-ionic-step="${index}"
@@ -122,37 +48,43 @@ function stepperMarkup() {
   ).join("");
 }
 
-function summaryMarkup() {
-  const fromGases = cumulative[lastStep] - cumulative[2];
-  const formation = cumulative[lastStep];
+function enthalpySum(steps) {
+  return steps.map(({ change }, index) => index ? `${change < 0 ? "−" : "+"} ${Math.abs(change)}` : signed(change)).join(" ");
+}
+
+function summaryMarkup({ steps, cumulative, compound, gasAtoms, source }) {
+  const formation = cumulative.at(-1);
+  const fromGases = formation - cumulative[2];
+  const lattice = steps.at(-1).change;
   return `<div class="ionic-totals">
     <div class="bond-note ionic-total">
       <p><strong>From the gaseous atoms</strong> <span>${signed(fromGases)} ${units}</span></p>
-      <p>Na(g) + Cl(g) → NaCl(s)</p>
-      <p>496 − 349 − 787 = ${signed(fromGases)}</p>
+      <p>${gasAtoms} → ${compound}(s)</p>
+      <p>${enthalpySum(steps.slice(3))} = ${signed(fromGases)}</p>
     </div>
     <div class="bond-note ionic-total">
       <p><strong>From the elements in their standard states</strong> <span>${signed(formation)} ${units}</span></p>
-      <p>Na(s) + ½Cl₂(g) → NaCl(s)</p>
-      <p>108 + 121 + 496 − 349 − 787 = ${signed(formation)}</p>
+      <p>${steps[0].equation} → ${compound}(s)</p>
+      <p>${enthalpySum(steps.slice(1))} = ${signed(formation)}</p>
     </div>
   </div>
-  <p class="ionic-explanation">Hess’s law gives the lattice formation enthalpy by subtraction. ${signed(formationEnthalpy)} − ${ionsEnthalpy} = ${signed(latticeEnthalpy)} ${units}. The reverse step separates NaCl(s) into gaseous ions and requires ${signed(-latticeEnthalpy)} ${units}.</p>
-  <p class="ionic-sources">Rounded cycle data from <a href="https://nrich.maths.org/problems/what-salt">NRICH</a>. The <a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C7647145&amp;Mask=2&amp;Units=SI">NIST Chemistry WebBook</a> gives −411.12 ${units} for standard formation of NaCl(s).</p>`;
+  <p class="ionic-explanation">Hess’s law gives the lattice formation enthalpy of ${compound} by subtraction. ${signed(formation)} − ${cumulative.at(-2)} = ${signed(lattice)} ${units}. Separating the crystal into gaseous ions requires ${signed(-lattice)} ${units}.</p>
+  <p class="ionic-sources">${source}</p>`;
 }
 
 function prepareScene(canvas, drawGraph) {
   const context = canvas.getContext("2d");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let target = 0;
+  let cycle = cycles.NaCl;
   let stage = 0;
   let frame = 0;
   let width = 0;
   let height = 0;
 
   function paint() {
-    if (context && width && height) drawBornHaberScene(context, width, height, stage);
-    drawGraph(target, particleActionProgress(target, stage));
+    if (context && width && height) drawBornHaberScene(context, width, height, stage, cycle.compound);
+    drawGraph(target, particleActionProgress(target, stage, cycle.compound));
   }
 
   function resize() {
@@ -180,8 +112,10 @@ function prepareScene(canvas, drawGraph) {
   window.addEventListener("pagehide", settle);
   resize();
 
-  return function playStep(index) {
+  return function playStep(index, selectedCycle) {
+    cycle = selectedCycle;
     target = index;
+    canvas.dataset.compound = cycle.compound;
     canvas.dataset.step = String(index);
     if (!index || !context || reducedMotion.matches) {
       settle();
@@ -193,8 +127,9 @@ function prepareScene(canvas, drawGraph) {
     canvas.dataset.motion = "playing";
     paint();
     const start = performance.now();
+    const duration = motionDuration[cycle.steps[index].phase];
     function advance(now) {
-      const progress = Math.min(1, (now - start) / motionDuration[index]);
+      const progress = Math.min(1, (now - start) / duration);
       if (progress >= 1) {
         settle();
         return;
@@ -208,8 +143,9 @@ function prepareScene(canvas, drawGraph) {
 }
 
 export function initIonicSolid(root) {
+  let cycle = cycles.NaCl;
   root.innerHTML = `
-    <ol class="ionic-stepper" aria-label="Born–Haber cycle steps">${stepperMarkup()}</ol>
+    <ol class="ionic-stepper" aria-label="Born–Haber cycle steps"></ol>
     <div class="ionic-workspace">
       <figure class="ionic-visual bond-stage">
         <canvas class="ionic-scene" width="960" height="420" role="img" aria-label="Particle model of the Born–Haber cycle" aria-describedby="ionic-scene-caption"></canvas>
@@ -221,7 +157,13 @@ export function initIonicSolid(root) {
           <span data-ionic-caption-text></span>
         </figcaption>
       </figure>
-      ${plotMarkup()}
+      <figure class="ionic-energy bond-stage">
+        <figcaption class="ionic-graph-caption">
+          <strong>Cumulative enthalpy</strong><span>${units}</span>
+        </figcaption>
+        <div class="ionic-plot" aria-hidden="true"></div>
+        <p class="ionic-plot-key">Each cycle has its own vertical scale. Values between levels are illustrative.</p>
+      </figure>
       <div class="bond-controls ionic-actions" aria-label="Step navigation" role="group">
         <button type="button" class="bond-button" data-ionic-action="previous">Previous step</button>
         <button type="button" class="bond-button" data-ionic-action="replay">Replay motion</button>
@@ -243,12 +185,29 @@ export function initIonicSolid(root) {
         </div>
       </dl>
     </div>
-    ${summaryMarkup()}`;
+    <div class="ionic-summary"></div>
+    <figure class="ionic-lattice-comparison">
+      <figcaption><strong>Lattice formation from gaseous ions</strong> <span>${units}</span></figcaption>
+      ${Object.values(cycles).map(({ compound, steps }) => {
+        const value = steps.at(-1).change;
+        const percent = 100 * value / cycles.MgO.steps.at(-1).change;
+        return `<div class="ionic-lattice-row"><strong>${compound}</strong>
+          <span class="ionic-lattice-track" aria-hidden="true"><i style="width:${percent}%"></i></span>
+          <span>${signed(value)}</span></div>`;
+      }).join("")}
+      <p>Removing Mg’s second electron and adding a second electron to O⁻ together cost 2,249 ${units}. Forming the Mg²⁺/O²⁻ lattice releases 3,844 ${units}. The higher ionic charges strengthen the attraction.</p>
+    </figure>`;
 
-  const stepButtons = [...root.querySelectorAll("[data-ionic-step]")];
-  const columns = [...root.querySelectorAll(".ionic-column")];
-  const connectors = [...root.querySelectorAll(".ionic-plot-connector")];
-  const graphArrow = root.querySelector(".ionic-active-arrow");
+  const compoundButtons = root.closest("section").querySelectorAll("[data-ionic-compound]");
+  const stepper = root.querySelector(".ionic-stepper");
+  const plot = root.querySelector(".ionic-plot");
+  const summary = root.querySelector(".ionic-summary");
+  const canvas = root.querySelector(".ionic-scene");
+  let stepButtons = [];
+  let columns = [];
+  const graphArrow = document.createElement("span");
+  graphArrow.className = "ionic-active-arrow";
+  graphArrow.innerHTML = '<span class="ionic-arrow-line"><span class="ionic-arrow-label"></span></span>';
   const graphLabel = graphArrow.querySelector(".ionic-arrow-label");
   let highlightedLevel = -1;
 
@@ -264,7 +223,8 @@ export function initIonicSolid(root) {
     if (!index) return;
     graphArrow.style.setProperty("--drawn", `${fraction * 100}%`);
     // Intermediate values illustrate progress between the tabulated enthalpy levels.
-    const delta = Math.sign(steps[index].change) * Math.round(Math.abs(steps[index].change) * fraction);
+    const change = cycle.steps[index].change;
+    const delta = Math.sign(change) * Math.round(Math.abs(change) * fraction);
     const label = `ΔH ${signed(delta)}`;
     if (graphLabel.textContent !== label) graphLabel.textContent = label;
   }
@@ -272,7 +232,7 @@ export function initIonicSolid(root) {
   const previous = root.querySelector('[data-ionic-action="previous"]');
   const replay = root.querySelector('[data-ionic-action="replay"]');
   const next = root.querySelector('[data-ionic-action="next"]');
-  const playStep = prepareScene(root.querySelector(".ionic-scene"), drawGraph);
+  const playStep = prepareScene(canvas, drawGraph);
   const sceneCaption = root.querySelector("[data-ionic-caption-text]");
   const sceneEnergy = root.querySelector("[data-ionic-scene-energy]");
   const deltaArrow = sceneEnergy.querySelector(".ionic-delta-arrow");
@@ -287,18 +247,18 @@ export function initIonicSolid(root) {
 
   function showStep(index) {
     currentStep = index;
-    const step = steps[index];
+    const step = cycle.steps[index];
     stepButtons.forEach((button, buttonIndex) => {
       if (buttonIndex === index) button.setAttribute("aria-current", "step");
       else button.removeAttribute("aria-current");
     });
     graphArrow.hidden = index === 0;
     if (index) {
-      connectors[index - 1].append(graphArrow);
+      columns[index - 1].querySelector(".ionic-plot-connector").append(graphArrow);
     }
     previous.setAttribute("aria-disabled", index === 0);
     replay.setAttribute("aria-disabled", index === 0);
-    next.setAttribute("aria-disabled", index === lastStep);
+    next.setAttribute("aria-disabled", index === cycle.steps.length - 1);
     sceneCaption.textContent = step.caption;
     const direction = step.change === 0 ? "reference" : step.change > 0 ? "in" : "out";
     sceneEnergy.dataset.direction = direction;
@@ -309,19 +269,47 @@ export function initIonicSolid(root) {
     equation.textContent = step.equation;
     detail.textContent = step.detail;
     change.textContent = `${signed(step.change)} ${units}`;
-    total.textContent = `${signed(cumulative[index])} ${units}`;
-    playStep(index);
+    total.textContent = `${signed(cycle.cumulative[index])} ${units}`;
+    playStep(index, cycle);
   }
 
-  stepButtons.forEach((button, index) => button.addEventListener("click", () => showStep(index)));
+  function selectCycle(nextCycle) {
+    const phase = cycle.steps[currentStep].phase;
+    cycle = nextCycle;
+    for (const button of compoundButtons) {
+      button.setAttribute("aria-pressed", button.dataset.ionicCompound === cycle.compound);
+    }
+    root.dataset.compound = cycle.compound;
+    root.style.setProperty("--step-count", cycle.steps.length);
+    canvas.setAttribute("aria-label", `Particle model of the Born–Haber cycle for ${cycle.compound}`);
+    stepper.innerHTML = stepperMarkup(cycle);
+    stepButtons = [...stepper.querySelectorAll("button")];
+    plot.innerHTML = plotMarkup(cycle);
+    columns = [...plot.querySelectorAll(".ionic-column")];
+    plot.append(graphArrow);
+    highlightedLevel = -1;
+    summary.innerHTML = summaryMarkup(cycle);
+    showStep(cycle.steps.findIndex(step => step.phase === phase));
+  }
+
+  for (const button of compoundButtons) {
+    button.addEventListener("click", () => {
+      const chosen = cycles[button.dataset.ionicCompound];
+      if (chosen !== cycle) selectCycle(chosen);
+    });
+  }
+  stepper.addEventListener("click", event => {
+    const button = event.target.closest("[data-ionic-step]");
+    if (button) showStep(Number(button.dataset.ionicStep));
+  });
   previous.addEventListener("click", () => {
     if (currentStep > 0) showStep(currentStep - 1);
   });
   replay.addEventListener("click", () => {
-    if (currentStep > 0) playStep(currentStep);
+    if (currentStep > 0) playStep(currentStep, cycle);
   });
   next.addEventListener("click", () => {
-    if (currentStep < lastStep) showStep(currentStep + 1);
+    if (currentStep < cycle.steps.length - 1) showStep(currentStep + 1);
   });
-  showStep(0);
+  selectCycle(cycle);
 }
