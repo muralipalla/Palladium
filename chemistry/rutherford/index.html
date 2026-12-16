@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06162f">
+  <meta name="description" content="Watch alpha particles scatter from gold foil, zoom into its lattice, and launch a particle past a single gold nucleus.">
+  <title>Rutherford’s Gold-Foil Experiment | Palladium</title>
+  <link rel="canonical" href="https://muralipalla.github.io/Palladium/chemistry/rutherford/">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="rutherford.css">
+  <script type="module" src="rutherford.js"></script>
+</head>
+<body class="midnight-theme">
+  <header class="site-header">
+    <nav class="top-nav" aria-label="Site navigation">
+      <a class="brand palladium-brand" href="../../index.html" aria-label="Palladium home">
+        <span class="palladium-mark" aria-hidden="true"><span class="palladium-number">46</span><span class="palladium-symbol">Pd</span></span>
+        <span class="palladium-wordmark" aria-hidden="true"><span class="palladium-name"><span class="palladium-palla">Palla</span><span class="palladium-dium">dium</span></span><span class="palladium-tagline">EXPLORE · PRACTICE · LEVEL UP</span></span>
+      </a>
+      <a href="../../index.html#chemistry">← Chemistry</a>
+    </nav>
+  </header>
+  <main>
+    <header class="intro">
+      <p class="course">Chemistry · Atomic structure</p>
+      <h1>Rutherford’s gold-foil experiment</h1>
+      <p>Send alpha particles through a thin sheet of gold. Where do the flashes appear on the detector?</p>
+    </header>
+
+    <section id="foil-experiment" aria-labelledby="foil-title" tabindex="-1">
+      <h2 id="foil-title">Watch the gold-foil experiment</h2>
+      <figure class="apparatus foil-apparatus">
+        <canvas id="foil" role="img" aria-label="Alpha source, slit, gold foil and detector screen. The foil contains rows of gold atoms." aria-describedby="foil-caption foil-status"></canvas>
+        <figcaption id="foil-caption">Watch for a flash when a particle reaches the screen. Trails show its flight. The gold atoms are enlarged and rare deflections are included for comparison.</figcaption>
+      </figure>
+      <div class="foil-actions" role="group" aria-label="Gold-foil experiment controls">
+        <button id="foil-run" type="button">Run foil experiment</button>
+        <button id="foil-reset" type="button">Reset foil</button>
+        <button id="foil-zoom" type="button" aria-controls="foil scattering">Zoom into one gold nucleus</button>
+      </div>
+      <p class="outcome" id="foil-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <details>
+        <summary>What did the experiment measure?</summary>
+        <p>Geiger and Marsden counted flashes on a scintillating screen at different angles. Most alpha particles continued nearly straight through the foil. Rare flashes on the source side showed that some particles turned back.</p>
+        <p>The animation uses selected examples so you can see a large deflection in a short run. The zoom follows one atom in a close-packed layer of gold. Sizes, flight times, and the frequency of large turns are schematic.</p>
+        <p><a href="https://chemed.chem.purdue.edu/genchem/history/rutherford.html">Purdue Chemistry · The nuclear atom</a></p>
+      </details>
+    </section>
+
+    <section id="scattering" aria-labelledby="lab-title">
+      <div class="experiment-heading">
+        <h2 id="lab-title" tabindex="-1">Aim at a single gold nucleus</h2>
+        <a id="back-to-foil" href="#foil-experiment">Back to the foil</a>
+      </div>
+      <p class="lab-intro">Choose how far to aim from the centre, then launch the particle to reveal its track and scattering angle.</p>
+      <div class="lab">
+        <figure class="scope">
+          <canvas id="encounter" role="img" aria-label="Alpha particle trajectory around a gold nucleus" aria-describedby="outcome"></canvas>
+          <figcaption><span><i class="alpha-key"></i>Alpha particle (+2e)</span><span><i class="gold-key"></i>Gold nucleus (+79e)</span></figcaption>
+        </figure>
+        <div class="controls">
+          <div class="angle-result">
+            <div><span>Scattering angle <var>θ</var></span><strong id="angle">–</strong></div>
+            <canvas id="angle-view" width="104" height="65" aria-hidden="true"></canvas>
+          </div>
+          <div class="control">
+            <label for="impact">Impact parameter <var>b</var> <output id="b-out" for="impact">35 fm</output></label>
+            <input id="impact" type="range" min="0" max="200" step="1" value="35" aria-describedby="impact-help">
+            <p id="impact-help">Offset between the incoming beam line and the centre of the nucleus.</p>
+          </div>
+          <div class="control">
+            <label for="energy">Alpha energy <output id="e-out" for="energy">5.0 MeV</output></label>
+            <input id="energy" type="range" min="3" max="9" step="0.1" value="5">
+          </div>
+          <div class="presets" role="group" aria-label="Set impact parameter">
+            <button type="button" data-impact="0">Head-on</button><button type="button" data-impact="35">Close pass</button><button type="button" data-impact="200">Distant pass</button>
+          </div>
+          <button type="button" id="launch">Launch α particle</button>
+        </div>
+      </div>
+      <p class="outcome" id="outcome" role="status" aria-live="polite" aria-atomic="true"></p>
+      <details>
+        <summary>How the trajectory is calculated</summary>
+        <p>The model follows one elastic encounter between an alpha particle and a fixed gold nucleus. Both act as point charges with inverse-square electrical repulsion. The slider sets the kinetic energy far from the nucleus. The particle slows as it approaches and regains speed as it leaves. Playback slows physical time and the particle symbols are enlarged.</p>
+        <p>For <var>a</var> = <var>k</var>(2e)(79e)/(2<i>E</i>), the deflection is <var>θ</var> = 2 arctan(<var>a</var>/<var>b</var>) and the closest approach is <var>a</var> + √(<var>a</var>² + <var>b</var>²). At <var>b</var> = 0 the deflection is 180°. One femtometre (fm) is 10<sup>−15</sup> m. Nuclear recoil, electrons and additional encounters within the foil are omitted.</p>
+        <p><a href="https://p3p4.phys.ethz.ch/manuals/Rutherford_EN.pdf#page=6">ETH Zürich · Rutherford scattering laboratory manual</a></p>
+      </details>
+    </section>
+
+    <section class="evidence" aria-labelledby="evidence-title">
+      <div>
+        <h2 id="evidence-title">From a flash of light to a nuclear atom</h2>
+        <p>A flash on the source side means a positive alpha particle has turned through more than 90°. What within the foil could deflect it so strongly?</p>
+        <p>Rutherford inferred that positive charge and most of an atom’s mass occupy a tiny central nucleus. Most particles pass far from it. The strong repulsion in a close encounter can produce a large turn.</p>
+        <p>Electrons occupy the much larger region around the nucleus. The nuclear model left a question open. Why does excited hydrogen emit only certain wavelengths of light? Bohr connected these spectral lines to transitions between allowed electron energies.</p>
+      </div>
+      <figure class="apparatus">
+        <canvas id="atom" role="img" aria-label="Schematic nuclear atom showing a small positive nucleus and a few negative electrons in the surrounding volume."></canvas>
+        <figcaption>Nuclear atom. The nucleus is enlarged and a few electrons are shown.</figcaption>
+      </figure>
+    </section>
+    <footer>
+      <a href="../../simulations/Atom/cathode_rays.html"><small>Previous experiment</small>← Cathode rays</a>
+      <a href="../../simulations/Atom/bohr_model.html"><small>Next model</small>Bohr’s energy levels →</a>
+    </footer>
+  </main>
+</body>
+</html>

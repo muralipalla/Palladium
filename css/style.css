@@ -793,6 +793,68 @@ a {
   --accent-deep: #047857;
 }
 
+.chemistry .subject-icon {
+  flex: none;
+}
+
+.chemistry-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .5rem;
+  margin-bottom: 1.25rem;
+}
+
+.chemistry-jumps a {
+  padding: .35rem .5rem;
+  border: 1px solid #365b60;
+  border-radius: 1rem;
+  color: #b5f3d9;
+  font-size: .86rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.chemistry-jumps a:hover,
+.chemistry-jumps a:focus-visible {
+  background: #143c3d;
+}
+
+.chemistry-chapter h4 {
+  margin: .35rem 0 .5rem;
+  font-size: 1rem;
+  color: #e4f4f3;
+}
+
+#chemistry :is(h3, h4)[id] {
+  scroll-margin-block-start: 1rem;
+}
+
+.chemistry-chapter ol {
+  display: grid;
+  gap: .42rem;
+  margin: 0;
+  padding-inline-start: 1.85rem;
+}
+
+.chemistry-chapter li::marker {
+  color: #8bd9bd;
+  font-size: .83rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.chemistry-chapter .app-link {
+  display: block;
+  padding: .6rem .85rem;
+  border-radius: .7rem;
+}
+
+.chemistry-chapter .app-link small {
+  display: block;
+  margin-top: .16rem;
+  text-align: start;
+}
+
 .home-page .subject-card.mathematics {
   --accent: #c4b5fd;
   --accent-deep: #7c3aed;

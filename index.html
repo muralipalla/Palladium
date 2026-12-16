@@ -78,7 +78,7 @@
 
         <div class="hero-actions">
           <a class="button primary" href="#physics">Explore Simulations</a>
-          <a class="button secondary" href="#chemistry">Start a Quiz</a>
+          <a class="button secondary" href="#chemistry-practice">Start a Quiz</a>
         </div>
       </div>
 
@@ -252,102 +252,146 @@
           <div class="subject-icon">🧪</div>
           <div>
             <h2>Chemistry</h2>
-            <p>Textbook review, interactive lessons, simulations, and practice tools</p>
+            <p>Explore atomic structure, periodic trends, and bonding.</p>
           </div>
         </div>
 
+        <nav class="chemistry-jumps" aria-label="Chemistry sections">
+          <a href="#chemistry-lessons">Lessons</a>
+          <a href="#chemistry-practice">Practice</a>
+          <a href="#chemistry-lab">Lab</a>
+          <a href="#chemistry-planner">Exam planner</a>
+        </nav>
+
         <div class="link-grid">
-          <div class="chapter-group">
-            <h3 class="chapter-title">Textbook Review</h3>
-            <a class="app-link" href="chemistry/review.html">
-              <span>CBSE Exam Planner</span>
-              <small>Track Chemistry reading and revisions for Classes XI and XII</small>
-            </a>
+          <div class="chapter-group chemistry-lessons">
+            <h3 class="chapter-title" id="chemistry-lessons">Interactive Lessons</h3>
+            <section class="chemistry-chapter" aria-labelledby="chemistry-atomic-models">
+              <h4 id="chemistry-atomic-models">Atomic models and spectra</h4>
+              <ol>
+                <li>
+                  <a class="app-link" href="simulations/Atom/cathode_rays.html">
+                    <span>Cathode-Ray Experiment</span>
+                    <small>Bend an electron beam with electric and magnetic fields.</small>
+                  </a>
+                </li>
+                <li>
+                  <a class="app-link" href="chemistry/rutherford/">
+                    <span>Rutherford’s Gold-Foil Experiment</span>
+                      <small>Watch detector flashes, then zoom into the gold lattice to investigate a single encounter.</small>
+                  </a>
+                </li>
+                <li>
+                  <a class="app-link" href="simulations/Atom/bohr_model.html">
+                    <span>Bohr’s Model of Hydrogen</span>
+                    <small>Follow an electron transition and the photon it emits.</small>
+                  </a>
+                </li>
+                <li>
+                  <a class="app-link" href="simulations/Atom/hydrogen_spectrum.html">
+                    <span>Hydrogen Spectrum</span>
+                    <small>Resolve hydrogen’s emission lines with a diffraction grating.</small>
+                  </a>
+                </li>
+              </ol>
+            </section>
+
+            <section class="chemistry-chapter" aria-labelledby="chemistry-orbitals">
+              <h4 id="chemistry-orbitals">Orbitals and electron configuration</h4>
+              <ol start="5">
+                <li>
+                  <a class="app-link" href="simulations/Atom/twoDhydrogen1.html">
+                    <span>2D Hydrogen Orbitals</span>
+                    <small>Find nodes and sample the electron probability density.</small>
+                  </a>
+                </li>
+                <li>
+                  <a class="app-link" href="simulations/Atom/twoDhydrogen2.html">
+                    <span>2D Hydrogen Surface Plot</span>
+                    <small>Use height to show wavefunction amplitude or probability density in a plane.</small>
+                  </a>
+                </li>
+                <li>
+                  <a class="app-link" href="simulations/Atom/quantum_orbital_suite/threeDorbitals.html">
+                    <span>3D Hydrogen Orbitals</span>
+                    <small>Change the quantum numbers and rotate the probability cloud.</small>
+                  </a>
+                </li>
+                <li>
+                  <a class="app-link" href="simulations/Atom/electron_configuration.html">
+                    <span>Electron Configuration</span>
+                    <small>Fill orbitals and build the configurations of elements 1–118.</small>
+                  </a>
+                </li>
+              </ol>
+            </section>
+
+            <section class="chemistry-chapter" aria-labelledby="chemistry-periodicity">
+              <h4 id="chemistry-periodicity">Elements and periodicity</h4>
+              <ol start="9">
+                <li>
+                  <a class="app-link" href="quizzes/atomic_symbol_lookup_v1.html">
+                    <span>Atomic Symbol Lookup</span>
+                    <small>Look up an element’s symbol, atomic number, and atomic weight.</small>
+                  </a>
+                </li>
+                <li>
+                  <a class="app-link" href="chemistry/periodic-energy/">
+                    <span>Periodic Trends</span>
+                    <small>Compare ionization energy, electron affinity, electron gain enthalpy, and electronegativity.</small>
+                  </a>
+                </li>
+              </ol>
+            </section>
+
+            <section class="chemistry-chapter" aria-labelledby="chemistry-ionic-and-molecular">
+              <h4 id="chemistry-ionic-and-molecular">Ionic solids and molecular bonding</h4>
+              <ol start="11">
+                <li>
+                  <a class="app-link" href="chemistry/chemical-bonding/">
+                    <span>From Atoms to Ionic Solids</span>
+                    <small>Ion formation, polarization, and crystal formation</small>
+                  </a>
+                </li>
+                <li>
+                  <a class="app-link" href="simulations/Atom/molecular_orbitals.html">
+                    <span>Molecular Orbitals</span>
+                    <small>Combine atomic orbitals to explore bonding and antibonding.</small>
+                  </a>
+                </li>
+              </ol>
+            </section>
           </div>
 
           <div class="chapter-group">
-            <h3 class="chapter-title">Interactive Lessons</h3>
-            <a class="app-link" href="chemistry/periodic-energy/">
-              <span>Periodic Trends</span>
-              <small>Compare ionization energy, electron affinity, electron gain enthalpy, and electronegativity</small>
+            <h3 class="chapter-title" id="chemistry-practice">Practice</h3>
+            <a class="app-link" href="quizzes/universal_quiz_latex.html">
+              <span>Mole Concept and Stoichiometry Quiz</span>
+              <small>Choose topics, including moles, concentrations, and limiting reagents.</small>
             </a>
-            <a class="app-link" href="chemistry/chemical-bonding/">
-              <span>From Atoms to Ionic Solids</span>
-              <small>Ion formation, polarization, and crystal formation</small>
+            <a class="app-link" href="quizzes/ionic_formula_quiz_v1.html">
+              <span>Ionic Formula Quiz</span>
+              <small>Write ion formulas and balance charges in ionic compounds.</small>
             </a>
-          </div>
-
-          <div class="chapter-group">
-            <h3 class="chapter-title">Atom</h3>
-            <a class="app-link" href="simulations/Atom/bohr_model.html">
-              <span>Bohr Model</span>
-              <small>Hydrogen spectral lines</small>
-            </a>
-
-            <a class="app-link" href="simulations/Atom/cathode_rays.html">
-              <span>Cathode Rays</span>
-              <small>Thomson experiment</small>
-            </a>
-
-            <a class="app-link" href="simulations/Atom/electron_configuration.html">
-              <span>Electron Configuration</span>
-              <small>Atomic numbers 1 to 118</small>
-            </a>
-
-            <a class="app-link" href="simulations/Atom/hydrogen_spectrum.html">
-              <span>Hydrogen Spectrum</span>
-              <small>Rydberg formula and grating</small>
-            </a>
-
-            <a class="app-link" href="simulations/Atom/molecular_orbitals.html">
-              <span>Molecular Orbitals</span>
-              <small>Bonding and antibonding</small>
-            </a>
-
-            <a class="app-link" href="simulations/Atom/twoDhydrogen1.html">
-              <span>2D Hydrogen Orbitals</span>
-              <small>Probability dots and nodes</small>
-            </a>
-
-            <a class="app-link" href="simulations/Atom/twoDhydrogen2.html">
-              <span>2D Hydrogen Surface Plot</span>
-              <small>3D orbital surface</small>
-            </a>
-
-            <a class="app-link" href="simulations/Atom/quantum_orbital_suite/threeDorbitals.html">
-              <span>Hydrogen Orbital Visualizer</span>
-              <small>3D quantum orbital suite</small>
-            </a>
-
-            <a class="app-link" href="quizzes/atomic_symbol_lookup_v1.html">
-              <span>Atomic Symbol Lookup</span>
-              <small>Atomic numbers and weights</small>
-            </a>
-          </div>
-
-          <div class="chapter-group">
-            <h3 class="chapter-title">Chemistry Lab</h3>
-            <a class="app-link" href="simulations/ChemistryLab/chemlab.html">
-              <span>Virtual Titration Lab</span>
-              <small>Acids and bases titration</small>
-            </a>
-          </div>
-
-          <div class="chapter-group">
-            <h3 class="chapter-title">Practice Tools</h3>
             <a class="app-link" href="quizzes/oxidation_numbers_quiz_v1.html">
               <span>Oxidation Numbers Quiz</span>
-              <small>Practice oxidation states</small>
+              <small>Assign oxidation states to elements in compounds and ions.</small>
             </a>
+          </div>
 
-            <a class="app-link" href="quizzes/ionic_formula_quiz_v1.html">
-              <span>Names of Cations and Anions</span>
-              <small>Practice quiz</small>
+          <div class="chapter-group">
+            <h3 class="chapter-title" id="chemistry-lab">Chemistry Lab</h3>
+            <a class="app-link" href="simulations/ChemistryLab/chemlab.html">
+              <span>Virtual Acid–Base Titration Lab</span>
+              <small>Choose an indicator and use the endpoint to find an unknown concentration.</small>
             </a>
+          </div>
 
-            <a class="app-link" href="quizzes/universal_quiz_latex.html">
-              <span>Custom Quiz</span>
-              <small>Select topics</small>
+          <div class="chapter-group">
+            <h3 class="chapter-title" id="chemistry-planner">Exam Planner</h3>
+            <a class="app-link" href="chemistry/review.html">
+              <span>CBSE Chemistry Exam Planner</span>
+              <small>Track textbook reading and revisions for Classes XI and XII.</small>
             </a>
           </div>
         </div>

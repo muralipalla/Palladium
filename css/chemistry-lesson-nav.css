@@ -1,0 +1,31 @@
+.chem-lesson-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.15rem 1.25rem;
+  margin-block-end: 0.85rem;
+}
+
+.chem-lesson-nav a {
+  padding-block: 0.28rem;
+  color: #bfdbfe;
+  font: 700 0.92rem/1.45 system-ui, sans-serif;
+  text-decoration: none;
+}
+
+.chem-lesson-nav a:hover,
+.chem-lesson-nav a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.chem-lesson-nav a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+body > .chem-lesson-nav {
+  margin: 0;
+  padding: 0.65rem 1.25rem 0;
+}
