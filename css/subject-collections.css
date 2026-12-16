@@ -1,23 +1,5 @@
 .collection-page {
-  --collection-accent: #90c5ff;
-  --collection-tint: #142f50;
-  --collection-ink: #f1f6fc;
-  --collection-muted: #bbcce0;
-  --collection-border: #324b67;
-  min-height: 100vh;
-  color-scheme: dark;
-  color: var(--collection-ink);
-  background: radial-gradient(ellipse at 84% 0, var(--collection-tint), transparent 36rem), #08172a;
-}
-
-.collection-page[data-subject="chemistry"] {
-  --collection-accent: #79e6bf;
-  --collection-tint: #123a3b;
-}
-
-.collection-page[data-subject="mathematics"] {
-  --collection-accent: #cbbaff;
-  --collection-tint: #2b274a;
+  --collection-accent: #93c5fd;
 }
 
 .collection-shell {
@@ -37,7 +19,7 @@
 .collection-breadcrumb {
   gap: .3rem .65rem;
   font-size: .9rem;
-  color: var(--collection-muted);
+  color: var(--muted);
 }
 
 .collection-breadcrumb a,
@@ -48,7 +30,7 @@
 }
 
 .collection-breadcrumb [aria-current] {
-  color: var(--collection-ink);
+  color: var(--text);
 }
 
 .collection-header {
@@ -67,32 +49,32 @@
 .collection-header p {
   max-width: 67ch;
   margin: .85rem 0 0;
-  color: var(--collection-muted);
+  color: var(--muted);
   line-height: 1.6;
 }
 
 .collection-tabs {
   gap: .3rem;
   padding-block-end: .8rem;
-  border-bottom: 1px solid var(--collection-border);
+  border-bottom: 1px solid var(--border);
 }
 
 .collection-tabs a {
   padding: .65rem .85rem;
   border-radius: .55rem;
-  color: var(--collection-muted);
+  color: var(--muted);
   font-weight: 650;
   text-decoration: none;
 }
 
 .collection-tabs [aria-current="page"] {
-  color: #08172a;
+  color: var(--bg);
   background: var(--collection-accent);
 }
 
 .collection-tabs a:not([aria-current]):hover {
-  background: var(--collection-tint);
-  color: var(--collection-ink);
+  background: var(--panel);
+  color: var(--text);
 }
 
 .collection-jumps {
@@ -115,7 +97,7 @@
 
 .collection-group + .collection-group {
   padding-top: 1.75rem;
-  border-top: 1px solid var(--collection-border);
+  border-top: 1px solid var(--border);
 }
 
 .collection-group h2 {
@@ -139,9 +121,9 @@
   display: block;
   height: 100%;
   padding: .95rem 2.15rem .95rem 1rem;
-  border: 1px solid var(--collection-border);
+  border: 1px solid var(--border);
   border-radius: .8rem;
-  background: #10253d;
+  background: var(--panel);
   text-decoration: none;
 }
 
@@ -153,7 +135,7 @@
   top: 1.4rem;
   width: .42rem;
   height: .42rem;
-  border: solid var(--collection-accent, var(--accent));
+  border: solid var(--collection-accent, #93c5fd);
   border-width: 1.5px 1.5px 0 0;
   transform: rotate(45deg);
 }
@@ -169,13 +151,13 @@
   margin-top: .35rem;
   font-size: .9rem;
   line-height: 1.45;
-  color: var(--collection-muted);
+  color: var(--muted);
 }
 
 .collection-link:hover,
 .collection-link:focus-visible {
   border-color: var(--collection-accent);
-  background: var(--collection-tint);
+  background: #143157;
 }
 
 .collection-page a:focus-visible {
