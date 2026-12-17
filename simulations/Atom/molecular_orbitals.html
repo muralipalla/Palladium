@@ -48,13 +48,14 @@
   }
   .app{
     display:grid;
-    grid-template-columns: 320px minmax(560px, 1fr) 340px;
+    grid-template-columns: minmax(245px, 290px) minmax(0, 1fr) minmax(255px, 300px);
     gap:18px;
     padding:18px 28px 28px;
     max-width:1380px;
     margin:auto;
   }
   .panel{
+    min-width:0;
     background:var(--pd-panel);
     border:1px solid rgba(159,176,208,.14);
     border-radius:20px;
@@ -87,8 +88,8 @@
     border-radius:12px;
     padding:10px 12px;
     font-size:14px;
-    outline:none;
   }
+  :is(select,button,input):focus-visible{outline:2px solid #82ddff; outline-offset:2px}
   button{
     cursor:pointer;
     font-weight:700;
@@ -122,28 +123,18 @@
     display:block;
     width:100%;
     border-radius:16px;
-    background:#050810;
-    border:1px solid rgba(159,176,208,.12);
+    background:#000;
+    border:1px solid #394d64;
   }
-  #moCanvas{height:520px;}
+  #moCanvas{height:auto; aspect-ratio:18 / 11;}
   #sliceCanvas{height:190px; margin-top:12px;}
   #energyCanvas{height:310px;}
-  #formulaCanvas{height:190px; margin-top:12px;}
-  .badgeRow{
-    position:absolute;
-    left:28px; top:28px;
-    display:flex; gap:8px; flex-wrap:wrap;
-    pointer-events:none;
-  }
-  .badge{
-    padding:7px 10px;
-    border-radius:999px;
-    font-size:12px;
-    color:#dfeaff;
-    background:rgba(8,11,18,.62);
-    border:1px solid rgba(159,176,208,.22);
-    backdrop-filter: blur(8px);
-  }
+  .panel #mapTitle{padding:0 0 8px}
+  .field-key{display:flex; align-items:center; flex-wrap:wrap; gap:4px 16px; margin-bottom:10px; font-size:13px; color:#e5efff}
+  .field-key span{display:inline-flex; align-items:center; gap:6px}
+  .field-key i{width:12px; height:12px; border-radius:50%}
+  .field-key .density-scale{width:65px; height:8px; border:1px solid #63738a; border-radius:3px; background:linear-gradient(90deg,#000,#1f1458,#009de4,#f8ffff)}
+  #mapCaption{margin:8px 1px 0; font-size:13px; line-height:1.5; color:#c6d8ec}
   .stats{
     display:grid;
     grid-template-columns:1fr 1fr;
@@ -184,7 +175,7 @@
     padding:0 18px 14px;
   }
   .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:-1px}
-  .blue{background:#65d6ff}.orange{background:#ffb86b}.white{background:#fff}.green{background:#69f0ae}.pink{background:#ff6b9d}
+  .green{background:#69f0ae}.pink{background:#ff78a6}
   .quiz{
     margin:0 18px 18px;
     background:rgba(101,214,255,.06);
@@ -197,11 +188,15 @@
   .quiz .answer{display:none; color:#d9fff0; font-size:13px; margin-top:10px; line-height:1.4}
   .quiz.show .answer{display:block}
   .footerNote{
-    color:#6f7f9d; font-size:12px; padding:0 18px 18px; line-height:1.45;
+    color:#bbcadc; font-size:12px; padding:0 18px 18px; line-height:1.45;
   }
   @media(max-width:1160px){
-    .app{grid-template-columns:1fr;}
-    #moCanvas{height:500px;}
+    .app{grid-template-columns:minmax(0,1fr);}
+  }
+  @media(max-width:600px){
+    .app{padding:12px 10px;gap:12px}
+    header{padding:16px 12px 4px}
+    .mainCanvasWrap{padding:12px}
   }
 </style>
   <!-- Google tag (gtag.js) -->
@@ -288,18 +283,16 @@
   </section>
 
   <section class="panel mainCanvasWrap">
-    <canvas id="moCanvas" width="920" height="560"></canvas>
-    <div class="badgeRow">
-      <div class="badge"><span class="dot blue"></span>positive phase</div>
-      <div class="badge"><span class="dot orange"></span>negative phase</div>
-      <div class="badge"><span class="dot white"></span>high density</div>
-    </div>
-    <canvas id="sliceCanvas" width="920" height="210"></canvas>
+    <h2 id="mapTitle">Molecular orbital</h2>
+    <div class="field-key" id="fieldKey"></div>
+    <canvas id="moCanvas" width="900" height="550" aria-labelledby="mapTitle" aria-describedby="mapCaption"></canvas>
+    <p id="mapCaption"></p>
+    <canvas id="sliceCanvas" width="920" height="210" aria-label="Wave function and probability density along a slice"></canvas>
   </section>
 
   <section class="panel">
     <h2>Energy and interpretation</h2>
-    <canvas id="energyCanvas" width="340" height="310"></canvas>
+    <canvas id="energyCanvas" width="340" height="310" aria-label="Relative energies of the atomic and molecular orbitals"></canvas>
     <div class="legend">
       <span><span class="dot green"></span>bonding MO</span>
       <span><span class="dot pink"></span>antibonding MO</span>
@@ -368,34 +361,21 @@
     return envelope;
   }
 
-  function clamp(v,a,b){ return Math.max(a, Math.min(b,v)); }
   function lerp(a,b,t){ return a + (b-a)*t; }
   function rgb(r,g,b,a=255){ return [r|0,g|0,b|0,a|0]; }
 
-  function colorPhase(v){
-    const m = Math.min(1, Math.sqrt(Math.abs(v)) * 1.15);
-    if(v >= 0){
-      return rgb(lerp(7, 225, m), lerp(14, 255, m), lerp(32, 255, m));
-    } else {
-      return rgb(lerp(7, 255, m), lerp(14, 187, m), lerp(32, 92, m));
-    }
-  }
+  const phasePlus = [[0,0,0],[0,50,91],[0,170,249],[117,247,255]];
+  const phaseMinus = [[0,0,0],[94,25,0],[245,104,10],[255,208,85]];
+  const densityRamp = [[0,0,0],[31,20,88],[0,157,228],[248,255,255]];
+  const densityGain = [[0,0,0],[0,66,67],[0,202,178],[141,255,226]];
+  const densityLoss = [[0,0,0],[77,11,64],[231,64,149],[255,182,214]];
+  const stops = [0, .18, .55, 1];
 
-  function colorDensity(v){
-    v = clamp(v,0,1);
-    const x = Math.pow(v, 0.55);
-    let r,g,b;
-    if(x < .33){ const q=x/.33; r=lerp(4,38,q); g=lerp(8,36,q); b=lerp(18,110,q); }
-    else if(x < .72){ const q=(x-.33)/.39; r=lerp(38,50,q); g=lerp(36,210,q); b=lerp(110,255,q); }
-    else { const q=(x-.72)/.28; r=lerp(50,255,q); g=lerp(210,255,q); b=lerp(255,255,q); }
-    return rgb(r,g,b);
-  }
-
-  function colorDiff(v){
-    v = clamp(v,-1,1);
-    const m = Math.sqrt(Math.abs(v));
-    if(v >= 0) return rgb(lerp(8, 86, m), lerp(12, 245, m), lerp(24, 255, m));
-    return rgb(lerp(8, 255, m), lerp(12, 82, m), lerp(24, 128, m));
+  function rampColor(ramp, strength){
+    const i = strength < stops[1] ? 0 : strength < stops[2] ? 1 : 2;
+    const t = (Math.min(1, strength) - stops[i]) / (stops[i+1] - stops[i]);
+    const a = ramp[i], b = ramp[i+1];
+    return rgb(lerp(a[0],b[0],t), lerp(a[1],b[1],t), lerp(a[2],b[2],t));
   }
 
   function recompute(){
@@ -457,9 +437,9 @@
     const pix = img.data;
     for(let idx=0; idx<n; idx++){
       let col;
-      if(s.mode === 'phase') col = colorPhase(psi[idx] / (maxAbsPsi || 1));
-      else if(s.mode === 'density') col = colorDensity(rho[idx] / (maxRho || 1));
-      else col = colorDiff(diff[idx] / (maxAbsDiff || 1));
+      if(s.mode === 'phase') col = rampColor(psi[idx] >= 0 ? phasePlus : phaseMinus, (Math.abs(psi[idx]) / maxAbsPsi) ** .85);
+      else if(s.mode === 'density') col = rampColor(densityRamp, (rho[idx] / maxRho) ** .55);
+      else col = rampColor(diff[idx] >= 0 ? densityGain : densityLoss, Math.sqrt(Math.abs(diff[idx]) / (maxAbsDiff || 1)));
       const p = idx*4;
       pix[p]=col[0]; pix[p+1]=col[1]; pix[p+2]=col[2]; pix[p+3]=255;
     }
@@ -479,8 +459,8 @@
   function worldToCanvas(x,y, canvas){
     const {spanX, spanY} = last;
     return {
-      x: (x/spanX + 0.5) * canvas.width,
-      y: (0.5 - y/spanY) * canvas.height
+      x: (x/spanX + 0.5) * canvas.clientWidth,
+      y: (0.5 - y/spanY) * canvas.clientHeight
     };
   }
 
@@ -488,13 +468,12 @@
     const s = last.s;
     const nuclei = [-s.R/2, s.R/2];
     ctx.save();
-    ctx.globalAlpha = 0.55;
     ctx.lineWidth = 1.2;
     ctx.setLineDash([6,6]);
     nuclei.forEach((cx, ni) => {
       const C = worldToCanvas(cx,0,moCanvas);
-      const scale = moCanvas.width / last.spanX;
-      ctx.strokeStyle = ni===0 ? 'rgba(101,214,255,.55)' : 'rgba(255,184,107,.55)';
+      const scale = moCanvas.clientWidth / last.spanX;
+      ctx.strokeStyle = ni===0 ? 'rgba(178,230,255,.68)' : 'rgba(255,218,156,.68)';
       if(s.kind === 's'){
         ctx.beginPath(); ctx.arc(C.x,C.y,s.a*scale*.9,0,Math.PI*2); ctx.stroke();
         ctx.beginPath(); ctx.arc(C.x,C.y,s.a*scale*1.55,0,Math.PI*2); ctx.stroke();
@@ -520,36 +499,50 @@
       grad.addColorStop(1,'#ff8b4a');
       ctx.fillStyle = grad;
       ctx.beginPath(); ctx.arc(C.x,C.y,15,0,Math.PI*2); ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,.72)'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.strokeStyle = '#20170d'; ctx.lineWidth = 2; ctx.stroke();
       ctx.fillStyle = '#15110a'; ctx.font='bold 16px ui-sans-serif, system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle';
       ctx.fillText('+',C.x,C.y+0.5);
-      ctx.fillStyle='rgba(255,255,255,.9)'; ctx.font='12px ui-sans-serif, system-ui';
-      ctx.fillText(i===0?'A':'B', C.x, C.y+32);
+      const label = i===0 ? 'A' : 'B';
+      ctx.font='bold 13px ui-sans-serif, system-ui';
+      ctx.strokeStyle='#0b101c'; ctx.lineWidth=3; ctx.strokeText(label, C.x, C.y+28);
+      ctx.fillStyle='#fff'; ctx.fillText(label, C.x, C.y+28);
     });
     ctx.restore();
   }
 
-  function drawNodeLines(ctx){
-    const {gw, gh, psi, spanX, spanY} = last;
-    ctx.save();
-    ctx.strokeStyle = 'rgba(255,255,255,.78)';
-    ctx.lineWidth = 1.2;
-    ctx.globalAlpha = .85;
+  function nodePath(){
+    const {gw, gh, psi} = last;
+    const sx = moCanvas.clientWidth/(gw-1), sy = moCanvas.clientHeight/(gh-1);
+    const path = new Path2D();
+    function segment(p,q){ path.moveTo(p[0],p[1]); path.lineTo(q[0],q[1]); }
     for(let j=0; j<gh-1; j++){
       for(let i=0; i<gw-1; i++){
-        const idx = j*gw+i;
-        const p = psi[idx];
-        const pr = psi[idx+1];
-        const pd = psi[idx+gw];
-        if((p>=0 && pr<0) || (p<0 && pr>=0) || (p>=0 && pd<0) || (p<0 && pd>=0)){
-          const x = (i/(gw-1)-0.5)*spanX;
-          const y = (0.5-j/(gh-1))*spanY;
-          const C = worldToCanvas(x,y,moCanvas);
-          ctx.fillStyle = 'rgba(255,255,255,.66)';
-          ctx.fillRect(C.x, C.y, 1.35, 1.35);
+        const k=j*gw+i, a=psi[k], b=psi[k+1], c=psi[k+gw+1], d=psi[k+gw];
+        if((a>=0)===(b>=0) && (a>=0)===(c>=0) && (a>=0)===(d>=0)) continue;
+        const edges=[];
+        if((a>=0)!==(b>=0)) edges.push([(i+a/(a-b))*sx, j*sy]);
+        if((b>=0)!==(c>=0)) edges.push([(i+1)*sx, (j+b/(b-c))*sy]);
+        if((d>=0)!==(c>=0)) edges.push([(i+d/(d-c))*sx, (j+1)*sy]);
+        if((a>=0)!==(d>=0)) edges.push([i*sx, (j+a/(a-d))*sy]);
+        if(edges.length===2) segment(edges[0],edges[1]);
+        if(edges.length===4){
+          // The bilinear saddle distinguishes a crossing (as in π*) from two separate curves.
+          const saddle=a*c-b*d;
+          if(saddle===0){segment(edges[0],edges[2]); segment(edges[1],edges[3]);}
+          else if(saddle>0){segment(edges[0],edges[1]); segment(edges[2],edges[3]);}
+          else {segment(edges[0],edges[3]); segment(edges[1],edges[2]);}
         }
       }
     }
+    return path;
+  }
+
+  function drawNodeLines(ctx){
+    last.nodes ??= nodePath();
+    ctx.save();
+    ctx.lineCap='round';
+    ctx.strokeStyle='#101825'; ctx.lineWidth=3; ctx.stroke(last.nodes);
+    ctx.strokeStyle='#f4fcff'; ctx.lineWidth=1.4; ctx.stroke(last.nodes);
     ctx.restore();
   }
 
@@ -575,35 +568,18 @@
 
   function drawMain(){
     if(dirty) recompute();
-    moCtx.clearRect(0,0,moCanvas.width,moCanvas.height);
+    const w=moCanvas.clientWidth, h=moCanvas.clientHeight;
     moCtx.imageSmoothingEnabled = true;
-    moCtx.drawImage(off, 0, 0, moCanvas.width, moCanvas.height);
+    moCtx.drawImage(off, 0, 0, w, h);
 
-    // subtle grid / bond axis
-    moCtx.save();
-    moCtx.strokeStyle='rgba(255,255,255,.10)'; moCtx.lineWidth=1;
     const y0 = worldToCanvas(0,0,moCanvas).y;
-    const x0 = worldToCanvas(0,0,moCanvas).x;
-    moCtx.beginPath(); moCtx.moveTo(0,y0); moCtx.lineTo(moCanvas.width,y0); moCtx.stroke();
-    moCtx.beginPath(); moCtx.moveTo(x0,0); moCtx.lineTo(x0,moCanvas.height); moCtx.stroke();
-    moCtx.restore();
-
+    moCtx.strokeStyle='rgba(255,255,255,.16)';
+    moCtx.lineWidth=1;
+    moCtx.beginPath(); moCtx.moveTo(0,y0); moCtx.lineTo(w,y0); moCtx.stroke();
     if(controls.aoShadows.checked) drawAOShadows(moCtx);
     if(controls.nodes.checked) drawNodeLines(moCtx);
     drawElectronDots(moCtx);
     drawNuclei(moCtx);
-
-    // titles inside canvas
-    moCtx.save();
-    moCtx.fillStyle='rgba(8,11,18,.62)';
-    moCtx.fillRect(16, moCanvas.height-58, moCanvas.width-32, 42);
-    moCtx.fillStyle='#e9f0ff';
-    moCtx.font='bold 16px ui-sans-serif, system-ui';
-    moCtx.fillText(titleForState(), 28, moCanvas.height-33);
-    moCtx.fillStyle='rgba(233,240,255,.72)';
-    moCtx.font='12px ui-sans-serif, system-ui';
-    moCtx.fillText(captionForMode(), 28, moCanvas.height-17);
-    moCtx.restore();
   }
 
   function titleForState(){
@@ -611,26 +587,29 @@
     const orbital = s.kind==='s'?'1s σ':(s.kind==='px'?'2pσ':'2pπ');
     return `${s.mo === 'bonding' ? 'Bonding' : 'Antibonding'} ${orbital} molecular orbital`;
   }
-  function captionForMode(){
-    const m = last.s.mode;
-    if(m==='phase') return 'Color shows sign/phase of ψ. White nodal curves mark ψ = 0.';
-    if(m==='density') return 'Brightness shows electron probability density |ψ|².';
-    return 'Cyan/blue means density gained; pink/orange means density depleted compared with separated atoms.';
-  }
+  const fieldKeys = {
+    phase: '<span><i style="background:#13aff3"></i>Positive phase</span><span><i style="background:#ff9228"></i>Negative phase</span>',
+    density: '<span>Low density <i class="density-scale"></i> High density</span>',
+    diff: '<span><i style="background:#16c7ad"></i>Density gain</span><span><i style="background:#ed599e"></i>Density loss</span>'
+  };
+  const mapCaptions = {
+    phase: 'Color gives the sign of ψ. Brighter shades indicate larger |ψ|.',
+    density: 'Brighter regions have greater probability density |ψ|².',
+    diff: 'Density change is measured relative to the two unmixed atomic orbitals.'
+  };
 
   function drawSlice(){
     if(dirty) recompute();
     const ctx = sliceCtx;
-    ctx.clearRect(0,0,sliceCanvas.width,sliceCanvas.height);
-    const W=sliceCanvas.width, H=sliceCanvas.height;
-    const padL=46, padR=18, padT=18, padB=34;
-    ctx.fillStyle='#050810'; ctx.fillRect(0,0,W,H);
-    ctx.strokeStyle='rgba(159,176,208,.18)'; ctx.lineWidth=1;
+    const W=sliceCanvas.clientWidth, H=sliceCanvas.clientHeight;
+    const padL=30, padR=15, padT=W<430 ? 48 : 32, padB=32;
+    ctx.fillStyle='#000'; ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle='#293848'; ctx.lineWidth=1;
     for(let k=0;k<5;k++){
       const y = padT + k*(H-padT-padB)/4;
       ctx.beginPath(); ctx.moveTo(padL,y); ctx.lineTo(W-padR,y); ctx.stroke();
     }
-    ctx.strokeStyle='rgba(255,255,255,.13)';
+    ctx.strokeStyle='#7c92a8';
     const zeroY = padT + (H-padT-padB)/2;
     ctx.beginPath(); ctx.moveTo(padL,zeroY); ctx.lineTo(W-padR,zeroY); ctx.stroke();
 
@@ -641,63 +620,62 @@
     const s = last.s;
     const cA = 1 + s.pol;
     const cB = signForB(s.kind, s.mo) * (1 - s.pol);
-    let normApprox = 0;
-    // approximate normalization from existing map max; this is only for shape in the line plot
     for(let k=0;k<samples;k++){
       const x = (k/(samples-1)-.5)*last.spanX;
       const P = cA*ao(s.kind,x,ySlice,-s.R/2,s.a) + cB*ao(s.kind,x,ySlice,s.R/2,s.a);
       psiVals.push(P); if(Math.abs(P)>maxPsi) maxPsi=Math.abs(P);
       rhoVals.push(P*P); if(P*P>maxR) maxR=P*P;
-      normApprox += P*P;
     }
     maxPsi = maxPsi || 1; maxR = maxR || 1;
 
     function px(k){ return padL + k/(samples-1)*(W-padL-padR); }
-    function pyPsi(v){ return zeroY - (v/maxPsi)*(H-padT-padB)*.38; }
-    function pyRho(v){ return H-padB - (v/maxR)*(H-padT-padB)*.78; }
+    function pyPsi(v){ return zeroY - (v/maxPsi)*(H-padT-padB)*.46; }
+    function pyRho(v){ return zeroY - (v/maxR)*(H-padT-padB)*.46; }
 
     // density area
-    const grad = ctx.createLinearGradient(0,padT,0,H-padB);
-    grad.addColorStop(0,'rgba(101,214,255,.35)'); grad.addColorStop(1,'rgba(101,214,255,.02)');
-    ctx.beginPath(); ctx.moveTo(px(0), H-padB);
+    const grad = ctx.createLinearGradient(0,padT,0,zeroY);
+    grad.addColorStop(0,'rgba(43,199,255,.45)'); grad.addColorStop(1,'rgba(43,199,255,.06)');
+    ctx.beginPath(); ctx.moveTo(px(0), zeroY);
     rhoVals.forEach((v,k)=>ctx.lineTo(px(k), pyRho(v)));
-    ctx.lineTo(px(samples-1), H-padB); ctx.closePath(); ctx.fillStyle=grad; ctx.fill();
-    ctx.strokeStyle='rgba(101,214,255,.9)'; ctx.lineWidth=2;
+    ctx.lineTo(px(samples-1), zeroY); ctx.closePath(); ctx.fillStyle=grad; ctx.fill();
+    ctx.strokeStyle='#52d6ff'; ctx.lineWidth=2.6;
     ctx.beginPath(); rhoVals.forEach((v,k)=>{ const X=px(k), Y=pyRho(v); k?ctx.lineTo(X,Y):ctx.moveTo(X,Y); }); ctx.stroke();
 
     // psi line
-    ctx.strokeStyle='rgba(255,184,107,.95)'; ctx.lineWidth=2;
+    ctx.strokeStyle='#ffbc62'; ctx.lineWidth=2.2; ctx.setLineDash([6,3]);
     ctx.beginPath(); psiVals.forEach((v,k)=>{ const X=px(k), Y=pyPsi(v); k?ctx.lineTo(X,Y):ctx.moveTo(X,Y); }); ctx.stroke();
+    ctx.setLineDash([]);
 
     // nuclei markers
     [-s.R/2, s.R/2].forEach(cx=>{
       const X = padL + ((cx/last.spanX)+.5)*(W-padL-padR);
-      ctx.strokeStyle='rgba(255,209,102,.8)'; ctx.beginPath(); ctx.moveTo(X,padT); ctx.lineTo(X,H-padB); ctx.stroke();
+      ctx.strokeStyle='rgba(255,209,102,.55)'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(X,padT); ctx.lineTo(X,H-padB); ctx.stroke();
       ctx.fillStyle='#ffd166'; ctx.beginPath(); ctx.arc(X,H-padB+10,5,0,Math.PI*2); ctx.fill();
     });
 
-    ctx.fillStyle='#dfeaff'; ctx.font='bold 13px ui-sans-serif, system-ui';
-    const sliceLabel = last.s.kind === 'py' ? 'off-axis slice for π orbital' : 'bond-axis slice';
-    ctx.fillText(`ψ and |ψ|² along ${sliceLabel}`, 16, 18);
-    ctx.fillStyle='rgba(233,240,255,.72)'; ctx.font='12px ui-sans-serif, system-ui';
-    ctx.fillText('orange: ψ', W-150, 20);
-    ctx.fillStyle='rgba(101,214,255,.9)'; ctx.fillText('cyan: |ψ|²', W-86, 20);
-    ctx.fillStyle='rgba(233,240,255,.55)'; ctx.fillText('x along bond', W/2-30, H-10);
+    ctx.fillStyle='#f1f7ff'; ctx.font='bold 13px ui-sans-serif, system-ui';
+    ctx.fillText(s.kind==='py' ? 'Off-axis slice (π)' : 'Bond-axis slice', 12, 18);
+    const keyX=W<430 ? 12 : W-180, keyY=W<430 ? 36 : 18;
+    ctx.font='12px ui-sans-serif, system-ui';
+    ctx.fillStyle='#ffbc62'; ctx.fillText('– – ψ', keyX, keyY);
+    ctx.fillStyle='#52d6ff'; ctx.fillText('━ |ψ|²', keyX+43, keyY);
+    ctx.fillStyle='#bdcde0'; ctx.fillText('scaled to peak', keyX+88, keyY);
+    ctx.fillText('0', padL-15, zeroY+4); ctx.fillText('x along bond', W/2-32, H-8);
   }
 
   function drawEnergy(){
     if(dirty) recompute();
-    const ctx = energyCtx, W=energyCanvas.width, H=energyCanvas.height;
+    const ctx = energyCtx, W=energyCanvas.clientWidth, H=energyCanvas.clientHeight;
     ctx.clearRect(0,0,W,H);
-    ctx.fillStyle='#050810'; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#000'; ctx.fillRect(0,0,W,H);
     const pad=34;
-    ctx.strokeStyle='rgba(159,176,208,.16)'; ctx.lineWidth=1;
+    ctx.strokeStyle='#243343'; ctx.lineWidth=1;
     for(let k=0;k<5;k++){
       const y=pad+k*(H-2*pad)/4;
       ctx.beginPath(); ctx.moveTo(20,y); ctx.lineTo(W-20,y); ctx.stroke();
     }
     const S = Math.abs(last.S);
-    const split = 38 + 76*S;
+    const split = 120*S;
     const midY = H/2 + 12;
     const yBond = midY + split/2;
     const yAnti = midY - split/2;
@@ -706,37 +684,43 @@
     function line(x1,x2,y,color,w=4){
       ctx.strokeStyle=color; ctx.lineWidth=w; ctx.beginPath(); ctx.moveTo(x1,y); ctx.lineTo(x2,y); ctx.stroke();
     }
-    // AO lines
-    line(28,94,yAO,'rgba(101,214,255,.75)',3); line(W-94,W-28,yAO,'rgba(255,184,107,.75)',3);
-    // MO lines
-    line(126,W-126,yBond,'rgba(105,240,174,.95)',5);
-    line(126,W-126,yAnti,'rgba(255,107,157,.95)',5);
-
-    // connecting guides
-    ctx.strokeStyle='rgba(255,255,255,.18)'; ctx.lineWidth=1; ctx.setLineDash([4,5]);
-    ctx.beginPath(); ctx.moveTo(94,yAO); ctx.lineTo(126,yBond); ctx.moveTo(94,yAO); ctx.lineTo(126,yAnti); ctx.moveTo(W-94,yAO); ctx.lineTo(W-126,yBond); ctx.moveTo(W-94,yAO); ctx.lineTo(W-126,yAnti); ctx.stroke(); ctx.setLineDash([]);
+    const aoInner=.27*W, moLeft=.38*W, moRight=W-moLeft;
+    ctx.strokeStyle='#8298ad'; ctx.lineWidth=1.2; ctx.setLineDash([4,5]);
+    ctx.beginPath();
+    for(const y of [yBond,yAnti]){
+      ctx.moveTo(aoInner,yAO); ctx.lineTo(moLeft,y);
+      ctx.moveTo(W-aoInner,yAO); ctx.lineTo(moRight,y);
+    }
+    ctx.stroke(); ctx.setLineDash([]);
+    line(.10*W,aoInner,yAO,'#67d4ff'); line(W-aoInner,.90*W,yAO,'#ffc06e');
+    line(moLeft,moRight,yBond,'#69f0ae',5);
+    line(moLeft,moRight,yAnti,'#ff78a6',5);
 
     // current selection marker
     const selectedY = last.s.mo === 'bonding' ? yBond : yAnti;
-    ctx.fillStyle='rgba(255,255,255,.92)';
-    ctx.beginPath(); ctx.arc(W/2, selectedY, 7, 0, Math.PI*2); ctx.fill();
-    ctx.strokeStyle='rgba(255,255,255,.6)'; ctx.lineWidth=2; ctx.stroke();
+    ctx.fillStyle='#102032';
+    ctx.beginPath(); ctx.arc(W/2, selectedY, 6, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle='#fff'; ctx.lineWidth=2.5; ctx.stroke();
 
     ctx.fillStyle='#e9f0ff'; ctx.font='bold 14px ui-sans-serif, system-ui'; ctx.textAlign='center';
-    ctx.fillText('Atomic', 62, 26); ctx.fillText('Molecular orbitals', W/2, 26); ctx.fillText('Atomic', W-62, 26);
-    ctx.font='12px ui-sans-serif, system-ui'; ctx.fillStyle='rgba(233,240,255,.70)';
+    ctx.fillText('Atom A', .185*W, 26); ctx.fillText('MO levels', W/2, 26); ctx.fillText('Atom B', .815*W, 26);
+    ctx.font='12px ui-sans-serif, system-ui'; ctx.fillStyle='#c9ddf1';
     const aoLabel = last.s.kind==='s'?'1s':(last.s.kind==='px'?'2pσ':'2pπ');
-    ctx.fillText(aoLabel, 62, yAO-9); ctx.fillText(aoLabel, W-62, yAO-9);
+    ctx.fillText(aoLabel, .185*W, yAO-9); ctx.fillText(aoLabel, .815*W, yAO-9);
     ctx.fillStyle='rgba(105,240,174,.95)'; ctx.fillText('bonding', W/2, yBond+22);
     ctx.fillStyle='rgba(255,107,157,.95)'; ctx.fillText('antibonding', W/2, yAnti-12);
 
-    ctx.save(); ctx.translate(16,H/2); ctx.rotate(-Math.PI/2); ctx.fillStyle='rgba(233,240,255,.55)'; ctx.font='12px ui-sans-serif, system-ui'; ctx.textAlign='center'; ctx.fillText('energy increases upward',0,0); ctx.restore();
-    ctx.fillStyle='rgba(233,240,255,.75)'; ctx.textAlign='left';
+    ctx.save(); ctx.translate(16,H/2); ctx.rotate(-Math.PI/2); ctx.fillStyle='#c0d2e4'; ctx.font='12px ui-sans-serif, system-ui'; ctx.textAlign='center'; ctx.fillText('energy increases upward',0,0); ctx.restore();
+    ctx.fillStyle='#d7e6f4'; ctx.textAlign='left';
     ctx.fillText(`splitting ∝ overlap |S| = ${Math.abs(last.S).toFixed(2)}`, 26, H-18);
   }
 
   function updateText(){
     const s = last.s;
+    $('mapTitle').textContent = titleForState();
+    $('fieldKey').innerHTML = fieldKeys[s.mode];
+    const showNodes = controls.nodes.checked && (s.kind!=='s' || s.mo==='antibonding');
+    $('mapCaption').textContent = mapCaptions[s.mode] + (showNodes ? ' White lines mark nodes (ψ = 0).' : '');
     const Sabs = Math.abs(last.S);
     $('Sstat').textContent = Sabs.toFixed(2);
     $('BOstat').textContent = s.mo === 'bonding' ? '+1' : '0 or −';
@@ -823,12 +807,13 @@
   });
 
   // Resize backing store crisply while preserving CSS layout.
-  function fitCanvas(canvas, cssHeight){
+  function fitCanvas(canvas){
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const rect = canvas.getBoundingClientRect();
-    const w = Math.max(320, Math.floor(rect.width*dpr));
-    const h = Math.max(180, Math.floor(rect.height*dpr));
+    const cw=canvas.clientWidth, ch=canvas.clientHeight;
+    if(!cw || !ch) return;
+    const w = Math.round(cw*dpr), h = Math.round(ch*dpr);
     if(canvas.width !== w || canvas.height !== h){ canvas.width = w; canvas.height = h; dirty = true; }
+    canvas.getContext('2d').setTransform(w/cw,0,0,h/ch,0,0);
   }
   function fitAll(){
     fitCanvas(moCanvas); fitCanvas(sliceCanvas); fitCanvas(energyCanvas); redrawAll();

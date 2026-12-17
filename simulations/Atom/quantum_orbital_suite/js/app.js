@@ -6,7 +6,7 @@ import {
   orbitalLabel
 } from './orbital-math.js';
 import { makeOrbitalSurface } from './density-surface.js';
-import { drawRadialPlot, drawAngularPlot } from './plotting.js';
+import { drawRadialPlot } from './plotting.js';
 
 const dom = {
   viewer: document.getElementById('viewer'),
@@ -39,7 +39,7 @@ const dom = {
   orbitalLabel: document.getElementById('orbitalLabel'),
   statusText: document.getElementById('statusText'),
   radialPlot: document.getElementById('radialPlot'),
-  angularPlot: document.getElementById('angularPlot')
+  radialDetails: document.getElementById('radialDetails')
 };
 
 const scene = new THREE.Scene();
@@ -73,11 +73,48 @@ const nucleus = new THREE.Mesh(
 );
 orbitalGroup.add(nucleus);
 
-scene.add(new THREE.AmbientLight(0xffffff, 0.46));
-const keyLight = new THREE.DirectionalLight(0xffffff, 1.15);
+// White light panels appear as soft reflections on the latex finish. Only
+// the reflection map sees them, so the actual orbital background stays black.
+function surfaceReflections() {
+  const studio = new THREE.Scene();
+  studio.background = new THREE.Color(0x10141c);
+  function panel(width, height, x, y, z, intensity) {
+    const material = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(intensity, intensity, intensity),
+      side: THREE.DoubleSide
+    });
+    const card = new THREE.Mesh(new THREE.PlaneGeometry(width, height), material);
+    card.position.set(x, y, z);
+    card.lookAt(0, 0, 0);
+    studio.add(card);
+  }
+  panel(6, 3.2, -3, 6, 6, 4.2);
+  panel(1.8, 6, 6, 2, 1, 2.4);
+  panel(4, 2.5, 0, 3, -6, 2);
+  const generator = new THREE.PMREMGenerator(renderer);
+  const reflections = generator.fromScene(studio, 0.035, 0.1, 40, {size: 128});
+  generator.dispose();
+  for (const card of studio.children) {
+    card.geometry.dispose();
+    card.material.dispose();
+  }
+  return reflections;
+}
+let reflections;
+// First find the nearest patch of the contour in each pixel. This keeps the
+// rear of a torus or a lobe from blending over the surface facing the viewer.
+const surfaceDepth = new THREE.MeshBasicMaterial({
+  transparent: true, colorWrite: false, depthWrite: true
+});
+const cloudBehindSurface = new THREE.PointsMaterial({
+  vertexColors: true, transparent: true, depthWrite: false,
+  depthFunc: THREE.GreaterDepth, blending: THREE.AdditiveBlending
+});
+scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+const keyLight = new THREE.DirectionalLight(0xffffff, 1.7);
 keyLight.position.set(4, 7, 9);
 scene.add(keyLight);
-const rimLight = new THREE.DirectionalLight(0x91c7ff, 0.55);
+const rimLight = new THREE.DirectionalLight(0xc9e6ff, 0.9);
 rimLight.position.set(-5, -1, -3);
 scene.add(rimLight);
 
@@ -165,6 +202,12 @@ function updateCloud(count) {
     cloudObject = new THREE.Points(geometry, new THREE.PointsMaterial({
       vertexColors:true, transparent:true, sizeAttenuation:true, depthWrite:false, blending:THREE.AdditiveBlending
     }));
+    // Occluded points are composited underneath the surface. Points in front
+    // are drawn after it. Both passes use the same probability samples.
+    const behind = new THREE.Points(geometry, cloudBehindSurface);
+    behind.renderOrder = 1;
+    cloudObject.add(behind);
+    cloudObject.renderOrder = 3;
     cloudObject.userData.sampled = 0;
     orbitalGroup.add(cloudObject);
   }
@@ -183,6 +226,7 @@ function updateCloud(count) {
 
 function createSurface(divisions) {
   const surface = makeOrbitalSurface(profile, divisions);
+  reflections ??= surfaceReflections();
 
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.BufferAttribute(surface.vertices, 3));
@@ -190,16 +234,22 @@ function createSurface(divisions) {
   geometry.setIndex(new THREE.BufferAttribute(surface.indices, 1));
   geometry.computeVertexNormals();
 
-  const material = new THREE.MeshStandardMaterial({
+  const material = new THREE.MeshPhysicalMaterial({
     vertexColors: true,
-    side: THREE.DoubleSide,
     transparent: true,
-    roughness: 0.62,
-    metalness: 0.03,
+    roughness: 0.4,
+    metalness: 0,
+    specularIntensity: 0.55,
+    clearcoat: 0.22,
+    clearcoatRoughness: 0.36,
+    envMap: reflections.texture,
+    depthFunc: THREE.EqualDepth,
     depthWrite: false
   });
 
   surfaceObject = new THREE.Mesh(geometry, material);
+  surfaceObject.add(new THREE.Mesh(geometry, surfaceDepth));
+  surfaceObject.renderOrder = 2;
   surfaceObject.userData.divisions = divisions;
   orbitalGroup.add(surfaceObject);
 }
@@ -210,10 +260,13 @@ function updateAppearance() {
     cloudObject.scale.setScalar(params.visualScale);
     cloudObject.material.size = params.pointSize;
     cloudObject.material.opacity = params.opacity;
+    cloudBehindSurface.size = params.pointSize;
+    cloudBehindSurface.opacity = params.opacity;
+    cloudObject.children[0].visible = params.mode === 'both';
   }
   if (surfaceObject) {
     surfaceObject.scale.setScalar(params.visualScale);
-    surfaceObject.material.opacity = params.mode === 'both' ? .45 * params.opacity : params.opacity;
+    surfaceObject.material.opacity = params.opacity;
   }
 }
 
@@ -227,8 +280,7 @@ function rebuildOrbital() {
     cloudObject = surfaceObject = null;
     profile = makeOrbitalProfile(params.n, params.l, params.m);
     dom.orbitalLabel.textContent = orbitalLabel(params.n, params.l, params.m);
-    drawRadialPlot(dom.radialPlot, params.n, params.l, profile.viewRadius);
-    drawAngularPlot(dom.angularPlot, params.l, params.m);
+    updateRadialPlot();
   }
   const {points, divisions} = params.resolution;
   const details = [];
@@ -311,13 +363,15 @@ dom.rotXSlider.addEventListener('input', updateOrientation);
 dom.rotYSlider.addEventListener('input', updateOrientation);
 dom.rotZSlider.addEventListener('input', updateOrientation);
 
-window.addEventListener('resize', () => {
-  resize();
-  if (profile) {
+function updateRadialPlot() {
+  if (profile && dom.radialDetails.open) {
     drawRadialPlot(dom.radialPlot, profile.n, profile.l, profile.viewRadius);
-    drawAngularPlot(dom.angularPlot, profile.l, profile.m);
   }
-});
+}
+
+dom.radialDetails.addEventListener('toggle', updateRadialPlot);
+new ResizeObserver(resize).observe(dom.viewer);
+new ResizeObserver(updateRadialPlot).observe(dom.radialPlot);
 
 function animate() {
   requestAnimationFrame(animate);

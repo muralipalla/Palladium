@@ -8,7 +8,6 @@ A static HTML + Three.js website for visualizing hydrogen-like atomic orbitals.
 - A true probability cloud sampled from `|psi(r, theta, phi)|^2`.
 - A phase-colored, equal-density surface enclosing approximately 90% of the probability. Low and High change the cloud point count and surface detail.
 - Radial distribution plot: `r^2 |R_nl(r)|^2`.
-- Angular distribution heatmap: `|Y_l^m(theta, phi)|^2`.
 - Mouse camera controls and X/Y/Z orbital orientation sliders.
 - PNG snapshot export.
 

@@ -189,9 +189,9 @@ export function sampleOrbitalCloud(profile, count, random = Math.random) {
     positions[offset + 1] = distance * cosine;
     positions[offset + 2] = distance * sine * Math.sin(phi);
     const positive = psiValue(n, l, m, radius, Math.acos(cosine), phi) >= 0;
-    colors[offset] = positive ? .27 : 1;
-    colors[offset + 1] = positive ? .61 : .53;
-    colors[offset + 2] = positive ? 1 : .22;
+    colors[offset] = positive ? .045 : 1;
+    colors[offset + 1] = positive ? .42 : .3;
+    colors[offset + 2] = positive ? 1 : .04;
   }
   return {positions, colors};
 }

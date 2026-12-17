@@ -81,8 +81,8 @@ export function makeOrbitalSurface(profile, divisions) {
   function addVertex(direction, radius, positive) {
     const distance = radius / viewRadius, index = vertices.length / 3;
     vertices.push(distance * direction.x, distance * direction.y, distance * direction.z);
-    if (positive) colors.push(.22, .59, 1);
-    else colors.push(1, .44, .16);
+    if (positive) colors.push(.008, .31, .96);
+    else colors.push(1, .17, .008);
     return index;
   }
 

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#06162f">
   <title>Hydrogen Orbital Probability Visualizer</title>
   <link rel="stylesheet" href="../../../css/midnight.css">
-  <link rel="stylesheet" href="./css/styles.css?v=midnight-1" />
+  <link rel="stylesheet" href="./css/styles.css" />
 
   <!-- Version-pinned Three.js imports. Keep core and addons on the same version. -->
   <script type="importmap">
@@ -35,14 +35,45 @@
     <a href="../electron_configuration.html">Next <span aria-hidden="true">→</span> Electron Configuration</a>
   </nav>
   <header class="topbar">
-    <div>
-      <h1>Hydrogen Orbital Probability Visualizer</h1>
-      <p>Interactive visualization of \(|\psi_{n,l,m}(r,\theta,\phi)|^2\) using Three.js.</p>
-    </div>
-    <div class="badge">HTML + Three.js</div>
+    <h1>Hydrogen Orbital Probability Visualizer</h1>
   </header>
 
   <main class="layout">
+    <div class="orbital-column">
+      <section class="viewer-card" aria-label="3D orbital">
+        <div id="viewer"></div>
+        <div class="viewer-footer">
+          <div>
+            <strong id="orbitalLabel">3p, m = 0</strong>
+            <span id="statusText" role="status">Preparing orbital…</span>
+          </div>
+          <div class="legend" aria-label="Wave function phase">
+            <span><i class="chip positive"></i> Positive phase</span>
+            <span><i class="chip negative"></i> Negative phase</span>
+          </div>
+        </div>
+      </section>
+
+      <details class="viewer-detail">
+        <summary>Formula used</summary>
+        <div class="formula">
+          <p>\[\psi_{n,l,m}(r,\theta,\phi)=R_{n,l}(r)Y_{lm}^{\mathrm{real}}(\theta,\phi)\]</p>
+          <p>\[\rho = \frac{2r}{n a_0}\]</p>
+          <p>Distances are in Bohr radii (\(a_0\)).</p>
+        </div>
+      </details>
+      <details class="viewer-detail">
+        <summary>Reading the orbital</summary>
+        <p>Dot density shows \(|\psi|^2\). Blue and orange mark the two signs of \(\psi\). The optional surface follows a constant density and encloses about 90% of the probability. The cloud thins beyond it.</p>
+        <p>Drag to orbit, scroll or pinch to zoom, and use the orientation sliders to rotate the orbital.</p>
+      </details>
+      <details class="viewer-detail" id="radialDetails">
+        <summary>Radial distribution</summary>
+        <canvas id="radialPlot" width="480" height="230" aria-label="Radial probability distribution"></canvas>
+        <p>\(r^2 |R_{n,l}(r)|^2\), scaled to its maximum.</p>
+      </details>
+    </div>
+
     <aside class="panel controls-panel">
       <section>
         <h2>Quantum numbers</h2>
@@ -65,7 +96,6 @@
           <output id="mValue">0</output>
         </label>
 
-        <p class="hint">Allowed values: \(n = 1,2,3,\ldots\), \(l=0\ldots n-1\), \(m=-l\ldots +l\).</p>
       </section>
 
       <section>
@@ -74,8 +104,8 @@
         <label class="field-row">
           <span>Mode</span>
           <select id="modeSelect">
-            <option value="both" selected>Cloud + surface</option>
-            <option value="cloud">Probability cloud only</option>
+            <option value="cloud" selected>Probability cloud only</option>
+            <option value="both">Cloud + surface</option>
             <option value="surface">Density surface only</option>
           </select>
         </label>
@@ -96,8 +126,8 @@
 
         <label class="control-row">
           <span>Opacity</span>
-          <input id="opacitySlider" type="range" min="0.08" max="0.95" step="0.01" value="0.58" />
-          <output id="opacityValue">0.58</output>
+          <input id="opacitySlider" type="range" min="0.08" max="0.95" step="0.01" value="0.76" />
+          <output id="opacityValue">0.76</output>
         </label>
 
         <label class="control-row">
@@ -145,49 +175,7 @@
       </section>
     </aside>
 
-    <section class="viewer-card">
-      <div id="viewer"></div>
-      <div class="viewer-footer">
-        <div>
-          <strong id="orbitalLabel">3p, m = 0</strong>
-          <span id="statusText">Preparing orbital…</span>
-        </div>
-        <div class="legend">
-          <span class="chip positive"></span> positive phase
-          <span class="chip negative"></span> negative phase
-          <span class="chip density"></span> probability density
-        </div>
-      </div>
-    </section>
-
-    <aside class="panel info-panel">
-      <section>
-        <h2>Formula used</h2>
-        <div class="formula">
-          <p>\[\psi_{n,l,m}(r,\theta,\phi)=R_{n,l}(r)Y_{lm}^{\mathrm{real}}(\theta,\phi)\]</p>
-          <p>\[\rho = \frac{2r}{n a_0},\quad a_0=1\text{ in this demo}\]</p>
-          <p>Cloud points are sampled from \(|\psi|^2\) in 3D volume.</p>
-        </div>
-        <p class="note">The surface connects points of equal density and encloses about 90% of the probability. The cloud continues beyond it, thinning as the orbital density falls.</p>
-      </section>
-
-      <section>
-        <h2>Radial distribution</h2>
-        <canvas id="radialPlot" width="480" height="230"></canvas>
-        <p class="caption">Plot of \(r^2 |R_{n,l}(r)|^2\), normalized to its own maximum.</p>
-      </section>
-
-      <section>
-        <h2>Angular distribution</h2>
-        <canvas id="angularPlot" width="480" height="220"></canvas>
-        <p class="caption">Angular density \(|Y_{lm}^{\mathrm{real}}(\theta,\phi)|^2\) with \(\phi\) horizontal and \(\theta\) vertical.</p>
-      </section>
-    </aside>
   </main>
-
-  <footer class="site-footer">
-    <p>Use mouse drag to rotate camera, scroll to zoom, right-drag to pan. Use orientation sliders to rotate the orbital itself.</p>
-  </footer>
 
   <script>
     window.MathJax = {

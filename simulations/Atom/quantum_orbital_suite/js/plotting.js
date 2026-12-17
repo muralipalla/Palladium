@@ -1,9 +1,9 @@
-import { radialProbability, realSphericalHarmonic } from './orbital-math.js';
+import { radialProbability } from './orbital-math.js';
 
 function setupCanvas(canvas) {
-  const dpr = window.devicePixelRatio || 1;
-  const cssWidth = canvas.clientWidth || canvas.width;
-  const cssHeight = cssWidth * (canvas.height / canvas.width);
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const cssWidth = canvas.clientWidth;
+  const cssHeight = canvas.clientHeight;
   canvas.width = Math.round(cssWidth * dpr);
   canvas.height = Math.round(cssHeight * dpr);
   const ctx = canvas.getContext('2d');
@@ -20,7 +20,7 @@ function drawAxes(ctx, width, height, padding, xlabel, ylabel) {
   ctx.lineTo(width - padding.right, height - padding.bottom);
   ctx.stroke();
 
-  ctx.fillStyle = 'rgba(232, 238, 248, 0.72)';
+  ctx.fillStyle = '#dbeaff';
   ctx.font = '12px system-ui, sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText(xlabel, (width + padding.left - padding.right) / 2, height - 8);
@@ -60,7 +60,7 @@ export function drawRadialPlot(canvas, n, l, rMax) {
     ctx.stroke();
   }
 
-  ctx.strokeStyle = '#91c7ff';
+  ctx.strokeStyle = '#58caff';
   ctx.lineWidth = 2.4;
   ctx.beginPath();
   values.forEach((point, index) => {
@@ -71,58 +71,10 @@ export function drawRadialPlot(canvas, n, l, rMax) {
   });
   ctx.stroke();
 
-  ctx.fillStyle = 'rgba(232, 238, 248, 0.72)';
+  ctx.fillStyle = '#dbeaff';
   ctx.font = '12px system-ui, sans-serif';
   ctx.textAlign = 'right';
   ctx.fillText(rMax.toFixed(1), width - padding.right, height - padding.bottom + 17);
   ctx.textAlign = 'left';
   ctx.fillText('0', padding.left, height - padding.bottom + 17);
-}
-
-function heatColor(t) {
-  // Calm dark-blue to light-blue/orange ramp, returned as CSS rgba.
-  t = Math.max(0, Math.min(1, t));
-  const r = Math.round(26 + 210 * Math.pow(t, 0.9));
-  const g = Math.round(40 + 145 * Math.pow(t, 0.75));
-  const b = Math.round(64 + 150 * (1 - Math.pow(t, 1.4)));
-  return `rgb(${r}, ${g}, ${b})`;
-}
-
-export function drawAngularPlot(canvas, l, m) {
-  const { ctx, width, height } = setupCanvas(canvas);
-  ctx.clearRect(0, 0, width, height);
-  const padding = { left: 42, right: 16, top: 18, bottom: 32 };
-  const plotW = width - padding.left - padding.right;
-  const plotH = height - padding.top - padding.bottom;
-  const cols = 120;
-  const rows = 60;
-
-  let max = 0;
-  const data = [];
-  for (let row = 0; row < rows; row += 1) {
-    const theta = (row / (rows - 1)) * Math.PI;
-    for (let col = 0; col < cols; col += 1) {
-      const phi = (col / (cols - 1)) * 2 * Math.PI;
-      const y = realSphericalHarmonic(l, m, theta, phi);
-      const v = y * y;
-      data.push(v);
-      max = Math.max(max, v);
-    }
-  }
-  max = Math.max(max, 1e-30);
-
-  for (let row = 0; row < rows; row += 1) {
-    for (let col = 0; col < cols; col += 1) {
-      const v = data[row * cols + col] / max;
-      ctx.fillStyle = heatColor(v);
-      const x = padding.left + (col / cols) * plotW;
-      const y = padding.top + (row / rows) * plotH;
-      ctx.fillRect(x, y, Math.ceil(plotW / cols) + 1, Math.ceil(plotH / rows) + 1);
-    }
-  }
-
-  drawAxes(ctx, width, height, padding, 'φ: 0 → 2π', 'θ: 0 → π');
-
-  ctx.strokeStyle = 'rgba(232, 238, 248, 0.55)';
-  ctx.strokeRect(padding.left, padding.top, plotW, plotH);
 }
