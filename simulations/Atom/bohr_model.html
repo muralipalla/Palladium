@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="theme-color" content="#06162f">
-  <title>Bohr’s Model of Hydrogen · Photon Excitation and Emission</title>
+  <title>Bohr Model of Hydrogen – Interactive Simulation | Palladium</title>
   <script>
     const embeddedBohrModel = new URLSearchParams(location.search).get("embed") === "1";
     if (embeddedBohrModel) document.documentElement.classList.add("embedded");
@@ -19,6 +19,14 @@ body{margin:0;min-height:100vh;font-family:"Segoe UI",Arial,sans-serif;color:var
 .hero{padding:22px 24px;margin-bottom:18px}
 h1{margin:0 0 10px;color:#dbeafe;font-size:clamp(1.9rem,3vw,2.7rem);letter-spacing:-.03em}
 .subtitle,.small{margin:0;color:var(--muted);line-height:1.65}
+.spectrum-question {
+  margin-top: 1rem;
+  padding-inline-start: 1rem;
+  border-inline-start: 3px solid var(--pd-link);
+}
+.spectrum-question h2 { margin-bottom: .25rem; }
+.spectrum-question details { margin-top: .4rem; }
+.spectrum-question summary { width: fit-content; color: var(--pd-link); cursor: pointer; }
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}.card{padding:18px}
 h2{margin:0 0 12px;color:#bfdbfe;font-size:1.18rem}
 .status{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
@@ -84,8 +92,16 @@ html.embedded { color-scheme: dark; }
   <a href="hydrogen_spectrum.html">Next <span aria-hidden="true">→</span> Hydrogen Spectrum</a>
 </nav>
 <section class="hero">
-<h1>Bohr’s model of hydrogen</h1>
+<h1>Bohr Model of Hydrogen – Interactive Simulation</h1>
 <p class="subtitle">A photon can lift the electron to a higher orbit when its energy matches the gap between two levels. When the electron drops to a lower orbit, follow the emitted photon through the grating to its spectral line. The orbit spacing and the one or two turns before emission are schematic.</p>
+<div class="spectrum-question">
+  <h2>Which electron transition produces hydrogen’s red spectral line?</h2>
+  <p class="small">Switch on the torch and find the visible line near 656&nbsp;nm under <strong>Spectral lines recorded</strong>.</p>
+  <details>
+    <summary>Check your answer</summary>
+    <p class="small">The electron drops from <i>n</i> = 3 to <i>n</i> = 2. The emitted photon carries about 1.89&nbsp;eV, giving a wavelength of about 656&nbsp;nm. This is the Balmer-alpha (Hα) line.</p>
+  </details>
+</div>
 </section>
 <div class="grid">
 <main>
