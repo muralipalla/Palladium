@@ -548,9 +548,9 @@
 
   function drawElectronDots(ctx){
     if(!controls.electronDots.checked || !last) return;
-    const nDots = 240;
+    const plotArea = moCanvas.clientWidth * moCanvas.clientHeight;
+    const nDots = Math.min(100, Math.round(plotArea / 1800));
     ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
     for(let k=0;k<nDots;k++){
       const r = Math.random();
       let lo=0, hi=last.cdf.length-1;
@@ -559,9 +559,12 @@
       const x = (i/(last.gw-1)-0.5)*last.spanX;
       const y = (0.5-j/(last.gh-1))*last.spanY;
       const C = worldToCanvas(x,y,moCanvas);
-      const a = .05 + .22*Math.random();
-      ctx.fillStyle = `rgba(255,255,255,${a})`;
-      ctx.beginPath(); ctx.arc(C.x + (Math.random()-.5)*2, C.y + (Math.random()-.5)*2, 1.1 + Math.random()*1.8, 0, Math.PI*2); ctx.fill();
+      const opacity = 0.06 + 0.12 * Math.random();
+      const radius = 1 + 1.2 * Math.random();
+      ctx.fillStyle = `rgba(234, 238, 244, ${opacity})`;
+      ctx.beginPath();
+      ctx.arc(C.x + (Math.random() - 0.5) * 2, C.y + (Math.random() - 0.5) * 2, radius, 0, Math.PI * 2);
+      ctx.fill();
     }
     ctx.restore();
   }
