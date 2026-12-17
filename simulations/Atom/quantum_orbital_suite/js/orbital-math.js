@@ -99,152 +99,101 @@ export function radialProbability(n, l, r) {
   return r * r * rr * rr;
 }
 
-export function suggestedRMax(n) {
-  // A teaching visualization bound in Bohr radii. Large enough to show outer lobes for n <= 6.
-  return 3.2 * n * n + 8;
-}
-
-export function findRadialPeak(n, l, rMax = suggestedRMax(n)) {
-  let bestR = 0;
-  let best = -Infinity;
-  const steps = 1200;
-  for (let i = 0; i <= steps; i += 1) {
-    const r = (i / steps) * rMax;
-    const p = radialProbability(n, l, r);
-    if (p > best) {
-      best = p;
-      bestR = r;
-    }
+// Invert an increasing tabulated function on the unit interval.
+export function inverseTable(table, value) {
+  let lo = 0, hi = table.length - 1;
+  if (value <= table[lo]) return 0;
+  if (value >= table[hi]) return 1;
+  while (hi - lo > 1) {
+    const mid = (lo + hi) >>> 1;
+    if (table[mid] < value) lo = mid;
+    else hi = mid;
   }
-  return Math.max(bestR, 0.1);
+  return (lo + (value - table[lo]) / (table[hi] - table[lo])) / (table.length - 1);
 }
 
-function randomVolumePoint(rMax) {
-  const r = rMax * Math.cbrt(Math.random());
-  const u = 2 * Math.random() - 1;
-  const theta = Math.acos(clamp(u, -1, 1));
-  const phi = TWO_PI * Math.random();
-  return { r, theta, phi };
-}
-
-export function estimateMaxDensity(n, l, m, rMax, trials = 8000) {
-  let maxDensity = 0;
-  for (let i = 0; i < trials; i += 1) {
-    const { r, theta, phi } = randomVolumePoint(rMax);
-    const d = psiDensity(n, l, m, r, theta, phi);
-    if (d > maxDensity) maxDensity = d;
+function cumulativeDistribution(weight, steps) {
+  const table = new Float64Array(steps + 1);
+  let previous = weight(0);
+  for (let i = 1; i <= steps; i++) {
+    const next = weight(i / steps);
+    table[i] = table[i - 1] + (previous + next) / (2 * steps);
+    previous = next;
   }
-  return Math.max(maxDensity * 1.2, 1e-30);
+  const total = table[steps];
+  for (let i = 1; i <= steps; i++) table[i] /= total;
+  return table;
 }
 
-export function sampleOrbitalCloud({ n, l, m, count, rMax, visualScale }) {
-  const positions = [];
-  const colors = [];
-  const densitySamples = [];
-  const maxDensity = estimateMaxDensity(n, l, m, rMax);
-  const coordinateScale = visualScale / rMax;
+const halfPi = PI / 2;
+const azimuthQuarter = cumulativeDistribution(t => Math.cos(halfPi * t) ** 2, 512);
 
-  let attempts = 0;
-  const maxAttempts = count * 900;
+function samplePhi(m, u) {
+  if (m === 0) return TWO_PI * u;
+  const sectors = 4 * Math.abs(m), sector = Math.floor(u * sectors);
+  const angle = halfPi * inverseTable(azimuthQuarter, u * sectors - sector);
+  const offset = sector % 2 === 0 ? angle : halfPi - angle;
+  return ((sector * halfPi + offset + (m < 0 ? halfPi : 0)) / Math.abs(m)) % TWO_PI;
+}
 
-  while (positions.length < count * 3 && attempts < maxAttempts) {
-    attempts += 1;
-    const { r, theta, phi } = randomVolumePoint(rMax);
-    const psi = psiValue(n, l, m, r, theta, phi);
-    const density = psi * psi;
-
-    if (Math.random() * maxDensity <= density) {
-      const sinTheta = Math.sin(theta);
-      const x = r * sinTheta * Math.cos(phi) * coordinateScale;
-      const y = r * Math.cos(theta) * coordinateScale;
-      const z = r * sinTheta * Math.sin(phi) * coordinateScale;
-
-      positions.push(x, y, z);
-      densitySamples.push(density);
-
-      // Color: sign of psi gives phase; intensity gives a mild density cue.
-      const t = clamp(Math.sqrt(density / maxDensity), 0, 1);
-      if (psi >= 0) {
-        colors.push(0.18 + 0.45 * t, 0.48 + 0.35 * t, 0.88 + 0.12 * t);
-      } else {
-        colors.push(0.95 + 0.05 * t, 0.45 + 0.30 * t, 0.16 + 0.25 * t);
-      }
-    }
+function radicalInverse(index, base) {
+  let value = 0, place = 1 / base;
+  while (index > 0) {
+    value += (index % base) * place;
+    index = Math.floor(index / base);
+    place /= base;
   }
+  return value;
+}
 
-  return {
-    positions: new Float32Array(positions),
-    colors: new Float32Array(colors),
-    accepted: positions.length / 3,
-    attempts,
-    maxDensity,
-    densitySamples
+export function makeOrbitalProfile(n, l, m) {
+  // r = n² t/(1−t) covers the whole half-line. Include the radial Jacobian dr/dt.
+  const scale = n * n;
+  const radialCDF = cumulativeDistribution(t => {
+    if (t === 1) return 0;
+    return radialProbability(n, l, scale * t / (1 - t)) * scale / (1 - t) ** 2;
+  }, 4096);
+  const radiusAt = u => {
+    const t = inverseTable(radialCDF, u);
+    return scale * t / (1 - t);
   };
+  const polarCDF = cumulativeDistribution(t => associatedLegendre(l, m, 2 * t - 1) ** 2, 2048);
+  const cosineAt = u => 2 * inverseTable(polarCDF, u) - 1;
+
+  // A deterministic Hammersley sample covers the three probability coordinates.
+  // Its tenth density percentile estimates the contour enclosing 90% probability.
+  const count = l === 0 ? 4096 : 16384;
+  const densities = new Float64Array(count);
+  for (let i = 0; i < count; i++) {
+    const r = radiusAt((i + .5) / count);
+    const theta = Math.acos(cosineAt(radicalInverse(i + 1, 2)));
+    // All quadrants have the same distribution of squared amplitudes.
+    const phase = halfPi * inverseTable(azimuthQuarter, radicalInverse(i + 1, 3));
+    const phi = m === 0 ? 0 : (phase + (m < 0 ? halfPi : 0)) / Math.abs(m);
+    densities[i] = psiDensity(n, l, m, r, theta, phi);
+  }
+  densities.sort();
+  const contourDensity = densities[Math.floor(densities.length / 10)];
+  // This quantile sizes the view and radial chart. It never bounds cloud samples.
+  return {n, l, m, radiusAt, cosineAt, viewRadius:radiusAt(.9999), contourDensity};
 }
 
-export function makeOrbitalSurface({ n, l, m, visualScale, thetaSteps = 72, phiSteps = 144 }) {
-  const vertices = [];
-  const colors = [];
-  const indices = [];
-
-  const rMax = suggestedRMax(n);
-  const radialPeak = findRadialPeak(n, l, rMax);
-  const coordinateScale = visualScale / rMax;
-
-  let maxAbsY = 0;
-  for (let i = 0; i <= thetaSteps; i += 1) {
-    const theta = (i / thetaSteps) * PI;
-    for (let j = 0; j <= phiSteps; j += 1) {
-      const phi = (j / phiSteps) * TWO_PI;
-      maxAbsY = Math.max(maxAbsY, Math.abs(realSphericalHarmonic(l, m, theta, phi)));
-    }
+export function sampleOrbitalCloud(profile, count, random = Math.random) {
+  const {n, l, m, viewRadius, radiusAt, cosineAt} = profile;
+  const positions = new Float32Array(count * 3), colors = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    const radius = radiusAt(random()), cosine = cosineAt(random()), phi = samplePhi(m, random());
+    const sine = Math.sqrt(Math.max(0, 1 - cosine * cosine)), distance = radius / viewRadius;
+    const offset = 3 * i;
+    positions[offset] = distance * sine * Math.cos(phi);
+    positions[offset + 1] = distance * cosine;
+    positions[offset + 2] = distance * sine * Math.sin(phi);
+    const positive = psiValue(n, l, m, radius, Math.acos(cosine), phi) >= 0;
+    colors[offset] = positive ? .27 : 1;
+    colors[offset + 1] = positive ? .61 : .53;
+    colors[offset + 2] = positive ? 1 : .22;
   }
-  maxAbsY = Math.max(maxAbsY, 1e-12);
-
-  for (let i = 0; i <= thetaSteps; i += 1) {
-    const theta = (i / thetaSteps) * PI;
-    const sinTheta = Math.sin(theta);
-    const cosTheta = Math.cos(theta);
-
-    for (let j = 0; j <= phiSteps; j += 1) {
-      const phi = (j / phiSteps) * TWO_PI;
-      const ylm = realSphericalHarmonic(l, m, theta, phi);
-      const angular = Math.abs(ylm) / maxAbsY;
-      const envelope = Math.pow(angular, 0.72);
-
-      // The minimum radius prevents singular seams at nodal surfaces while still showing thin waists.
-      const radius = coordinateScale * radialPeak * (0.06 + 1.25 * envelope);
-      const x = radius * sinTheta * Math.cos(phi);
-      const y = radius * cosTheta;
-      const z = radius * sinTheta * Math.sin(phi);
-      vertices.push(x, y, z);
-
-      const t = clamp(envelope, 0, 1);
-      if (ylm >= 0) {
-        colors.push(0.12 + 0.45 * t, 0.42 + 0.38 * t, 0.84 + 0.16 * t);
-      } else {
-        colors.push(0.93 + 0.07 * t, 0.38 + 0.34 * t, 0.12 + 0.20 * t);
-      }
-    }
-  }
-
-  for (let i = 0; i < thetaSteps; i += 1) {
-    for (let j = 0; j < phiSteps; j += 1) {
-      const a = i * (phiSteps + 1) + j;
-      const b = a + phiSteps + 1;
-      const c = b + 1;
-      const d = a + 1;
-      indices.push(a, b, d);
-      indices.push(b, c, d);
-    }
-  }
-
-  return {
-    vertices: new Float32Array(vertices),
-    colors: new Float32Array(colors),
-    indices: new Uint32Array(indices),
-    radialPeak
-  };
+  return {positions, colors};
 }
 
 export function orbitalLabel(n, l, m) {

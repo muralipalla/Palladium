@@ -76,21 +76,20 @@
           <select id="modeSelect">
             <option value="both" selected>Cloud + surface</option>
             <option value="cloud">Probability cloud only</option>
-            <option value="surface">Orbital surface only</option>
+            <option value="surface">Density surface only</option>
           </select>
         </label>
 
         <label class="field-row">
-          <span>Cloud points</span>
-          <select id="pointCountSelect">
-            <option value="8000">8,000 fast</option>
-            <option value="18000" selected>18,000 balanced</option>
-            <option value="35000">35,000 detailed</option>
+          <span>Resolution</span>
+          <select id="resolutionSelect">
+            <option value="low">Low</option>
+            <option value="high" selected>High</option>
           </select>
         </label>
 
         <label class="control-row">
-          <span>Cloud size</span>
+          <span>Point size</span>
           <input id="pointSizeSlider" type="range" min="0.015" max="0.12" step="0.005" value="0.045" />
           <output id="pointSizeValue">0.045</output>
         </label>
@@ -102,7 +101,7 @@
         </label>
 
         <label class="control-row">
-          <span>Scale</span>
+          <span>Display scale</span>
           <input id="scaleSlider" type="range" min="2.5" max="9.5" step="0.1" value="5.8" />
           <output id="scaleValue">5.8</output>
         </label>
@@ -137,7 +136,6 @@
         <div class="check-grid">
           <label><input id="autoRotateCheck" type="checkbox" /> Auto rotate</label>
           <label><input id="axesCheck" type="checkbox" checked /> Axes</label>
-          <label><input id="gridCheck" type="checkbox" checked /> Grid</label>
         </div>
 
         <div class="button-row">
@@ -166,11 +164,11 @@
       <section>
         <h2>Formula used</h2>
         <div class="formula">
-          <p>\[\psi_{n,l,m}(r,\theta,\phi)=R_{n,l}(r)Y_l^m(\theta,\phi)\]</p>
+          <p>\[\psi_{n,l,m}(r,\theta,\phi)=R_{n,l}(r)Y_{lm}^{\mathrm{real}}(\theta,\phi)\]</p>
           <p>\[\rho = \frac{2r}{n a_0},\quad a_0=1\text{ in this demo}\]</p>
           <p>Cloud points are sampled from \(|\psi|^2\) in 3D volume.</p>
         </div>
-        <p class="note">The surface is a teaching-friendly angular envelope. The cloud is the better representation of full probability density and radial nodes.</p>
+        <p class="note">The surface connects points of equal density and encloses about 90% of the probability. The cloud continues beyond it, thinning as the orbital density falls.</p>
       </section>
 
       <section>
@@ -182,7 +180,7 @@
       <section>
         <h2>Angular distribution</h2>
         <canvas id="angularPlot" width="480" height="220"></canvas>
-        <p class="caption">Heatmap of \(|Y_l^m(\theta,\phi)|^2\). Horizontal: \(\phi\), vertical: \(\theta\).</p>
+        <p class="caption">Angular density \(|Y_{lm}^{\mathrm{real}}(\theta,\phi)|^2\) with \(\phi\) horizontal and \(\theta\) vertical.</p>
       </section>
     </aside>
   </main>

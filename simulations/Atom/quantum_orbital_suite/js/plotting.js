@@ -1,4 +1,4 @@
-import { radialProbability, suggestedRMax, realSphericalHarmonic } from './orbital-math.js';
+import { radialProbability, realSphericalHarmonic } from './orbital-math.js';
 
 function setupCanvas(canvas) {
   const dpr = window.devicePixelRatio || 1;
@@ -32,11 +32,10 @@ function drawAxes(ctx, width, height, padding, xlabel, ylabel) {
   ctx.restore();
 }
 
-export function drawRadialPlot(canvas, n, l) {
+export function drawRadialPlot(canvas, n, l, rMax) {
   const { ctx, width, height } = setupCanvas(canvas);
   ctx.clearRect(0, 0, width, height);
   const padding = { left: 42, right: 16, top: 18, bottom: 34 };
-  const rMax = suggestedRMax(n);
   const samples = 450;
   const values = [];
   let maxY = 0;

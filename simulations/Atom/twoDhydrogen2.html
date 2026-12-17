@@ -8,7 +8,11 @@
   <link rel="stylesheet" href="../../css/midnight.css">
 <style>
 :root{--panel:var(--pd-panel);--line:var(--pd-border);--text:var(--pd-text);--muted:var(--pd-muted);--blue:#60a5fa;--green:#34d399;--amber:#fbbf24;--rose:#fb7185}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Segoe UI,Arial,sans-serif;color:var(--text);background:var(--pd-background)}.wrap{max-width:1450px;margin:20px auto;padding:0 16px 28px}.hero,.card{background:var(--pd-panel);border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 34px rgba(0,0,0,.38)}.hero{padding:22px 24px;margin-bottom:18px}h1{margin:0 0 10px;color:#dbeafe;font-size:clamp(1.9rem,3vw,2.7rem);letter-spacing:-.03em}.subtitle,.small{color:var(--muted);line-height:1.65}.subtitle{margin:0}.grid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:18px;align-items:start}.card{padding:18px}h2{margin:0 0 12px;color:#bfdbfe;font-size:1.18rem}.control{margin:14px 0 16px}label{display:flex;justify-content:space-between;gap:12px;font-weight:650;margin-bottom:7px;color:#dce8ff;line-height:1.35}.value{color:#86efac;font-variant-numeric:tabular-nums;white-space:nowrap}input[type=range],select{width:100%;accent-color:var(--blue)}select{padding:9px 10px;border-radius:10px;border:1px solid rgba(148,163,184,.30);background:#0f172a;color:#e2e8f0}.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}button{padding:10px 13px;border:none;border-radius:10px;cursor:pointer;font-weight:750;background:var(--blue);color:#06111f}button.secondary{background:#334155;color:#e2e8f0}.check{display:flex;align-items:center;gap:10px;margin:10px 0;color:#dbeafe;font-size:.95rem}.check input{width:auto}.status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}.pill{background:rgba(17,24,39,.92);border:1px solid rgba(148,163,184,.16);border-radius:13px;padding:10px;text-align:center}.pill b{display:block;color:#f8fafc;margin-bottom:4px;font-size:.98rem;font-variant-numeric:tabular-nums}.pill span{color:var(--muted);font-size:.84rem;line-height:1.25}#canvasWrap{width:100%;height:760px;border-radius:18px;overflow:hidden;border:1px solid rgba(148,163,184,.18);background:#000;position:relative}#glCanvas{width:100%;height:100%;display:block;background:#000}.overlay{position:absolute;left:14px;top:14px;background:rgba(2,6,23,.72);border:1px solid rgba(148,163,184,.18);border-radius:12px;padding:10px 12px;color:#dbeafe;font-size:.86rem;line-height:1.5}.error{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;background:#000;color:#fecaca;padding:20px;font-size:1rem;line-height:1.6}.box{background:rgba(2,6,23,.48);border:1px solid rgba(148,163,184,.16);border-radius:14px;padding:12px;margin-top:12px}.equation{color:#fde68a;font-weight:700;line-height:1.65;margin:0}.legend{display:grid;gap:8px;margin-top:15px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}.sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:middle}@media(max-width:980px){.grid{grid-template-columns:1fr}.grid > *{min-width:0}#canvasWrap{height:620px}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Segoe UI,Arial,sans-serif;color:var(--text);background:var(--pd-background)}.wrap{max-width:1450px;margin:20px auto;padding:0 16px 28px}.hero,.card{background:var(--pd-panel);border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 34px rgba(0,0,0,.38)}.hero{padding:22px 24px;margin-bottom:18px}h1{margin:0 0 10px;color:#dbeafe;font-size:clamp(1.9rem,3vw,2.7rem);letter-spacing:-.03em}.subtitle,.small{color:var(--muted);line-height:1.65}.subtitle{margin:0}.grid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:18px;align-items:start}.card{padding:18px}h2{margin:0 0 12px;color:#bfdbfe;font-size:1.18rem}.control{margin:14px 0 16px}label{display:flex;justify-content:space-between;gap:12px;font-weight:650;margin-bottom:7px;color:#dce8ff;line-height:1.35}.value{color:#86efac;font-variant-numeric:tabular-nums;white-space:nowrap}input[type=range],select{width:100%;accent-color:var(--blue)}select{padding:9px 10px;border-radius:10px;border:1px solid rgba(148,163,184,.30);background:#0f172a;color:#e2e8f0}.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}button{padding:10px 13px;border:none;border-radius:10px;cursor:pointer;font-weight:750;background:var(--blue);color:#06111f}button.secondary{background:#334155;color:#e2e8f0}.check{display:flex;align-items:center;gap:10px;margin:10px 0;color:#dbeafe;font-size:.95rem}.check input{width:auto}.status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}.pill{background:rgba(17,24,39,.92);border:1px solid rgba(148,163,184,.16);border-radius:13px;padding:10px;text-align:center}.pill b{display:block;color:#f8fafc;margin-bottom:4px;font-size:.98rem;font-variant-numeric:tabular-nums}.pill span{color:var(--muted);font-size:.84rem;line-height:1.25}#canvasWrap{width:100%;height:760px;border-radius:18px;overflow:hidden;border:1px solid rgba(148,163,184,.18);background:#000;position:relative}#glCanvas{width:100%;height:100%;display:block;background:#000}.error{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;background:#000;color:#fecaca;padding:20px;font-size:1rem;line-height:1.6}.box{background:rgba(2,6,23,.48);border:1px solid rgba(148,163,184,.16);border-radius:14px;padding:12px;margin-top:12px}.equation{color:#fde68a;font-weight:700;line-height:1.65;margin:0}.legend{display:grid;gap:8px;margin-top:15px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}.sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:middle}@media(max-width:980px){.grid{grid-template-columns:1fr}.grid > *{min-width:0}#canvasWrap{height:620px}}
+.axis-labels { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.plot-caption { margin:8px 2px 0; color:var(--muted); font-size:.9rem; line-height:1.5; }
+.axis-labels span { position:absolute; transform:translate(-50%, -50%); white-space:nowrap; font:650 15px/1.25 "Segoe UI", sans-serif; text-shadow:0 1px 3px #000, 0 0 4px #000; }
+#axisX { color:#ffaaa5; } #axisY { color:#a1d6ff; } #axisHeight { color:#a6f7ab; }
 @media (max-width:600px) {
   .wrap { padding: 0 8px 20px; }
   .card { padding: 12px; }
@@ -33,13 +37,13 @@
   <a href="../../chemistry/modules.html#chemistry-orbitals"><span aria-hidden="true">←</span> Chemistry modules</a>
   <a href="quantum_orbital_suite/threeDorbitals.html">Next <span aria-hidden="true">→</span> 3D Hydrogen Orbitals</a>
 </nav>
-<section class="hero"><h1>2D Hydrogen Orbitals — 3D Surface Plot</h1><p class="subtitle">Explore the wavefunction ψ(x,y), probability density |ψ|², and radially weighted density 2πr|ψ|². The square fits each orbital and follows its natural decay.</p></section>
+<section class="hero"><h1>2D Hydrogen Orbitals — 3D Surface Plot</h1><p class="subtitle">Explore the wavefunction ψ(x,y), probability density |ψ|², and radially weighted density r|ψ|². The square fits each orbital and follows its natural decay.</p></section>
 <div class="grid">
 <aside class="card"><h2>Controls</h2>
 <div class="control"><label><span>Principal quantum number, n</span><span class="value" id="nVal">3</span></label><input id="n" type="range" min="1" max="8" step="1" value="3"></div>
 <div class="control"><label><span>Angular index, m</span><span class="value" id="mVal">1</span></label><input id="m" type="range" min="0" max="2" step="1" value="1"></div>
 <div class="control"><label><span>Angular form</span></label><select id="angularType"><option value="cos" selected>cos(mθ)</option><option value="sin">sin(mθ)</option></select></div>
-<div class="control"><label><span>Surface mode</span></label><select id="surfaceMode"><option value="radialProbability" selected>2πr|ψ|²</option><option value="density">|ψ|²</option><option value="psi">ψ(x,y)</option></select></div>
+<div class="control"><label><span>Surface mode</span></label><select id="surfaceMode"><option value="radialProbability" selected>r|ψ|²</option><option value="density">|ψ|²</option><option value="psi">ψ(x,y)</option></select></div>
 <div class="control">
   <label for="resolution">Grid resolution</label>
   <select id="resolution">
@@ -51,10 +55,10 @@
 <div class="control"><label><span>Contrast</span><span class="value" id="contrastVal">1.35×</span></label><input id="contrast" type="range" min="40" max="260" step="5" value="135"></div>
 <div class="check"><input id="showWire" type="checkbox"><label for="showWire">Show wireframe overlay</label></div>
 <div class="check"><input id="showNodes" type="checkbox" checked><label for="showNodes">Show radial/angular node guides</label></div>
-<div class="check"><input id="showBase" type="checkbox" checked><label for="showBase">Show base grid</label></div>
+<div class="check"><input id="showBase" type="checkbox" checked><label for="showBase">Show base grid and axes</label></div>
 <div class="check"><input id="autoRotate" type="checkbox" checked><label for="autoRotate">Auto rotate</label></div>
 <div class="row"><button id="resetView">Reset view</button><button class="secondary" id="rebuildBtn">Rebuild</button></div>
-<div class="box"><p class="equation" id="formulaText">Surface: z ∝ 2πr|ψ|²</p><p class="small" id="stateText" style="margin:10px 0 0;">n = 3, m = 1</p></div>
+<div class="box"><p class="equation" id="formulaText">r|ψ|²</p><p class="small" id="stateText" style="margin:10px 0 0;">n = 3, m = 1</p></div>
 <div class="legend"><div><span class="sw" style="background:#000;border:1px solid white"></span>pure black background</div><div><span class="sw" style="background:#fbbf24"></span>yellow node guides</div><div><span class="sw" style="background:#60a5fa"></span>blue/cyan positive ψ in signed mode</div><div><span class="sw" style="background:#fb7185"></span>rose/orange negative ψ in signed mode</div></div>
 </aside>
 <main><section class="card">
@@ -62,13 +66,16 @@
   <div class="status">
     <div class="pill"><b id="statusLabel">loading</b><span>status</span></div>
     <div class="pill"><b id="nodeLabel">1 radial / 1 angular</b><span>nodes</span></div>
-    <div class="pill"><b id="modeLabel">2πr|ψ|²</b><span>surface mode</span></div>
+    <div class="pill"><b id="modeLabel">r|ψ|²</b><span>surface mode</span></div>
   </div>
   <div id="canvasWrap">
-    <canvas id="glCanvas" aria-label="Rotatable surface plot of the selected hydrogen orbital"></canvas>
-    <div class="overlay">Drag to rotate · Scroll to zoom<br>Height is normalized to the peak of the selected quantity.</div>
+    <canvas id="glCanvas" aria-label="Rotatable surface plot of the selected hydrogen orbital" aria-describedby="plotCaption"></canvas>
+    <div class="axis-labels" id="axisLabels" aria-hidden="true" hidden>
+      <span id="axisX">x</span><span id="axisY">y</span><span id="axisHeight"></span>
+    </div>
     <div class="error" id="errorBox"></div>
   </div>
+  <p class="plot-caption" id="plotCaption">Drag to rotate and scroll to zoom. Heights are relative to the peak of the selected quantity.</p>
 </section></main>
 </div>
 </div>
@@ -77,7 +84,8 @@
 const $ = id => document.getElementById(id);
 const ui = {n:$('n'),m:$('m'),angularType:$('angularType'),surfaceMode:$('surfaceMode'),resolution:$('resolution'),zScale:$('zScale'),contrast:$('contrast'),showWire:$('showWire'),showNodes:$('showNodes'),showBase:$('showBase'),autoRotate:$('autoRotate'),resetView:$('resetView'),rebuildBtn:$('rebuildBtn')};
 let scene,camera,renderer,surfaceMesh,wireMesh,nodeGroup,gridHelper,axesHelper;
-const gridHalfSize = 14;
+const gridHalfSize = 14, axisLength = 12;
+let axisLabels;
 let theta = .85, phi = .78, zoom = 1, profile;
 let target;
 let dragging=false,lastX=0,lastY=0;
@@ -87,14 +95,17 @@ function updateLabels() {
   syncMRange(false);
   const n = Number(ui.n.value), m = Number(ui.m.value);
   const radialNodes = n - m - 1;
-  const modeName = {psi:'ψ(x,y)', density:'|ψ|²', radialProbability:'2πr|ψ|²'}[ui.surfaceMode.value];
+  const modeName = {psi:'ψ(x,y)', density:'|ψ|²', radialProbability:'r|ψ|²'}[ui.surfaceMode.value];
   $('nVal').textContent = n;
   $('mVal').textContent = m;
   $('zScaleVal').textContent = Number(ui.zScale.value).toFixed(1);
   $('contrastVal').textContent = (Number(ui.contrast.value) / 100).toFixed(2) + '×';
   $('nodeLabel').textContent = radialNodes + ' radial / ' + m + ' angular';
   $('modeLabel').textContent = modeName;
-  $('formulaText').textContent = 'Surface: z ∝ ' + modeName;
+  $('axisHeight').textContent = modeName;
+  $('glCanvas').setAttribute('aria-label', 'Hydrogen orbital surface over x and y. Height shows normalized ' + modeName + '.');
+  $('formulaText').textContent = modeName;
+  if (axisLabels) positionAxisLabels();
   $('stateText').textContent = 'n = ' + n + ', m = ' + m + ' · radial nodes = ' + radialNodes + ' · angular nodes = ' + m;
 }
 function syncMRange(update=true){const n=+ui.n.value;ui.m.max=Math.max(0,n-1);if(+ui.m.value>+ui.m.max)ui.m.value=ui.m.max;if(update)updateLabels();}
@@ -108,7 +119,7 @@ function surfVal(x, z, p) {
   const r = Math.hypot(x, z);
   const psi = radialPart(r, p.n, p.m) * angularPart(Math.atan2(z, x), p.m, p.angularType);
   if (p.mode === 'psi') return psi;
-  return p.mode === 'density' ? psi * psi : 2 * Math.PI * r * psi * psi;
+  return p.mode === 'density' ? psi * psi : r * psi * psi;
 }
 function findLaguerreZeros(degree, alpha) {
   const zeros = [], steps = 5000, limit = 4 * degree + 2 * alpha + 10;
@@ -142,7 +153,7 @@ function orbitalProfile(n, m) {
   for (let i = 0; i <= (2 * n + 32) * stepsPerDecayLength; i++) {
     radius = i * step;
     const amplitude = Math.abs(radialPart(radius, n, m));
-    const weighted = 2 * Math.PI * radius * amplitude * amplitude;
+    const weighted = radius * amplitude * amplitude;
     amplitudePeak = Math.max(amplitudePeak, amplitude);
     weightedPeak = Math.max(weightedPeak, weighted);
     if (radius > lastNode && amplitude < lastAmplitude && weighted < lastWeighted &&
@@ -195,9 +206,16 @@ function init() {
   gridHelper.material.depthWrite = false;
   gridHelper.renderOrder = -1;
   scene.add(gridHelper);
-  axesHelper = new THREE.AxesHelper(12);
+  axesHelper = new THREE.AxesHelper(axisLength);
   axesHelper.material.transparent = true; axesHelper.material.opacity = .65;
   scene.add(axesHelper);
+  // The plotting plane is Three.js XZ. Its coordinates are the orbital's x and y.
+  axisLabels = [
+    {label:$('axisX'), tip:new THREE.Vector3(axisLength, 0, 0)},
+    {label:$('axisY'), tip:new THREE.Vector3(0, 0, axisLength)},
+    {label:$('axisHeight'), tip:new THREE.Vector3(0, axisLength, 0)}
+  ];
+  $('axisLabels').hidden = !ui.showBase.checked;
   nodeGroup = new THREE.Group(); scene.add(nodeGroup);
   installMouse(canvas);
   window.addEventListener('resize', resize);
@@ -287,6 +305,25 @@ function updateCamera() {
   const distance = zoom * 1.04 * Math.hypot(Math.SQRT2 * gridHalfSize, target.y) / Math.sin(halfFov);
   camera.position.set(distance*Math.sin(phi)*Math.sin(theta), distance*Math.cos(phi), distance*Math.sin(phi)*Math.cos(theta)).add(target);
   camera.lookAt(target);
+  positionAxisLabels();
+}
+function positionAxisLabels() {
+  if (!ui.showBase.checked) return;
+  camera.updateMatrixWorld();
+  const w = renderer.domElement.clientWidth, h = renderer.domElement.clientHeight;
+  const origin = new THREE.Vector3().project(camera), point = new THREE.Vector3();
+  for (const {label, tip} of axisLabels) {
+    point.copy(tip).project(camera);
+    label.hidden = Math.abs(point.z) > 1 || Math.abs(point.x) > 1 || Math.abs(point.y) > 1;
+    if (label.hidden) continue;
+    const dx = (point.x - origin.x) * w, dy = (origin.y - point.y) * h;
+    const length = Math.hypot(dx, dy) || 1;
+    const x = (1 + point.x) * w / 2 + 11 * dx / length;
+    const y = (1 - point.y) * h / 2 + 13 * dy / length;
+    const margin = label.offsetWidth / 2 + 3;
+    label.style.left = Math.max(margin, Math.min(w - margin, x)) + 'px';
+    label.style.top = Math.max(12, Math.min(h - 12, y)) + 'px';
+  }
 }
 function installMouse(canvas){canvas.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;theta-=dx*.007;phi-=dy*.007;updateCamera();});canvas.addEventListener('pointerup',e=>{dragging=false;try{canvas.releasePointerCapture(e.pointerId)}catch{}});canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.2,Math.min(3,zoom*Math.exp(e.deltaY*.001)));updateCamera();},{passive:false});}
 function resize(){const canvas=$('glCanvas'),w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();updateCamera();}
@@ -297,7 +334,12 @@ function events() {
   [ui.n, ui.m, ui.zScale, ui.contrast].forEach(el => el.addEventListener('input', refresh));
   [ui.angularType, ui.surfaceMode, ui.resolution].forEach(el => el.addEventListener('change', refresh));
   ui.showWire.addEventListener('change', () => { if (wireMesh) wireMesh.visible = ui.showWire.checked; });
-  ui.showBase.addEventListener('change', () => { if (gridHelper) gridHelper.visible = axesHelper.visible = ui.showBase.checked; });
+  ui.showBase.addEventListener('change', () => {
+    if (!gridHelper) return;
+    gridHelper.visible = axesHelper.visible = ui.showBase.checked;
+    $('axisLabels').hidden = !ui.showBase.checked;
+    positionAxisLabels();
+  });
   ui.showNodes.addEventListener('change', () => { if (nodeGroup) nodeGroup.visible = ui.showNodes.checked; });
   ui.resetView.addEventListener('click', resetView);
   ui.rebuildBtn.addEventListener('click', buildSurface);

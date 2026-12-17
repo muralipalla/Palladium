@@ -1,11 +1,11 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import {
-  suggestedRMax,
+  makeOrbitalProfile,
   sampleOrbitalCloud,
-  makeOrbitalSurface,
   orbitalLabel
 } from './orbital-math.js';
+import { makeOrbitalSurface } from './density-surface.js';
 import { drawRadialPlot, drawAngularPlot } from './plotting.js';
 
 const dom = {
@@ -17,7 +17,7 @@ const dom = {
   lValue: document.getElementById('lValue'),
   mValue: document.getElementById('mValue'),
   modeSelect: document.getElementById('modeSelect'),
-  pointCountSelect: document.getElementById('pointCountSelect'),
+  resolutionSelect: document.getElementById('resolutionSelect'),
   pointSizeSlider: document.getElementById('pointSizeSlider'),
   opacitySlider: document.getElementById('opacitySlider'),
   scaleSlider: document.getElementById('scaleSlider'),
@@ -36,7 +36,6 @@ const dom = {
   snapshotButton: document.getElementById('snapshotButton'),
   autoRotateCheck: document.getElementById('autoRotateCheck'),
   axesCheck: document.getElementById('axesCheck'),
-  gridCheck: document.getElementById('gridCheck'),
   orbitalLabel: document.getElementById('orbitalLabel'),
   statusText: document.getElementById('statusText'),
   radialPlot: document.getElementById('radialPlot'),
@@ -68,10 +67,6 @@ scene.add(orbitalGroup);
 const axes = new THREE.AxesHelper(4.2);
 scene.add(axes);
 
-const grid = new THREE.GridHelper(12, 12, 0x38506f, 0x24344a);
-grid.position.y = -4.2;
-scene.add(grid);
-
 const nucleus = new THREE.Mesh(
   new THREE.SphereGeometry(0.09, 24, 24),
   new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x527fbf, emissiveIntensity: 0.55 })
@@ -89,7 +84,11 @@ scene.add(rimLight);
 let cloudObject = null;
 let surfaceObject = null;
 let pendingTimer = null;
-let rebuildId = 0;
+let profile = null;
+const resolutions = {
+  low: {points:8000, divisions:30},
+  high: {points:35000, divisions:200}
+};
 
 function numberValue(element) {
   return Number(element.value);
@@ -101,7 +100,7 @@ function state() {
     l: numberValue(dom.lSlider),
     m: numberValue(dom.mSlider),
     mode: dom.modeSelect.value,
-    pointCount: Number(dom.pointCountSelect.value),
+    resolution: resolutions[dom.resolutionSelect.value],
     pointSize: numberValue(dom.pointSizeSlider),
     opacity: numberValue(dom.opacitySlider),
     visualScale: numberValue(dom.scaleSlider)
@@ -155,51 +154,35 @@ function updateVisibility() {
   if (cloudObject) cloudObject.visible = (mode === 'cloud' || mode === 'both');
   if (surfaceObject) surfaceObject.visible = (mode === 'surface' || mode === 'both');
   axes.visible = dom.axesCheck.checked;
-  grid.visible = dom.gridCheck.checked;
 }
 
-function createCloud(params, currentId) {
-  const rMax = suggestedRMax(params.n);
-  const sample = sampleOrbitalCloud({
-    n: params.n,
-    l: params.l,
-    m: params.m,
-    count: params.pointCount,
-    rMax,
-    visualScale: params.visualScale
-  });
-
-  if (currentId !== rebuildId) return;
-
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.BufferAttribute(sample.positions, 3));
-  geometry.setAttribute('color', new THREE.BufferAttribute(sample.colors, 3));
-  geometry.computeBoundingSphere();
-
-  const material = new THREE.PointsMaterial({
-    size: params.pointSize,
-    vertexColors: true,
-    transparent: true,
-    opacity: params.opacity,
-    sizeAttenuation: true,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending
-  });
-
-  cloudObject = new THREE.Points(geometry, material);
-  orbitalGroup.add(cloudObject);
-
-  const efficiency = sample.attempts > 0 ? (100 * sample.accepted / sample.attempts).toFixed(2) : '0.00';
-  setStatus(`${sample.accepted.toLocaleString()} cloud points sampled from |ψ|²; acceptance ${efficiency}%.`);
+function updateCloud(count) {
+  if (!cloudObject) {
+    const geometry = new THREE.BufferGeometry();
+    for (const attribute of ['position', 'color']) {
+      geometry.setAttribute(attribute, new THREE.BufferAttribute(new Float32Array(resolutions.high.points * 3), 3));
+    }
+    cloudObject = new THREE.Points(geometry, new THREE.PointsMaterial({
+      vertexColors:true, transparent:true, sizeAttenuation:true, depthWrite:false, blending:THREE.AdditiveBlending
+    }));
+    cloudObject.userData.sampled = 0;
+    orbitalGroup.add(cloudObject);
+  }
+  const sampled = cloudObject.userData.sampled, geometry = cloudObject.geometry;
+  if (count > sampled) {
+    const extra = sampleOrbitalCloud(profile, count - sampled);
+    const positions = geometry.getAttribute('position'), colors = geometry.getAttribute('color');
+    positions.array.set(extra.positions, sampled * 3);
+    colors.array.set(extra.colors, sampled * 3);
+    positions.needsUpdate = colors.needsUpdate = true;
+    cloudObject.userData.sampled = count;
+    geometry.computeBoundingSphere();
+  }
+  geometry.setDrawRange(0, count);
 }
 
-function createSurface(params) {
-  const surface = makeOrbitalSurface({
-    n: params.n,
-    l: params.l,
-    m: params.m,
-    visualScale: params.visualScale
-  });
+function createSurface(divisions) {
+  const surface = makeOrbitalSurface(profile, divisions);
 
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.BufferAttribute(surface.vertices, 3));
@@ -211,56 +194,71 @@ function createSurface(params) {
     vertexColors: true,
     side: THREE.DoubleSide,
     transparent: true,
-    opacity: Math.min(0.75, Math.max(0.22, params.opacity + 0.08)),
     roughness: 0.62,
     metalness: 0.03,
     depthWrite: false
   });
 
   surfaceObject = new THREE.Mesh(geometry, material);
+  surfaceObject.userData.divisions = divisions;
   orbitalGroup.add(surfaceObject);
 }
 
+function updateAppearance() {
+  const params = state();
+  if (cloudObject) {
+    cloudObject.scale.setScalar(params.visualScale);
+    cloudObject.material.size = params.pointSize;
+    cloudObject.material.opacity = params.opacity;
+  }
+  if (surfaceObject) {
+    surfaceObject.scale.setScalar(params.visualScale);
+    surfaceObject.material.opacity = params.mode === 'both' ? .45 * params.opacity : params.opacity;
+  }
+}
+
 function rebuildOrbital() {
+  window.clearTimeout(pendingTimer);
   syncQuantumConstraints();
   const params = state();
-  rebuildId += 1;
-  const currentId = rebuildId;
-
-  disposeObject(cloudObject);
-  disposeObject(surfaceObject);
-  cloudObject = null;
-  surfaceObject = null;
-
-  dom.orbitalLabel.textContent = orbitalLabel(params.n, params.l, params.m);
-  setStatus('Computing ψ and sampling probability cloud…');
-
-  drawRadialPlot(dom.radialPlot, params.n, params.l);
-  drawAngularPlot(dom.angularPlot, params.l, params.m);
-
-  // Let the UI paint the status before the heavier sampling step.
-  window.setTimeout(() => {
-    if (currentId !== rebuildId) return;
-    createSurface(params);
-    if (params.mode === 'cloud' || params.mode === 'both') {
-      createCloud(params, currentId);
-    } else {
-      setStatus('Textbook-style angular surface shown. Switch to cloud mode for full |ψ|² distribution.');
+  if (!profile || profile.n !== params.n || profile.l !== params.l || profile.m !== params.m) {
+    disposeObject(cloudObject);
+    disposeObject(surfaceObject);
+    cloudObject = surfaceObject = null;
+    profile = makeOrbitalProfile(params.n, params.l, params.m);
+    dom.orbitalLabel.textContent = orbitalLabel(params.n, params.l, params.m);
+    drawRadialPlot(dom.radialPlot, params.n, params.l, profile.viewRadius);
+    drawAngularPlot(dom.angularPlot, params.l, params.m);
+  }
+  const {points, divisions} = params.resolution;
+  const details = [];
+  if (params.mode !== 'surface') {
+    updateCloud(points);
+    details.push(points.toLocaleString() + ' cloud points');
+  }
+  if (params.mode !== 'cloud') {
+    if (surfaceObject?.userData.divisions !== divisions) {
+      disposeObject(surfaceObject);
+      createSurface(divisions);
     }
-    updateVisibility();
-  }, 25);
+    details.push('Density surface at ' + profile.contourDensity.toExponential(2) + ' a₀⁻³');
+  }
+  updateAppearance();
+  updateVisibility();
+  setStatus(details.join(' · '));
 }
 
 function scheduleRebuild() {
   window.clearTimeout(pendingTimer);
   syncQuantumConstraints();
-  pendingTimer = window.setTimeout(rebuildOrbital, 220);
+  setStatus('Preparing orbital…');
+  pendingTimer = window.setTimeout(rebuildOrbital, 70);
 }
 
 function resize() {
   const rect = dom.viewer.getBoundingClientRect();
-  const width = Math.max(320, rect.width);
-  const height = Math.max(320, rect.height);
+  const width = Math.max(1, rect.width);
+  const height = Math.max(1, rect.height);
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
   renderer.setSize(width, height, false);
@@ -292,29 +290,22 @@ function saveSnapshot() {
   dom.nSlider.addEventListener(eventName, scheduleRebuild);
   dom.lSlider.addEventListener(eventName, scheduleRebuild);
   dom.mSlider.addEventListener(eventName, scheduleRebuild);
-  dom.pointSizeSlider.addEventListener(eventName, scheduleRebuild);
-  dom.opacitySlider.addEventListener(eventName, scheduleRebuild);
-  dom.scaleSlider.addEventListener(eventName, scheduleRebuild);
-});
-
-dom.modeSelect.addEventListener('change', () => {
-  if (dom.modeSelect.value === 'surface') {
-    updateVisibility();
-    setStatus('Textbook-style angular surface shown. Switch to cloud mode for full |ψ|² distribution.');
-  } else if (!cloudObject) {
-    scheduleRebuild();
-  } else {
-    updateVisibility();
+  for (const control of [dom.pointSizeSlider, dom.opacitySlider, dom.scaleSlider]) {
+    control.addEventListener(eventName, () => { syncQuantumConstraints(); updateAppearance(); });
   }
 });
 
-dom.pointCountSelect.addEventListener('change', scheduleRebuild);
-dom.regenerateButton.addEventListener('click', rebuildOrbital);
+dom.modeSelect.addEventListener('change', scheduleRebuild);
+dom.resolutionSelect.addEventListener('change', scheduleRebuild);
+dom.regenerateButton.addEventListener('click', () => {
+  disposeObject(cloudObject);
+  cloudObject = null;
+  rebuildOrbital();
+});
 dom.cameraButton.addEventListener('click', resetCamera);
 dom.orientationButton.addEventListener('click', resetOrientation);
 dom.snapshotButton.addEventListener('click', saveSnapshot);
 dom.axesCheck.addEventListener('change', updateVisibility);
-dom.gridCheck.addEventListener('change', updateVisibility);
 
 dom.rotXSlider.addEventListener('input', updateOrientation);
 dom.rotYSlider.addEventListener('input', updateOrientation);
@@ -322,9 +313,10 @@ dom.rotZSlider.addEventListener('input', updateOrientation);
 
 window.addEventListener('resize', () => {
   resize();
-  const params = state();
-  drawRadialPlot(dom.radialPlot, params.n, params.l);
-  drawAngularPlot(dom.angularPlot, params.l, params.m);
+  if (profile) {
+    drawRadialPlot(dom.radialPlot, profile.n, profile.l, profile.viewRadius);
+    drawAngularPlot(dom.angularPlot, profile.l, profile.m);
+  }
 });
 
 function animate() {

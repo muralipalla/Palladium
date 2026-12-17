@@ -6,7 +6,7 @@ A static HTML + Three.js website for visualizing hydrogen-like atomic orbitals.
 
 - Quantum number controls for `n`, `l`, and `m`.
 - A true probability cloud sampled from `|psi(r, theta, phi)|^2`.
-- A textbook-style orbital surface showing angular lobes and phase.
+- A phase-colored, equal-density surface enclosing approximately 90% of the probability. Low and High change the cloud point count and surface detail.
 - Radial distribution plot: `r^2 |R_nl(r)|^2`.
 - Angular distribution heatmap: `|Y_l^m(theta, phi)|^2`.
 - Mouse camera controls and X/Y/Z orbital orientation sliders.
@@ -33,6 +33,6 @@ Upload the folder contents to your repository and enable GitHub Pages. No build 
 
 ## Notes for teaching
 
-The probability cloud is the more faithful visualization of `|psi|^2` in 3D space. The surface is a simplified angular envelope, useful for recognizing familiar s, p, d, and f orbital shapes.
+The cloud samples the radial and angular probability distributions. The radial plot's upper limit sets the display scale. Cloud points can occur beyond that distance. Both resolutions use the same model and density contour.
 
 The code uses dimensionless Bohr radius units with `a0 = 1`.
