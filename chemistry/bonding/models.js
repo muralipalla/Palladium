@@ -117,6 +117,34 @@ export function electronsAt(example, index) {
   return { sharedPairs, nonbonding, shell: 2 * sharedPairs + nonbonding };
 }
 
+export const vbExamples = {
+  hydrogen: { formula: "H₂", name: "Hydrogen", atom: "H", sigma: "1s", pi: 0 },
+  ethane: { formula: "C₂H₆", name: "Ethane", atom: "C", sigma: "sp³", pi: 0 },
+  ethene: { formula: "C₂H₄", name: "Ethene", atom: "C", sigma: "sp²", pi: 1 },
+  ethyne: { formula: "C₂H₂", name: "Ethyne", atom: "C", sigma: "sp", pi: 2 }
+};
+export const vbSeparatedOffset = 2.30, vbBondedOffset = .61;
+export const vbCHBondLength = 1.06, vbCHSeparatedLength = 1.72;
+
+function etheneFramework() {
+  const sides = [-1, 1];
+  const atoms = sides.map(side => ({ symbol: "C", position: [side * vbBondedOffset, 0, 0], central: true }));
+  const bonds = [[0, 1, 2]], angles = [];
+  for (const [carbon, side] of sides.entries()) {
+    const other = 1 - carbon;
+    // Turn the valence-bond model's xz molecular plane face-on for VSEPR.
+    const hydrogens = vbHybridDirections(vbExamples.ethene, side).slice(1).map(([x, , z]) => {
+      const position = [side * vbBondedOffset + x * vbCHBondLength, z * vbCHBondLength, 0];
+      const h = atoms.push({ symbol: "H", position }) - 1;
+      bonds.push([carbon, h, 1]);
+      return h;
+    });
+    const [a, b] = hydrogens;
+    angles.push([a, carbon, b], [other, carbon, a], [b, carbon, other]);
+  }
+  return { atoms, bonds, angles };
+}
+
 function equatorial(count, y = 0) {
   const radial = Math.sqrt(1 - y * y);
   return Array.from({ length: count }, (_, i) => {
@@ -151,6 +179,11 @@ export const shapeExamples = {
     formula: "BF₃", name: "Boron trifluoride", center: "B", outer: "F", geometry: "Trigonal planar", shape: "Trigonal planar", notation: "AX₃",
     sites: [[0, 1, 0], [Math.sqrt(3)/2, -.5, 0], [-Math.sqrt(3)/2, -.5, 0]], lone: [], angle: "F–B–F = 120°"
   },
+  ethene: {
+    formula: vbExamples.ethene.formula, name: vbExamples.ethene.name, notation: "AX₃ at each C",
+    geometry: "Trigonal planar", shape: "Trigonal planar at each C", lone: [],
+    angle: "Ideal bond angles of 120° at each carbon", framework: etheneFramework()
+  },
   phosphorus: {
     formula: "PCl₅", name: "Phosphorus pentachloride (gas)", center: "P", outer: "Cl", geometry: "Trigonal bipyramidal", shape: "Trigonal bipyramidal", notation: "AX₅",
     sites: trigonalBipyramid, lone: [], angle: "Ideal angles of 90°, 120°, and 180°"
@@ -165,21 +198,12 @@ export const shapeExamples = {
   }
 };
 
-export const vbExamples = {
-  hydrogen: { formula: "H₂", name: "Hydrogen", atom: "H", sigma: "1s", pi: 0 },
-  ethane: { formula: "C₂H₆", name: "Ethane", atom: "C", sigma: "sp³", pi: 0 },
-  ethene: { formula: "C₂H₄", name: "Ethene", atom: "C", sigma: "sp²", pi: 1 },
-  ethyne: { formula: "C₂H₂", name: "Ethyne", atom: "C", sigma: "sp", pi: 2 }
-};
-
 export const vbAxes = {
   x: { direction: [1, 0, 0], color: "#55e2eb" },
   y: { direction: [0, 1, 0], color: "#cb9dff" },
   z: { direction: [0, 0, 1], color: "#ffc270" }
 };
 
-export const vbSeparatedOffset = 2.30, vbBondedOffset = .61;
-export const vbCHBondLength = 1.06, vbCHSeparatedLength = 1.72;
 export const vbInitialYaw = Math.PI / 4, vbInitialTilt = Math.asin(1 / Math.sqrt(3));
 export const vbBondYaw = .46, vbBondTilt = .42;
 export const vbAllComponents = -1;

@@ -45,6 +45,8 @@ html:has(.bonding-lesson) { scroll-behavior: auto; }
 #shape-figure { cursor: grab; touch-action: none; }
 #shape-figure:active { cursor: grabbing; }
 .workbench figcaption { color: var(--pd-muted); font-size: .92rem; line-height: 1.52; margin-top: .6rem; }
+.model-link:not([hidden]) { display: flex; align-items: center; gap: .45rem; width: fit-content; min-height: 2.65rem; color: var(--pd-link); font-weight: 680; text-underline-offset: .2em; }
+.model-link:focus-visible { outline: 2px solid var(--pd-focus); outline-offset: 2px; border-radius: .2rem; }
 
 .instruments { grid-area: 2 / 2; display: flex; flex-direction: column; align-items: stretch; gap: .65rem; min-width: 0; }
 .work-area label { display: flex; align-items: baseline; justify-content: space-between; gap: .45rem; color: var(--pd-text); font-size: .94rem; font-weight: 680; }
@@ -122,6 +124,9 @@ html:has(.bonding-lesson) { scroll-behavior: auto; }
   .workbench { padding: 1rem; }
   .workbench figure { width: 100%; }
   .instruments { gap: .7rem; }
+}
+@media (max-width: 600px) {
+  #shape-figure { aspect-ratio: 1.3; }
 }
 @media (max-width: 420px) {
   .lesson-shell { width: calc(100% - 1rem); }

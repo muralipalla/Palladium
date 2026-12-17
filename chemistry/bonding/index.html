@@ -86,12 +86,14 @@
         <div class="example-picker"><label for="shape-example">Choose a molecule</label><select id="shape-example"></select></div>
         <figure>
           <div class="drawing"><div class="frame-title"><strong id="shape-formula">H₂O</strong><span id="shape-notation"></span></div>
-            <svg id="shape-figure" viewBox="0 0 520 280" role="img" aria-label="Rotatable ball-and-stick model"></svg>
+            <svg id="shape-figure" viewBox="0 0 520 280" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Rotatable ball-and-stick model"></svg>
           </div>
-          <figcaption id="shape-caption">Drag to rotate or use the two sliders. A violet lobe with two dots represents a lone pair.</figcaption>
+          <figcaption><span id="shape-caption">Drag to rotate or use the two sliders. Each translucent lone-pair cloud encloses two dots. A violet line connects it to the central atom.</span>
+            <a class="model-link" id="shape-vb-link" href="#valence-bond/ethene" hidden>See ethene’s σ and π bonds <span aria-hidden="true">→</span></a>
+          </figcaption>
         </figure>
         <div class="instruments">
-          <label class="check"><input id="shape-pairs" type="checkbox" checked> Show lone pairs</label>
+          <label class="check"><input id="shape-pairs" type="checkbox" checked> Show central lone pairs</label>
           <div class="rotation-controls">
             <label for="shape-turn">Turn <output for="shape-turn" id="shape-turn-value"></output></label><input id="shape-turn" type="range" min="-180" max="180" value="-18">
             <label for="shape-tilt">Tilt <output for="shape-tilt" id="shape-tilt-value"></output></label><input id="shape-tilt" type="range" min="-85" max="85" value="16">
@@ -152,7 +154,9 @@
               <button type="button" id="vb-reset">Reset view</button>
             </div>
           </div>
-          <figcaption id="vb-caption">Each color identifies one 2p orbital on each carbon. The + and − signs mark its two phases.</figcaption>
+          <figcaption><span id="vb-caption">Each color identifies one 2p orbital on each carbon. The + and − signs mark its two phases.</span>
+            <a class="model-link" id="vb-vsepr-link" href="#vsepr/ethene" hidden><span aria-hidden="true">←</span> See ethene’s VSEPR angles</a>
+          </figcaption>
         </figure>
         <div class="instruments">
           <dl class="metrics compact"><div><dt>Bond between centres</dt><dd id="vb-bonds"></dd></div><div><dt>Orbitals at the two centres</dt><dd id="vb-orbitals"></dd></div></dl>

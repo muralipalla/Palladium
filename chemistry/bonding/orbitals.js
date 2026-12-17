@@ -119,14 +119,15 @@ export function initVB() {
     animation = requestAnimationFrame(approach);
   }
 
-  function changeExample() {
-    const example = vbExamples[select.value], previous = Number(component.value);
+  function changeExample(preferred = Number(component.value)) {
+    const example = vbExamples[select.value];
     const options = [new Option("σ · end-on", 0)];
     if (example.pi) options.push(new Option(example.pi === 1 ? "π · side-on" : "π₁ · first p pair", 1));
     if (example.pi === 2) options.push(new Option("π₂ · perpendicular p pair", 2));
     if (example.pi) options.push(new Option("σ + π together", vbAllComponents));
     component.replaceChildren(...options);
-    component.value = String(example.pi ? Math.min(previous, example.pi) : 0);
+    component.value = String(example.pi ? Math.min(preferred, example.pi) : 0);
+    byId("vb-vsepr-link").hidden = select.value !== "ethene";
     const hybrid = byId("vb-hybridized");
     hybrid.disabled = byId("vb-hybrid-choice").hidden = example.atom === "H";
     if (hybrid.disabled && hybrid.checked) byId("vb-unbonded").checked = true;
@@ -138,7 +139,7 @@ export function initVB() {
     const button = event.target.closest("button");
     if (button) { focus = button.dataset.axis; render(); }
   });
-  select.addEventListener("change", changeExample);
+  select.addEventListener("change", () => changeExample());
   component.addEventListener("change", () => render());
   stages.addEventListener("change", () => { focus = "all"; render(true); });
   changeExample();
@@ -150,7 +151,14 @@ export function initVB() {
     byId("vb-view-tools").hidden = !available;
     render();
   }
-  return async function activate3D() {
+  return async function activate3D(showEtheneBonds) {
+    if (showEtheneBonds) {
+      const resetView = select.value !== "ethene" || !byId("vb-bonded").checked || Number(component.value) !== vbAllComponents;
+      select.value = "ethene";
+      byId("vb-bonded").checked = true;
+      changeExample(vbAllComponents);
+      if (showing3D && resetView) viewer.setView("reset");
+    }
     if (requested3D) return;
     requested3D = true;
     try {

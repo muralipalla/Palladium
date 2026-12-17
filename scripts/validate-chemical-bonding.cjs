@@ -81,6 +81,30 @@ async function validate() {
     });
     assert.deepEqual([...actual].sort((a, b) => a - b), expected, key + " 3D angles");
   }
+  const ethene = shapeExamples.ethene;
+  const { atoms, bonds, angles: carbonAngles } = ethene.framework;
+  assert.equal(ethene.lone.length, 0);
+  assert.deepEqual(atoms.map(atom => atom.symbol).sort(), ["C","C","H","H","H","H"]);
+  assert.ok(atoms.every(atom => Math.abs(atom.position[2]) < 1e-10), "all six ethene nuclei share one plane");
+  assert.deepEqual(bonds.filter(b => b[2] === 2), [[0,1,2]]);
+  assert.equal(bonds.filter(b => b[2] === 1).length, 4);
+  for (const [i, atom] of atoms.entries()) {
+    const incident = bonds.filter(([a,b]) => a === i || b === i);
+    assert.equal(incident.reduce((total, b) => total + b[2], 0), atom.symbol === "C" ? 4 : 1);
+    if (atom.symbol !== "C") continue;
+    const partners = incident.map(([a,b]) => a === i ? b : a);
+    assert.equal(new Set(partners).size, 3, "the double bond counts as one direction");
+    const marked = carbonAngles.filter(([,centre]) => centre === i);
+    assert.equal(marked.length, 3);
+    assert.equal(new Set(marked.map(([a,,b]) => [a,b].sort().join(","))).size, 3);
+    for (const [a,,b] of marked) {
+      assert.ok(partners.includes(a) && partners.includes(b));
+      const u = atoms[a].position.map((n,k) => n - atom.position[k]);
+      const v = atoms[b].position.map((n,k) => n - atom.position[k]);
+      const cosine = u.reduce((sum,n,k) => sum + n*v[k], 0) / (Math.hypot(...u) * Math.hypot(...v));
+      assert.ok(Math.abs(cosine + .5) < 1e-10, "each ethene angle has cos(120°) = −1/2");
+    }
+  }
   for (const [i, key] of ["ethane", "ethene", "ethyne"].entries()) {
     const example = vbExamples[key];
     assert.equal(example.pi, i);
