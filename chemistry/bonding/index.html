@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06162f">
+  <meta name="description" content="Build Lewis dot structures, count octet exceptions, turn VSEPR shapes, and explore bonding with atomic and molecular orbitals.">
+  <title>Chemical Bonding | Palladium</title>
+  <link rel="canonical" href="https://muralipalla.github.io/Palladium/chemistry/bonding/">
+  <link rel="stylesheet" href="../../css/style.css?v=midnight-1">
+  <link rel="stylesheet" href="lesson.css">
+  <script type="module" src="lesson.js"></script>
+</head>
+<body class="midnight-theme bonding-lesson">
+  <a class="skip-link" href="#lesson-nav">Skip to lessons</a>
+  <header class="site-header">
+    <nav class="top-nav" aria-label="Site navigation">
+      <a class="brand palladium-brand" href="../../index.html" aria-label="Palladium home">
+        <span class="palladium-mark" aria-hidden="true"><span class="palladium-number">46</span><span class="palladium-symbol">Pd</span></span>
+        <span class="palladium-wordmark" aria-hidden="true"><span class="palladium-name">Palla<span class="palladium-dium">dium</span></span></span>
+      </a>
+      <a class="back-link" href="../modules.html#chemistry-ionic-and-molecular">← Chemistry modules</a>
+    </nav>
+  </header>
+  <main class="lesson-shell">
+    <header class="lesson-intro">
+      <h1>Chemical Bonding</h1>
+      <p>Follow the electrons from a Lewis dot structure to the shape of a molecule and the orbitals that hold it together.</p>
+    </header>
+    <nav class="lesson-nav" id="lesson-nav" aria-label="Chemical bonding lessons">
+      <a href="#lewis-structures" aria-current="step">Lewis structures</a>
+      <a href="#octet-exceptions">Octet exceptions</a>
+      <a href="#vsepr">VSEPR shapes</a>
+      <a href="#valence-bond">Valence bond</a>
+      <a href="#molecular-orbitals">Molecular orbitals</a>
+    </nav>
+    <noscript><p>Enable JavaScript to use the interactive diagrams and controls.</p></noscript>
+
+    <section class="workbench" id="lewis-structures" aria-labelledby="lewis-title">
+      <header><h2 id="lewis-title" tabindex="-1">Kossel–Lewis dot structures</h2>
+        <p>Which electrons can each atom count? Share pairs to build a covalent molecule, or choose NaCl to transfer an electron and form ions.</p>
+      </header>
+      <div class="work-area">
+        <div class="example-picker"><label for="lewis-example">Build a structure</label><select id="lewis-example"></select></div>
+        <figure>
+          <div class="drawing"><div class="frame-title"><strong id="lewis-formula">H₂O</strong><span id="lewis-stage">Separate atoms</span></div>
+            <svg id="lewis-figure" viewBox="40 16 440 248" role="img" aria-label="Lewis electron-dot diagram"></svg>
+          </div>
+          <figcaption id="lewis-caption"></figcaption>
+        </figure>
+        <div class="instruments">
+          <div class="action-row"><button class="primary" id="lewis-add" type="button">Share a pair</button><button id="lewis-undo" type="button">Undo</button></div>
+          <label class="check"><input id="lewis-lines" type="checkbox"> Show shared pairs as bond lines</label>
+          <dl class="metrics"><div><dt>Valence electrons</dt><dd id="lewis-total"></dd></div><div><dt id="lewis-count-label">Shared pairs</dt><dd id="lewis-count"></dd></div></dl>
+          <p class="observation" id="lewis-note" aria-live="polite" aria-atomic="true"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="workbench" id="octet-exceptions" aria-labelledby="exceptions-title">
+      <header><h2 id="exceptions-title" tabindex="-1">Exceptions to the octet rule</h2>
+        <p>Choose an atom. Count each shared pair around both partners and count each lone electron only on its own atom.</p>
+      </header>
+      <div class="work-area">
+        <div class="example-picker"><label for="exception-example">Compare structures</label><select id="exception-example"></select></div>
+        <figure>
+          <div class="drawing"><div class="frame-title"><strong id="exception-formula">BF₃</strong><span id="exception-class"></span></div>
+            <svg id="exception-figure" viewBox="0 0 520 300" role="img" aria-label="Lewis structure with one atom selected"></svg>
+          </div>
+          <figcaption>Each line stands for two electrons. Tap an atom or use the atom selector to inspect its shell.</figcaption>
+        </figure>
+        <div class="instruments">
+          <label for="exception-atom">Atom to inspect</label><select id="exception-atom"></select>
+          <label class="check"><input id="exception-focus" type="checkbox" checked> Highlight the electrons counted here</label>
+          <dl class="metrics"><div><dt>Electrons around atom</dt><dd id="exception-count"></dd></div><div><dt>In whole molecule</dt><dd id="exception-total"></dd></div></dl>
+          <p class="observation" id="exception-note" aria-live="polite" aria-atomic="true"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="workbench" id="vsepr" aria-labelledby="vsepr-title">
+      <header><h2 id="vsepr-title" tabindex="-1">VSEPR and molecular shape</h2>
+        <p>Valence shell electron pair repulsion arranges regions of electron density around a central atom. A single, double, or triple bond to one neighbour counts as one region.</p>
+      </header>
+      <div class="work-area">
+        <div class="example-picker"><label for="shape-example">Choose a molecule</label><select id="shape-example"></select></div>
+        <figure>
+          <div class="drawing"><div class="frame-title"><strong id="shape-formula">H₂O</strong><span id="shape-notation"></span></div>
+            <svg id="shape-figure" viewBox="0 0 520 280" role="img" aria-label="Rotatable ball-and-stick model"></svg>
+          </div>
+          <figcaption id="shape-caption">Drag to rotate or use the two sliders. A violet lobe with two dots represents a lone pair.</figcaption>
+        </figure>
+        <div class="instruments">
+          <label class="check"><input id="shape-pairs" type="checkbox" checked> Show lone pairs</label>
+          <div class="rotation-controls">
+            <label for="shape-turn">Turn <output for="shape-turn" id="shape-turn-value"></output></label><input id="shape-turn" type="range" min="-180" max="180" value="-18">
+            <label for="shape-tilt">Tilt <output for="shape-tilt" id="shape-tilt-value"></output></label><input id="shape-tilt" type="range" min="-85" max="85" value="16">
+          </div>
+          <button id="shape-reset" type="button">Reset view</button>
+          <dl class="metrics compact"><div><dt>Electron geometry</dt><dd id="shape-domains"></dd></div><div><dt>Molecular shape</dt><dd id="shape-name"></dd></div></dl>
+          <p class="observation" id="shape-note" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="workbench" id="valence-bond" aria-labelledby="vb-title">
+      <header><h2 id="vb-title" tabindex="-1">Valence Bond Theory</h2>
+        <p>Explore carbon’s three 2p orbitals, orient its hybrids toward the hydrogen atoms, and see how σ and π bonds form.</p>
+      </header>
+      <div class="work-area">
+        <div class="example-picker">
+          <label for="vb-example">Molecule to explore</label><select id="vb-example"></select>
+          <fieldset class="vb-states" id="vb-states">
+            <legend>Formation stage</legend>
+            <div>
+              <label><input type="radio" name="vb-state" id="vb-unbonded" value="unbonded" aria-controls="vb-viewport" checked>Unbonded</label>
+              <label id="vb-hybrid-choice"><input type="radio" name="vb-state" id="vb-hybridized" value="hybridized" aria-controls="vb-viewport"><span id="vb-hybrid-name">sp³ hybrids</span></label>
+              <label><input type="radio" name="vb-state" id="vb-bonded" value="bonded" aria-controls="vb-viewport">Form bond</label>
+            </div>
+          </fieldset>
+          <div class="vb-components" id="vb-components" hidden>
+            <label for="vb-component">C–C bond components</label><select id="vb-component" aria-controls="vb-viewport"></select>
+          </div>
+        </div>
+        <figure>
+          <div class="drawing"><div class="frame-title"><strong id="vb-formula">C + C</strong><span id="vb-kind">Unbonded</span></div>
+            <div class="vb-viewport" id="vb-viewport">
+              <canvas id="vb-canvas" tabindex="0" role="img" aria-label="Rotatable orbital model" aria-describedby="vb-view-help" hidden></canvas>
+              <svg id="vb-figure" viewBox="0 0 520 280" role="img" aria-label="Orbital overlap schematic"></svg>
+            </div>
+            <div class="vb-legend">
+              <div id="vb-axis-key" role="group" aria-label="Show carbon 2p orbitals">
+                <button type="button" data-axis="all" aria-pressed="true">All 2p</button>
+                <button type="button" data-axis="x" aria-pressed="false" aria-label="Show 2p x only">2p<sub>x</sub></button>
+                <button type="button" data-axis="y" aria-pressed="false" aria-label="Show 2p y only">2p<sub>y</sub></button>
+                <button type="button" data-axis="z" aria-pressed="false" aria-label="Show 2p z only">2p<sub>z</sub></button>
+              </div>
+              <div id="vb-phase-key" hidden>
+                <span id="vb-sigma-key" hidden><i class="vb-sigma-swatch" aria-hidden="true"></i> C–C σ</span>
+                <span><i class="phase-plus" aria-hidden="true">+</i><span id="vb-plus-text">Positive phase</span></span>
+                <span id="vb-negative"><i class="phase-minus" aria-hidden="true">−</i><span id="vb-minus-text">Negative phase</span></span>
+                <span id="vb-h-key" hidden><i class="vb-h-swatch" aria-hidden="true"></i><span id="vb-h-text">H 1s</span></span>
+              </div>
+              <strong id="vb-electrons"></strong>
+            </div>
+          </div>
+          <div class="vb-view-tools" id="vb-view-tools" hidden>
+            <span id="vb-view-help">Drag or use the arrow keys to rotate.</span>
+            <div role="group" aria-label="3D viewpoint">
+              <button type="button" id="vb-side" title="Look across the bond axis">Side view</button>
+              <button type="button" id="vb-end" title="Look along the bond axis">End view</button>
+              <button type="button" id="vb-reset">Reset view</button>
+            </div>
+          </div>
+          <figcaption id="vb-caption">Each color identifies one 2p orbital on each carbon. The + and − signs mark its two phases.</figcaption>
+        </figure>
+        <div class="instruments">
+          <dl class="metrics compact"><div><dt>Bond between centres</dt><dd id="vb-bonds"></dd></div><div><dt>Orbitals at the two centres</dt><dd id="vb-orbitals"></dd></div></dl>
+          <p class="observation" id="vb-note" aria-live="polite" aria-atomic="true"></p>
+          <details class="vb-interference" id="vb-interference" hidden>
+            <summary>How interference shapes the bond</summary>
+            <p class="vb-equation">ρ ∝ φ<sub>A</sub>² + φ<sub>B</sub>² + 2φ<sub>A</sub>φ<sub>B</sub></p>
+            <p>Where the two amplitudes have the same sign, the last term increases density. Each balloon outlines a constant density for one bonding orbital, built from an equal-weight combination of two normalized teaching functions. A σ contour traces the region between the atoms. A lower contour shows the bridge on each side of a π bond’s nodal plane. In the combined view each orbital keeps its own surface.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="workbench" id="molecular-orbitals" aria-labelledby="mo-title">
+      <header><h2 id="mo-title" tabindex="-1">Molecular Orbital Theory</h2>
+        <p>Constructive overlap increases electron density between the nuclei in a bonding orbital. Antibonding orbitals have an additional node between the nuclei. Fill the lowest levels first.</p>
+      </header>
+      <div class="work-area">
+        <div class="example-picker"><label for="mo-example">Choose a species</label><select id="mo-example"></select></div>
+        <figure>
+          <div class="drawing"><div class="frame-title"><strong id="mo-formula">O₂</strong><span>Valence MO levels</span></div>
+            <svg id="mo-figure" viewBox="0 0 520 316" role="img" aria-label="Valence molecular orbital energy levels"></svg>
+          </div>
+          <figcaption id="mo-caption">Each arrow represents one electron. An asterisk (*) marks an antibonding orbital. Level spacings are schematic.</figcaption>
+        </figure>
+        <div class="instruments">
+          <div class="fill-control"><label for="mo-count">Valence electrons placed <output id="mo-count-value" for="mo-count"></output></label>
+            <div><button id="mo-minus" type="button" aria-label="Remove one electron">−</button><input id="mo-count" type="range" min="0" step="1" aria-label="Valence electrons placed"><button id="mo-plus" type="button" aria-label="Add one electron">+</button></div>
+          </div>
+          <div class="action-row"><button id="mo-clear" type="button">Clear levels</button><button id="mo-fill" class="primary" type="button">Fill species</button></div>
+          <dl class="metrics"><div><dt>Bond order</dt><dd id="mo-order"></dd></div><div><dt>Unpaired electrons</dt><dd id="mo-unpaired"></dd></div></dl>
+          <p class="observation" id="mo-note" aria-live="polite" aria-atomic="true"></p>
+        </div>
+      </div>
+    </section>
+    <nav class="lesson-pager" aria-label="Adjacent lessons"><a id="prev-lesson" href="../chemical-bonding/">← From Atoms to Ionic Solids</a><a id="next-lesson" href="#octet-exceptions">Octet exceptions →</a></nav>
+    <details class="references"><summary>Textbook references</summary>
+      <p>OpenStax <cite>Chemistry 2e</cite></p>
+      <ul>
+        <li><a href="https://openstax.org/books/chemistry-2e/pages/7-3-lewis-symbols-and-structures">Lewis symbols, structures, and octet exceptions</a></li>
+        <li><a href="https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity">VSEPR and molecular structure</a></li>
+        <li><a href="https://openstax.org/books/chemistry-2e/pages/8-1-valence-bond-theory">Valence bond theory and orbital overlap</a></li>
+        <li><a href="https://openstax.org/books/chemistry-2e/pages/8-2-hybrid-atomic-orbitals">Atomic orbitals and hybrid orbitals</a></li>
+        <li><a href="https://openstax.org/books/chemistry-2e/pages/8-3-multiple-bonds">Hybrid orbitals in double and triple bonds</a></li>
+        <li><a href="https://openstax.org/books/chemistry-2e/pages/8-4-molecular-orbital-theory">MO energy levels, bond order, and magnetism</a></li>
+      </ul>
+      <p><a href="https://chem.libretexts.org/Courses/Anoka-Ramsey_Community_College/Introduction_to_Chemistry/11%3A_Chemical_Bonding/11.02%3A_Representing_Valence_Electrons_with_Dots">Lewis dot placement around an atomic symbol</a> · Chemistry LibreTexts</p>
+    </details>
+  </main>
+</body>
+</html>
