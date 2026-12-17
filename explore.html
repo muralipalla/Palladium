@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06162f">
+  <title>Explore Palladium | Palladium</title>
+  <meta name="description" content="Try a blackbody experiment, follow a question into an interactive lesson, and find quizzes and CBSE study checklists.">
+  <link rel="canonical" href="https://muralipalla.github.io/Palladium/explore.html">
+  <link rel="stylesheet" href="css/style.css?v=midnight-1">
+  <link rel="stylesheet" href="css/discovery.css">
+  <script defer src="js/explore.js"></script>
+</head>
+<body class="midnight-theme discovery-page">
+  <header class="discovery-bar">
+    <nav class="discovery-nav" aria-label="Site navigation">
+      <a class="brand palladium-brand" href="index.html" aria-label="Palladium home">
+        <span class="palladium-mark" aria-hidden="true"><span class="palladium-number">46</span><span class="palladium-symbol">Pd</span></span>
+        <span class="palladium-name">Palladium</span>
+      </a>
+      <div><a href="explore.html" aria-current="page">Explore</a><a href="search.html">Search</a></div>
+    </nav>
+  </header>
+  <main class="discovery-shell">
+    <section class="explore-intro" aria-labelledby="explore-title">
+      <div>
+        <h1 id="explore-title">What makes <span>Palladium</span> different?</h1>
+        <p class="discovery-lede">You can send one electron through a double slit, light up a hydrogen atom or approximate a circle with straight sides. Start with a prediction, change one setting and see what happens.</p>
+        <div class="explore-actions">
+          <a class="button primary" href="#questions">Choose a question</a>
+          <a class="discovery-link" href="tour.html">Watch the 32-second tour <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="demo-card">
+        <h2>What happens to the spectrum when you double the temperature?</h2>
+        <p>Guess which way the peak will move, then switch temperatures.</p>
+        <fieldset class="demo-temperatures" id="demo-controls" hidden>
+          <legend class="visually-hidden">Blackbody temperature</legend>
+          <label><input type="radio" name="temperature" value="3000" checked>3,000 K</label>
+          <label><input type="radio" name="temperature" value="6000">6,000 K</label>
+        </fieldset>
+        <figure>
+          <img id="demo-plot" src="assets/images/explore-blackbody-3000.webp" width="820" height="390" alt="At 3,000 K the wavelength spectrum peaks at 966 nm, beyond the red end of the visible band.">
+          <figcaption><output id="demo-reading" aria-live="polite">Peak at 966 nm · infrared</output><span>Each curve is scaled to its own peak.</span></figcaption>
+        </figure>
+        <a class="discovery-link" href="simulations/Quantum/quantum_of_light.html#section-1">Try the full blackbody experiment <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="explore-section" id="questions" aria-labelledby="question-title">
+      <h2 id="question-title">Which question would you like to test?</h2>
+      <div class="question-grid">
+        <a class="question-card" href="simulations/Waves/particle_wave.html#double-slit">
+          <span class="question-topic">Particles vs Waves</span>
+          <h3>Can one electron at a time build an interference pattern?</h3>
+          <p>Leave both slits open and the path detectors off. Send one electron, then add 100 and watch the screen.</p>
+        </a>
+        <a class="question-card" href="simulations/Atom/bohr_model.html">
+          <span class="question-topic">Bohr’s Model</span>
+          <h3>Which jump gives hydrogen its red line?</h3>
+          <p>Switch on the torch. Follow the emitted photon from the atom to the spectrum screen and read its wavelength.</p>
+        </a>
+        <a class="question-card" href="chemistry/chemical-bonding/#ionization-energy">
+          <span class="question-topic">Ionization energy</span>
+          <h3>Why is magnesium’s third electron harder to remove?</h3>
+          <p>Select magnesium and compare the photon energies needed for its first three ionizations. Watch which shell loses an electron.</p>
+        </a>
+        <a class="question-card" href="calculus/limits.html#polygon-lab-title">
+          <span class="question-topic">Limits and π</span>
+          <h3>How closely can a polygon’s perimeter match a circle’s circumference?</h3>
+          <p>Start with an inscribed square. Double the number of sides, keep the radius fixed and compare the two perimeters.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="explore-section" aria-labelledby="study-title">
+      <h2 id="study-title">Find your next lesson or practise for an exam</h2>
+      <div class="study-paths">
+        <div><h3>Look up a concept</h3><p>Search for a term such as interference or VSEPR to go straight to a lesson, quiz or curriculum topic.</p><a class="discovery-link" href="search.html">Search concepts →</a></div>
+        <div><h3>Practise a skill</h3><p>Choose a subject quiz or try a word in context.</p><nav aria-label="Subject quizzes"><a href="physics/quizzes.html">Physics</a><a href="chemistry/quizzes.html">Chemistry</a><a href="quizzes/maths_skill_builders.html">Mathematics</a><a href="quizzes/advanced_vocabulary_trainer.html">Vocabulary</a></nav></div>
+        <div><h3>CBSE Curriculum</h3><p>Find Class XI and XII topics, tick off study passes and save revision notes in this browser.</p><nav aria-label="CBSE Curriculum by subject"><a href="physics/skills.html">Physics</a><a href="chemistry/review.html">Chemistry</a><a href="mathematics/skills.html">Mathematics</a></nav></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

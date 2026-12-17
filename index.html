@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="css/style.css?v=midnight-1">
   <link rel="stylesheet" href="css/subject-collections.css?v=midnight">
   <link rel="stylesheet" href="css/video-tour.css?v=flagships-1">
+  <link rel="stylesheet" href="css/discovery.css">
   <script type="importmap">
   {
     "imports": {
@@ -78,8 +79,11 @@
         </p>
 
         <div class="hero-actions">
-          <a class="button primary" href="physics/modules.html">Explore Simulations</a>
-          <a class="button secondary" href="chemistry/quizzes.html">Choose a Quiz</a>
+          <a class="button primary" href="explore.html">Explore</a>
+          <form class="concept-entry" role="search" aria-label="Search Palladium" action="search.html" method="get">
+            <input type="search" name="q" aria-label="Search for a concept" placeholder="Search a concept" maxlength="140" enterkeyhint="search">
+            <button type="submit">Search</button>
+          </form>
         </div>
       </div>
 
@@ -125,16 +129,16 @@
           </div>
         </div>
         <nav class="link-grid subject-destinations" aria-label="Physics collections">
-          <a class="app-link" href="physics/modules.html">
+          <a class="app-link" data-collection="modules" href="physics/modules.html">
             <span>Physics Interactive Modules</span>
             <small>Explore simulations and hands-on puzzles.</small>
           </a>
-          <a class="app-link" href="physics/quizzes.html">
+          <a class="app-link" data-collection="quizzes" href="physics/quizzes.html">
             <span>Physics Quizzes</span>
             <small>Practise measurements and motion, or try a puzzle.</small>
           </a>
-          <a class="app-link" href="physics/skills.html">
-            <span>CBSE Curriculum &amp; Exam Planner</span>
+          <a class="app-link" data-collection="curriculum" href="physics/skills.html">
+            <span>CBSE Curriculum</span>
             <small>Review Class XI and XII skills and prerequisites.</small>
           </a>
         </nav>
@@ -149,16 +153,16 @@
           </div>
         </div>
         <nav class="link-grid subject-destinations" aria-label="Chemistry collections">
-          <a class="app-link" href="chemistry/modules.html" id="chemistry-lessons">
+          <a class="app-link" data-collection="modules" href="chemistry/modules.html" id="chemistry-lessons">
             <span>Chemistry Interactive Modules</span>
             <small>Explore atomic models, ionic solids, and chemical bonding, or visit the titration lab.</small>
           </a>
-          <a class="app-link" href="chemistry/quizzes.html" id="chemistry-practice">
+          <a class="app-link" data-collection="quizzes" href="chemistry/quizzes.html" id="chemistry-practice">
             <span>Chemistry Quizzes</span>
             <small>Practise stoichiometry, ionic formulae, and oxidation numbers.</small>
           </a>
-          <a class="app-link" href="chemistry/review.html" id="chemistry-planner">
-            <span>CBSE Exam Planner</span>
+          <a class="app-link" data-collection="curriculum" href="chemistry/review.html" id="chemistry-planner">
+            <span>CBSE Curriculum</span>
             <small>Plan chapter revision and track progress in Classes XI and XII.</small>
           </a>
         </nav>
@@ -173,16 +177,16 @@
           </div>
         </div>
         <nav class="link-grid subject-destinations" aria-label="Mathematics collections">
-          <a class="app-link" href="mathematics/modules.html">
+          <a class="app-link" data-collection="modules" href="mathematics/modules.html">
             <span>Mathematics Interactive Modules</span>
             <small>Explore sets, functions, and limits graphically.</small>
           </a>
-          <a class="app-link" href="quizzes/maths_skill_builders.html">
+          <a class="app-link" data-collection="quizzes" href="quizzes/maths_skill_builders.html">
             <span>Mathematics Quizzes</span>
             <small>Choose a skill builder for algebra, trigonometry, vectors, or calculus.</small>
           </a>
-          <a class="app-link" href="mathematics/skills.html">
-            <span>CBSE Curriculum &amp; Exam Planner</span>
+          <a class="app-link" data-collection="curriculum" href="mathematics/skills.html">
+            <span>CBSE Curriculum</span>
             <small>Review Class XI and XII skills and prerequisites.</small>
           </a>
         </nav>

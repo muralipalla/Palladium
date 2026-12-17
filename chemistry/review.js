@@ -310,6 +310,9 @@ subtopicsToggle.addEventListener("change", () => {
   render();
 });
 
-selectCollection(0);
+const destination = new URLSearchParams(location.search);
+const requestedGroup = groups.findIndex(group => group.title === destination.get("collection"));
+if (requestedGroup >= 0) search.value = destination.get("q") || "";
+selectCollection(Math.max(0, requestedGroup));
 document.querySelector("#progress-panel").hidden = false;
 document.querySelector("#review-layout").hidden = false;

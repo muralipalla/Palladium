@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06162f">
+  <title>Search concepts | Palladium</title>
+  <meta name="description" content="Search Palladium’s interactive lessons, quizzes and CBSE curriculum topics across physics, chemistry, mathematics and vocabulary.">
+  <link rel="canonical" href="https://muralipalla.github.io/Palladium/search.html">
+  <link rel="stylesheet" href="css/style.css?v=midnight-1">
+  <link rel="stylesheet" href="css/discovery.css">
+  <script type="module" src="js/concept-search.js"></script>
+</head>
+<body class="midnight-theme discovery-page">
+  <header class="discovery-bar">
+    <nav class="discovery-nav" aria-label="Site navigation">
+      <a class="brand palladium-brand" href="index.html" aria-label="Palladium home">
+        <span class="palladium-mark" aria-hidden="true"><span class="palladium-number">46</span><span class="palladium-symbol">Pd</span></span>
+        <span class="palladium-name">Palladium</span>
+      </a>
+      <div><a href="explore.html">Explore</a><a href="search.html" aria-current="page">Search</a></div>
+    </nav>
+  </header>
+  <main class="discovery-shell search-shell">
+    <h1>Search <span>concepts</span></h1>
+    <p class="discovery-lede">Find an interactive lesson, a quiz or a topic in the CBSE Curriculum.</p>
+    <form id="concept-form" class="concept-entry" role="search" action="search.html" method="get">
+      <label class="visually-hidden" for="concept-query">Search for a concept</label>
+      <input id="concept-query" name="q" type="search" placeholder="Try interference, ionization energy or limits" maxlength="140" enterkeyhint="search">
+      <button type="submit">Search</button>
+    </form>
+    <div id="search-examples" class="search-examples"><span>Try a concept</span>
+      <a href="?q=double+slit">Double slit</a><a href="?q=VSEPR">VSEPR</a><a href="?q=limits">Limits</a><a href="?q=vocabulary">Vocabulary</a>
+    </div>
+    <p class="result-status" id="result-status" role="status"></p>
+    <div class="search-issue" id="search-issue" hidden><p id="search-issue-message"></p><button id="search-retry" type="button">Try again</button></div>
+    <ul id="concept-results" class="result-list" aria-label="Search results"></ul>
+    <button type="button" class="more-results" id="more-results" hidden>Show more results</button>
+    <noscript><p>Enable JavaScript to search by concept, or choose a subject below.</p></noscript>
+    <nav class="search-browse" aria-label="Browse by subject"><span>Browse by subject</span><a href="physics/modules.html">Physics</a><a href="chemistry/modules.html">Chemistry</a><a href="mathematics/modules.html">Mathematics</a><a href="index.html#english">English</a></nav>
+  </main>
+</body>
+</html>
