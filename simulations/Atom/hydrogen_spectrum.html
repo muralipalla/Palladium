@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#06162f">
-  <title>Hydrogen Atomic Spectrum with Diffraction Grating</title>
+  <title>Hydrogen Spectrum · Emission and Absorption</title>
   <link rel="stylesheet" href="../../css/midnight.css">
   <style>
     :root {
@@ -69,7 +69,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: 340px minmax(0, 1fr);
+      grid-template-columns: minmax(230px, 270px) minmax(0, 1fr);
       gap: 18px;
       align-items: start;
     }
@@ -105,7 +105,7 @@
     }
 
     .value {
-      color: #86efac;
+      color: #9beaff;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
@@ -131,6 +131,9 @@
       margin: 10px 0;
       color: #d7e7ff;
       line-height: 1.45;
+      justify-content: flex-start;
+      cursor: pointer;
+      font-weight: 500;
     }
 
     .toggle input {
@@ -161,17 +164,37 @@
 
     canvas {
       width: 100%;
-      height: auto;
       display: block;
-      background:
-        radial-gradient(circle at center, rgba(30, 41, 59, 0.55), rgba(2, 6, 23, 0.92)),
-        #020617;
-      border-radius: 16px;
-      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: #000;
+      border-radius: 12px;
+      border: 1px solid #6683a3;
     }
+
+    #apparatusCanvas { height: 330px; }
+    #spectrumCanvas { height: 185px; }
+    .experiment-header, .spectrum-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .experiment-header h2, .spectrum-header h2 { margin: 0; }
+    .mode-switch { display: inline-flex; padding: 3px; gap: 3px; border: 1px solid #57748e; border-radius: 11px; background: #071426; }
+    .mode-switch label { margin: 0; position: relative; display: block; cursor: pointer; }
+    .mode-switch input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .mode-switch span { display: block; padding: 6px 13px; border-radius: 7px; color: #c0d1e2; font-size: .91rem; }
+    .mode-switch input:checked + span { color: #071526; background: #9aeaff; }
+    .mode-switch input:focus-visible + span { outline: 2px solid #fff; outline-offset: 1px; }
+    .primary-controls { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 8px 22px; margin: 14px 0; }
+    .primary-controls .control { margin: 0; }
+    .primary-controls label { font-size: .9rem; }
+    .field-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 22px; margin-bottom: 12px; }
+    .field-controls label { margin: 0; font-size: .9rem; }
+    .field-controls .toggle { font-weight: 650; }
+    .field-controls input { accent-color: #83e9cd; }
+    .field-controls .orientation { align-items: center; gap: 8px; flex-wrap: wrap; }
+    .field-controls select { width: auto; max-width: 100%; padding: 6px 9px; }
+    .spectrum-header { margin-bottom: 10px; }
+    .grid > aside { align-self: start; }
 
     .canvas-grid {
       display: grid;
+      min-width: 0;
       gap: 14px;
     }
 
@@ -218,25 +241,6 @@
       margin: 0;
     }
 
-    .legend {
-      display: grid;
-      gap: 8px;
-      margin-top: 15px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .sw {
-      display: inline-block;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      margin-right: 8px;
-      vertical-align: middle;
-    }
-
     .warn {
       padding: 10px 12px;
       border-radius: 12px;
@@ -280,12 +284,20 @@
 
     @media (max-width: 960px) {
       .grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
+      .canvas-grid { grid-row: 1; }
 
       .status {
         grid-template-columns: 1fr 1fr;
       }
+    }
+    @media (max-width: 550px) {
+      .wrap { padding: 0 8px 24px; margin: 10px auto; }
+      .card, .hero { padding: 12px; }
+      .primary-controls { grid-template-columns: 1fr; gap: 10px; }
+      #apparatusCanvas { height: 290px; }
+      #spectrumCanvas { height: 177px; }
     }
   </style>
   <!-- Google tag (gtag.js) -->
@@ -308,89 +320,47 @@
       <a href="twoDhydrogen1.html">Next <span aria-hidden="true">→</span> 2D Hydrogen Orbitals</a>
     </nav>
     <section class="hero">
-      <h1>Hydrogen Atomic Spectrum from a Diffraction Grating</h1>
+      <h1>Hydrogen spectrum</h1>
       <p class="subtitle">
-        This simulation generates hydrogen wavelengths from the Rydberg formula, sends them through a diffraction
-        grating using <strong>d sin θ = mλ</strong>, and draws the separated spectral lines on a virtual screen.
-        Switch on the magnetic field to see a simplified Zeeman splitting of the spectral lines.
+        Compare light emitted by excited hydrogen with white light that has passed through hydrogen gas.
+        Vary the grating density to see how far each wavelength bends.
       </p>
     </section>
 
     <div class="grid">
       <aside class="card">
-        <h2>Controls</h2>
+        <h2>Experiment settings</h2>
 
         <div class="control">
-          <label>
-            <span>Hydrogen series</span>
-          </label>
-          <select id="seriesSelect">
-            <option value="balmer" selected>Balmer series, visible</option>
-            <option value="lyman">Lyman series, ultraviolet</option>
-            <option value="paschen">Paschen series, infrared</option>
-            <option value="brackett">Brackett series, infrared</option>
-            <option value="all">Show all listed transitions</option>
-          </select>
-        </div>
-
-        <div class="control">
-          <label>
-            <span>Maximum upper level nᵢ</span>
+          <label for="nMax">
+            <span>Maximum upper level n</span>
             <span class="value" id="nMaxVal">8</span>
           </label>
           <input id="nMax" type="range" min="3" max="14" value="8" />
         </div>
 
-        <div class="control">
-          <label>
-            <span>Grating density</span>
-            <span class="value" id="densityVal">600 lines/mm</span>
-          </label>
-          <input id="density" type="range" min="100" max="2400" step="50" value="600" />
-        </div>
-
-        <div class="control">
-          <label>
-            <span>Screen distance L</span>
-            <span class="value" id="screenVal">1.00 m</span>
-          </label>
-          <input id="screenDistance" type="range" min="40" max="250" value="100" />
-        </div>
-
-        <div class="control">
-          <label>
-            <span>Screen half-height</span>
-            <span class="value" id="heightVal">450 mm</span>
-          </label>
-          <input id="screenHeight" type="range" min="120" max="900" step="10" value="450" />
-        </div>
-
         <h3>Diffraction orders</h3>
-        <div class="toggle">
+        <label class="toggle">
           <input id="order0" type="checkbox" checked />
           <span>Show m = 0 central image</span>
-        </div>
-        <div class="toggle">
+        </label>
+        <label class="toggle">
           <input id="order1" type="checkbox" checked />
           <span>Show m = ±1</span>
-        </div>
-        <div class="toggle">
+        </label>
+        <label class="toggle">
           <input id="order2" type="checkbox" checked />
           <span>Show m = ±2</span>
-        </div>
-        <div class="toggle">
+        </label>
+        <label class="toggle">
           <input id="order3" type="checkbox" />
           <span>Show m = ±3</span>
-        </div>
+        </label>
 
-        <h3>Magnetic field / Zeeman effect</h3>
-        <div class="toggle">
-          <input id="magneticOn" type="checkbox" />
-          <span>Magnetic field ON</span>
-        </div>
+        <h3>Zeeman effect</h3>
 
         <div class="control">
-          <label>
+          <label for="bField">
             <span>Magnetic field B</span>
             <span class="value" id="bVal">5.0 T</span>
           </label>
@@ -398,49 +368,32 @@
         </div>
 
         <div class="control">
-          <label>
+          <label for="zeemanMagnification">
             <span>Zeeman visual magnification</span>
             <span class="value" id="zMagVal">120×</span>
           </label>
           <input id="zeemanMagnification" type="range" min="1" max="600" value="120" />
         </div>
 
-        <div class="control">
-          <label>
-            <span>Observation geometry</span>
-          </label>
-          <select id="geometrySelect">
-            <option value="transverse" selected>Transverse: π and σ components</option>
-            <option value="longitudinal">Longitudinal: σ components only</option>
-          </select>
-        </div>
-
         <h3>Display</h3>
-        <div class="toggle">
+        <label class="toggle">
           <input id="showLabels" type="checkbox" checked />
-          <span>Show wavelength labels</span>
-        </div>
+          <span>Show wavelength and order labels</span>
+        </label>
 
-        <div class="toggle">
+        <label class="toggle">
           <input id="showRays" type="checkbox" checked />
           <span>Show diffracted rays</span>
-        </div>
+        </label>
 
-        <div class="toggle">
+        <label class="toggle">
           <input id="showInvisible" type="checkbox" checked />
-          <span>Show UV/IR as dim lines</span>
-        </div>
+          <span>Show UV and infrared</span>
+        </label>
 
         <div class="row">
           <button id="resetBtn">Reset view</button>
           <button class="secondary" id="exportBtn">Save canvas image</button>
-        </div>
-
-        <div class="legend">
-          <div><span class="sw" style="background:#ef4444"></span>red: longer visible wavelength</div>
-          <div><span class="sw" style="background:#22c55e"></span>green/blue/violet: shorter visible wavelength</div>
-          <div><span class="sw" style="background:#94a3b8"></span>dim gray: UV or IR, not visible to eye</div>
-          <div><span class="sw" style="background:#fbbf24"></span>Zeeman split components when B is ON</div>
         </div>
 
         <div class="warn">
@@ -451,8 +404,40 @@
 
       <main class="canvas-grid">
         <section class="card">
-          <h2>Virtual grating experiment</h2>
-          <canvas id="apparatusCanvas" width="940" height="520"></canvas>
+          <div class="experiment-header">
+            <h2>Grating experiment</h2>
+            <div class="mode-switch" role="radiogroup" aria-label="Spectrum mode">
+              <label><input type="radio" name="spectrum-mode" id="emissionMode" value="emission" checked><span>Emission</span></label>
+              <label><input type="radio" name="spectrum-mode" id="absorptionMode" value="absorption"><span>Absorption</span></label>
+            </div>
+          </div>
+          <div class="primary-controls">
+            <div class="control">
+              <label for="seriesSelect">Hydrogen series</label>
+              <select id="seriesSelect">
+                <option value="balmer" selected>Balmer · visible and near UV</option>
+                <option value="lyman">Lyman · ultraviolet</option>
+                <option value="paschen">Paschen · infrared</option>
+                <option value="brackett">Brackett · infrared</option>
+                <option value="all">All four series</option>
+              </select>
+            </div>
+            <div class="control">
+              <label for="density"><span>Grating density</span><span class="value" id="densityVal">600 lines/mm</span></label>
+              <input id="density" type="range" min="100" max="2400" step="50" value="600" />
+            </div>
+          </div>
+          <div class="field-controls">
+            <label class="toggle"><input id="magneticOn" type="checkbox" aria-controls="apparatusCanvas spectrumCanvas"><span>Magnetic field</span></label>
+            <label class="orientation" for="geometrySelect">Field direction
+              <select id="geometrySelect">
+                <option value="transverse" selected>Transverse (across beam)</option>
+                <option value="longitudinal">Longitudinal (along beam)</option>
+              </select>
+            </label>
+          </div>
+          <canvas id="apparatusCanvas" width="940" height="330" role="img" aria-label="Hydrogen sample between electromagnets, diffraction grating and angular detector" aria-describedby="apparatusNote"></canvas>
+          <p class="note" id="apparatusNote"></p>
 
           <div class="status">
             <div class="pill">
@@ -461,7 +446,7 @@
             </div>
             <div class="pill">
               <b id="lineReadout">4</b>
-              <span>lines displayed</span>
+              <span>hydrogen transitions shown</span>
             </div>
             <div class="pill">
               <b id="rangeReadout">380–750 nm</b>
@@ -475,12 +460,9 @@
         </section>
 
         <section class="card">
-          <h2>Wavelength spectrum</h2>
-          <canvas id="spectrumCanvas" width="940" height="260"></canvas>
-          <p class="note">
-            The top panel shows grating separation on a screen. The lower panel shows the same lines on a wavelength axis.
-            Balmer lines are visible; Lyman is ultraviolet and Paschen/Brackett are infrared.
-          </p>
+          <div class="spectrum-header"><h2 id="spectrumHeading">Emission spectrum</h2></div>
+          <canvas id="spectrumCanvas" width="940" height="185" role="img" aria-labelledby="spectrumHeading" aria-describedby="spectrumNote"></canvas>
+          <p class="note" id="spectrumNote"></p>
         </section>
       </main>
     </div>
@@ -489,13 +471,12 @@
       <h2 id="lineHeading">Calculated spectral lines</h2>
       <div id="lineTable" role="region" aria-labelledby="lineHeading" tabindex="0"></div>
       <p class="formula">
-        Rydberg formula: 1/λ = R<sub>H</sub>(1/n<sub>f</sub><sup>2</sup> − 1/n<sub>i</sub><sup>2</sup>);
-        grating equation: d sin θ = mλ.
+        1/λ = R<sub>H</sub>(1/n<sub>lower</sub>² − 1/n<sub>upper</sub>²) &nbsp; · &nbsp; d sin θ = mλ
       </p>
       <p class="note">
-        Simplified Zeeman model used here: each line becomes a triplet λ₀ − Δλ, λ₀, λ₀ + Δλ, where
-        Δν = eB/(4πm<sub>e</sub>) and Δλ ≈ λ²Δν/c. This is the normal-Zeeman picture; real hydrogen fine structure
-        and anomalous Zeeman details are more subtle.
+        Wavelengths are in vacuum. Line widths and strengths are schematic. The normal Zeeman approximation gives
+        Δν = eB/(4πm<sub>e</sub>) and Δλ ≈ λ²Δν/c. The table gives the physical shift for each outer component.
+        <a href="https://openstax.org/books/university-physics-volume-3/pages/6-4-bohrs-model-of-the-hydrogen-atom">Emission and absorption in hydrogen</a>
       </p>
     </section>
   </div>
@@ -509,8 +490,8 @@
     const seriesSelect = document.getElementById("seriesSelect");
     const nMax = document.getElementById("nMax");
     const density = document.getElementById("density");
-    const screenDistance = document.getElementById("screenDistance");
-    const screenHeight = document.getElementById("screenHeight");
+    const emissionMode = document.getElementById("emissionMode");
+    const absorptionMode = document.getElementById("absorptionMode");
     const order0 = document.getElementById("order0");
     const order1 = document.getElementById("order1");
     const order2 = document.getElementById("order2");
@@ -525,8 +506,6 @@
 
     const nMaxVal = document.getElementById("nMaxVal");
     const densityVal = document.getElementById("densityVal");
-    const screenVal = document.getElementById("screenVal");
-    const heightVal = document.getElementById("heightVal");
     const bVal = document.getElementById("bVal");
     const zMagVal = document.getElementById("zMagVal");
 
@@ -545,10 +524,10 @@
     const c = 299792458;
 
     const seriesMap = {
-      lyman: { nf: 1, label: "Lyman", region: "UV" },
-      balmer: { nf: 2, label: "Balmer", region: "visible" },
-      paschen: { nf: 3, label: "Paschen", region: "IR" },
-      brackett: { nf: 4, label: "Brackett", region: "IR" }
+      lyman: { lower: 1, label: "Lyman", band: [90, 130] },
+      balmer: { lower: 2, label: "Balmer", band: [380, 750] },
+      paschen: { lower: 3, label: "Paschen", band: [800, 1950] },
+      brackett: { lower: 4, label: "Brackett", band: [1400, 4200] }
     };
 
     const namedBalmer = {
@@ -560,114 +539,99 @@
       "8->2": "Hζ"
     };
 
-    function wavelengthNm(ni, nf) {
-      const invLambda = RH * (1 / (nf * nf) - 1 / (ni * ni));
+    function wavelengthNm(upper, lower) {
+      const invLambda = RH * (1 / (lower * lower) - 1 / (upper * upper));
       return 1e9 / invLambda;
     }
 
-    function approximateIntensity(ni, nf) {
-      const drop = ni - nf;
-      return Math.max(0.18, 1.0 / Math.pow(drop, 0.75)) * Math.pow(nf / ni, 0.45);
+    function isVisible(nm) {
+      return nm >= 380 && nm <= 750;
     }
 
-    function visibleColor(lambdaNm, alpha = 1) {
-      let r = 0, g = 0, b = 0;
+    const visiblePalette = [
+      [380, [167, 94, 255]], [415, [139, 92, 255]], [435, [100, 99, 255]],
+      [455, [70, 100, 255]], [486, [0, 208, 255]], [500, [0, 252, 182]],
+      [520, [45, 246, 64]], [550, [157, 248, 0]], [575, [255, 241, 0]],
+      [605, [255, 148, 16]], [650, [255, 46, 35]], [750, [255, 46, 35]]
+    ];
+    const uvColor = [181, 152, 209], irColor = [210, 138, 145];
 
-      if (lambdaNm >= 380 && lambdaNm < 440) {
-        r = -(lambdaNm - 440) / (440 - 380);
-        g = 0;
-        b = 1;
-      } else if (lambdaNm < 490) {
-        r = 0;
-        g = (lambdaNm - 440) / (490 - 440);
-        b = 1;
-      } else if (lambdaNm < 510) {
-        r = 0;
-        g = 1;
-        b = -(lambdaNm - 510) / (510 - 490);
-      } else if (lambdaNm < 580) {
-        r = (lambdaNm - 510) / (580 - 510);
-        g = 1;
-        b = 0;
-      } else if (lambdaNm < 645) {
-        r = 1;
-        g = -(lambdaNm - 645) / (645 - 580);
-        b = 0;
-      } else if (lambdaNm <= 750) {
-        r = 1;
-        g = 0;
-        b = 0;
-      } else {
-        return `rgba(148, 163, 184, ${alpha * 0.48})`;
-      }
-
-      let factor = 1;
-      if (lambdaNm >= 380 && lambdaNm < 420) {
-        factor = 0.3 + 0.7 * (lambdaNm - 380) / (420 - 380);
-      } else if (lambdaNm > 700 && lambdaNm <= 750) {
-        factor = 0.3 + 0.7 * (750 - lambdaNm) / (750 - 700);
-      }
-
-      r = Math.round(255 * Math.pow(r * factor, 0.8));
-      g = Math.round(255 * Math.pow(g * factor, 0.8));
-      b = Math.round(255 * Math.pow(b * factor, 0.8));
-
-      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    function wavelengthRgb(nm) {
+      if (nm < 380) return uvColor;
+      if (nm > 750) return irColor;
+      const index = Math.max(1, visiblePalette.findIndex(stop => stop[0] >= nm));
+      const [a, from] = visiblePalette[index - 1], [b, to] = visiblePalette[index];
+      return from.map((v, i) => Math.round(v + (to[i] - v) * (nm - a) / (b - a)));
     }
 
-    function isVisible(lambdaNm) {
-      return lambdaNm >= 380 && lambdaNm <= 750;
+    function ink(rgb, alpha = 1) {
+      return "rgba(" + rgb.join(",") + "," + alpha + ")";
     }
 
-    function updateLabels() {
-      nMaxVal.textContent = nMax.value;
-      densityVal.textContent = `${density.value} lines/mm`;
-      screenVal.textContent = `${(Number(screenDistance.value) / 100).toFixed(2)} m`;
-      heightVal.textContent = `${screenHeight.value} mm`;
-      bVal.textContent = `${(Number(bField.value) / 10).toFixed(1)} T`;
-      zMagVal.textContent = `${zeemanMagnification.value}×`;
-
-      const dMeters = 1 / (Number(density.value) * 1000);
-      dReadout.textContent = `${(dMeters * 1e6).toFixed(3)} μm`;
-      rangeReadout.textContent = "380–750 nm";
-      zeemanReadout.textContent = magneticOn.checked ? `${(Number(bField.value) / 10).toFixed(1)} T` : "B off";
+    function transitionText(line) {
+      return absorptionMode.checked ? line.lower + " → " + line.upper : line.upper + " → " + line.lower;
     }
 
     function getTransitions() {
-      const choice = seriesSelect.value;
-      const maxNi = Number(nMax.value);
       const lines = [];
-
-      function addSeries(key) {
-        const s = seriesMap[key];
-        const start = s.nf + 1;
-        const end = Math.max(start, maxNi);
-
-        for (let ni = start; ni <= end; ni++) {
-          const lam = wavelengthNm(ni, s.nf);
-          const keyName = `${ni}->${s.nf}`;
-          lines.push({
-            ni,
-            nf: s.nf,
-            series: s.label,
-            region: s.region,
-            lambda: lam,
-            name: namedBalmer[keyName] || `${s.label} ${ni}→${s.nf}`,
-            intensity: approximateIntensity(ni, s.nf)
-          });
+      const selected = seriesSelect.value === "all" ? Object.values(seriesMap) : [seriesMap[seriesSelect.value]];
+      for (const series of selected) {
+        const lower = series.lower;
+        for (let upper = lower + 1; upper <= Number(nMax.value); upper++) {
+          const intensity = Math.max(.18, (upper - lower) ** -.75) * (lower / upper) ** .45;
+          lines.push({upper, lower, series: series.label, lambda: wavelengthNm(upper, lower), intensity,
+            name: namedBalmer[upper + "->" + lower] || series.label + " " + (upper - lower)});
         }
       }
-
-      if (choice === "all") {
-        addSeries("lyman");
-        addSeries("balmer");
-        addSeries("paschen");
-        addSeries("brackett");
-      } else {
-        addSeries(choice);
-      }
-
       return lines.sort((a, b) => a.lambda - b.lambda);
+    }
+
+    function spectrumBand(lines) {
+      if (seriesSelect.value === "all") return [90, 4200];
+      if (seriesSelect.value === "balmer" && lines.some(line => line.lambda < 380)) return [365, 750];
+      return seriesMap[seriesSelect.value].band;
+    }
+
+    function appliedFieldTesla() {
+      return magneticOn.checked ? Number(bField.value) / 10 : 0;
+    }
+
+    function updateLabels(lines, components) {
+      const absorbing = absorptionMode.checked, series = seriesMap[seriesSelect.value];
+      const field = appliedFieldTesla();
+      nMaxVal.textContent = nMax.value;
+      densityVal.textContent = density.value + " lines/mm";
+      bVal.textContent = (Number(bField.value) / 10).toFixed(1) + " T";
+      zMagVal.textContent = zeemanMagnification.value + "×";
+      dReadout.textContent = (1000 / Number(density.value)).toFixed(3) + " μm";
+      lineReadout.textContent = new Set(components.map(comp => comp.lower + "-" + comp.upper)).size;
+      rangeReadout.textContent = "380–750 nm";
+      zeemanReadout.textContent = magneticOn.checked ? bVal.textContent : "B off";
+      const title = absorbing ? "Absorption spectrum" : "Emission spectrum";
+      document.getElementById("spectrumHeading").textContent = title;
+      document.getElementById("lineHeading").textContent = absorbing ? "Calculated absorption lines" : "Calculated emission lines";
+      const level = series ? "n = " + series.lower : "n = 1, 2, 3 or 4";
+      const incident = seriesSelect.value === "balmer" ? "White light" : "Light from the broadband lamp";
+      const source = absorbing
+        ? incident + " passes through hydrogen gas. Atoms starting in " + level + " absorb photons and jump to higher levels."
+        : "The discharge excites hydrogen atoms. As electrons fall to " + level + ", the gas emits photons.";
+      let fieldNote = magneticOn.checked ? "The field is set to 0 T." : "The electromagnets are off.";
+      if (field > 0) {
+        fieldNote = geometrySelect.value === "transverse"
+          ? "The field points from N to S across the beam, giving a π component and two σ components."
+          : "The field points from N to S along the beam. Light passes through the pole openings, and the two σ components are seen.";
+      }
+      document.getElementById("apparatusNote").textContent = source + " " + fieldNote + " The groove count is schematic. Diffraction angles use the selected density.";
+      apparatus.setAttribute("aria-label", source + " " + fieldNote + " Diffracted light reaches a curved detector marked in degrees.");
+      let note = absorbing
+        ? "Dark lines mark wavelengths removed from the continuous beam. The model source also supplies UV and infrared light for those series."
+        : "Bright lines mark wavelengths emitted by the gas. Switch to absorption to find the dark lines at the same positions.";
+      if (showInvisible.checked && lines.some(line => !isVisible(line.lambda)))
+        note += " UV is shown in muted violet and infrared in muted red.";
+      if (!lines.length) note += " Increase the maximum upper level to include a transition in this series.";
+      else if (!showInvisible.checked && lines.every(line => !isVisible(line.lambda))) note += " Enable UV and infrared to see this series.";
+      else if (!components.length) note += " Reduce the Zeeman magnification to bring the components into this wavelength band.";
+      document.getElementById("spectrumNote").textContent = note;
     }
 
     function zeemanDeltaNm(lambdaNm, Btesla) {
@@ -678,11 +642,11 @@
     }
 
     function expandZeemanComponents(line) {
-      const B = Number(bField.value) / 10;
+      const B = appliedFieldTesla();
       const magnification = Number(zeemanMagnification.value);
       const geometry = geometrySelect.value;
 
-      if (!magneticOn.checked || B === 0) {
+      if (B === 0) {
         return [{
           ...line,
           component: "",
@@ -753,404 +717,585 @@
       return orders;
     }
 
-    function clearCanvas(ctx, w, h) {
-      ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = "#020617";
+    function prepareCanvas(canvas, ctx) {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      const pw = Math.round(w * dpr), ph = Math.round(h * dpr);
+      if (canvas.width !== pw || canvas.height !== ph) {
+        canvas.width = pw;
+        canvas.height = ph;
+      }
+      ctx.setTransform(pw / w, 0, 0, ph / h, 0, 0);
+      ctx.fillStyle = "#000";
       ctx.fillRect(0, 0, w, h);
+      return {w, h};
     }
 
-    function drawArrow(ctx, x1, y1, x2, y2, color, width = 1.4) {
-      const angle = Math.atan2(y2 - y1, x2 - x1);
-      const head = 7;
-      ctx.save();
+    function stroke(ctx, x1, y1, x2, y2, color, width = 1) {
       ctx.strokeStyle = color;
-      ctx.fillStyle = color;
       ctx.lineWidth = width;
       ctx.beginPath();
       ctx.moveTo(x1, y1);
       ctx.lineTo(x2, y2);
       ctx.stroke();
-
-      ctx.beginPath();
-      ctx.moveTo(x2, y2);
-      ctx.lineTo(x2 - head * Math.cos(angle - Math.PI / 7), y2 - head * Math.sin(angle - Math.PI / 7));
-      ctx.lineTo(x2 - head * Math.cos(angle + Math.PI / 7), y2 - head * Math.sin(angle + Math.PI / 7));
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
     }
 
-    function drawApparatus() {
-      clearCanvas(actx, apparatus.width, apparatus.height);
+    function label(ctx, text, x, y, align = "center", size = 12, color = "#e8f3ff") {
+      ctx.font = "600 " + size + "px 'Segoe UI', sans-serif";
+      ctx.textAlign = align;
+      ctx.fillStyle = color;
+      ctx.fillText(text, x, y);
+    }
 
-      const W = apparatus.width;
-      const H = apparatus.height;
-      const sourceX = 80;
-      const gratingX = 330;
-      const screenX = W - 110;
-      const centerY = H / 2;
-      const screenTop = 55;
-      const screenBottom = H - 55;
+    const tubeHalfHeight = 14;
 
-      const lines = getTransitions();
-      const components = lines.flatMap(expandZeemanComponents);
-      const orders = getOrders();
-
-      const dMeters = 1 / (Number(density.value) * 1000);
-      const L = Number(screenDistance.value) / 100;
-      const halfHeightM = Number(screenHeight.value) / 1000;
-
-      actx.save();
-
-      // optical bench
-      actx.strokeStyle = "rgba(148, 163, 184, 0.22)";
-      actx.lineWidth = 1.2;
+    function glassTube(x, y, width, glowing) {
+      const left = x - width / 2, right = x + width / 2;
+      const glass = actx.createLinearGradient(0, y - tubeHalfHeight, 0, y + tubeHalfHeight);
+      glass.addColorStop(0, glowing ? "#9c5d86" : "#507486");
+      glass.addColorStop(.23, glowing ? "#39213b" : "#0b202d");
+      glass.addColorStop(.68, glowing ? "#54243e" : "#14394b");
+      glass.addColorStop(1, glowing ? "#aa7799" : "#7397a4");
+      actx.fillStyle = glass;
       actx.beginPath();
-      actx.moveTo(45, centerY);
-      actx.lineTo(W - 45, centerY);
-      actx.stroke();
-
-      // source lamp
-      actx.fillStyle = "rgba(96, 165, 250, 0.18)";
-      actx.strokeStyle = "rgba(147, 197, 253, 0.85)";
-      actx.lineWidth = 2;
-      actx.beginPath();
-      actx.arc(sourceX, centerY, 30, 0, Math.PI * 2);
+      actx.roundRect(left, y - tubeHalfHeight, width, 2 * tubeHalfHeight, 6);
       actx.fill();
+      actx.strokeStyle = glowing ? "#ffb5dd" : "#99e2f1";
+      actx.lineWidth = 1.6;
       actx.stroke();
-
-      actx.fillStyle = "#e0f2fe";
-      actx.font = "bold 15px Segoe UI";
-      actx.textAlign = "center";
-      actx.fillText("H lamp", sourceX, centerY - 42);
-
-      // incident beam
-      drawArrow(actx, sourceX + 35, centerY, gratingX - 16, centerY, "rgba(226, 232, 240, 0.75)", 2);
-
-      // grating
-      actx.strokeStyle = "rgba(248, 250, 252, 0.95)";
-      actx.lineWidth = 3;
-      actx.beginPath();
-      actx.moveTo(gratingX, 65);
-      actx.lineTo(gratingX, H - 65);
-      actx.stroke();
-
-      for (let y = 75; y <= H - 75; y += 10) {
-        actx.strokeStyle = "rgba(96, 165, 250, 0.45)";
-        actx.lineWidth = 1;
-        actx.beginPath();
-        actx.moveTo(gratingX - 12, y);
-        actx.lineTo(gratingX + 12, y);
-        actx.stroke();
-      }
-
-      actx.fillStyle = "#dbeafe";
-      actx.fillText("diffraction grating", gratingX, 44);
-
-      // screen
-      actx.strokeStyle = "rgba(226, 232, 240, 0.85)";
-      actx.lineWidth = 2;
-      actx.beginPath();
-      actx.moveTo(screenX, screenTop);
-      actx.lineTo(screenX, screenBottom);
-      actx.stroke();
-      actx.fillStyle = "#dbeafe";
-      actx.fillText("screen", screenX, 44);
-
-      // screen scale ticks
-      actx.textAlign = "left";
-      actx.font = "12px Segoe UI";
-      actx.fillStyle = "rgba(203, 213, 225, 0.78)";
-      for (let frac = -1; frac <= 1; frac += 0.5) {
-        const y = centerY - frac * (screenBottom - screenTop) / 2;
-        actx.strokeStyle = "rgba(148, 163, 184, 0.20)";
-        actx.beginPath();
-        actx.moveTo(screenX - 10, y);
-        actx.lineTo(screenX + 10, y);
-        actx.stroke();
-        actx.fillText(`${(frac * Number(screenHeight.value)).toFixed(0)} mm`, screenX + 16, y + 4);
-      }
-
-      let displayedMarks = 0;
-
-      for (const comp of components) {
-        if (!showInvisible.checked && !isVisible(comp.lambdaTrue)) continue;
-
-        for (const m of orders) {
-          const lambdaM = comp.lambdaDisplay * 1e-9;
-          const sinTheta = m * lambdaM / dMeters;
-
-          if (Math.abs(sinTheta) > 1) continue;
-
-          const theta = Math.asin(sinTheta);
-          const yMeters = L * Math.tan(theta);
-
-          if (Math.abs(yMeters) > halfHeightM) continue;
-
-          const y = centerY - (yMeters / halfHeightM) * ((screenBottom - screenTop) / 2);
-
-          const alphaBase = isVisible(comp.lambdaTrue) ? 0.95 : 0.28;
-          const intensity = Math.min(1, comp.intensity * (comp.componentWeight || 1));
-          const color = magneticOn.checked && comp.component ? "rgba(251, 191, 36, 0.86)" : visibleColor(comp.lambdaTrue, alphaBase);
-
-          if (showRays.checked) {
-            actx.strokeStyle = visibleColor(comp.lambdaTrue, isVisible(comp.lambdaTrue) ? 0.30 * intensity : 0.10);
-            actx.lineWidth = isVisible(comp.lambdaTrue) ? 1.0 + intensity : 0.8;
-            actx.beginPath();
-            actx.moveTo(gratingX, centerY);
-            actx.lineTo(screenX, y);
-            actx.stroke();
-          }
-
-          // line mark on screen
-          actx.strokeStyle = color;
-          actx.lineWidth = isVisible(comp.lambdaTrue) ? 2.0 + 3.2 * intensity : 1.3;
+      if (glowing) {
+        actx.save();
+        actx.shadowColor = "#ff85c3";
+        actx.shadowBlur = 8;
+        stroke(actx, left + 5, y, right - 5, y, "#ffbaea", 3);
+        actx.restore();
+      } else {
+        actx.fillStyle = "#a2deec";
+        for (const [fraction, offset] of [[.18,-5], [.38,5], [.52,-3], [.68,7], [.82,-6]]) {
           actx.beginPath();
-          actx.moveTo(screenX - 18, y);
-          actx.lineTo(screenX + 18, y);
-          actx.stroke();
-
-          // glow
-          actx.strokeStyle = visibleColor(comp.lambdaTrue, isVisible(comp.lambdaTrue) ? 0.20 : 0.07);
-          actx.lineWidth = 9;
-          actx.beginPath();
-          actx.moveTo(screenX - 16, y);
-          actx.lineTo(screenX + 16, y);
-          actx.stroke();
-
-          if (showLabels.checked && displayedMarks < 24) {
-            actx.fillStyle = isVisible(comp.lambdaTrue) ? "#e2e8f0" : "rgba(203, 213, 225, 0.55)";
-            actx.font = "11px Segoe UI";
-            actx.textAlign = m >= 0 ? "left" : "right";
-            const labelX = m >= 0 ? screenX + 26 : screenX - 26;
-            const compLabel = comp.component ? ` ${comp.component}` : "";
-            actx.fillText(`${comp.name}${compLabel}, m=${m}`, labelX, y - 2);
-          }
-
-          displayedMarks++;
+          actx.arc(left + fraction * width, y + offset, 1.5, 0, 2 * Math.PI);
+          actx.fill();
         }
       }
+      actx.fillStyle = "#94a7bb";
+      for (const end of [left, right]) actx.fillRect(end - 2, y - 10, 4, 20);
+    }
 
+    function drawWhiteLamp(x, y, compact) {
+      const light = actx.createRadialGradient(x, y, 1, x, y, 21);
+      light.addColorStop(0, "#fff");
+      light.addColorStop(.43, "#fff3ce");
+      light.addColorStop(1, "transparent");
+      actx.fillStyle = light;
+      actx.fillRect(x - 21, y - 21, 42, 42);
+      actx.beginPath();
+      actx.arc(x, y, compact ? 9 : 13, 0, 2 * Math.PI);
+      actx.fillStyle = "#fff8dc";
+      actx.fill();
+      actx.strokeStyle = "#f1d598";
+      actx.lineWidth = 1.5;
+      actx.stroke();
+      const base = y + (compact ? 8 : 11);
+      actx.fillStyle = "#a6b5c4";
+      actx.fillRect(x - 5, base, 10, 7);
+      stroke(actx, x - 4, base + 4, x + 4, base + 4, "#45566c");
+      actx.beginPath();
+      actx.moveTo(x - 3, base);
+      actx.lineTo(x - 4, y - 1);
+      actx.lineTo(x, y + 2);
+      actx.lineTo(x + 4, y - 1);
+      actx.lineTo(x + 3, base);
+      actx.strokeStyle = "#a6773e";
+      actx.stroke();
+      label(actx, "White light", x, y + (compact ? 45 : 37), "center", compact ? 11 : 14);
+    }
+
+    function drawPolePiece(halfFace, depth, bore, north, powered) {
+      actx.save();
+      if (bore) {
+        // Section through a drilled pole shoe. The beam passes through the central opening.
+        actx.beginPath();
+        actx.rect(-halfFace - 1, -1, halfFace + 1 - bore, depth + 2);
+        actx.rect(bore, -1, halfFace + 1 - bore, depth + 2);
+        actx.clip();
+      }
+      const core = .62 * halfFace;
+      actx.fillStyle = "#667e91";
+      actx.fillRect(-core, 0, 2 * core, depth);
+      const nose = .43 * depth;
+      const steel = actx.createLinearGradient(0, 0, 0, nose);
+      steel.addColorStop(0, powered ? (north ? "#ffac96" : "#a3d4ff") : "#becbd6");
+      steel.addColorStop(.28, powered ? (north ? "#dd6757" : "#548fda") : "#8399aa");
+      steel.addColorStop(1, powered ? (north ? "#934542" : "#355c93") : "#465c70");
+      actx.fillStyle = steel;
+      actx.beginPath();
+      actx.moveTo(-halfFace, 0);
+      actx.lineTo(halfFace, 0);
+      actx.lineTo(halfFace, nose * .45);
+      actx.lineTo(core, nose);
+      actx.lineTo(-core, nose);
+      actx.lineTo(-halfFace, nose * .45);
+      actx.closePath();
+      actx.fill();
+
+      const coil = .82 * halfFace;
+      const turns = depth < 20 ? 3 : 4;
+      const pitch = depth * .43 / turns;
+      actx.fillStyle = "#693d2c";
+      actx.fillRect(-coil, nose, 2 * coil, turns * pitch);
+      for (let i = 0; i < turns; i++) {
+        const at = nose + (i + .5) * pitch;
+        stroke(actx, -coil, at, coil, at, "#e9a671", Math.min(2, pitch * .58));
+      }
+      actx.fillStyle = "#9db1c2";
+      actx.fillRect(-coil, .90 * depth, 2 * coil, .10 * depth);
+      actx.restore();
+    }
+
+    function drawGapField(halfFace, gap, bore, field) {
+      // Local +y runs from the north face to the south face in either orientation.
+      const pairs = 1 + Math.round(2 * field / 10);
+      const spacing = (.88 * halfFace - bore) / pairs;
+      // In the axial view the innermost lines pass through the gas beside the light beam.
+      const first = bore ? .3 : .5;
+      const head = Math.min(3.5, spacing * .33);
+      const tip = bore ? gap * .18 : -gap * .53;
+      const color = ink([115, 245, 201], .78 + .20 * field / 10);
+      for (let i = 0; i < pairs; i++) {
+        for (const side of [-1, 1]) {
+          const x = side * (bore + (i + first) * spacing);
+          stroke(actx, x, -gap, x, gap, color, 1.5);
+          actx.beginPath();
+          actx.moveTo(x, tip);
+          actx.lineTo(x - head, tip - 5.5);
+          actx.lineTo(x + head, tip - 5.5);
+          actx.closePath();
+          actx.fillStyle = color;
+          actx.fill();
+        }
+      }
+    }
+
+    function drawElectromagnets(x, y, tubeWidth, compact, longitudinal) {
+      const field = appliedFieldTesla();
+      const halfFace = longitudinal ? (compact ? 21 : 29) : tubeWidth * .51;
+      const gap = longitudinal ? tubeWidth / 2 + 4 : (compact ? 33 : 40);
+      const depth = longitudinal ? (compact ? 14 : 23) : (compact ? 29 : 35);
+      const bore = longitudinal ? (compact ? 4.5 : 6) : 0;
+      actx.save();
+      actx.translate(x, y);
+      if (longitudinal) actx.rotate(-Math.PI / 2);
+      for (const side of [-1, 1]) {
+        actx.save();
+        actx.scale(1, side);
+        actx.translate(0, gap);
+        drawPolePiece(halfFace, depth, bore, side < 0, field > 0);
+        actx.restore();
+      }
+      if (field > 0) drawGapField(halfFace, gap, bore, field);
       actx.restore();
 
-      lineReadout.textContent = lines.length;
-    }
-
-    function drawSpectrum() {
-      clearCanvas(sctx, spectrum.width, spectrum.height);
-
-      const W = spectrum.width;
-      const H = spectrum.height;
-      const left = 58;
-      const right = W - 32;
-      const top = 34;
-      const bottom = H - 48;
-
-      const lines = getTransitions();
-      const components = lines.flatMap(expandZeemanComponents);
-
-      let minLam = 90;
-      let maxLam = 2100;
-
-      if (seriesSelect.value === "balmer") {
-        minLam = 380;
-        maxLam = 750;
-      } else if (seriesSelect.value === "lyman") {
-        minLam = 85;
-        maxLam = 130;
-      } else if (seriesSelect.value === "paschen") {
-        minLam = 800;
-        maxLam = 1900;
-      } else if (seriesSelect.value === "brackett") {
-        minLam = 1400;
-        maxLam = 4100;
-      }
-
-      function xMap(lambda) {
-        return left + (lambda - minLam) / (maxLam - minLam) * (right - left);
-      }
-
-      // axis
-      sctx.save();
-      sctx.strokeStyle = "rgba(203, 213, 225, 0.55)";
-      sctx.lineWidth = 1.2;
-      sctx.beginPath();
-      sctx.moveTo(left, bottom);
-      sctx.lineTo(right, bottom);
-      sctx.stroke();
-
-      sctx.fillStyle = "rgba(203, 213, 225, 0.85)";
-      sctx.font = "12px Segoe UI";
-      sctx.textAlign = "center";
-
-      const tickCount = 8;
-      for (let i = 0; i <= tickCount; i++) {
-        const lambda = minLam + i * (maxLam - minLam) / tickCount;
-        const x = xMap(lambda);
-        sctx.strokeStyle = "rgba(148, 163, 184, 0.24)";
-        sctx.beginPath();
-        sctx.moveTo(x, top);
-        sctx.lineTo(x, bottom + 7);
-        sctx.stroke();
-
-        sctx.fillText(lambda.toFixed(0), x, bottom + 25);
-      }
-
-      sctx.fillStyle = "#dbeafe";
-      sctx.font = "14px Segoe UI";
-      sctx.fillText("wavelength λ (nm)", (left + right) / 2, H - 10);
-
-      // visible band marker
-      const vx1 = xMap(380);
-      const vx2 = xMap(750);
-      if (vx2 >= left && vx1 <= right) {
-        const a = Math.max(left, vx1);
-        const b = Math.min(right, vx2);
-        const grad = sctx.createLinearGradient(a, 0, b, 0);
-        grad.addColorStop(0.00, "rgba(120, 81, 169, 0.25)");
-        grad.addColorStop(0.18, "rgba(0, 0, 255, 0.20)");
-        grad.addColorStop(0.36, "rgba(0, 255, 255, 0.16)");
-        grad.addColorStop(0.52, "rgba(0, 255, 0, 0.14)");
-        grad.addColorStop(0.70, "rgba(255, 255, 0, 0.16)");
-        grad.addColorStop(0.84, "rgba(255, 128, 0, 0.18)");
-        grad.addColorStop(1.00, "rgba(255, 0, 0, 0.20)");
-        sctx.fillStyle = grad;
-        sctx.fillRect(a, top, b - a, bottom - top);
-      }
-
-      for (const comp of components) {
-        if (!showInvisible.checked && !isVisible(comp.lambdaTrue)) continue;
-
-        const x = xMap(comp.lambdaDisplay);
-        if (x < left || x > right) continue;
-
-        const intensity = Math.min(1, comp.intensity * (comp.componentWeight || 1));
-        const color = magneticOn.checked && comp.component ? "rgba(251, 191, 36, 0.90)" : visibleColor(comp.lambdaTrue, isVisible(comp.lambdaTrue) ? 0.95 : 0.35);
-
-        sctx.strokeStyle = color;
-        sctx.lineWidth = isVisible(comp.lambdaTrue) ? 2.2 + 4.5 * intensity : 1.4;
-        sctx.beginPath();
-        sctx.moveTo(x, bottom);
-        sctx.lineTo(x, top + (1 - intensity) * 85);
-        sctx.stroke();
-
-        // glow
-        sctx.strokeStyle = visibleColor(comp.lambdaTrue, isVisible(comp.lambdaTrue) ? 0.18 : 0.07);
-        sctx.lineWidth = 12;
-        sctx.beginPath();
-        sctx.moveTo(x, bottom);
-        sctx.lineTo(x, top + (1 - intensity) * 85);
-        sctx.stroke();
-
-        if (showLabels.checked && isVisible(comp.lambdaTrue)) {
-          sctx.save();
-          sctx.translate(x + 4, top + 12);
-          sctx.rotate(-Math.PI / 2);
-          sctx.fillStyle = "#e2e8f0";
-          sctx.font = "11px Segoe UI";
-          sctx.textAlign = "left";
-          const compText = comp.component ? ` ${comp.component}` : "";
-          sctx.fillText(`${comp.name}${compText} ${comp.lambdaTrue.toFixed(1)} nm`, 0, 0);
-          sctx.restore();
+      const extent = longitudinal ? halfFace : gap + depth;
+      const top = y - extent - (longitudinal ? 23 : 9);
+      label(actx, field > 0 ? "B = " + field.toFixed(1) + " T" : "Electromagnets",
+        x, top, "center", compact ? 11 : 13, field > 0 ? "#99f4d8" : "#c6d7e5");
+      if (field > 0) {
+        for (const side of [-1, 1]) {
+          const lx = longitudinal ? x + side * (gap + depth / 2) : x;
+          const ly = longitudinal ? y + halfFace + 11 : y + side * (gap + depth * .19) + 3.5;
+          label(actx, side < 0 ? "N" : "S", lx, ly, "center", compact ? 10 : 12,
+            longitudinal ? (side < 0 ? "#ffc0a8" : "#bedfff") : "#101826");
         }
       }
-
-      sctx.restore();
     }
 
-    function updateTable() {
-      const lines = getTransitions();
-
-      let html = `
-        <table>
-          <tr>
-            <th>Line</th>
-            <th>Transition</th>
-            <th>Series</th>
-            <th>λ (nm)</th>
-            <th>Region</th>
-            <th>True Zeeman Δλ at selected B</th>
-          </tr>
-      `;
-
-      const B = Number(bField.value) / 10;
-
-      for (const line of lines) {
-        const region = isVisible(line.lambda) ? "visible" : (line.lambda < 380 ? "UV" : "IR");
-        const delta = zeemanDeltaNm(line.lambda, B);
-
-        html += `
-          <tr>
-            <td>${line.name}</td>
-            <td>${line.ni} → ${line.nf}</td>
-            <td>${line.series}</td>
-            <td>${line.lambda.toFixed(3)}</td>
-            <td>${region}</td>
-            <td>${magneticOn.checked ? delta.toExponential(3) + " nm" : "B off"}</td>
-          </tr>
-        `;
+    function drawSampleLabel(x, y, width, compact, longitudinal, absorbing) {
+      const color = absorbing ? "#b0eaff" : "#ffc2e3";
+      const size = compact ? 12 : 14;
+      const kind = absorbing ? "gas" : "lamp";
+      // Point to the top edge of the glass from the open space between the poles.
+      const reach = longitudinal ? 10 : (compact ? 16 : 22);
+      const tipX = longitudinal ? x + reach : x - width / 2 + 8;
+      const tipY = y - tubeHalfHeight;
+      const startX = tipX - reach, startY = tipY - reach;
+      if (longitudinal) {
+        label(actx, "Hydrogen " + kind, startX, startY - 5, "center", size, color);
+      } else {
+        const right = startX - 5, baseline = startY + 3;
+        actx.font = "600 " + size + "px 'Segoe UI', sans-serif";
+        if (actx.measureText("Hydrogen lamp").width <= right - 4) {
+          label(actx, "Hydrogen " + kind, right, baseline, "right", size, color);
+        } else {
+          label(actx, "Hydrogen", right, baseline - size - 2, "right", size, color);
+          label(actx, kind, right, baseline, "right", size, color);
+        }
       }
+      stroke(actx, startX, startY, tipX, tipY, color, 1.5);
+      actx.fillStyle = color;
+      actx.beginPath();
+      actx.moveTo(tipX, tipY);
+      actx.lineTo(tipX - 6, tipY - 1.5);
+      actx.lineTo(tipX - 1.5, tipY - 6);
+      actx.closePath();
+      actx.fill();
+    }
 
-      html += "</table>";
-      lineTable.innerHTML = html;
+    function drawSource(gratingX, y, compact) {
+      const absorbing = absorptionMode.checked;
+      const longitudinal = geometrySelect.value === "longitudinal";
+      const lamp = Math.max(31, gratingX * .15);
+      const tip = gratingX - (compact ? 12 : 17);
+      const lampEdge = lamp + (compact ? 9 : 13);
+      const sample = (lampEdge + tip) / 2;
+      const width = Math.min(compact ? 64 : 116, (tip - lampEdge) * .46);
+      if (absorbing) {
+        stroke(actx, lampEdge, y, sample - width / 2, y, "#f6f8fb", 2.5);
+        drawWhiteLamp(lamp, y, compact);
+      }
+      const beamColor = absorbing ? "#f0f5fa" : "#f4a5d3";
+      stroke(actx, sample + width / 2 + 2, y, tip - 2, y, beamColor, 2.4);
+      actx.beginPath();
+      actx.moveTo(tip - 6, y - 4);
+      actx.lineTo(tip, y);
+      actx.lineTo(tip - 6, y + 4);
+      actx.closePath();
+      actx.fillStyle = beamColor;
+      actx.fill();
+      glassTube(sample, y, width, !absorbing);
+      drawElectromagnets(sample, y, width, compact, longitudinal);
+      drawSampleLabel(sample, y, width, compact, longitudinal, absorbing);
+    }
+
+    function drawGrating(x, y, compact) {
+      const height = compact ? 122 : 140, width = compact ? 18 : 28;
+      const left = x - width / 2, top = y - height / 2;
+      // Ten grooves make the minimum setting recognizable. Each slider step adds one.
+      const stepsAboveMinimum = (Number(density.value) - Number(density.min)) / Number(density.step);
+      const count = 10 + Math.round(stepsAboveMinimum);
+      const pitch = (height - 4) / count;
+      actx.fillStyle = "#172b42";
+      actx.fillRect(left, top, width, height);
+      actx.strokeStyle = "#9cb8ce";
+      actx.lineWidth = 1;
+      actx.strokeRect(left, top, width, height);
+      const pixelScale = apparatus.height / apparatus.clientHeight;
+      const groovePixels = Math.max(1, Math.round(Math.min(2, pitch * .46) * pixelScale));
+      actx.fillStyle = "#c6f1ff";
+      for (let i = 0; i < count; i++) {
+        const center = top + 2 + (i + .5) * pitch;
+        // Align the two edges to pixels so adjacent grooves still resolve at 1×.
+        const grooveTop = Math.round(center * pixelScale - groovePixels / 2) / pixelScale;
+        actx.fillRect(left + 2, grooveTop, width - 4, groovePixels / pixelScale);
+      }
+      label(actx, "Grating", x - 2, top - 9, "center", compact ? 11 : 14);
+    }
+
+    function arcStroke(x, y, radius, start, end, color, width) {
+      actx.strokeStyle = color;
+      actx.lineWidth = width;
+      actx.beginPath();
+      actx.arc(x, y, radius, start, end);
+      actx.stroke();
+    }
+
+    function drawOrderPair(detector, angle, halfWidth, rgb, rayOpacity, rayWidth = 1) {
+      const {x, y, radius} = detector;
+      for (const side of [-1, 1]) {
+        const a = side * angle;
+        if (showRays.checked && rayOpacity > 0) {
+          stroke(actx, x, y, x + (radius - 4) * Math.cos(a), y + (radius - 4) * Math.sin(a),
+            ink(rgb, rayOpacity), rayWidth);
+        }
+        arcStroke(x, y, radius, a - halfWidth, a + halfWidth, ink(rgb), 8);
+      }
+    }
+
+    function drawEmissionOrders(detector, orders) {
+      for (const {m, spots} of orders) {
+        for (const {angle, comp} of spots) {
+          const halfWidth = (.7 + .55 * comp.intensity * comp.componentWeight) / detector.radius;
+          const opacity = (.48 + .38 * comp.intensity) / Math.sqrt(m);
+          drawOrderPair(detector, angle, halfWidth, wavelengthRgb(comp.lambdaTrue), opacity, 1.35);
+        }
+      }
+    }
+
+    function drawAbsorptionOrders(detector, orders, band, groovesPerMm) {
+      // Each angle can receive different wavelengths from overlapping orders.
+      // Combine transmitted light after applying each order's own absorption.
+      const steps = Math.ceil(detector.radius * Math.PI);
+      const angleStep = Math.PI / (2 * steps);
+      for (let i = 0; i < steps; i++) {
+        const angle = (i + .5) * angleStep;
+        const sum = [0, 0, 0];
+        let illuminated = false;
+        for (const {m, spots} of orders) {
+          const nm = Math.sin(angle) * 1e6 / (m * groovesPerMm);
+          if (nm < band[0] || nm > band[1] || (!showInvisible.checked && !isVisible(nm))) continue;
+          illuminated = true;
+          let transmission = 1;
+          for (const spot of spots) {
+            const gap = Math.abs(spot.angle - angle) * detector.radius;
+            if (gap >= 3) continue;
+            const wing = Math.max(0, gap - .5);
+            const depth = .94 + .05 * spot.comp.intensity * spot.comp.componentWeight;
+            transmission *= 1 - depth * Math.exp(-1.3 * wing * wing);
+          }
+          const rgb = wavelengthRgb(nm);
+          for (let k = 0; k < 3; k++) sum[k] += rgb[k] * transmission / Math.sqrt(m);
+        }
+        if (illuminated) {
+          const rgb = sum.map(v => Math.min(255, Math.round(v)));
+          const rayOpacity = i % 5 === 0 ? .36 : 0;
+          drawOrderPair(detector, angle, angleStep / 2 + .3 / detector.radius, rgb, rayOpacity);
+        }
+      }
+    }
+
+    function drawCentralImage(detector, components, band) {
+      let color;
+      if (absorptionMode.checked) {
+        const includesVisible = band[0] <= 750 && band[1] >= 380;
+        if (!includesVisible && !showInvisible.checked) return;
+        color = includesVisible ? "#fffaf1" : ink(wavelengthRgb(band[0]));
+      } else {
+        if (!components.length) return;
+        const sum = [0, 0, 0];
+        for (const comp of components) {
+          const rgb = wavelengthRgb(comp.lambdaTrue);
+          for (let k = 0; k < 3; k++) sum[k] += rgb[k] * comp.intensity * comp.componentWeight;
+        }
+        const peak = Math.max(...sum);
+        color = ink(sum.map(v => Math.round(255 * v / peak)));
+      }
+      const {x, y, radius} = detector;
+      if (showRays.checked) stroke(actx, x, y, x + radius - 5, y, color, 1.8);
+      arcStroke(x, y, radius, -1.6 / radius, 1.6 / radius, color, 9);
+    }
+
+    function drawOrderLabels(detector, orders, band, groovesPerMm) {
+      const {x, y, radius} = detector;
+      let previousY = y;
+      for (const {m, spots} of orders) {
+        let angle;
+        if (absorptionMode.checked) {
+          const low = showInvisible.checked ? band[0] : Math.max(380, band[0]);
+          const high = Math.min(showInvisible.checked ? band[1] : Math.min(750, band[1]), 1e6 / (m * groovesPerMm));
+          if (low >= high) continue;
+          angle = Math.asin(m * groovesPerMm * Math.sqrt(low * high) / 1e6);
+        } else {
+          if (!spots.length) continue;
+          angle = spots.reduce((best, spot) => spot.comp.intensity > best.comp.intensity ? spot : best).angle;
+        }
+        const lx = x + radius * .64 * Math.cos(angle);
+        const ly = y - radius * .64 * Math.sin(angle) - 3;
+        if (previousY - ly < 13) continue;
+        const text = "m = +" + m;
+        actx.font = "600 11px 'Segoe UI', sans-serif";
+        actx.textAlign = "center";
+        actx.lineWidth = 3;
+        actx.strokeStyle = "#000";
+        actx.strokeText(text, lx, ly);
+        label(actx, text, lx, ly, "center", 11);
+        previousY = ly;
+      }
+    }
+
+    function drawApparatus(components, band) {
+      const {w, h} = prepareCanvas(apparatus, actx);
+      const compact = w < 500;
+      const radius = Math.min((h - 74) / 2, w * .33);
+      const x = w - radius - Math.max(33, w * .09);
+      const y = h / 2 + 4;
+      const detector = {x, y, radius};
+      const groovesPerMm = Number(density.value);
+      const orders = getOrders();
+      const positiveOrders = orders.filter(m => m > 0).map(m => {
+        const spots = [];
+        for (const comp of components) {
+          const sine = m * comp.lambdaDisplay * groovesPerMm / 1e6;
+          if (sine <= 1) spots.push({angle: Math.asin(sine), comp});
+        }
+        return {m, spots};
+      });
+
+      actx.save();
+      arcStroke(x, y, radius, -Math.PI / 2, Math.PI / 2, "#8ca8c4", 12);
+      arcStroke(x, y, radius, -Math.PI / 2, Math.PI / 2, "#132235", 9);
+      for (const degrees of [-60, -30, 0, 30, 60]) {
+        const radians = degrees * Math.PI / 180;
+        const dx = Math.cos(radians), dy = -Math.sin(radians);
+        stroke(actx, x + (radius + 6) * dx, y + (radius + 6) * dy,
+          x + (radius + 11) * dx, y + (radius + 11) * dy, "#abc7db");
+        label(actx, degrees + "°", x + (radius + 13) * dx, y + (radius + 13) * dy + 4,
+          "left", compact ? 10 : 13, "#c7d8e8");
+      }
+      label(actx, "Detector", x + radius * .58, 20, "center", compact ? 12 : 15);
+      if (absorptionMode.checked) drawAbsorptionOrders(detector, positiveOrders, band, groovesPerMm);
+      else drawEmissionOrders(detector, positiveOrders);
+      if (orders.includes(0)) drawCentralImage(detector, components, band);
+      if (showLabels.checked) drawOrderLabels(detector, positiveOrders, band, groovesPerMm);
+      drawSource(x, y, compact);
+      drawGrating(x, y, compact);
+      actx.restore();
+    }
+
+    function drawContinuum(left, right, top, bottom, band, xAt) {
+      const [min, max] = band;
+      const height = bottom - top;
+      if (showInvisible.checked && min < 380) {
+        sctx.fillStyle = ink(uvColor);
+        sctx.fillRect(left, top, xAt(Math.min(max, 380)) - left, height);
+      }
+      if (showInvisible.checked && max > 750) {
+        const x = xAt(Math.max(min, 750));
+        sctx.fillStyle = ink(irColor);
+        sctx.fillRect(x, top, right - x, height);
+      }
+      const low = Math.max(min, 380), high = Math.min(max, 750);
+      if (high <= low) return;
+      const start = xAt(low), end = xAt(high);
+      const colors = sctx.createLinearGradient(start, 0, end, 0);
+      colors.addColorStop(0, ink(wavelengthRgb(low)));
+      for (const [nm, rgb] of visiblePalette) {
+        if (nm > low && nm < high) colors.addColorStop((xAt(nm) - start) / (end - start), ink(rgb));
+      }
+      colors.addColorStop(1, ink(wavelengthRgb(high)));
+      sctx.fillStyle = colors;
+      sctx.fillRect(start, top, end - start, height);
+    }
+
+    function drawWavelengthLabels(lines, components, xAt, top, width) {
+      const lanes = [[], []];
+      const size = width >= 600 ? 12 : 11;
+      sctx.font = "600 " + size + "px 'Segoe UI', sans-serif";
+      // Reserve two rows for the strongest labels. The table lists every line.
+      for (const line of [...lines].sort((a, b) => b.intensity - a.intensity)) {
+        if (!components.some(c => c.upper === line.upper && c.lower === line.lower)) continue;
+        const x = xAt(line.lambda);
+        const text = line.name + " " + line.lambda.toFixed(1);
+        const length = sctx.measureText(text).width;
+        const left = Math.max(3, Math.min(x - length / 2, width - length - 3));
+        const right = left + length;
+        const lane = lanes.findIndex(row => row.every(item => right + 5 < item.left || left > item.right + 5));
+        if (lane < 0) continue;
+        const y = top - 8 - lane * 18;
+        lanes[lane].push({text, left, right, y});
+        stroke(sctx, x, y + 3, x, top - 1, "#657c91");
+      }
+      sctx.textAlign = "left";
+      sctx.strokeStyle = "#000";
+      sctx.lineWidth = 3;
+      for (const {text, left, y} of lanes.flat()) {
+        sctx.strokeText(text, left, y);
+        label(sctx, text, left, y, "left", size);
+      }
+    }
+
+    function drawSpectrum(lines, components, band) {
+      const {w, h} = prepareCanvas(spectrum, sctx);
+      const left = 16, right = w - 17, top = 51, bottom = h - 47;
+      const [min, max] = band;
+      const logarithmic = seriesSelect.value === "all";
+      function xAt(nm) {
+        const fraction = logarithmic ? Math.log(nm / min) / Math.log(max / min) : (nm - min) / (max - min);
+        return left + (right - left) * fraction;
+      }
+      const absorbing = absorptionMode.checked;
+      sctx.strokeStyle = "#70869d";
+      sctx.lineWidth = 1;
+      sctx.strokeRect(left - .5, top - .5, right - left + 1, bottom - top + 1);
+      sctx.save();
+      sctx.beginPath();
+      sctx.rect(left, top, right - left, bottom - top);
+      sctx.clip();
+      if (absorbing) drawContinuum(left, right, top, bottom, band, xAt);
+      for (const comp of components) {
+        const x = xAt(comp.lambdaDisplay);
+        const strength = comp.intensity * comp.componentWeight;
+        const rgb = wavelengthRgb(comp.lambdaTrue);
+        sctx.shadowColor = ink(rgb);
+        sctx.shadowBlur = !absorbing && isVisible(comp.lambdaTrue) ? 4 * spectrum.width / w : 0;
+        const color = absorbing ? ink([0, 0, 0], .93 + .06 * strength) : ink(rgb);
+        stroke(sctx, x, top, x, bottom, color, 1.3 + 1.8 * strength);
+      }
+      sctx.restore();
+      if (showLabels.checked) drawWavelengthLabels(lines, components, xAt, top, w);
+
+      let ticks = [];
+      if (logarithmic) {
+        ticks = w < 430 ? [100, 300, 1000, 3000] : [100, 200, 400, 700, 1000, 2000, 4000];
+      } else {
+        const target = (max - min) / Math.max(3, Math.floor((right - left) / 67));
+        const power = 10 ** Math.floor(Math.log10(target));
+        const step = power * [1, 2, 5, 10].find(n => n * power >= target);
+        for (let nm = Math.ceil(min / step) * step; nm <= max; nm += step) ticks.push(nm);
+      }
+      for (const nm of ticks) {
+        const x = xAt(nm);
+        stroke(sctx, x, bottom + 1, x, bottom + 6, "#adc1d3");
+        label(sctx, String(nm), x, bottom + 20, "center", 11, "#dbe9f5");
+      }
+      label(sctx, logarithmic ? "Wavelength (nm, log scale)" : "Wavelength (nm)", (left + right) / 2, h - 8);
+    }
+
+    function updateTable(lines) {
+      const field = appliedFieldTesla();
+      const rows = lines.map(line => {
+        const region = isVisible(line.lambda) ? "visible" : line.lambda < 380 ? "UV" : "IR";
+        const shift = magneticOn.checked ? zeemanDeltaNm(line.lambda, field).toExponential(3) + " nm" : "B off";
+        return "<tr><td>" + line.name + "</td><td>" + transitionText(line) + "</td><td>" + line.series +
+          "</td><td>" + line.lambda.toFixed(3) + "</td><td>" + region + "</td><td>" + shift + "</td></tr>";
+      });
+      if (!rows.length) rows.push('<tr><td colspan="6">No transition within the selected upper level.</td></tr>');
+      lineTable.innerHTML = "<table><thead><tr><th>Line</th><th>Transition</th><th>Series</th><th>λ (nm)</th>" +
+        "<th>Region</th><th>True Zeeman Δλ</th></tr></thead><tbody>" + rows.join("") + "</tbody></table>";
     }
 
     function redraw() {
-      updateLabels();
-      drawApparatus();
-      drawSpectrum();
-      updateTable();
+      const lines = getTransitions();
+      const band = spectrumBand(lines);
+      const components = lines.flatMap(expandZeemanComponents).filter(comp =>
+        (showInvisible.checked || isVisible(comp.lambdaTrue)) && comp.lambdaDisplay >= band[0] && comp.lambdaDisplay <= band[1]);
+      updateLabels(lines, components);
+      drawApparatus(components, band);
+      drawSpectrum(lines, components, band);
+      updateTable(lines);
     }
 
-    [
-      seriesSelect,
-      nMax,
-      density,
-      screenDistance,
-      screenHeight,
-      order0,
-      order1,
-      order2,
-      order3,
-      magneticOn,
-      bField,
-      zeemanMagnification,
-      geometrySelect,
-      showLabels,
-      showRays,
-      showInvisible
-    ].forEach(el => {
-      el.addEventListener("input", redraw);
-      el.addEventListener("change", redraw);
-    });
+    document.querySelectorAll('input[type="range"]').forEach(el => el.addEventListener("input", redraw));
+    document.querySelectorAll('select, input[type="checkbox"], input[type="radio"]').forEach(el => el.addEventListener("change", redraw));
 
     resetBtn.addEventListener("click", () => {
+      emissionMode.checked = true;
+      for (const el of document.querySelectorAll('input[type="range"]')) el.value = el.defaultValue;
+      for (const el of document.querySelectorAll('input[type="checkbox"]')) el.checked = el.defaultChecked;
       seriesSelect.value = "balmer";
-      nMax.value = "8";
-      density.value = "600";
-      screenDistance.value = "100";
-      screenHeight.value = "450";
-      order0.checked = true;
-      order1.checked = true;
-      order2.checked = true;
-      order3.checked = false;
-      magneticOn.checked = false;
-      bField.value = "50";
-      zeemanMagnification.value = "120";
       geometrySelect.value = "transverse";
-      showLabels.checked = true;
-      showRays.checked = true;
-      showInvisible.checked = true;
       redraw();
     });
 
     exportBtn.addEventListener("click", () => {
+      const image = document.createElement("canvas");
+      const scale = apparatus.width / apparatus.clientWidth;
+      const gap = Math.round(36 * scale);
+      image.width = Math.max(apparatus.width, spectrum.width);
+      image.height = apparatus.height + spectrum.height + gap;
+      const ctx = image.getContext("2d");
+      ctx.fillStyle = "#000";
+      ctx.fillRect(0, 0, image.width, image.height);
+      ctx.drawImage(apparatus, 0, 0);
+      ctx.drawImage(spectrum, 0, apparatus.height + gap);
+      ctx.fillStyle = "#e8f3ff";
+      ctx.font = "600 " + Math.round(16 * scale) + "px 'Segoe UI', sans-serif";
+      ctx.fillText(document.getElementById("spectrumHeading").textContent, 16 * scale, apparatus.height + 25 * scale);
       const link = document.createElement("a");
-      link.download = "hydrogen_grating_spectrum.png";
-      link.href = apparatus.toDataURL("image/png");
+      link.download = absorptionMode.checked ? "hydrogen_absorption_spectrum.png" : "hydrogen_emission_spectrum.png";
+      link.href = image.toDataURL("image/png");
       link.click();
     });
 
+    new ResizeObserver(redraw).observe(apparatus);
     redraw();
   </script>
 </body>
