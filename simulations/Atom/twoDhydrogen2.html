@@ -4,11 +4,16 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#06162f">
-  <title>2D Hydrogen Orbitals — Fixed Three.js Surface</title>
+  <title>2D Hydrogen Orbitals — Surface Plot</title>
   <link rel="stylesheet" href="../../css/midnight.css">
 <style>
 :root{--panel:var(--pd-panel);--line:var(--pd-border);--text:var(--pd-text);--muted:var(--pd-muted);--blue:#60a5fa;--green:#34d399;--amber:#fbbf24;--rose:#fb7185}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Segoe UI,Arial,sans-serif;color:var(--text);background:var(--pd-background)}.wrap{max-width:1450px;margin:20px auto;padding:0 16px 28px}.hero,.card{background:var(--pd-panel);border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 34px rgba(0,0,0,.38)}.hero{padding:22px 24px;margin-bottom:18px}h1{margin:0 0 10px;color:#dbeafe;font-size:clamp(1.9rem,3vw,2.7rem);letter-spacing:-.03em}.subtitle,.small{color:var(--muted);line-height:1.65}.subtitle{margin:0}.grid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:18px;align-items:start}.card{padding:18px}h2{margin:0 0 12px;color:#bfdbfe;font-size:1.18rem}.control{margin:14px 0 16px}label{display:flex;justify-content:space-between;gap:12px;font-weight:650;margin-bottom:7px;color:#dce8ff;line-height:1.35}.value{color:#86efac;font-variant-numeric:tabular-nums;white-space:nowrap}input[type=range],select{width:100%;accent-color:var(--blue)}select{padding:9px 10px;border-radius:10px;border:1px solid rgba(148,163,184,.30);background:#0f172a;color:#e2e8f0}.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}button{padding:10px 13px;border:none;border-radius:10px;cursor:pointer;font-weight:750;background:var(--blue);color:#06111f}button.secondary{background:#334155;color:#e2e8f0}.check{display:flex;align-items:center;gap:10px;margin:10px 0;color:#dbeafe;font-size:.95rem}.check input{width:auto}.status{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.pill{background:rgba(17,24,39,.92);border:1px solid rgba(148,163,184,.16);border-radius:13px;padding:10px;text-align:center}.pill b{display:block;color:#f8fafc;margin-bottom:4px;font-size:.98rem;font-variant-numeric:tabular-nums}.pill span{color:var(--muted);font-size:.84rem;line-height:1.25}#canvasWrap{width:100%;height:760px;border-radius:18px;overflow:hidden;border:1px solid rgba(148,163,184,.18);background:#000;position:relative}#glCanvas{width:100%;height:100%;display:block;background:#000}.overlay{position:absolute;left:14px;top:14px;background:rgba(2,6,23,.72);border:1px solid rgba(148,163,184,.18);border-radius:12px;padding:10px 12px;color:#dbeafe;font-size:.86rem;line-height:1.5}.error{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;background:#000;color:#fecaca;padding:20px;font-size:1rem;line-height:1.6}.box{background:rgba(2,6,23,.48);border:1px solid rgba(148,163,184,.16);border-radius:14px;padding:12px;margin-top:12px}.equation{color:#fde68a;font-weight:700;line-height:1.65;margin:0}.legend{display:grid;gap:8px;margin-top:15px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}.sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:middle}@media(max-width:980px){.grid{grid-template-columns:1fr}.status{grid-template-columns:1fr 1fr}#canvasWrap{height:620px}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Segoe UI,Arial,sans-serif;color:var(--text);background:var(--pd-background)}.wrap{max-width:1450px;margin:20px auto;padding:0 16px 28px}.hero,.card{background:var(--pd-panel);border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 34px rgba(0,0,0,.38)}.hero{padding:22px 24px;margin-bottom:18px}h1{margin:0 0 10px;color:#dbeafe;font-size:clamp(1.9rem,3vw,2.7rem);letter-spacing:-.03em}.subtitle,.small{color:var(--muted);line-height:1.65}.subtitle{margin:0}.grid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:18px;align-items:start}.card{padding:18px}h2{margin:0 0 12px;color:#bfdbfe;font-size:1.18rem}.control{margin:14px 0 16px}label{display:flex;justify-content:space-between;gap:12px;font-weight:650;margin-bottom:7px;color:#dce8ff;line-height:1.35}.value{color:#86efac;font-variant-numeric:tabular-nums;white-space:nowrap}input[type=range],select{width:100%;accent-color:var(--blue)}select{padding:9px 10px;border-radius:10px;border:1px solid rgba(148,163,184,.30);background:#0f172a;color:#e2e8f0}.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}button{padding:10px 13px;border:none;border-radius:10px;cursor:pointer;font-weight:750;background:var(--blue);color:#06111f}button.secondary{background:#334155;color:#e2e8f0}.check{display:flex;align-items:center;gap:10px;margin:10px 0;color:#dbeafe;font-size:.95rem}.check input{width:auto}.status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}.pill{background:rgba(17,24,39,.92);border:1px solid rgba(148,163,184,.16);border-radius:13px;padding:10px;text-align:center}.pill b{display:block;color:#f8fafc;margin-bottom:4px;font-size:.98rem;font-variant-numeric:tabular-nums}.pill span{color:var(--muted);font-size:.84rem;line-height:1.25}#canvasWrap{width:100%;height:760px;border-radius:18px;overflow:hidden;border:1px solid rgba(148,163,184,.18);background:#000;position:relative}#glCanvas{width:100%;height:100%;display:block;background:#000}.overlay{position:absolute;left:14px;top:14px;background:rgba(2,6,23,.72);border:1px solid rgba(148,163,184,.18);border-radius:12px;padding:10px 12px;color:#dbeafe;font-size:.86rem;line-height:1.5}.error{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;background:#000;color:#fecaca;padding:20px;font-size:1rem;line-height:1.6}.box{background:rgba(2,6,23,.48);border:1px solid rgba(148,163,184,.16);border-radius:14px;padding:12px;margin-top:12px}.equation{color:#fde68a;font-weight:700;line-height:1.65;margin:0}.legend{display:grid;gap:8px;margin-top:15px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}.sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:middle}@media(max-width:980px){.grid{grid-template-columns:1fr}.grid > *{min-width:0}#canvasWrap{height:620px}}
+@media (max-width:600px) {
+  .wrap { padding: 0 8px 20px; }
+  .card { padding: 12px; }
+  #canvasWrap { height: clamp(310px, 92vw, 530px); }
+}
 </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-97Q24MY5MH"></script>
@@ -28,15 +33,20 @@
   <a href="../../chemistry/modules.html#chemistry-orbitals"><span aria-hidden="true">←</span> Chemistry modules</a>
   <a href="quantum_orbital_suite/threeDorbitals.html">Next <span aria-hidden="true">→</span> 3D Hydrogen Orbitals</a>
 </nav>
-<section class="hero"><h1>2D Hydrogen Orbitals — 3D Surface Plot</h1><p class="subtitle">This rebuilt version uses only the main Three.js file and custom mouse controls, so it does not depend on OrbitControls. It plots ψ(x,y), |ψ(x,y)|², or the radial-probability surface 2πr|ψ(x,y)|² on a pure-black background.</p></section>
+<section class="hero"><h1>2D Hydrogen Orbitals — 3D Surface Plot</h1><p class="subtitle">Explore the wavefunction ψ(x,y), probability density |ψ|², and radially weighted density 2πr|ψ|². The square fits each orbital and follows its natural decay.</p></section>
 <div class="grid">
 <aside class="card"><h2>Controls</h2>
 <div class="control"><label><span>Principal quantum number, n</span><span class="value" id="nVal">3</span></label><input id="n" type="range" min="1" max="8" step="1" value="3"></div>
 <div class="control"><label><span>Angular index, m</span><span class="value" id="mVal">1</span></label><input id="m" type="range" min="0" max="2" step="1" value="1"></div>
 <div class="control"><label><span>Angular form</span></label><select id="angularType"><option value="cos" selected>cos(mθ)</option><option value="sin">sin(mθ)</option></select></div>
 <div class="control"><label><span>Surface mode</span></label><select id="surfaceMode"><option value="radialProbability" selected>2πr|ψ|²</option><option value="density">|ψ|²</option><option value="psi">ψ(x,y)</option></select></div>
-<div class="control"><label><span>Grid resolution</span><span class="value" id="resVal">90</span></label><input id="resolution" type="range" min="30" max="150" step="2" value="90"></div>
-<div class="control"><label><span>Radial extent</span><span class="value" id="rMaxVal">14</span></label><input id="rMax" type="range" min="6" max="26" step="1" value="14"></div>
+<div class="control">
+  <label for="resolution">Grid resolution</label>
+  <select id="resolution">
+    <option value="30">Low (30)</option>
+    <option value="200" selected>High (200)</option>
+  </select>
+</div>
 <div class="control"><label><span>Height scale</span><span class="value" id="zScaleVal">6.0</span></label><input id="zScale" type="range" min="1" max="16" step="0.5" value="6"></div>
 <div class="control"><label><span>Contrast</span><span class="value" id="contrastVal">1.35×</span></label><input id="contrast" type="range" min="40" max="260" step="5" value="135"></div>
 <div class="check"><input id="showWire" type="checkbox"><label for="showWire">Show wireframe overlay</label></div>
@@ -47,37 +57,251 @@
 <div class="box"><p class="equation" id="formulaText">Surface: z ∝ 2πr|ψ|²</p><p class="small" id="stateText" style="margin:10px 0 0;">n = 3, m = 1</p></div>
 <div class="legend"><div><span class="sw" style="background:#000;border:1px solid white"></span>pure black background</div><div><span class="sw" style="background:#fbbf24"></span>yellow node guides</div><div><span class="sw" style="background:#60a5fa"></span>blue/cyan positive ψ in signed mode</div><div><span class="sw" style="background:#fb7185"></span>rose/orange negative ψ in signed mode</div></div>
 </aside>
-<main><section class="card"><h2>Three.js graph</h2><div class="status"><div class="pill"><b id="statusLabel">loading</b><span>status</span></div><div class="pill"><b id="nodeLabel">1 radial / 1 angular</b><span>nodes</span></div><div class="pill"><b id="rangeLabel">r ≤ 14</b><span>display range</span></div><div class="pill"><b id="modeLabel">2πr|ψ|²</b><span>surface mode</span></div></div><div id="canvasWrap"><canvas id="glCanvas"></canvas><div class="overlay">Drag to rotate · Scroll to zoom<br>Graph is normalized vertically for visibility</div><div class="error" id="errorBox"></div></div></section></main>
+<main><section class="card">
+  <h2>Orbital surface</h2>
+  <div class="status">
+    <div class="pill"><b id="statusLabel">loading</b><span>status</span></div>
+    <div class="pill"><b id="nodeLabel">1 radial / 1 angular</b><span>nodes</span></div>
+    <div class="pill"><b id="modeLabel">2πr|ψ|²</b><span>surface mode</span></div>
+  </div>
+  <div id="canvasWrap">
+    <canvas id="glCanvas" aria-label="Rotatable surface plot of the selected hydrogen orbital"></canvas>
+    <div class="overlay">Drag to rotate · Scroll to zoom<br>Height is normalized to the peak of the selected quantity.</div>
+    <div class="error" id="errorBox"></div>
+  </div>
+</section></main>
 </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-const ui = {n:$('n'),m:$('m'),angularType:$('angularType'),surfaceMode:$('surfaceMode'),resolution:$('resolution'),rMax:$('rMax'),zScale:$('zScale'),contrast:$('contrast'),showWire:$('showWire'),showNodes:$('showNodes'),showBase:$('showBase'),autoRotate:$('autoRotate'),resetView:$('resetView'),rebuildBtn:$('rebuildBtn')};
+const ui = {n:$('n'),m:$('m'),angularType:$('angularType'),surfaceMode:$('surfaceMode'),resolution:$('resolution'),zScale:$('zScale'),contrast:$('contrast'),showWire:$('showWire'),showNodes:$('showNodes'),showBase:$('showBase'),autoRotate:$('autoRotate'),resetView:$('resetView'),rebuildBtn:$('rebuildBtn')};
 let scene,camera,renderer,surfaceMesh,wireMesh,nodeGroup,gridHelper,axesHelper;
-let theta=0.85, phi=0.78, distance=28, target=new THREE.Vector3(0,1.8,0);
+const gridHalfSize = 14;
+let theta = .85, phi = .78, zoom = 1, profile;
+let target;
 let dragging=false,lastX=0,lastY=0;
 
 function showError(msg){const e=$('errorBox');e.style.display='flex';e.innerHTML=msg;$('statusLabel').textContent='error';}
-function updateLabels(){syncMRange(false);$('nVal').textContent=ui.n.value;$('mVal').textContent=ui.m.value;$('resVal').textContent=ui.resolution.value;$('rMaxVal').textContent=ui.rMax.value;$('zScaleVal').textContent=Number(ui.zScale.value).toFixed(1);$('contrastVal').textContent=(Number(ui.contrast.value)/100).toFixed(2)+'×';const n=+ui.n.value,m=+ui.m.value;const rn=Math.max(0,n-Math.abs(m)-1),an=m;const modeName={psi:'ψ(x,y)',density:'|ψ|²',radialProbability:'2πr|ψ|²'}[ui.surfaceMode.value];$('nodeLabel').textContent=`${rn} radial / ${an} angular`;$('rangeLabel').textContent=`r ≤ ${ui.rMax.value}`;$('modeLabel').textContent=modeName;$('formulaText').textContent=`Surface: z ∝ ${modeName}`;$('stateText').textContent=`n = ${n}, m = ${m} · radial nodes = ${rn} · angular nodes = ${an}`;}
+function updateLabels() {
+  syncMRange(false);
+  const n = Number(ui.n.value), m = Number(ui.m.value);
+  const radialNodes = n - m - 1;
+  const modeName = {psi:'ψ(x,y)', density:'|ψ|²', radialProbability:'2πr|ψ|²'}[ui.surfaceMode.value];
+  $('nVal').textContent = n;
+  $('mVal').textContent = m;
+  $('zScaleVal').textContent = Number(ui.zScale.value).toFixed(1);
+  $('contrastVal').textContent = (Number(ui.contrast.value) / 100).toFixed(2) + '×';
+  $('nodeLabel').textContent = radialNodes + ' radial / ' + m + ' angular';
+  $('modeLabel').textContent = modeName;
+  $('formulaText').textContent = 'Surface: z ∝ ' + modeName;
+  $('stateText').textContent = 'n = ' + n + ', m = ' + m + ' · radial nodes = ' + radialNodes + ' · angular nodes = ' + m;
+}
 function syncMRange(update=true){const n=+ui.n.value;ui.m.max=Math.max(0,n-1);if(+ui.m.value>+ui.m.max)ui.m.value=ui.m.max;if(update)updateLabels();}
 function assocLaguerre(n,a,x){if(n===0)return 1;if(n===1)return 1+a-x;let L0=1,L1=1+a-x;for(let k=1;k<n;k++){const L2=((2*k+1+a-x)*L1-(k+a)*L0)/(k+1);L0=L1;L1=L2;}return L1;}
-function radialPart(r,n,m){const am=Math.abs(m),nr=Math.max(0,n-am-1),rho=2*r/Math.max(n,1e-6);return Math.pow(Math.max(rho,1e-12),am)*Math.exp(-rho/2)*assocLaguerre(nr,2*am,rho);}
+function radialPart(r, n, m) {
+  const rho = 2 * r / n;
+  return rho ** m * Math.exp(-rho / 2) * assocLaguerre(n - m - 1, 2 * m, rho);
+}
 function angularPart(th,m,type){if(m===0)return 1;return type==='sin'?Math.sin(m*th):Math.cos(m*th);}
-function psiValue(x,z,p){const r=Math.hypot(x,z),th=Math.atan2(z,x);return radialPart(r,p.n,p.m)*angularPart(th,p.m,p.angularType);}
-function surfVal(x,z,p){const psi=psiValue(x,z,p),d=psi*psi,r=Math.hypot(x,z);if(p.mode==='psi')return psi;if(p.mode==='density')return d;return 2*Math.PI*r*d;}
-function findLaguerreZeros(nr,a){if(nr<=0)return[];const zeros=[],maxX=4*nr+2*a+10,steps=5000;let xp=0,yp=assocLaguerre(nr,a,xp);for(let i=1;i<=steps;i++){const x=maxX*i/steps,y=assocLaguerre(nr,a,x);if(yp*y<0){let lo=xp,hi=x,fl=yp;for(let j=0;j<45;j++){const mid=(lo+hi)/2,fm=assocLaguerre(nr,a,mid);if(fl*fm<=0)hi=mid;else{lo=mid;fl=fm;}}zeros.push((lo+hi)/2);if(zeros.length>=nr)break;}xp=x;yp=y;}return zeros;}
-function heatColor(v,maxAbs,mode,contrast){let s= mode==='psi'?Math.min(1,Math.abs(v)/maxAbs):Math.min(1,Math.max(0,v)/maxAbs);s=Math.pow(s,0.62/Math.max(contrast,0.1));let r,g,b;if(mode==='psi'){if(v>=0){r=35+65*s;g=140+95*s;b=220+35*s;}else{r=220+35*s;g=60+80*s;b=115+65*s;}return new THREE.Color(r/255,g/255,b/255);}if(s<.18){let t=s/.18;r=8+40*t;g=0+8*t;b=18+95*t}else if(s<.42){let t=(s-.18)/.24;r=48+100*t;g=8+15*t;b=113+85*t}else if(s<.68){let t=(s-.42)/.26;r=148+85*t;g=23+42*t;b=198-95*t}else if(s<.88){let t=(s-.68)/.20;r=233+20*t;g=65+125*t;b=103-60*t}else{let t=(s-.88)/.12;r=253+2*t;g=190+55*t;b=43+120*t}return new THREE.Color(r/255,g/255,b/255);}
-function init(){if(typeof THREE==='undefined'){showError('Three.js did not load. Check your internet connection or CDN access.');return;}const canvas=$('glCanvas');renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));renderer.setClearColor(0x000000,1);scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(45,1,.1,1000);scene.add(new THREE.AmbientLight(0xffffff,.82));const key=new THREE.DirectionalLight(0xffffff,1.15);key.position.set(14,24,16);scene.add(key);const rim=new THREE.DirectionalLight(0x88ccff,.55);rim.position.set(-18,10,-18);scene.add(rim);gridHelper=new THREE.GridHelper(44,22,0xffffff,0x888888);gridHelper.material.transparent=true;gridHelper.material.opacity=.13;scene.add(gridHelper);axesHelper=new THREE.AxesHelper(12);axesHelper.material.transparent=true;axesHelper.material.opacity=.65;scene.add(axesHelper);nodeGroup=new THREE.Group();scene.add(nodeGroup);installMouse(canvas);window.addEventListener('resize',resize);resize();updateCamera();buildSurface();animate();}
+function surfVal(x, z, p) {
+  const r = Math.hypot(x, z);
+  const psi = radialPart(r, p.n, p.m) * angularPart(Math.atan2(z, x), p.m, p.angularType);
+  if (p.mode === 'psi') return psi;
+  return p.mode === 'density' ? psi * psi : 2 * Math.PI * r * psi * psi;
+}
+function findLaguerreZeros(degree, alpha) {
+  const zeros = [], steps = 5000, limit = 4 * degree + 2 * alpha + 10;
+  let previousX = 0, previous = assocLaguerre(degree, alpha, 0);
+  for (let i = 1; i <= steps && zeros.length < degree; i++) {
+    const x = limit * i / steps, value = assocLaguerre(degree, alpha, x);
+    if (value === 0) {
+      zeros.push(x);
+    } else if (value * previous < 0) {
+      let lo = previousX, hi = x;
+      for (let j = 0; j < 45; j++) {
+        const mid = (lo + hi) / 2;
+        if (previous * assocLaguerre(degree, alpha, mid) <= 0) hi = mid;
+        else lo = mid;
+      }
+      zeros.push((lo + hi) / 2);
+    }
+    previousX = x;
+    previous = value;
+  }
+  return zeros;
+}
+function orbitalProfile(n, m) {
+  const nodes = findLaguerreZeros(n - m - 1, 2 * m).map(rho => n * rho / 2);
+  const lastNode = nodes.length ? nodes[nodes.length - 1] : 0;
+  const stepsPerDecayLength = 96, step = n / stepsPerDecayLength;
+  let amplitudePeak = 0, weightedPeak = 0, lastAmplitude = 0, lastWeighted = 0, radius = 0;
+  // Select a plotting scale from the decaying tail beyond the last lobe.
+  // The tolerance sets the view only. Every vertex still uses the analytic function.
+  const tolerance = .002;
+  for (let i = 0; i <= (2 * n + 32) * stepsPerDecayLength; i++) {
+    radius = i * step;
+    const amplitude = Math.abs(radialPart(radius, n, m));
+    const weighted = 2 * Math.PI * radius * amplitude * amplitude;
+    amplitudePeak = Math.max(amplitudePeak, amplitude);
+    weightedPeak = Math.max(weightedPeak, weighted);
+    if (radius > lastNode && amplitude < lastAmplitude && weighted < lastWeighted &&
+        amplitude < tolerance * amplitudePeak && weighted < tolerance * weightedPeak &&
+        (lastAmplitude - amplitude) * stepsPerDecayLength < tolerance * amplitudePeak &&
+        (lastWeighted - weighted) * stepsPerDecayLength < tolerance * weightedPeak) break;
+    lastAmplitude = amplitude;
+    lastWeighted = weighted;
+  }
+  return {n, m, radius, nodes, peak:{psi:amplitudePeak, density:amplitudePeak ** 2, radialProbability:weightedPeak}};
+}
+
+function heatColor(v, maxAbs, mode, contrast, color) {
+  const strength = Math.min(1, Math.abs(v) / maxAbs);
+  const s = Math.pow(strength, .62 / contrast);
+  let r, g, b;
+  if (mode === 'psi') {
+    if (v >= 0) { r = 35 + 65*s; g = 140 + 95*s; b = 220 + 35*s; }
+    else { r = 220 + 35*s; g = 60 + 80*s; b = 115 + 65*s; }
+  } else if (s < .18) {
+    const t = s / .18; r = 8 + 40*t; g = 8*t; b = 18 + 95*t;
+  } else if (s < .42) {
+    const t = (s - .18) / .24; r = 48 + 100*t; g = 8 + 15*t; b = 113 + 85*t;
+  } else if (s < .68) {
+    const t = (s - .42) / .26; r = 148 + 85*t; g = 23 + 42*t; b = 198 - 95*t;
+  } else if (s < .88) {
+    const t = (s - .68) / .20; r = 233 + 20*t; g = 65 + 125*t; b = 103 - 60*t;
+  } else {
+    const t = (s - .88) / .12; r = 253 + 2*t; g = 190 + 55*t; b = 43 + 120*t;
+  }
+  return color.setRGB(r / 255, g / 255, b / 255);
+}
+function init() {
+  if (typeof THREE === 'undefined') { showError('Three.js could not load. Reload the page to try again.'); return; }
+  const canvas = $('glCanvas');
+  renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setClearColor(0x000000, 1);
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(45, 1, .1, 1000);
+  target = new THREE.Vector3(0, 1.8, 0);
+  scene.add(new THREE.AmbientLight(0xffffff, .82));
+  const key = new THREE.DirectionalLight(0xffffff, 1.15);
+  key.position.set(14, 24, 16); scene.add(key);
+  const rim = new THREE.DirectionalLight(0x88ccff, .55);
+  rim.position.set(-18, 10, -18); scene.add(rim);
+  gridHelper = new THREE.GridHelper(2 * gridHalfSize, 20, 0xffffff, 0x888888);
+  gridHelper.material.transparent = true;
+  gridHelper.material.opacity = .24;
+  gridHelper.material.depthWrite = false;
+  gridHelper.renderOrder = -1;
+  scene.add(gridHelper);
+  axesHelper = new THREE.AxesHelper(12);
+  axesHelper.material.transparent = true; axesHelper.material.opacity = .65;
+  scene.add(axesHelper);
+  nodeGroup = new THREE.Group(); scene.add(nodeGroup);
+  installMouse(canvas);
+  window.addEventListener('resize', resize);
+  resize(); buildSurface(); animate();
+}
 function disposeObj(o){if(!o)return;if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}}
-function buildSurface(){if(!scene)return;$('statusLabel').textContent='building';if(surfaceMesh){scene.remove(surfaceMesh);disposeObj(surfaceMesh)}if(wireMesh){scene.remove(wireMesh);disposeObj(wireMesh)}while(nodeGroup.children.length){const o=nodeGroup.children.pop();disposeObj(o)}const p={n:+ui.n.value,m:+ui.m.value,angularType:ui.angularType.value,mode:ui.surfaceMode.value,res:+ui.resolution.value,rMax:+ui.rMax.value,zScale:+ui.zScale.value,contrast:+ui.contrast.value/100};const N=p.res,size=2*p.rMax,verts=[],cols=[],indices=[],vals=[];let maxAbs=1e-12;for(let j=0;j<=N;j++){for(let i=0;i<=N;i++){const x=-p.rMax+size*i/N,z=-p.rMax+size*j/N,r=Math.hypot(x,z);let v=0;if(r<=p.rMax){v=surfVal(x,z,p);maxAbs=Math.max(maxAbs,Math.abs(v));}vals.push(v);}}for(let j=0;j<=N;j++){for(let i=0;i<=N;i++){const idx=j*(N+1)+i,x=-p.rMax+size*i/N,z=-p.rMax+size*j/N,r=Math.hypot(x,z),v=vals[idx];const y=r<=p.rMax?p.zScale*v/maxAbs:0;verts.push(x,y,z);const c=r<=p.rMax?heatColor(v,maxAbs,p.mode,p.contrast):new THREE.Color(0,0,0);cols.push(c.r,c.g,c.b);}}for(let j=0;j<N;j++){for(let i=0;i<N;i++){const a=j*(N+1)+i,b=a+1,c=a+(N+1),d=c+1;indices.push(a,c,b,b,c,d);}}const geom=new THREE.BufferGeometry();geom.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geom.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));geom.setIndex(indices);geom.computeVertexNormals();surfaceMesh=new THREE.Mesh(geom,new THREE.MeshPhongMaterial({vertexColors:true,side:THREE.DoubleSide,shininess:80,specular:0x333333}));scene.add(surfaceMesh);wireMesh=new THREE.Mesh(geom.clone(),new THREE.MeshBasicMaterial({color:0xffffff,wireframe:true,transparent:true,opacity:.13}));wireMesh.visible=ui.showWire.checked;scene.add(wireMesh);buildNodes(p);gridHelper.visible=ui.showBase.checked;axesHelper.visible=ui.showBase.checked;$('statusLabel').textContent='ready';}
-function buildNodes(p){if(!ui.showNodes.checked)return;const rn=Math.max(0,p.n-Math.abs(p.m)-1),zeros=findLaguerreZeros(rn,2*Math.abs(p.m));zeros.forEach(rho=>{const rr=.5*p.n*rho;if(rr>p.rMax)return;const pts=[];for(let i=0;i<=240;i++){const t=2*Math.PI*i/240;pts.push(new THREE.Vector3(rr*Math.cos(t),.06,rr*Math.sin(t)));}const g=new THREE.BufferGeometry().setFromPoints(pts),mat=new THREE.LineBasicMaterial({color:0xfbbf24,transparent:true,opacity:.95});nodeGroup.add(new THREE.Line(g,mat));});if(p.m>0){const L=p.rMax;for(let k=0;k<p.m;k++){const a=p.angularType==='cos'?Math.PI/(2*p.m)+k*Math.PI/p.m:k*Math.PI/p.m;const pts=[new THREE.Vector3(-L*Math.cos(a),.07,-L*Math.sin(a)),new THREE.Vector3(L*Math.cos(a),.07,L*Math.sin(a))];const g=new THREE.BufferGeometry().setFromPoints(pts),mat=new THREE.LineBasicMaterial({color:0xfbbf24,transparent:true,opacity:.65});nodeGroup.add(new THREE.Line(g,mat));}}}
-function updateCamera(){phi=Math.max(.12,Math.min(Math.PI-.12,phi));const x=distance*Math.sin(phi)*Math.sin(theta),y=distance*Math.cos(phi),z=distance*Math.sin(phi)*Math.cos(theta);camera.position.set(x,y,z).add(target);camera.lookAt(target);}
-function installMouse(canvas){canvas.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;theta-=dx*.007;phi-=dy*.007;updateCamera();});canvas.addEventListener('pointerup',e=>{dragging=false;try{canvas.releasePointerCapture(e.pointerId)}catch{}});canvas.addEventListener('wheel',e=>{e.preventDefault();distance*=Math.exp(e.deltaY*.001);distance=Math.max(8,Math.min(80,distance));updateCamera();},{passive:false});}
-function resize(){const canvas=$('glCanvas'),w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
-function resetView(){theta=.85;phi=.78;distance=28;target.set(0,1.8,0);updateCamera();}
+function buildSurface() {
+  if (!scene) return;
+  $('statusLabel').textContent = 'building';
+  const n = Number(ui.n.value), m = Number(ui.m.value);
+  if (!profile || n !== profile.n || m !== profile.m) profile = orbitalProfile(n, m);
+  const p = {n, m, mode:ui.surfaceMode.value, angularType:ui.angularType.value};
+  const divisions = Number(ui.resolution.value), stride = divisions + 1;
+  const height = Number(ui.zScale.value), contrast = Number(ui.contrast.value) / 100;
+  const peak = profile.peak[p.mode];
+  const geometry = new THREE.PlaneGeometry(2 * gridHalfSize, 2 * gridHalfSize, divisions, divisions);
+  const positions = geometry.getAttribute('position');
+  const colors = new THREE.BufferAttribute(new Float32Array(4 * positions.count), 4);
+  const color = new THREE.Color();
+  // Concentrate samples near the nucleus. Model and scene coordinates stay proportional.
+  const axis = Array.from({length:stride}, (_, i) => {
+    const u = (2 * i - divisions) / divisions;
+    return Math.sign(u) * Math.abs(u) ** 2.15;
+  });
+  for (let j = 0; j < stride; j++) {
+    for (let i = 0; i < stride; i++) {
+      const index = j * stride + i;
+      const value = surfVal(axis[i] * profile.radius, axis[j] * profile.radius, p);
+      positions.setXYZ(index, axis[i] * gridHalfSize, height * value / peak, axis[j] * gridHalfSize);
+      heatColor(value, peak, p.mode, contrast, color);
+      // Let the base grid show through weak signals without changing their heights.
+      const opacity = Math.min(1, Math.abs(value) / (.04 * peak));
+      colors.setXYZW(index, color.r, color.g, color.b, opacity);
+    }
+  }
+  geometry.setAttribute('color', colors);
+  geometry.computeVertexNormals();
+  if (surfaceMesh) {
+    surfaceMesh.geometry.dispose();
+    surfaceMesh.geometry = wireMesh.geometry = geometry;
+  } else {
+    const material = new THREE.MeshPhongMaterial({
+      vertexColors:true, transparent:true, side:THREE.DoubleSide, shininess:50, specular:0x222222,
+      polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1
+    });
+    surfaceMesh = new THREE.Mesh(geometry, material);
+    wireMesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({
+      color:0xffffff, wireframe:true, transparent:true, opacity:.13, depthWrite:false
+    }));
+    wireMesh.renderOrder = 2;
+    scene.add(surfaceMesh, wireMesh);
+  }
+  wireMesh.visible = ui.showWire.checked;
+  buildNodes(p);
+  gridHelper.visible = axesHelper.visible = ui.showBase.checked;
+  $('statusLabel').textContent = 'ready';
+}
+function buildNodes(p) {
+  for (const child of [...nodeGroup.children]) {
+    nodeGroup.remove(child);
+    disposeObj(child);
+  }
+  for (const radius of profile.nodes) {
+    const ring = radius * gridHalfSize / profile.radius;
+    const points = [];
+    for (let i = 0; i <= 240; i++) {
+      const a = 2 * Math.PI * i / 240;
+      points.push(new THREE.Vector3(ring * Math.cos(a), .06, ring * Math.sin(a)));
+    }
+    nodeGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),
+      new THREE.LineBasicMaterial({color:0xfbbf24, transparent:true, opacity:.95})));
+  }
+  for (let k = 0; k < p.m; k++) {
+    const a = (p.angularType === 'cos' ? k + .5 : k) * Math.PI / p.m;
+    const dx = Math.cos(a), dz = Math.sin(a);
+    const length = gridHalfSize / Math.max(Math.abs(dx), Math.abs(dz));
+    const points = [new THREE.Vector3(-length*dx,.07,-length*dz), new THREE.Vector3(length*dx,.07,length*dz)];
+    nodeGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),
+      new THREE.LineBasicMaterial({color:0xfbbf24, transparent:true, opacity:.65})));
+  }
+  nodeGroup.visible = ui.showNodes.checked;
+}
+function updateCamera() {
+  if (!camera) return;
+  phi = Math.max(.12, Math.min(Math.PI - .12, phi));
+  const halfFov = Math.atan(Math.tan(camera.fov * Math.PI / 360) * Math.min(1, camera.aspect));
+  const distance = zoom * 1.04 * Math.hypot(Math.SQRT2 * gridHalfSize, target.y) / Math.sin(halfFov);
+  camera.position.set(distance*Math.sin(phi)*Math.sin(theta), distance*Math.cos(phi), distance*Math.sin(phi)*Math.cos(theta)).add(target);
+  camera.lookAt(target);
+}
+function installMouse(canvas){canvas.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;theta-=dx*.007;phi-=dy*.007;updateCamera();});canvas.addEventListener('pointerup',e=>{dragging=false;try{canvas.releasePointerCapture(e.pointerId)}catch{}});canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.2,Math.min(3,zoom*Math.exp(e.deltaY*.001)));updateCamera();},{passive:false});}
+function resize(){const canvas=$('glCanvas'),w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();updateCamera();}
+function resetView(){theta=.85;phi=.78;zoom=1;updateCamera();}
 function animate(){requestAnimationFrame(animate);if(ui.autoRotate.checked&&!dragging){theta+=.0035;updateCamera();}renderer.render(scene,camera);}
-function events(){[ui.n,ui.m,ui.angularType,ui.surfaceMode,ui.resolution,ui.rMax,ui.zScale,ui.contrast].forEach(el=>{el.addEventListener('input',()=>{if(el===ui.n)syncMRange(false);updateLabels();buildSurface();});el.addEventListener('change',()=>{if(el===ui.n)syncMRange(false);updateLabels();buildSurface();});});ui.showWire.addEventListener('change',()=>{if(wireMesh)wireMesh.visible=ui.showWire.checked});ui.showBase.addEventListener('change',()=>{if(gridHelper)gridHelper.visible=ui.showBase.checked;if(axesHelper)axesHelper.visible=ui.showBase.checked});ui.showNodes.addEventListener('change',buildSurface);ui.resetView.addEventListener('click',resetView);ui.rebuildBtn.addEventListener('click',buildSurface);}
+function events() {
+  const refresh = () => { updateLabels(); buildSurface(); };
+  [ui.n, ui.m, ui.zScale, ui.contrast].forEach(el => el.addEventListener('input', refresh));
+  [ui.angularType, ui.surfaceMode, ui.resolution].forEach(el => el.addEventListener('change', refresh));
+  ui.showWire.addEventListener('change', () => { if (wireMesh) wireMesh.visible = ui.showWire.checked; });
+  ui.showBase.addEventListener('change', () => { if (gridHelper) gridHelper.visible = axesHelper.visible = ui.showBase.checked; });
+  ui.showNodes.addEventListener('change', () => { if (nodeGroup) nodeGroup.visible = ui.showNodes.checked; });
+  ui.resetView.addEventListener('click', resetView);
+  ui.rebuildBtn.addEventListener('click', buildSurface);
+}
 updateLabels();events();init();console.log('Fixed Three.js hydrogen surface loaded.');
 </script>
 </body>
