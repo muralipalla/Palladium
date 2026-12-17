@@ -7,9 +7,16 @@ import {
 } from './orbital-math.js';
 import { makeOrbitalSurface } from './density-surface.js';
 import { drawRadialPlot } from './plotting.js';
+import { planes, sampleSection, drawSection } from './cross-section.js';
 
 const dom = {
   viewer: document.getElementById('viewer'),
+  cutPicker: document.getElementById('cutPicker'),
+  graphics: document.getElementById('orbitalGraphics'),
+  sectionFigure: document.getElementById('sectionFigure'),
+  sectionPlot: document.getElementById('sectionPlot'),
+  sectionTitle: document.getElementById('sectionTitle'),
+  sectionDescription: document.getElementById('sectionDescription'),
   nSlider: document.getElementById('nSlider'),
   lSlider: document.getElementById('lSlider'),
   mSlider: document.getElementById('mSlider'),
@@ -20,6 +27,9 @@ const dom = {
   resolutionSelect: document.getElementById('resolutionSelect'),
   pointSizeSlider: document.getElementById('pointSizeSlider'),
   opacitySlider: document.getElementById('opacitySlider'),
+  glossSlider: document.getElementById('glossSlider'),
+  glossValue: document.getElementById('glossValue'),
+  surfaceGlossControl: document.getElementById('surfaceGlossControl'),
   scaleSlider: document.getElementById('scaleSlider'),
   pointSizeValue: document.getElementById('pointSizeValue'),
   opacityValue: document.getElementById('opacityValue'),
@@ -52,6 +62,7 @@ const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffe
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.setSize(100, 100);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.localClippingEnabled = true;
 dom.viewer.appendChild(renderer.domElement);
 
 const controls = new OrbitControls(camera, renderer.domElement);
@@ -62,10 +73,44 @@ controls.maxDistance = 80;
 controls.minDistance = 2.5;
 
 const orbitalGroup = new THREE.Group();
+// The sampler stores (x,z,y). Put it in a right-handed, z-up orbital frame.
+orbitalGroup.scale.z = -1;
 scene.add(orbitalGroup);
 
+const orbitalBasis = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI/2);
+const inverseBasis = orbitalBasis.clone().invert();
 const axes = new THREE.AxesHelper(4.2);
+for (const [i, letter] of ['x','y','z'].entries()) {
+  const label = document.createElement('canvas');
+  label.width = label.height = 64;
+  const ctx = label.getContext('2d');
+  ctx.font = 'bold 48px system-ui';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.strokeStyle = '#07111e';
+  ctx.lineWidth = 5;
+  ctx.strokeText(letter, 32, 30);
+  ctx.fillStyle = ['#ff9992','#a0f2a6','#99c8ff'][i];
+  ctx.fillText(letter, 32, 30);
+  const texture = new THREE.CanvasTexture(label);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({map: texture, depthWrite: false}));
+  sprite.position.setComponent(i, 4.45);
+  sprite.scale.setScalar(.4);
+  axes.add(sprite);
+}
 scene.add(axes);
+
+const cutPlane = new THREE.Plane();
+const activeClipping = [cutPlane];
+const cutCorners = new THREE.Float32BufferAttribute(new Float32Array(12), 3);
+const cutOutline = new THREE.LineLoop(
+  new THREE.BufferGeometry().setAttribute('position', cutCorners),
+  new THREE.LineBasicMaterial({color: 0x718ba4, transparent: true, opacity: .65, depthWrite: false})
+);
+cutOutline.visible = false;
+orbitalGroup.add(cutOutline);
+let cutName = 'full', keptSide = 1, section = null, sectionProfile = null;
 
 const nucleus = new THREE.Mesh(
   new THREE.SphereGeometry(0.09, 24, 24),
@@ -140,6 +185,7 @@ function state() {
     resolution: resolutions[dom.resolutionSelect.value],
     pointSize: numberValue(dom.pointSizeSlider),
     opacity: numberValue(dom.opacitySlider),
+    gloss: numberValue(dom.glossSlider) / 100,
     visualScale: numberValue(dom.scaleSlider)
   };
 }
@@ -161,6 +207,8 @@ function syncQuantumConstraints() {
 
   dom.pointSizeValue.value = Number(dom.pointSizeSlider.value).toFixed(3);
   dom.opacityValue.value = Number(dom.opacitySlider.value).toFixed(2);
+  dom.glossValue.value = dom.glossSlider.value + '%';
+  dom.glossSlider.setAttribute('aria-valuetext', dom.glossValue.value);
   dom.scaleValue.value = Number(dom.scaleSlider.value).toFixed(1);
 }
 
@@ -179,7 +227,11 @@ function updateOrientation() {
   const rx = THREE.MathUtils.degToRad(numberValue(dom.rotXSlider));
   const ry = THREE.MathUtils.degToRad(numberValue(dom.rotYSlider));
   const rz = THREE.MathUtils.degToRad(numberValue(dom.rotZSlider));
-  orbitalGroup.rotation.set(rx, ry, rz);
+  orbitalGroup.quaternion.copy(orbitalBasis)
+    .multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)))
+    .multiply(inverseBasis);
+  axes.quaternion.copy(orbitalGroup.quaternion).multiply(orbitalBasis);
+  if (cutName !== 'full') alignCut();
 
   dom.rotXValue.value = `${dom.rotXSlider.value}°`;
   dom.rotYValue.value = `${dom.rotYSlider.value}°`;
@@ -188,10 +240,63 @@ function updateOrientation() {
 
 function updateVisibility() {
   const mode = dom.modeSelect.value;
+  dom.surfaceGlossControl.hidden = mode === 'cloud';
   if (cloudObject) cloudObject.visible = (mode === 'cloud' || mode === 'both');
   if (surfaceObject) surfaceObject.visible = (mode === 'surface' || mode === 'both');
   axes.visible = dom.axesCheck.checked;
+  const clipping = cutName === 'full' ? null : activeClipping;
+  for (const material of [cloudObject?.material, cloudBehindSurface, surfaceObject?.material, surfaceDepth]) {
+    if (material && material.clippingPlanes !== clipping) {
+      material.clippingPlanes = clipping;
+      material.needsUpdate = true;
+    }
+  }
 }
+
+function alignCut() {
+  const perpendicular = planes[cutName].axes[2];
+  cutPlane.normal.set(0,0,0).setComponent(perpendicular, keptSide)
+    .applyQuaternion(orbitalBasis).applyQuaternion(orbitalGroup.quaternion);
+}
+
+function updateSection() {
+  if (cutName === 'full' || !profile) return;
+  const {visualScale, resolution} = state();
+  const extent = profile.radiusAt(.995) * 5.8 / visualScale;
+  if (sectionProfile !== profile || section?.name !== cutName || section.extent !== extent || section.size !== resolution.divisions+1) {
+    section = sampleSection(profile, cutName, resolution.divisions, extent);
+    sectionProfile = profile;
+    const [u, v, normal] = planes[cutName].axes;
+    const corners = [[-1,-1],[1,-1],[1,1],[-1,1]];
+    const radius = extent * visualScale / profile.viewRadius;
+    corners.forEach(([a,b], i) => {
+      const point = [0,0,0];
+      point[u] = a*radius; point[v] = b*radius;
+      cutCorners.setXYZ(i, point[0], point[2], point[1]);
+    });
+    cutCorners.needsUpdate = true;
+    cutOutline.geometry.computeBoundingSphere();
+    dom.sectionTitle.textContent = cutName.toUpperCase() + ' section · ' + 'xyz'[normal] + ' = 0';
+    dom.sectionDescription.textContent = section.nodal ? 'Nodal plane · |ψ|² = 0 throughout' : 'Brighter regions have greater |ψ|².';
+  }
+  drawSection(dom.sectionPlot, section, dom.axesCheck.checked);
+}
+
+dom.cutPicker.addEventListener('change', event => {
+  cutName = event.target.value;
+  const showCut = cutName !== 'full';
+  dom.sectionFigure.hidden = !showCut;
+  dom.graphics.classList.toggle('has-cut', showCut);
+  cutOutline.visible = showCut;
+  if (showCut) {
+    keptSide = 1;
+    alignCut();
+    if (cutPlane.normal.dot(camera.position) > 0) keptSide = -1;
+    alignCut();
+    updateSection();
+  }
+  updateVisibility();
+});
 
 function updateCloud(count) {
   if (!cloudObject) {
@@ -237,11 +342,7 @@ function createSurface(divisions) {
   const material = new THREE.MeshPhysicalMaterial({
     vertexColors: true,
     transparent: true,
-    roughness: 0.4,
     metalness: 0,
-    specularIntensity: 0.55,
-    clearcoat: 0.22,
-    clearcoatRoughness: 0.36,
     envMap: reflections.texture,
     depthFunc: THREE.EqualDepth,
     depthWrite: false
@@ -266,7 +367,13 @@ function updateAppearance() {
   }
   if (surfaceObject) {
     surfaceObject.scale.setScalar(params.visualScale);
-    surfaceObject.material.opacity = params.opacity;
+    const finish = surfaceObject.material;
+    const smoothness = Math.sqrt(params.gloss);
+    finish.opacity = params.opacity;
+    finish.roughness = THREE.MathUtils.lerp(.76, .16, smoothness);
+    finish.specularIntensity = smoothness;
+    finish.clearcoat = .8 * params.gloss;
+    finish.clearcoatRoughness = THREE.MathUtils.lerp(.70, .09, smoothness);
   }
 }
 
@@ -297,6 +404,7 @@ function rebuildOrbital() {
   }
   updateAppearance();
   updateVisibility();
+  updateSection();
   setStatus(details.join(' · '));
 }
 
@@ -333,8 +441,25 @@ function saveSnapshot() {
   renderer.render(scene, camera);
   const link = document.createElement('a');
   const params = state();
-  link.download = `orbital_${params.n}_${params.l}_${params.m}.png`;
-  link.href = renderer.domElement.toDataURL('image/png');
+  let image = renderer.domElement;
+  if (cutName !== 'full' && section) {
+    const result = document.createElement('canvas'), plot = dom.sectionPlot;
+    const header = Math.round(35 * renderer.getPixelRatio());
+    result.width = image.width + plot.width;
+    result.height = Math.max(image.height, plot.height + 2*header);
+    const ctx = result.getContext('2d');
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, result.width, result.height);
+    ctx.drawImage(image, 0, (result.height-image.height)/2);
+    const top = (result.height-plot.height)/2;
+    ctx.drawImage(plot, image.width, top);
+    ctx.fillStyle = '#dfedff'; ctx.font = `${Math.round(.46*header)}px system-ui`; ctx.textAlign = 'center';
+    ctx.fillText(dom.sectionTitle.textContent, image.width+plot.width/2, top-.25*header);
+    ctx.fillText(dom.sectionDescription.textContent, image.width+plot.width/2, top+plot.height+.65*header);
+    image = result;
+  }
+  const suffix = cutName === 'full' ? '' : '_' + cutName;
+  link.download = `orbital_${params.n}_${params.l}_${params.m}${suffix}.png`;
+  link.href = image.toDataURL('image/png');
   link.click();
 }
 
@@ -342,9 +467,10 @@ function saveSnapshot() {
   dom.nSlider.addEventListener(eventName, scheduleRebuild);
   dom.lSlider.addEventListener(eventName, scheduleRebuild);
   dom.mSlider.addEventListener(eventName, scheduleRebuild);
-  for (const control of [dom.pointSizeSlider, dom.opacitySlider, dom.scaleSlider]) {
+  for (const control of [dom.pointSizeSlider, dom.opacitySlider, dom.glossSlider, dom.scaleSlider]) {
     control.addEventListener(eventName, () => { syncQuantumConstraints(); updateAppearance(); });
   }
+  dom.scaleSlider.addEventListener(eventName, updateSection);
 });
 
 dom.modeSelect.addEventListener('change', scheduleRebuild);
@@ -357,7 +483,7 @@ dom.regenerateButton.addEventListener('click', () => {
 dom.cameraButton.addEventListener('click', resetCamera);
 dom.orientationButton.addEventListener('click', resetOrientation);
 dom.snapshotButton.addEventListener('click', saveSnapshot);
-dom.axesCheck.addEventListener('change', updateVisibility);
+dom.axesCheck.addEventListener('change', () => { updateVisibility(); updateSection(); });
 
 dom.rotXSlider.addEventListener('input', updateOrientation);
 dom.rotYSlider.addEventListener('input', updateOrientation);
@@ -372,10 +498,17 @@ function updateRadialPlot() {
 dom.radialDetails.addEventListener('toggle', updateRadialPlot);
 new ResizeObserver(resize).observe(dom.viewer);
 new ResizeObserver(updateRadialPlot).observe(dom.radialPlot);
+new ResizeObserver(() => {
+  if (cutName !== 'full' && section) drawSection(dom.sectionPlot, section, dom.axesCheck.checked);
+}).observe(dom.sectionPlot);
 
 function animate() {
   requestAnimationFrame(animate);
-  if (dom.autoRotateCheck.checked) orbitalGroup.rotation.y += 0.005;
+  if (dom.autoRotateCheck.checked) {
+    orbitalGroup.rotation.y += 0.005;
+    axes.quaternion.copy(orbitalGroup.quaternion).multiply(orbitalBasis);
+    if (cutName !== 'full') alignCut();
+  }
   controls.update();
   renderer.render(scene, camera);
 }

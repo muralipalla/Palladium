@@ -64,6 +64,50 @@ h2 {
 
 .controls-panel { grid-area: controls; }
 .orbital-column { grid-area: orbital; min-width: 0; }
+.viewer-card { container-type: inline-size; }
+.cut-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+.cut-picker legend { float: left; padding: 0 0.4rem 0 0; font-size: 0.92rem; font-weight: 650; }
+.cut-picker label { position: relative; cursor: pointer; }
+.cut-picker input { position: absolute; opacity: 0; }
+.cut-picker span {
+  display: block;
+  padding: 0.32rem 0.62rem;
+  color: var(--text);
+  background: var(--pd-well);
+  border: 1px solid var(--pd-control-border);
+  border-radius: 7px;
+  font-size: 0.85rem;
+}
+.cut-picker input:checked + span { border-color: var(--accent); background: var(--pd-selected); color: #fff; }
+.cut-picker input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.orbital-graphics { background: #000; }
+.orbital-graphics.has-cut { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+#sectionFigure {
+  margin: 0;
+  padding: 0.8rem;
+  min-width: 0;
+  align-content: center;
+  text-align: center;
+  border-left: 1px solid var(--line);
+}
+#sectionFigure figcaption { color: var(--text); font-weight: 650; }
+#sectionPlot { display: block; width: 100%; max-width: 500px; height: auto; aspect-ratio: 1; margin: auto; }
+#sectionDescription { margin: 0.2rem 0 0; color: #c8d9eb; font-size: 0.86rem; }
+@container (max-width: 615px) {
+  .orbital-graphics.has-cut { grid-template-columns: minmax(0, 1fr); }
+  .has-cut #viewer { height: clamp(235px, 40svh, 350px); }
+  #sectionFigure { border-left: 0; border-top: 1px solid var(--line); }
+  #sectionPlot { max-width: 340px; }
+}
 
 .panel section + section {
   margin-top: 1rem;
@@ -114,6 +158,8 @@ h2 {
 .field-row {
   grid-template-columns: 7rem 1fr;
 }
+
+.control-row[hidden] { display: none; }
 
 .control-row span,
 .field-row span {

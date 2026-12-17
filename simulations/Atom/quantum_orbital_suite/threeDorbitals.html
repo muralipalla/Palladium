@@ -41,7 +41,21 @@
   <main class="layout">
     <div class="orbital-column">
       <section class="viewer-card" aria-label="3D orbital">
-        <div id="viewer"></div>
+        <fieldset class="cut-picker" id="cutPicker">
+          <legend>Cross section</legend>
+          <label><input type="radio" name="orbitalCut" value="full" checked><span>Full 3D</span></label>
+          <label><input type="radio" name="orbitalCut" value="xy"><span>XY</span></label>
+          <label><input type="radio" name="orbitalCut" value="yz"><span>YZ</span></label>
+          <label><input type="radio" name="orbitalCut" value="zx"><span>ZX</span></label>
+        </fieldset>
+        <div class="orbital-graphics" id="orbitalGraphics">
+          <div id="viewer"></div>
+          <figure id="sectionFigure" hidden>
+            <figcaption id="sectionTitle"></figcaption>
+            <canvas id="sectionPlot" width="440" height="440" aria-labelledby="sectionTitle" aria-describedby="sectionDescription"></canvas>
+            <p id="sectionDescription" role="status"></p>
+          </figure>
+        </div>
         <div class="viewer-footer">
           <div>
             <strong id="orbitalLabel">3p, m = 0</strong>
@@ -65,6 +79,7 @@
       <details class="viewer-detail">
         <summary>Reading the orbital</summary>
         <p>Dot density shows \(|\psi|^2\). Blue and orange mark the two signs of \(\psi\). The optional surface follows a constant density and encloses about 90% of the probability. The cloud thins beyond it.</p>
+        <p>Each cut passes through the nucleus in the orbital’s own axes. Its face-on map uses the same density and distance scales for all three planes.</p>
         <p>Drag to orbit, scroll or pinch to zoom, and use the orientation sliders to rotate the orbital.</p>
       </details>
       <details class="viewer-detail" id="radialDetails">
@@ -128,6 +143,12 @@
           <span>Opacity</span>
           <input id="opacitySlider" type="range" min="0.08" max="0.95" step="0.01" value="0.76" />
           <output id="opacityValue">0.76</output>
+        </label>
+
+        <label class="control-row" id="surfaceGlossControl" hidden>
+          <span>Surface gloss</span>
+          <input id="glossSlider" type="range" min="0" max="100" step="1" value="42" />
+          <output id="glossValue" for="glossSlider">42%</output>
         </label>
 
         <label class="control-row">
