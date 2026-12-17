@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="theme-color" content="#06162f">
-  <title>Hydrogen Spectral Lines: Random Photon Excitation</title>
+  <title>Bohr’s Model of Hydrogen · Photon Excitation and Emission</title>
   <link rel="stylesheet" href="../../css/midnight.css">
 <style>
 :root{--panel:var(--pd-panel);--panel2:var(--pd-well);--line:var(--pd-border);--text:var(--pd-text);--muted:var(--pd-muted);--blue:#60a5fa;--green:#34d399;--amber:#fbbf24;--red:#ef4444}
@@ -15,23 +15,41 @@ body{margin:0;min-height:100vh;font-family:"Segoe UI",Arial,sans-serif;color:var
 .hero{padding:22px 24px;margin-bottom:18px}
 h1{margin:0 0 10px;color:#dbeafe;font-size:clamp(1.9rem,3vw,2.7rem);letter-spacing:-.03em}
 .subtitle,.small{margin:0;color:var(--muted);line-height:1.65}
-.grid{display:grid;grid-template-columns:1fr;gap:18px}.card{padding:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}.card{padding:18px}
 h2{margin:0 0 12px;color:#bfdbfe;font-size:1.18rem}
 .status{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
-.pill{background:var(--panel2);border:1px solid rgba(148,163,184,.16);border-radius:13px;padding:10px;text-align:center}
+.pill{background:var(--panel2);border:1px solid #476380;border-radius:13px;padding:10px;text-align:center}
 .pill b{display:block;color:#f8fafc;margin-bottom:4px;font-size:.98rem;font-variant-numeric:tabular-nums}
 .pill span{color:var(--muted);font-size:.84rem;line-height:1.25}
-.mainButtons{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.mainButtons{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.repeat-choice{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .25rem;color:#e5f4ff;cursor:pointer}.repeat-choice input{accent-color:#76e8f5}
+#line-progress{margin-inline-start:auto;color:#bcefff;font-size:.9rem;font-weight:650;font-variant-numeric:tabular-nums}
+#repeat-note{margin-top:.55rem}
+.source-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1.25rem;margin:.25rem 0 .9rem}
+.source-picker{margin:0;padding:0;border:0;min-width:0}.source-picker legend,.incident-readout span{font-size:.83rem;color:var(--muted);margin-bottom:.25rem}
+.source-options{display:inline-flex;border:1px solid #65829e;border-radius:9px;overflow:hidden;background:var(--panel2)}
+.source-options label{display:flex;align-items:center;gap:.4rem;cursor:pointer;padding:.5rem .7rem;font-weight:650}.source-options label:has(:checked){background:#234c70;color:#f3fcff}
+.source-options input{margin:0;accent-color:#76e8f5}.source-options label:focus-within{outline:2px solid var(--pd-focus);outline-offset:-3px}
+.incident-readout{display:grid;gap:.1rem}.incident-readout[hidden]{display:none}.incident-readout output{color:#e7f9ff;font-weight:650;font-variant-numeric:tabular-nums}
 button{padding:11px 15px;border:none;border-radius:10px;cursor:pointer;font-weight:800;background:var(--blue);color:#06111f}
 button.good{background:var(--green);color:#052e1a}button.secondary{background:#334155;color:#e2e8f0}button.warn{background:var(--amber);color:#3a2500}button:disabled{opacity:.52;cursor:not-allowed}
-#canvasWrap{width:100%;height:720px;border-radius:18px;overflow:hidden;border:1px solid rgba(148,163,184,.18);background:#000;position:relative}
-canvas{width:100%;height:100%;display:block}
+#canvasWrap{margin:0;overflow:hidden;border:1px solid #6683a3;border-radius:16px;background:#000}
+#canvas{width:100%;height:auto;display:block}
+.model-key{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem 1.4rem;padding:.65rem 1rem;background:var(--panel2);border-top:1px solid #476380;color:#e4edf8;font-size:.9rem}
+.model-key span{display:inline-flex;align-items:center;gap:.45em}
+.particle-key{display:inline-grid;place-items:center;width:1.15em;height:1.15em;border-radius:50%;color:#091524;font:bold 1em/1 Arial,sans-serif}
+.proton-key{background:#ffcb65}.electron-key{background:#79efff}
+.orbit-key{width:1.8em;border-top:3px solid #72edff}.target-key{width:1.8em;border-top:2px dashed #ffd082}
 .bottomPanel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}.bottomPanel h2{grid-column:1/-1;margin-bottom:0}.bottomCol{display:flex;flex-direction:column;gap:12px;min-width:0}
 .box,.message{background:rgba(2,6,23,.62);border:1px solid rgba(148,163,184,.16);border-radius:14px;padding:12px}
 .message{line-height:1.55;color:#dbeafe;background: var(--pd-well);border-left:5px solid var(--blue)}.message.good{border-left-color:var(--green)}.message.warn{border-left-color:var(--amber)}.message.bad{border-left-color:var(--red)}
+.recorded-line-key{display:inline-block;width:1.15em;margin-inline-end:.5em;vertical-align:middle;border-top:2px solid currentColor}
+.nonvisible-key{display:inline-flex;gap:3px;align-items:center}.nonvisible-key::before,.nonvisible-key::after{content:"";width:1em;border-top:3px solid var(--uv-ink)}.nonvisible-key::after{border-color:var(--ir-ink)}
+#canvasWrap{--uv-ink:#b598d1;--ir-ink:#d28a91}
+.bottomCol .small a{color:var(--pd-link)}
 .hint{color:#fde68a;font-weight:800}.lineList{display:grid;gap:8px;margin-top:10px;max-height:245px;overflow:auto}.lineItem{background:rgba(2,6,23,.44);border:1px solid rgba(148,163,184,.12);border-radius:12px;padding:8px 10px;color:#dbeafe;font-size:.92rem}
-.legend{display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}.sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:middle}
-@media(max-width:980px){.status{grid-template-columns:1fr 1fr}.bottomPanel{grid-template-columns:1fr}#canvasWrap{height:580px}}
+@media(max-width:980px){.status{grid-template-columns:1fr 1fr}.bottomPanel{grid-template-columns:1fr}}
+@media(max-width:540px){.wrap{padding-inline:8px}.card{padding:10px}.model-key{gap:.45rem 1rem;padding:.6rem .7rem}}
 </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-97Q24MY5MH"></script>
@@ -52,8 +70,8 @@ canvas{width:100%;height:100%;display:block}
   <a href="hydrogen_spectrum.html">Next <span aria-hidden="true">→</span> Hydrogen Spectrum</a>
 </nav>
 <section class="hero">
-<h1>Hydrogen Spectral Lines: Random Photon Excitation</h1>
-<p class="subtitle">Photons arrive from random directions. One random collision excites the electron to a higher Bohr orbit. The electron rotates about 1–2 times in that excited orbit and then falls to a lower orbit, emitting one horizontal photon. The photon passes through the grating and forms a spectral line. Orbit radii use the proportions r₁=r₀, r₂=1.5r₀, r₃=2.5r₀, r₄=4r₀, r₅=6r₀, r₆=8.5r₀.</p>
+<h1>Bohr’s model of hydrogen</h1>
+<p class="subtitle">A photon can lift the electron to a higher orbit when its energy matches the gap between two levels. When the electron drops to a lower orbit, follow the emitted photon through the grating to its spectral line. The orbit spacing and the one or two turns before emission are schematic.</p>
 </section>
 <div class="grid">
 <main>
@@ -62,257 +80,839 @@ canvas{width:100%;height:100%;display:block}
 <div class="status">
 <div class="pill"><b id="statusLabel">ground state</b><span>state</span></div>
 <div class="pill"><b id="orbitLabel">n = 1</b><span>current electron orbit</span></div>
-<div class="pill"><b id="wavelengthLabel">—</b><span>wavelength</span></div>
-<div class="pill"><b id="seriesLabel">—</b><span>series / region</span></div>
+<div class="pill"><b id="wavelengthLabel">—</b><span>emitted wavelength</span></div>
+<div class="pill"><b id="seriesLabel">—</b><span>emission series / region</span></div>
+</div>
+<div class="source-controls">
+  <fieldset class="source-picker" id="source-picker">
+    <legend>Light source</legend>
+    <div class="source-options">
+      <label><input type="radio" name="source" id="source-torch" value="torch" checked> Torch</label>
+      <label><input type="radio" name="source" id="source-random" value="random"> Random directions</label>
+    </div>
+  </fieldset>
+  <div class="incident-readout" id="incident-readout"><span id="incident-title">Incident photon</span><output id="incident-label" aria-labelledby="incident-title">—</output></div>
 </div>
 <div class="mainButtons">
-<button class="good" id="kickBtn">Start random photons</button>
-<button class="secondary" id="replayBtn">Replay last photon</button>
+<button class="good" id="kickBtn">Switch on torch</button>
+<label class="repeat-choice" title="Clear to finish after the current burst."><input type="checkbox" id="repeat-bursts" checked> Repeat bursts</label>
+<button class="secondary" id="replayBtn" disabled>Replay last photon</button>
 <button class="warn" id="clearSpectrumBtn">Clear spectrum</button>
 <button class="secondary" id="resetBtn">Reset to ground</button>
+<output id="line-progress" aria-label="Distinct spectral lines recorded">0 / 15 lines</output>
 </div>
-<div id="canvasWrap"><canvas id="canvas" width="1240" height="720"></canvas></div>
+<figure id="canvasWrap">
+  <canvas id="canvas" width="1240" height="600" role="img" aria-label="Bohr model of hydrogen with a diffraction grating, colored visible emission lines, muted violet UV and muted red infrared detections, and a VIBGYOR wavelength key" aria-describedby="model-key"></canvas>
+  <figcaption class="model-key" id="model-key">
+    <span><i class="particle-key proton-key" aria-hidden="true">+</i>Proton</span>
+    <span><i class="particle-key electron-key" aria-hidden="true">−</i>Electron</span>
+    <span><i class="orbit-key" aria-hidden="true"></i>Current orbit</span>
+    <span><i class="target-key" aria-hidden="true"></i>Destination orbit</span>
+    <span><i class="nonvisible-key" aria-hidden="true"></i>UV waves and lines use muted violet. Infrared waves and lines use muted red. Both are display colors for invisible light.</span>
+  </figcaption>
+</figure>
 </section>
 </main>
 <aside class="card bottomPanel">
 <h2>Information</h2>
 <div class="bottomCol">
-<div class="message" id="message">The electron is rotating in the ground state. Press <b>Start random photons</b>.</div>
-<div class="box"><div><span class="hint">Sequence:</span></div><div class="small" style="margin-top:8px">random incoming photons → one successful collision → excitation → 1–2 rotations → downward transition → one horizontal emitted photon → grating → spectral line.</div></div>
+<div class="message" id="message">Switch on the torch to send photons toward the electron.</div>
+<div class="box"><div><b>Incident light</b></div><div class="small" id="source-note" style="margin-top:8px">This model torch includes visible, ultraviolet and infrared light. Crest spacing is proportional to wavelength within each burst. A matching photon is absorbed and the other wavelengths pass through.</div><p class="small" id="repeat-note">With repeat bursts on, one press samples all 15 emission lines of this six-level model. A short pause separates each burst. A fresh run starts with the four visible Balmer lines.</p></div>
 </div>
 <div class="bottomCol">
 <div class="box"><div><b>Latest transition</b></div><div class="small" id="transitionText" style="margin-top:8px">No transition yet.</div></div>
-<div class="box"><div><b>Formula used</b></div><div class="small" style="margin-top:8px">Photon energy: ΔE = 13.6(1/n<sub>f</sub><sup>2</sup> − 1/n<sub>i</sub><sup>2</sup>) eV.<br>Wavelength: λ = hc/ΔE, using hc ≈ 1239.84 eV nm.<br>Display orbit radii: r₁=r₀, r₂=1.5r₀, r₃=2.5r₀, r₄=4r₀, r₅=6r₀, r₆=8.5r₀, with r₀=25 px.</div></div>
+<div class="box"><div><b>Energy and wavelength</b></div><div class="small" style="margin-top:8px">E<sub>n</sub> = −13.6/n² eV. An absorbed or emitted photon carries the energy gap |E<sub>f</sub> − E<sub>i</sub>|, with λ = hc/|E<sub>f</sub> − E<sub>i</sub>| and hc ≈ 1239.84 eV nm.<br>Outgoing waves use a compressed wavelength scale so both UV and infrared crests can be seen. Hydrogen’s Bohr radii scale as n². The diagram uses relative radii of 1, 1.5, 2.5, 4, 6 and 8.5 to keep the inner orbits visible.</div></div>
 </div>
 <div class="bottomCol">
 <div class="box"><div><b>Spectral lines recorded</b></div><div id="lineList" class="lineList"></div></div>
-<div class="legend">
-<div><span class="sw" style="background:#93c5fd"></span>electron rotates continuously in its current orbit</div>
-<div><span class="sw" style="background:#fbbf24"></span>incoming photons arrive from random directions</div>
-<div><span class="sw" style="background:#ffffff"></span>emitted photon travels horizontally to the grating, then lands on its wavelength line</div>
-</div>
+<p class="small">A brief glow marks the arrival of a visible photon at the detector. Compare its line with the VIBGYOR key at the same wavelength. <a href="https://hyperphysics.gsu.edu/hbase/quantum/modpic/hydtube.jpg">See a photograph of hydrogen’s visible spectrum.</a></p>
 </div>
 </aside>
 </div>
 </div>
 
 <script>
-const canvas=document.getElementById("canvas"),ctx=canvas.getContext("2d"),W=canvas.width,H=canvas.height;
+const canvas=document.getElementById("canvas"),ctx=canvas.getContext("2d"),W=1240,H=720;
 function $(id){return document.getElementById(id)}
 const atom={cx:250,cy:360,r0:25,maxN:6};
 const orbitScale=[1,1.5,2.5,4.0,6.0,8.5];
+const angularSpeed=2.35;
+const hcEvNm=1239.841984;
+const torch={x:73,y:531,speed:245,packetLength:116};
 function shellRadius(n){return atom.r0*orbitScale[n-1]}
-const grating={x:760,y:210,w:26,h:310},spectrum={x:900,y:145,w:270,h:430};
+const grating={x:760,y:210,w:26,h:310},spectrum={x:900,y:145,w:248,h:430};
 let currentOrbit=1,electronAngle=-Math.PI/2,electronRCurrent=shellRadius(1);
 let phase="idle",phaseT=0,currentOrbitBeforeKick=1,excitedOrbit=null,finalOrbit=null;
 let excitedRotationsNeeded=1.2,excitedRotationCounter=0,currentTransition=null,lastTransition=null;
-let spectralLines=[],incomingPhotons=[],impactPhotonIndex=-1,impactPoint={x:0,y:0},hasRecordedCurrentLine=false;
+let spectralLines=[],incomingPhotons=[],impactPhotonIndex=-1,hasRecordedCurrentLine=false;
+let sourceMode="torch", excitation=null;
+let beamRunning=false, paused=false, burstNumber=0;
+const interBurstPause=1;
+const lineGlowDuration = 1.2;
+let lineGlowRemaining = 0;
 
 function setMessage(html,type="normal"){const el=$("message");el.className="message";if(type==="good")el.classList.add("good");if(type==="warn")el.classList.add("warn");if(type==="bad")el.classList.add("bad");el.innerHTML=html}
-function setButtons(enabled){$("kickBtn").disabled=!enabled}
+function updateControls() {
+  const ready = phase === "idle" || phase === "done";
+  $("kickBtn").disabled = !beamRunning && !ready;
+  $("kickBtn").textContent = beamRunning ? (paused ? "Resume" : "Pause") :
+    (sourceMode === "torch" ? "Switch on torch" : "Start random photons");
+  $("replayBtn").disabled = beamRunning || !ready || !lastTransition;
+}
 function randomInt(min,max){return min+Math.floor(Math.random()*(max-min+1))}
-function electronPosition(){return{x:atom.cx+electronRCurrent*Math.cos(electronAngle),y:atom.cy+electronRCurrent*Math.sin(electronAngle)}}
+function electronPosition(angle=electronAngle){return{x:atom.cx+electronRCurrent*Math.cos(angle),y:atom.cy+electronRCurrent*Math.sin(angle)}}
 function randomPointOutsideCanvas(){const s=randomInt(0,3),m=80;if(s===0)return{x:-m,y:Math.random()*H};if(s===1)return{x:W+m,y:Math.random()*H};if(s===2)return{x:Math.random()*W,y:-m};return{x:Math.random()*W,y:H+m}}
 
-function visibleColorForWavelength(wl){
-let r=0,g=0,b=0;
-if(wl>=380&&wl<440){r=-(wl-440)/(440-380);g=0;b=1}
-else if(wl<490){r=0;g=(wl-440)/(490-440);b=1}
-else if(wl<510){r=0;g=1;b=-(wl-510)/(510-490)}
-else if(wl<580){r=(wl-510)/(580-510);g=1;b=0}
-else if(wl<645){r=1;g=-(wl-645)/(645-580);b=0}
-else if(wl<=780){r=1;g=0;b=0}
-else if(wl<380){r=.65;g=.15;b=.85}
-else{r=.9;g=.15;b=.05}
-let f=1;if(wl>=380&&wl<420)f=.3+.7*(wl-380)/(420-380);else if(wl>700&&wl<=780)f=.3+.7*(780-wl)/(780-700);
-const c=x=>Math.max(0,Math.min(255,Math.round(255*x*f)));return`rgb(${c(r)}, ${c(g)}, ${c(b)})`
+// Adjacent stops share a 0 channel and a 255 channel, keeping the reference
+// fully saturated between landmarks on the logarithmic wavelength axis.
+const visibleHues = [
+  [380, [165, 0, 255]], [415, [125, 0, 255]], [435, [70, 0, 255]],
+  [455, [0, 0, 255]], [486, [0, 205, 255]], [496, [0, 255, 255]],
+  [520, [0, 255, 0]], [550, [128, 255, 0]], [575, [255, 255, 0]],
+  [605, [255, 145, 0]], [650, [255, 0, 0]], [750, [255, 0, 0]]
+];
+function visibleColorForWavelength(wl) {
+  if (spectralRegion(wl) !== "Visible") return null;
+  const i = Math.max(1, visibleHues.findIndex(([nm]) => nm >= wl));
+  const [lo, from] = visibleHues[i - 1], [hi, to] = visibleHues[i];
+  const fraction = Math.log(wl / lo) / Math.log(hi / lo);
+  const rgb = from.map((v, channel) => v + fraction * (to[channel] - v));
+  // Lift the darkest blue-violet hues for display while preserving their hue.
+  const tint = .38 * Math.max(0, (rgb[2] - rgb[1]) / 255);
+  return "rgb(" + rgb.map(v => Math.round(v + (255 - v) * tint)).join(", ") + ")";
 }
 function lambdaPosition(lambdaNm){
 const a=90,b=8000,t=(Math.log(lambdaNm)-Math.log(a))/(Math.log(b)-Math.log(a));
 return spectrum.y+Math.max(0,Math.min(1,t))*spectrum.h
 }
 function spectralRegion(lambdaNm){if(lambdaNm<380)return"Ultraviolet";if(lambdaNm<=750)return"Visible";return"Infrared"}
+const keyStyle = getComputedStyle($("canvasWrap"));
+const detectorInk = {
+  Ultraviolet: keyStyle.getPropertyValue("--uv-ink").trim(),
+  Infrared: keyStyle.getPropertyValue("--ir-ink").trim()
+};
+function displayColor(photon) { return photon.color || detectorInk[photon.region]; }
 function seriesName(nLow){if(nLow===1)return"Lyman";if(nLow===2)return"Balmer";if(nLow===3)return"Paschen";if(nLow===4)return"Brackett";if(nLow===5)return"Pfund";return"Humphreys-like"}
 function transitionData(nHigh,nLow){
-const deltaE=13.6*(1/(nLow*nLow)-1/(nHigh*nHigh)),lambda=1239.841984/deltaE;
+const deltaE=13.6*(1/(nLow*nLow)-1/(nHigh*nHigh)),lambda=hcEvNm/deltaE;
 return{nHigh,nLow,deltaE,lambda,color:visibleColorForWavelength(lambda),region:spectralRegion(lambda),series:seriesName(nLow),px:spectrum.x+spectrum.w/2,py:lambdaPosition(lambda)}
 }
-function updateStatus(){ $("orbitLabel").textContent=`n = ${currentOrbit}`; if(!currentTransition&&!lastTransition){$("wavelengthLabel").textContent="—";$("seriesLabel").textContent="—";return} const t=currentTransition||lastTransition;$("wavelengthLabel").textContent=`${t.lambda.toFixed(1)} nm`;$("seriesLabel").textContent=`${t.series} · ${t.region}`}
-
-function startRandomPhotons(){
-if(phase!=="idle"&&phase!=="done")return;
-if(currentOrbit>=atom.maxN){currentOrbit=1;electronRCurrent=shellRadius(1)}
-const ep=electronPosition();impactPoint={x:ep.x,y:ep.y};incomingPhotons=[];impactPhotonIndex=randomInt(0,5);
-for(let i=0;i<6;i++){
-const start=randomPointOutsideCanvas();
-const target=i===impactPhotonIndex?{...impactPoint}:{x:atom.cx+(Math.random()-.5)*280,y:atom.cy+(Math.random()-.5)*280};
-incomingPhotons.push({start,target,delay:i*.10+Math.random()*.12,duration:1.15+Math.random()*.35,hit:i===impactPhotonIndex})
+const teachingSequence = [2, 1, 3, 4, 5].flatMap(low =>
+  Array.from({ length: atom.maxN - low }, (_, i) => transitionData(low + i + 1, low)));
+function selectEmission() {
+  if ($("repeat-bursts").checked && spectralLines.length < teachingSequence.length) {
+    const missing = teachingSequence.find(t => t.nHigh > currentOrbit &&
+      !spectralLines.some(line => line.nHigh === t.nHigh && line.nLow === t.nLow));
+    // An interrupted run can leave only lower lines missing. Return to the ground
+    // state by an allowed absorption/emission pair before sampling those lines.
+    return missing || transitionData(currentOrbit + 1, 1);
+  }
+  const high = randomInt(currentOrbit + 1, atom.maxN);
+  return transitionData(high, randomInt(1, high - 1));
 }
-currentOrbitBeforeKick=currentOrbit;excitedOrbit=randomInt(currentOrbit+1,atom.maxN);finalOrbit=randomInt(1,excitedOrbit-1);
-currentTransition=transitionData(excitedOrbit,finalOrbit);lastTransition=currentTransition;hasRecordedCurrentLine=false;
-excitedRotationsNeeded=1+Math.random();excitedRotationCounter=0;phase="incoming";phaseT=0;
-$("statusLabel").textContent="random photons";setButtons(false);
-$("transitionText").innerHTML=`Incoming photons are striking the atom.<br>Successful excitation: <b>n=${currentOrbitBeforeKick} → n=${excitedOrbit}</b>.<br>Emission: <b>n=${excitedOrbit} → n=${finalOrbit}</b><br>Expected wavelength = <b>${currentTransition.lambda.toFixed(1)} nm</b>`;
-setMessage(`Photons are arriving from random directions. One random collision will kick the electron from <b>n=${currentOrbitBeforeKick}</b> to <b>n=${excitedOrbit}</b>.`,"good");updateStatus()
+function displayedEmission() {
+  return phase === "photonToGrating" || phase === "diffract" ? currentTransition : lastTransition;
 }
-function replayLast(){if(!lastTransition){setMessage("No previous photon to replay yet.","warn");return}currentTransition=lastTransition;phase="photonToGrating";phaseT=0;hasRecordedCurrentLine=true;$("statusLabel").textContent="replaying photon";setButtons(false)}
-function resetToGround(){currentOrbit=1;electronRCurrent=shellRadius(1);phase="idle";phaseT=0;currentTransition=null;incomingPhotons=[];excitedOrbit=null;finalOrbit=null;$("statusLabel").textContent="ground state";$("transitionText").textContent="No transition yet.";setButtons(true);setMessage("The electron is rotating in the ground state. Press <b>Start random photons</b>.","normal");updateStatus()}
-function clearSpectrum(){spectralLines=[];renderLineList()}
-function addCurrentLineToSpectrum(){if(!currentTransition||hasRecordedCurrentLine)return;spectralLines.push({...currentTransition});hasRecordedCurrentLine=true;renderLineList()}
-function renderLineList(){const box=$("lineList");box.innerHTML="";if(spectralLines.length===0){box.innerHTML='<div class="lineItem">No spectral lines recorded yet.</div>';return}spectralLines.slice().reverse().forEach(line=>{const item=document.createElement("div");item.className="lineItem";item.innerHTML=`<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${line.color};margin-right:8px;vertical-align:middle;border:1px solid rgba(255,255,255,.25)"></span><b>n=${line.nHigh} → n=${line.nLow}</b> · ${line.lambda.toFixed(1)} nm · ${line.series} · ${line.region}`;box.appendChild(item)})}
-
-function drawBackground(){ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);ctx.strokeStyle="rgba(255,255,255,.08)";ctx.lineWidth=2;[560,840].forEach(x=>{ctx.beginPath();ctx.moveTo(x,54);ctx.lineTo(x,H-54);ctx.stroke()});ctx.fillStyle="rgba(235,245,255,.88)";ctx.font="bold 20px Segoe UI";ctx.fillText("Hydrogen atom",150,58);ctx.fillText("Diffraction grating",662,58);ctx.fillText("Spectrum screen",960,58)}
-function drawAtom(){
-ctx.save();ctx.translate(atom.cx,atom.cy);
-const ng=ctx.createRadialGradient(0,0,0,0,0,28);ng.addColorStop(0,"rgba(251,191,36,1)");ng.addColorStop(1,"rgba(251,191,36,0)");ctx.fillStyle=ng;ctx.beginPath();ctx.arc(0,0,34,0,Math.PI*2);ctx.fill();
-ctx.fillStyle="#fbbf24";ctx.beginPath();ctx.arc(0,0,11,0,Math.PI*2);ctx.fill();ctx.fillStyle="#111827";ctx.font="bold 12px Segoe UI";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("p+",0,0);
-for(let n=1;n<=atom.maxN;n++){const r=shellRadius(n),active=n===currentOrbit||n===excitedOrbit||n===finalOrbit;ctx.strokeStyle=active?"rgba(96,165,250,.62)":"rgba(148,163,184,.20)";ctx.lineWidth=active?3:1.4;ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.stroke();ctx.fillStyle=active?"rgba(219,234,254,.95)":"rgba(203,213,225,.55)";ctx.font=active?"bold 12px Segoe UI":"12px Segoe UI";ctx.fillText(`n=${n}`,r+18,0)}
-if(phase==="decay"&&currentTransition){const rHigh=shellRadius(currentTransition.nHigh),rLow=shellRadius(currentTransition.nLow);ctx.strokeStyle="rgba(251,191,36,.95)";ctx.lineWidth=3;ctx.setLineDash([7,6]);ctx.beginPath();ctx.moveTo(0,-rHigh);ctx.lineTo(0,-rLow);ctx.stroke();ctx.setLineDash([])}
-const ex=electronRCurrent*Math.cos(electronAngle),ey=electronRCurrent*Math.sin(electronAngle);
-const eg=ctx.createRadialGradient(ex,ey,0,ex,ey,20);eg.addColorStop(0,"rgba(255,255,255,1)");eg.addColorStop(1,"rgba(255,255,255,0)");ctx.fillStyle=eg;ctx.beginPath();ctx.arc(ex,ey,22,0,Math.PI*2);ctx.fill();ctx.fillStyle="#93c5fd";ctx.beginPath();ctx.arc(ex,ey,7,0,Math.PI*2);ctx.fill();
-ctx.restore()
+function updateStatus() {
+  const emission = displayedEmission();
+  $("orbitLabel").textContent = "n = " + currentOrbit;
+  $("wavelengthLabel").textContent = emission ? emission.lambda.toFixed(1) + " nm" : "—";
+  $("seriesLabel").textContent = emission ? emission.series + " · " + emission.region : "—";
 }
-function drawGrating(){ctx.save();ctx.fillStyle="rgba(30,41,59,.82)";ctx.fillRect(grating.x,grating.y,grating.w,grating.h);for(let i=0;i<18;i++){const y=grating.y+10+i*(grating.h-20)/17;ctx.fillStyle=i%2===0?"rgba(241,245,249,.92)":"rgba(15,23,42,1)";ctx.fillRect(grating.x+4,y,grating.w-8,7)}ctx.fillStyle="rgba(226,232,240,.86)";ctx.font="13px Segoe UI";ctx.fillText("grating",grating.x-7,grating.y+grating.h+23);ctx.restore()}
-function drawSpectrumPanel(){
-ctx.save();
-ctx.fillStyle="rgba(0,0,0,.98)";
-ctx.fillRect(spectrum.x,spectrum.y,spectrum.w,spectrum.h);
-
-const yUV=lambdaPosition(380),yIR=lambdaPosition(750);
-
-// Rotated spectrum: wavelength axis is vertical.
-// Shorter wavelengths are near the top, longer wavelengths near the bottom.
-let g=ctx.createLinearGradient(0,spectrum.y,0,yUV);
-g.addColorStop(0,"rgba(8,8,18,.70)");
-g.addColorStop(1,"rgba(45,32,68,.55)");
-ctx.fillStyle=g;
-ctx.fillRect(spectrum.x,spectrum.y,spectrum.w,yUV-spectrum.y);
-
-g=ctx.createLinearGradient(0,yUV,0,yIR);
-g.addColorStop(0,"rgba(68,52,90,.44)");
-g.addColorStop(.18,"rgba(45,62,110,.40)");
-g.addColorStop(.36,"rgba(38,86,105,.38)");
-g.addColorStop(.52,"rgba(35,100,72,.36)");
-g.addColorStop(.66,"rgba(110,105,42,.38)");
-g.addColorStop(.80,"rgba(125,78,35,.40)");
-g.addColorStop(1,"rgba(105,38,34,.42)");
-ctx.fillStyle=g;
-ctx.fillRect(spectrum.x,yUV,spectrum.w,yIR-yUV);
-
-g=ctx.createLinearGradient(0,yIR,0,spectrum.y+spectrum.h);
-g.addColorStop(0,"rgba(70,22,18,.46)");
-g.addColorStop(1,"rgba(18,8,8,.70)");
-ctx.fillStyle=g;
-ctx.fillRect(spectrum.x,yIR,spectrum.w,spectrum.y+spectrum.h-yIR);
-
-ctx.fillStyle="rgba(0,0,0,.45)";
-ctx.fillRect(spectrum.x,spectrum.y,spectrum.w,spectrum.h);
-
-ctx.strokeStyle="rgba(226,232,240,.22)";
-ctx.lineWidth=2;
-ctx.strokeRect(spectrum.x,spectrum.y,spectrum.w,spectrum.h);
-
-ctx.fillStyle="rgba(226,232,240,.80)";
-ctx.font="bold 13px Segoe UI";
-ctx.fillText("UV",spectrum.x+spectrum.w+8,spectrum.y+12);
-ctx.fillText("Visible",spectrum.x+spectrum.w+8,yUV+14);
-ctx.fillText("IR",spectrum.x+spectrum.w+8,spectrum.y+spectrum.h-8);
-
-[100,200,400,700,1000,2000,5000].forEach(nm=>{
-const y=lambdaPosition(nm);
-ctx.strokeStyle="rgba(255,255,255,.12)";
-ctx.beginPath();
-ctx.moveTo(spectrum.x-8,y);
-ctx.lineTo(spectrum.x,y);
-ctx.stroke();
-ctx.fillStyle="rgba(203,213,225,.66)";
-ctx.font="10px Segoe UI";
-ctx.fillText(String(nm),spectrum.x-42,y+3)
-});
-
-ctx.save();
-ctx.translate(spectrum.x-58,spectrum.y+spectrum.h/2);
-ctx.rotate(-Math.PI/2);
-ctx.fillStyle="rgba(203,213,225,.66)";
-ctx.font="11px Segoe UI";
-ctx.fillText("wavelength (nm, log scale)",-70,0);
-ctx.restore();
-
-// Spectral emission lines are horizontal and placed exactly where the photon arrives.
-spectralLines.forEach(line=>{
-ctx.strokeStyle=line.color;
-ctx.lineWidth=4;
-ctx.shadowBlur=14;
-ctx.shadowColor=line.color;
-ctx.beginPath();
-ctx.moveTo(spectrum.x+18,line.py);
-ctx.lineTo(spectrum.x+spectrum.w-18,line.py);
-ctx.stroke();
-ctx.shadowBlur=0
-});
-
-ctx.restore()
-}
-function drawWavePacket(x1,y1,x2,y2,color,alpha=1){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);if(L<2)return;const ux=dx/L,uy=dy/L,nx=-uy,ny=ux;ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=3;ctx.shadowBlur=14;ctx.shadowColor=color;ctx.beginPath();const amp=8,cycles=Math.max(2,L/26);for(let i=0;i<=90;i++){const t=i/90,s=t*L,envelope=Math.sin(Math.PI*t),off=amp*envelope*Math.sin(2*Math.PI*cycles*t),px=x1+ux*s+nx*off,py=y1+uy*s+ny*off;if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)}ctx.stroke();ctx.restore()}
-function drawIncomingPhotons(){if(phase!=="incoming")return;incomingPhotons.forEach(p=>{const local=(phaseT-p.delay)/p.duration;if(local<0||local>1.12)return;const t=Math.max(0,Math.min(1,local)),endX=p.start.x+(p.target.x-p.start.x)*t,endY=p.start.y+(p.target.y-p.start.y)*t,color=p.hit?"rgba(255,255,255,1)":"rgba(251,191,36,.78)",alpha=p.hit?1:.45;drawWavePacket(p.start.x,p.start.y,endX,endY,color,alpha);if(p.hit&&t>.95){ctx.save();ctx.strokeStyle="rgba(255,255,255,.95)";ctx.lineWidth=2;ctx.beginPath();ctx.arc(p.target.x,p.target.y,18+8*Math.sin(phaseT*20),0,Math.PI*2);ctx.stroke();ctx.restore()}})}
-function drawPhotonPath(){
-if(!currentTransition)return;
-
-// emitted light is horizontal from atom to grating
-const origin={x:atom.cx+shellRadius(currentOrbit)+8,y:atom.cy};
-const gate={x:grating.x,y:atom.cy};
-
-// after grating, light lands exactly at the spectral-line position
-const target={x:spectrum.x+18,y:currentTransition.py};
-
-if(phase==="photonToGrating"){
-const t=Math.min(1,phaseT/.95),px=origin.x+(gate.x-origin.x)*t;
-drawWavePacket(origin.x,origin.y,px,origin.y,currentTransition.color)
+function formatIncident(photon) {
+  const nm = Number(photon.lambda.toFixed(1));
+  const band = photon.region === "Ultraviolet" ? "UV" : photon.region === "Infrared" ? "IR" : "visible";
+  return nm + " nm · " + band;
 }
 
-if(phase==="diffract"){
-const t=Math.min(1,phaseT/.95),px=gate.x+(target.x-gate.x)*t,py=gate.y+(target.y-gate.y)*t;
-drawWavePacket(gate.x,gate.y,px,py,currentTransition.color);
-ctx.save();
-ctx.strokeStyle="rgba(255,255,255,.10)";
-ctx.lineWidth=1.5;
-[lambdaPosition(120),lambdaPosition(656),lambdaPosition(2500)].forEach(y2=>{
-ctx.beginPath();
-ctx.moveTo(gate.x,gate.y);
-ctx.lineTo(spectrum.x+18,y2);
-ctx.stroke()
-});
-ctx.restore()
+function makeTorchPackets() {
+  const firstGap = transitionData(currentOrbit + 1, currentOrbit);
+  // The three probe photons have less energy than the smallest upward gap.
+  const probes = [Math.max(650, 1.7 * firstGap.lambda), Math.max(486, 1.35 * firstGap.lambda),
+    Math.max(434, 1.08 * firstGap.lambda)];
+  const wavelengths = burstNumber > 1 && $("repeat-bursts").checked
+    ? [probes[(burstNumber - 2) % probes.length], excitation.lambda] : [...probes, excitation.lambda];
+  const half = torch.packetLength / 2;
+  const longestFlight = (Math.hypot(torch.x - atom.cx, torch.y - atom.cy) + electronRCurrent + half) / torch.speed;
+  return wavelengths.map((lambda, index) => {
+    // Choose separated encounters, then back-calculate when each packet leaves the lens.
+    // Every packet travels in a straight line at the same schematic speed.
+    const arrival = .08 + longestFlight + index * (longestFlight + .24);
+    const target = electronPosition(electronAngle + angularSpeed * arrival);
+    const dx = target.x - torch.x, dy = target.y - torch.y, distance = Math.hypot(dx, dy);
+    const duration = distance / torch.speed, delay = arrival - duration;
+    return { lambda, region: spectralRegion(lambda), color: visibleColorForWavelength(lambda),
+      target, ux: dx / distance, uy: dy / distance, distance, delay, duration,
+      release: delay - half / torch.speed, period: 39 * lambda / probes[0],
+      hit: Math.abs(hcEvNm / lambda - excitation.deltaE) < 1e-8 };
+  });
 }
+function prepareIncoming() {
+  phaseT = 0;
+  if (sourceMode === "torch") {
+    incomingPhotons = makeTorchPackets();
+    impactPhotonIndex = incomingPhotons.findIndex(p => p.hit);
+    $("incident-label").value = "—";
+    $("statusLabel").textContent = "torch on";
+    setMessage("The torch is sending " + incomingPhotons.length + " wavelengths toward the electron in <b>n=" + currentOrbit + "</b>.", "good");
+  } else {
+    incomingPhotons = [];
+    impactPhotonIndex = randomInt(0, 5);
+    for (let i = 0; i < 6; i++) {
+      const start = randomPointOutsideCanvas();
+      const delay = i * .10 + Math.random() * .12, duration = 1.15 + Math.random() * .35;
+      const hit = i === impactPhotonIndex;
+      const target = hit ? electronPosition(electronAngle + angularSpeed * (delay + duration))
+        : { x: atom.cx + (Math.random() - .5) * 280, y: atom.cy + (Math.random() - .5) * 280 };
+      incomingPhotons.push({ start, target, delay, duration, hit });
+    }
+    $("statusLabel").textContent = "random photons";
+    setMessage("Photons are arriving from different directions. One will excite the electron.", "good");
+  }
 }
-function drawLatestLineFlash(){
-if(phase!=="done"||!currentTransition)return;
-ctx.save();
-ctx.strokeStyle=currentTransition.color;
-ctx.lineWidth=6;
-ctx.shadowBlur=22;
-ctx.shadowColor=currentTransition.color;
-ctx.beginPath();
-ctx.moveTo(spectrum.x+12,currentTransition.py);
-ctx.lineTo(spectrum.x+spectrum.w-12,currentTransition.py);
-ctx.stroke();
-ctx.restore()
+function startExcitation() {
+  if (phase !== "idle" && phase !== "done" && phase !== "betweenBursts") return;
+  burstNumber++;
+  currentOrbitBeforeKick = currentOrbit;
+  currentTransition = selectEmission();
+  excitedOrbit = currentTransition.nHigh;
+  finalOrbit = currentTransition.nLow;
+  excitation = transitionData(excitedOrbit, currentOrbit);
+  hasRecordedCurrentLine = false;
+  excitedRotationsNeeded = 1 + Math.random();
+  excitedRotationCounter = 0;
+  phase = "incoming";
+  prepareIncoming();
+  $("transitionText").textContent = "Waiting for absorption.";
+  updateControls();
+  updateStatus();
 }
-function drawInfoBox(){if(!currentTransition&&!lastTransition)return;const t=currentTransition||lastTransition,x=900,y=620,w=270,h=72;ctx.save();ctx.fillStyle="rgba(15,23,42,.90)";ctx.strokeStyle="rgba(148,163,184,.20)";roundRect(x,y,w,h,14);ctx.fill();ctx.stroke();ctx.fillStyle="rgba(226,232,240,.95)";ctx.font="bold 14px Segoe UI";ctx.fillText(`emission: n=${t.nHigh} → n=${t.nLow}`,x+14,y+23);ctx.fillStyle=t.color;ctx.fillRect(x+14,y+34,16,16);ctx.fillStyle="rgba(203,213,225,.88)";ctx.font="12px Segoe UI";ctx.fillText(`λ = ${t.lambda.toFixed(1)} nm`,x+40,y+47);ctx.fillText(`${t.series} · ${t.region} · ${t.deltaE.toFixed(3)} eV`,x+14,y+64);ctx.restore()}
+function operateBeam() {
+  if (beamRunning) {
+    paused = !paused;
+    updateControls();
+    return;
+  }
+  if (phase !== "idle" && phase !== "done") return;
+  beamRunning = true;
+  paused = false;
+  burstNumber = 0;
+  startExcitation();
+}
+function replayLast() {
+  if (!lastTransition || (phase !== "idle" && phase !== "done")) return;
+  lineGlowRemaining = 0;
+  currentTransition = lastTransition;
+  phase = "photonToGrating";
+  phaseT = 0;
+  hasRecordedCurrentLine = true;
+  $("statusLabel").textContent = "replaying photon";
+  updateControls();
+}
+function resetToGround() {
+  beamRunning = paused = false;
+  lineGlowRemaining = 0;
+  burstNumber = 0;
+  currentOrbit = 1;
+  electronRCurrent = shellRadius(1);
+  phase = "idle";
+  phaseT = 0;
+  currentTransition = excitation = excitedOrbit = finalOrbit = null;
+  incomingPhotons = [];
+  impactPhotonIndex = -1;
+  $("incident-label").value = "—";
+  $("statusLabel").textContent = "ground state";
+  $("transitionText").textContent = "No transition yet.";
+  updateControls();
+  setMessage("The electron is in the ground state. Press <b>" + $("kickBtn").textContent + "</b>.");
+  updateStatus();
+}
+function applySource() {
+  sourceMode = $("source-random").checked ? "random" : "torch";
+  const usingTorch = sourceMode === "torch";
+  updateControls();
+  $("incident-readout").hidden = !usingTorch;
+  $("source-note").textContent = usingTorch
+    ? "This model torch includes visible, ultraviolet and infrared light. Crest spacing is proportional to wavelength within each burst. A matching photon is absorbed and the other wavelengths pass through."
+    : "Gold traces show photons arriving from different directions. One excites the electron to a higher orbit.";
+  if (phase === "incoming") prepareIncoming();
+  else {
+    $("incident-label").value = excitation ? formatIncident(excitation) + " · absorbed" : "—";
+    if (phase === "idle") setMessage("Press <b>" + $("kickBtn").textContent + "</b> to illuminate the atom.");
+  }
+}
+function clearSpectrum() {
+  spectralLines = [];
+  lineGlowRemaining = 0;
+  renderLineList();
+}
+function addCurrentLineToSpectrum() {
+  if (!currentTransition || hasRecordedCurrentLine) return;
+  const i = spectralLines.findIndex(line => line.nHigh === currentTransition.nHigh && line.nLow === currentTransition.nLow);
+  const previous = i >= 0 ? spectralLines.splice(i, 1)[0] : null;
+  spectralLines.push({ ...currentTransition, count: previous ? previous.count + 1 : 1 });
+  hasRecordedCurrentLine = true;
+  renderLineList();
+}
+function renderLineList() {
+  const box = $("lineList");
+  $("line-progress").value = spectralLines.length + " / " + teachingSequence.length + " lines";
+  box.replaceChildren();
+  if (!spectralLines.length) {
+    box.innerHTML = '<div class="lineItem">No spectral lines recorded yet.</div>';
+    return;
+  }
+  for (const line of spectralLines.slice().reverse()) {
+    const item = document.createElement("div");
+    item.className = "lineItem";
+    const mark = `<span class="recorded-line-key" style="color:${displayColor(line)}" aria-hidden="true"></span>`;
+    item.innerHTML = mark + `<b>n=${line.nHigh} → n=${line.nLow}</b> · ${line.lambda.toFixed(1)} nm · ${line.series} · ${line.region}`
+      + (line.count > 1 ? " · " + line.count + " detections" : "");
+    box.appendChild(item);
+  }
+}
+
+// Both layouts look at the same experiment. On a phone, the atom and detector
+// have separate, vertically stacked views so the orbits stay round and legible.
+const fullView = { x: 0, y: 72, w: W, h: 600 };
+const detailViews = [{ x: -10, y: 72, w: 520, h: 530 }, { x: 720, y: 72, w: 520, h: 600 }];
+let views = [fullView], viewScale = 1, logicalHeight = fullView.h;
+function resizeCanvas() {
+  const width = canvas.getBoundingClientRect().width;
+  if (!width) return;
+  views = width < 740 ? detailViews : [fullView];
+  viewScale = width / views[0].w;
+  logicalHeight = views.reduce((height, view) => height + view.h, 0);
+  const height = Math.round(viewScale * logicalHeight);
+  const density = Math.min(window.devicePixelRatio || 1, 3);
+  canvas.style.height = height + "px";
+  const pixelsWide = Math.round(width * density), pixelsHigh = Math.round(height * density);
+  if (canvas.width !== pixelsWide || canvas.height !== pixelsHigh) {
+    canvas.width = pixelsWide;
+    canvas.height = pixelsHigh;
+  }
+}
+function diagramFont(size, minimum, weight = 600) {
+  return weight + " " + Math.max(size, minimum / viewScale) + "px 'Segoe UI', sans-serif";
+}
+function drawHeadings() {
+  ctx.save();
+  ctx.font = diagramFont(22, 14, 700);
+  ctx.fillStyle = "#edf6ff";
+  ctx.textAlign = "center";
+  ctx.fillText("Hydrogen atom", atom.cx, 107);
+  // The grating is narrow. Put its heading beside the screen heading in the compact view.
+  ctx.fillText(views.length === 1 ? "Diffraction grating" : "Grating", grating.x + grating.w / 2, 107);
+  ctx.fillText("Spectrum screen", spectrum.x + spectrum.w / 2, 107);
+  ctx.restore();
+}
+
+const orbitInk = { current: "#72edff", destination: "#ffd082", empty: "#6888a8" };
+const labelAngles = [-2.72, -.36, -1.12, -.90, -.90, -.90];
+function drawOrbits() {
+  const absorbing = phase === "incoming" || phase === "kickOut";
+  const emitting = phase === "excitedRotate" || phase === "decay";
+  const destination = absorbing ? excitedOrbit : emitting ? finalOrbit : null;
+  ctx.save();
+  ctx.translate(atom.cx, atom.cy);
+  for (let n = 1; n <= atom.maxN; n++) {
+    const current = n === currentOrbit, target = n === destination;
+    ctx.strokeStyle = current ? orbitInk.current : target ? orbitInk.destination : orbitInk.empty;
+    ctx.lineWidth = current ? Math.max(3.5, 2 / viewScale) : target ? Math.max(2.8, 1.7 / viewScale) : Math.max(1.8, 1.15 / viewScale);
+    ctx.setLineDash(target ? [8, 5] : []);
+    ctx.beginPath();
+    ctx.arc(0, 0, shellRadius(n), 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  if (phase === "decay" && currentTransition) {
+    ctx.strokeStyle = orbitInk.destination;
+    ctx.lineWidth = 2.5;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(0, -shellRadius(currentTransition.nHigh));
+    ctx.lineTo(0, -shellRadius(currentTransition.nLow));
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  // Stagger the inner labels. A black outline separates text from any orbit behind it.
+  ctx.textBaseline = "middle";
+  ctx.lineJoin = "round";
+  for (let n = 1; n <= atom.maxN; n++) {
+    const angle = labelAngles[n - 1], r = shellRadius(n);
+    const side = Math.cos(angle) < 0 ? -1 : 1;
+    const x = r * Math.cos(angle) + 5 * side, y = r * Math.sin(angle) - 3;
+    ctx.font = diagramFont(16, 11.5, n === currentOrbit ? 750 : 600);
+    ctx.textAlign = side < 0 ? "right" : "left";
+    ctx.lineWidth = Math.max(4, 3 / viewScale);
+    ctx.strokeStyle = "#000";
+    ctx.fillStyle = n === currentOrbit ? "#adf7ff" : n === destination ? "#ffe2a9" : "#e0ebf6";
+    ctx.strokeText("n=" + n, x, y);
+    ctx.fillText("n=" + n, x, y);
+  }
+  ctx.restore();
+}
+
+function drawParticle(x, y, radius, positive) {
+  const color = positive ? "#ffcb65" : "#79efff";
+  ctx.save();
+  ctx.shadowColor = color;
+  ctx.shadowBlur = 7 * canvas.width / views[0].w;
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = "#081526";
+  ctx.lineWidth = 1.8;
+  ctx.stroke();
+  ctx.lineCap = "round";
+  ctx.lineWidth = Math.max(2, 1.25 / viewScale);
+  const arm = radius * .42;
+  ctx.beginPath();
+  ctx.moveTo(x - arm, y);
+  ctx.lineTo(x + arm, y);
+  if (positive) {
+    ctx.moveTo(x, y - arm);
+    ctx.lineTo(x, y + arm);
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+function drawParticles() {
+  const electron = electronPosition();
+  drawParticle(atom.cx, atom.cy, Math.max(12, 6.5 / viewScale), true);
+  drawParticle(electron.x, electron.y, Math.max(8.5, 4.7 / viewScale), false);
+}
+
+function drawGrating() {
+  ctx.save();
+  ctx.fillStyle = "#132337";
+  ctx.fillRect(grating.x, grating.y, grating.w, grating.h);
+  ctx.strokeStyle = "#89a8c5";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(grating.x, grating.y, grating.w, grating.h);
+  ctx.fillStyle = "#e7f2ff";
+  for (let i = 0; i < 18; i++) {
+    const y = grating.y + 10 + i * (grating.h - 20) / 17;
+    ctx.fillRect(grating.x + 3, y, grating.w - 6, 5);
+  }
+  ctx.restore();
+}
+function drawDetectionGlow(line, left, right) {
+  let top = line.py - 10, bottom = line.py + 10;
+  // Let nearby lines keep a dark gap, especially the two violet Balmer lines.
+  for (const neighbor of spectralLines) {
+    const middle = (line.py + neighbor.py) / 2;
+    if (neighbor.py < line.py) top = Math.max(top, middle);
+    if (neighbor.py > line.py) bottom = Math.min(bottom, middle);
+  }
+  const halo = ctx.createLinearGradient(0, top, 0, bottom);
+  halo.addColorStop(0, "transparent");
+  halo.addColorStop((line.py - top) / (bottom - top), line.color);
+  halo.addColorStop(1, "transparent");
+  const fraction = lineGlowRemaining / lineGlowDuration;
+  ctx.save();
+  ctx.globalAlpha = .72 * fraction * fraction * (3 - 2 * fraction);
+  ctx.fillStyle = halo;
+  ctx.shadowColor = line.color;
+  ctx.shadowBlur = 4 * canvas.width / views[0].w;
+  ctx.fillRect(left, top, right - left, bottom - top);
+  ctx.restore();
+}
+function drawSpectrumPanel() {
+  const { x, y, w, h } = spectrum;
+  const yUV = lambdaPosition(380), yIR = lambdaPosition(750);
+  const keyWidth = Math.round(w / 3), keyX = x + w - keyWidth;
+  ctx.save();
+  ctx.fillStyle = "#000";
+  ctx.fillRect(x, y, w, h);
+
+  const visible = ctx.createLinearGradient(0, yUV, 0, yIR);
+  for (const [nm, rgb] of visibleHues) {
+    visible.addColorStop((lambdaPosition(nm) - yUV) / (yIR - yUV), "rgb(" + rgb.join(", ") + ")");
+  }
+  ctx.fillStyle = visible;
+  ctx.fillRect(keyX, yUV, keyWidth, yIR - yUV);
+  ctx.fillStyle = "#71879d";
+  ctx.fillRect(keyX - 1, y, 1, h);
+  ctx.strokeStyle = "#8299b3";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(x, y, w, h);
+
+  ctx.textAlign = "center";
+  ctx.font = diagramFont(14, 10.5, 650);
+  ctx.fillStyle = "#d6e6f5";
+  ctx.fillText("Emission lines", (x + keyX) / 2, y - 9);
+  ctx.fillText("VIBGYOR", keyX + keyWidth / 2, y - 9, keyWidth);
+  ctx.textBaseline = "middle";
+  ctx.textAlign = "right";
+  ctx.font = diagramFont(15, 11);
+  ctx.fillStyle = "#e0ebf6";
+  for (const nm of [100, 200, 400, 700, 1000, 2000, 5000]) {
+    const tick = lambdaPosition(nm);
+    ctx.beginPath();
+    ctx.moveTo(x - 7, tick);
+    ctx.lineTo(x, tick);
+    ctx.stroke();
+    ctx.fillText(String(nm), x - 12, tick);
+  }
+  ctx.save();
+  ctx.translate(x - 71, y + h / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.textAlign = "center";
+  ctx.font = diagramFont(15, 11.5);
+  ctx.fillText("Wavelength (nm, log scale)", 0, 0);
+  ctx.restore();
+
+  ctx.textAlign = "left";
+  ctx.font = diagramFont(16, 11.5, 700);
+  ctx.fillStyle = "#e4effa";
+  for (const [name, at] of [["UV", (y + yUV) / 2], ["Visible", (yUV + yIR) / 2], ["IR", (yIR + y + h) / 2]]) {
+    ctx.fillText(name, x + w + 7, at);
+  }
+  ctx.beginPath();
+  ctx.rect(x + 1, y + 1, keyX - x - 2, h - 2);
+  ctx.clip();
+  const left = x + 18, right = keyX - 10;
+  const newest = spectralLines.at(-1);
+  if (lineGlowRemaining > 0 && newest?.region === "Visible") drawDetectionGlow(newest, left, right);
+  for (const line of spectralLines) {
+    const visibleLine = line.region === "Visible";
+    const latest = (phase === "done" || phase === "betweenBursts") && line === newest;
+    ctx.strokeStyle = displayColor(line);
+    ctx.shadowColor = ctx.strokeStyle;
+    ctx.shadowBlur = visibleLine ? (latest ? 2.5 : 1.5) * canvas.width / views[0].w : 0;
+    // A full-color pixel survives rasterization even at low screen resolution.
+    ctx.lineWidth = Math.max(latest ? 3 : 2.4, 2.1 * logicalHeight / canvas.height);
+    ctx.beginPath();
+    ctx.moveTo(left, line.py);
+    ctx.lineTo(right, line.py);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+function drawWavePacket(x1, y1, x2, y2, color, alpha = 1, crestSpacing = 26) {
+  const dx = x2 - x1, dy = y2 - y1, length = Math.hypot(dx, dy);
+  if (length < 2) return;
+  const ux = dx / length, uy = dy / length;
+  const cycles = length / crestSpacing, samples = Math.max(12, Math.ceil(cycles * 12));
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = Math.max(3, 1.8 / viewScale);
+  ctx.lineJoin = "round";
+  ctx.shadowColor = color;
+  ctx.shadowBlur = 5;
+  ctx.beginPath();
+  for (let i = 0; i <= samples; i++) {
+    const t = i / samples;
+    const offset = 8 * Math.sin(Math.PI * t) * Math.sin(2 * Math.PI * cycles * (t - 1));
+    const x = x1 + t * dx - uy * offset, y = y1 + t * dy + ux * offset;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+function drawRandomPhotons() {
+  if (phase !== "incoming") return;
+  for (const p of incomingPhotons) {
+    const local = (phaseT - p.delay) / p.duration;
+    if (local < 0 || local > 1.12) continue;
+    const t = Math.min(1, local);
+    const x = p.start.x + (p.target.x - p.start.x) * t;
+    const y = p.start.y + (p.target.y - p.start.y) * t;
+    drawWavePacket(p.start.x, p.start.y, x, y, p.hit ? "#fff1a7" : "#ffc263", p.hit ? 1 : .86);
+    if (p.hit && t > .95) {
+      ctx.save();
+      ctx.strokeStyle = "#fff1a7";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(p.target.x, p.target.y, 18 + 8 * Math.sin(phaseT * 20), 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+}
+function torchPacketAt(time) {
+  return incomingPhotons.findLast(p => time >= p.release);
+}
+function drawTorchPacket(p, time, opacity = 1) {
+  const center = (time - p.delay) * torch.speed, half = torch.packetLength / 2;
+  const from = Math.max(0, center - half);
+  const to = Math.min(center + half, p.hit ? p.distance : Infinity);
+  const fade = Math.min(1, (p.distance + 148 - center) / 65);
+  if (to <= from || fade <= 0) return;
+  ctx.save();
+  ctx.globalAlpha = opacity * fade;
+  ctx.strokeStyle = displayColor(p);
+  ctx.lineWidth = Math.max(2.1, 1.15 / viewScale);
+  ctx.lineJoin = "round";
+  ctx.beginPath();
+  const samples = Math.max(3, Math.ceil(14 * (to - from) / p.period));
+  for (let i = 0; i <= samples; i++) {
+    const s = from + (to - from) * i / samples, local = s - center;
+    const envelope = Math.cos(Math.PI * local / torch.packetLength) ** 2;
+    const offset = 6 * envelope * Math.sin(2 * Math.PI * local / p.period);
+    const x = torch.x + s * p.ux - offset * p.uy, y = torch.y + s * p.uy + offset * p.ux;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+function drawTorch() {
+  const active = phase === "incoming" ? torchPacketAt(phaseT) || incomingPhotons[0] : null;
+  const impact = incomingPhotons[impactPhotonIndex];
+  const flashing = phase === "kickOut" && phaseT < .24 && impact?.lambda;
+  if (active) {
+    for (const packet of incomingPhotons) drawTorchPacket(packet, phaseT);
+  } else if (flashing) {
+    const alpha = 1 - phaseT / .24;
+    drawTorchPacket(impact, impact.delay + impact.duration, alpha);
+    ctx.save();
+    ctx.strokeStyle = displayColor(impact);
+    ctx.globalAlpha = alpha;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(impact.target.x, impact.target.y, 11 + 14 * (1 - alpha), 0, 2 * Math.PI);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // The lens stays fixed as the barrel aims along the next packet's straight path.
+  const target = active?.target || (flashing && impact.target) || { x: atom.cx, y: atom.cy };
+  ctx.save();
+  ctx.translate(torch.x, torch.y);
+  ctx.rotate(Math.atan2(target.y - torch.y, target.x - torch.x));
+  const metal = ctx.createLinearGradient(0, -13, 0, 13);
+  metal.addColorStop(0, "#b3cce0"); metal.addColorStop(.35, "#526f8a"); metal.addColorStop(1, "#20364d");
+  ctx.fillStyle = metal;
+  ctx.strokeStyle = "#a4c4d7";
+  ctx.lineWidth = 1.5;
+  roundRect(-65, -9, 44, 18, 5);
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#263e50";
+  for (const x of [-55, -49, -43]) ctx.fillRect(x, -6, 2.5, 12);
+  ctx.fillStyle = "#f3bb59";
+  roundRect(-42, -12, 11, 4, 1.5); ctx.fill();
+  ctx.fillStyle = metal;
+  ctx.beginPath();
+  ctx.moveTo(-26, -8); ctx.lineTo(-10, -16); ctx.lineTo(-4, -16);
+  ctx.lineTo(-4, 16); ctx.lineTo(-10, 16); ctx.lineTo(-26, 8); ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  const lit = active && Math.abs(phaseT - active.delay) <= torch.packetLength / (2 * torch.speed);
+  ctx.fillStyle = lit ? displayColor(active) : "#d1e6ed";
+  if (lit) { ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 6; }
+  roundRect(-5, -16, 5, 32, 2); ctx.fill();
+  ctx.restore();
+
+  const incident = $("incident-label").value;
+  if ((active || phase === "kickOut") && incident !== "—") {
+    ctx.save();
+    ctx.fillStyle = "#e5f3fc";
+    ctx.font = diagramFont(16, 11.5);
+    ctx.textAlign = "center";
+    ctx.fillText(incident, atom.cx, 592);
+    ctx.restore();
+  }
+}
+function drawPhotonPath() {
+  if (!currentTransition || (phase !== "photonToGrating" && phase !== "diffract")) return;
+  const gate = { x: grating.x, y: atom.cy };
+  const toGrating = phase === "photonToGrating";
+  const from = toGrating ? { x: atom.cx + shellRadius(currentTransition.nLow) + 8, y: atom.cy } : gate;
+  const to = toGrating ? gate : { x: spectrum.x + 18, y: currentTransition.py };
+  const t = Math.min(1, phaseT / .95);
+  const crestSpacing = 26 * Math.cbrt(currentTransition.lambda / 486);
+  drawWavePacket(from.x, from.y, from.x + t * (to.x - from.x), from.y + t * (to.y - from.y), displayColor(currentTransition), 1, crestSpacing);
+}
+function drawInfoBox() {
+  const t = displayedEmission();
+  if (!t) return;
+  const x = spectrum.x, y = spectrum.y + spectrum.h + 15;
+  ctx.save();
+  ctx.fillStyle = "#101f32";
+  ctx.strokeStyle = "#7791ac";
+  ctx.lineWidth = 1.6;
+  roundRect(x, y, spectrum.w, 72, 10);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = "#f2f7ff";
+  ctx.font = diagramFont(16, 11.5, 700);
+  ctx.fillText("Emission: n=" + t.nHigh + " → n=" + t.nLow, x + 12, y + 20);
+  ctx.fillStyle = "#e0ebf6";
+  ctx.font = diagramFont(15, 11);
+  ctx.fillText("λ = " + t.lambda.toFixed(1) + " nm", x + 12, y + 41);
+  ctx.font = diagramFont(14, 10.5);
+  ctx.fillText(t.series + " · " + t.region + " · " + t.deltaE.toFixed(3) + " eV", x + 12, y + 63, spectrum.w - 24);
+  ctx.restore();
+}
 function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 
-function updateAnimation(dt){
-const angularSpeed=2.35;electronAngle+=dt*angularSpeed;
-if(phase==="idle"||phase==="done")return;phaseT+=dt;
-if(phase==="incoming"){const hp=incomingPhotons[impactPhotonIndex],hitTime=hp.delay+hp.duration;if(phaseT>=hitTime){phase="kickOut";phaseT=0;$("statusLabel").textContent="electron kicked";setMessage(`One photon collided successfully. The electron is kicked from <b>n=${currentOrbitBeforeKick}</b> to <b>n=${excitedOrbit}</b>.`,"good")}}
-else if(phase==="kickOut"){const t=Math.min(1,phaseT/.85),r0=shellRadius(currentOrbitBeforeKick),r1=shellRadius(excitedOrbit);electronRCurrent=r0+(r1-r0)*(.5-.5*Math.cos(Math.PI*t));if(t>=1){phase="excitedRotate";phaseT=0;currentOrbit=excitedOrbit;electronRCurrent=shellRadius(currentOrbit);excitedRotationCounter=0;$("statusLabel").textContent="excited orbit";setMessage(`The electron is now rotating in excited orbit <b>n=${currentOrbit}</b>. It will complete about ${excitedRotationsNeeded.toFixed(1)} rotations before emitting.`,"good");updateStatus()}}
-else if(phase==="excitedRotate"){excitedRotationCounter+=dt*angularSpeed/(2*Math.PI);if(excitedRotationCounter>=excitedRotationsNeeded){phase="decay";phaseT=0;$("statusLabel").textContent="downward transition";setMessage(`The electron now falls from <b>n=${excitedOrbit}</b> to <b>n=${finalOrbit}</b>, emitting one photon.`,"good")}}
-else if(phase==="decay"){const t=Math.min(1,phaseT/.9),r0=shellRadius(excitedOrbit),r1=shellRadius(finalOrbit);electronRCurrent=r0+(r1-r0)*(.5-.5*Math.cos(Math.PI*t));if(t>=1){phase="photonToGrating";phaseT=0;currentOrbit=finalOrbit;electronRCurrent=shellRadius(currentOrbit);electronAngle=0;$("statusLabel").textContent="horizontal photon";$("transitionText").innerHTML=`Emission: <b>n=${currentTransition.nHigh} → n=${currentTransition.nLow}</b><br>Photon energy = <b>${currentTransition.deltaE.toFixed(3)} eV</b><br>Wavelength = <b>${currentTransition.lambda.toFixed(1)} nm</b><br>Series = <b>${currentTransition.series}</b> · Region = <b>${currentTransition.region}</b>`;updateStatus()}}
-else if(phase==="photonToGrating"){if(phaseT>=.95){phase="diffract";phaseT=0;$("statusLabel").textContent="through grating"}}
-else if(phase==="diffract"){if(phaseT>=.95){phase="done";phaseT=0;$("statusLabel").textContent="spectral line formed";addCurrentLineToSpectrum();setButtons(true);setMessage(`A spectral line has formed at <b>${currentTransition.lambda.toFixed(1)} nm</b>. The photon wave is no longer shown because the emission event is over.`,"good")}}
+function updateAnimation(dt) {
+  if (paused) return;
+  lineGlowRemaining = Math.max(0, lineGlowRemaining - dt);
+  if (phase === "betweenBursts") {
+    electronAngle += dt * angularSpeed;
+    phaseT += dt;
+    if (phaseT >= interBurstPause) startExcitation();
+    return;
+  }
+  if (phase === "incoming") {
+    const hit = incomingPhotons[impactPhotonIndex], impactTime = hit.delay + hit.duration;
+    const next = Math.min(phaseT + dt, impactTime);
+    electronAngle += angularSpeed * (next - phaseT);
+    phaseT = next;
+    if (sourceMode === "torch") {
+      const p = torchPacketAt(phaseT);
+      if (p) {
+        const passed = !p.hit && phaseT >= p.delay + p.duration;
+        const text = formatIncident(p) + (passed ? " · transmitted" : "");
+        if ($("incident-label").value !== text) $("incident-label").value = text;
+      }
+    }
+    if (phaseT < impactTime) return;
+    phase = "kickOut";
+    phaseT = 0;
+    $("statusLabel").textContent = "photon absorbed";
+    $("incident-label").value = formatIncident(excitation) + " · absorbed";
+    $("transitionText").innerHTML = `Absorption: <b>n=${currentOrbitBeforeKick} → n=${excitedOrbit}</b><br>Incident wavelength = <b>${excitation.lambda.toFixed(1)} nm</b>`;
+    setMessage(`The <b>${excitation.lambda.toFixed(1)} nm</b> photon supplies the <b>${excitation.deltaE.toFixed(3)} eV</b> gap from n=${currentOrbitBeforeKick} to n=${excitedOrbit}.`, "good");
+    return;
+  }
+
+  electronAngle += dt * angularSpeed;
+  if (phase === "idle" || phase === "done") return;
+  phaseT += dt;
+
+  if (phase === "kickOut") {
+    const t = Math.min(1, phaseT / .85), from = shellRadius(currentOrbitBeforeKick), to = shellRadius(excitedOrbit);
+    electronRCurrent = from + (to - from) * (.5 - .5 * Math.cos(Math.PI * t));
+    if (t < 1) return;
+    phase = "excitedRotate";
+    phaseT = 0;
+    currentOrbit = excitedOrbit;
+    electronRCurrent = to;
+    excitedRotationCounter = 0;
+    $("statusLabel").textContent = "excited orbit";
+    setMessage("The electron is in <b>n=" + currentOrbit + "</b>. It will make about " + excitedRotationsNeeded.toFixed(1) + " revolutions before emitting.", "good");
+    updateStatus();
+  } else if (phase === "excitedRotate") {
+    excitedRotationCounter += dt * angularSpeed / (2 * Math.PI);
+    if (excitedRotationCounter < excitedRotationsNeeded) return;
+    phase = "decay";
+    phaseT = 0;
+    $("statusLabel").textContent = "downward transition";
+    setMessage("The electron drops from <b>n=" + excitedOrbit + "</b> to <b>n=" + finalOrbit + "</b> and emits a photon.", "good");
+  } else if (phase === "decay") {
+    const t = Math.min(1, phaseT / .9), from = shellRadius(excitedOrbit), to = shellRadius(finalOrbit);
+    electronRCurrent = from + (to - from) * (.5 - .5 * Math.cos(Math.PI * t));
+    if (t < 1) return;
+    phase = "photonToGrating";
+    phaseT = 0;
+    currentOrbit = finalOrbit;
+    electronRCurrent = to;
+    electronAngle = 0;
+    $("statusLabel").textContent = "horizontal photon";
+    $("transitionText").innerHTML =
+      "Absorbed: <b>" + excitation.lambda.toFixed(1) + " nm</b> · n=" + excitation.nLow + " → n=" + excitation.nHigh +
+      "<br>Emitted: <b>" + currentTransition.lambda.toFixed(1) + " nm</b> · n=" + currentTransition.nHigh + " → n=" + currentTransition.nLow +
+      "<br>Emitted energy = <b>" + currentTransition.deltaE.toFixed(3) + " eV</b><br>" + currentTransition.series + " · " + currentTransition.region;
+    updateStatus();
+  } else if (phase === "photonToGrating" && phaseT >= .95) {
+    phase = "diffract";
+    phaseT = 0;
+    $("statusLabel").textContent = "through grating";
+  } else if (phase === "diffract" && phaseT >= .95) {
+    phase = "done";
+    phaseT = 0;
+    const { lambda, region } = currentTransition;
+    const wavelength = "<b>" + lambda.toFixed(1) + " nm</b>";
+    const replay = hasRecordedCurrentLine;
+    if (!replay) lastTransition = currentTransition;
+    addCurrentLineToSpectrum();
+    lineGlowRemaining = region === "Visible" && spectralLines.length ? lineGlowDuration : 0;
+    updateStatus();
+    if (replay) {
+      $("statusLabel").textContent = "replay complete";
+      setMessage("Replayed the " + region.toLowerCase() + " emission at " + wavelength + ".", "good");
+    } else if (region === "Visible") {
+      $("statusLabel").textContent = "spectral line formed";
+      setMessage("A colored line marks " + wavelength + " on the screen.", "good");
+    } else {
+      $("statusLabel").textContent = "emission recorded";
+      const ink = region === "Ultraviolet" ? "muted violet" : "muted red";
+      setMessage("The detector registered an " + region.toLowerCase() + " photon at " + wavelength + ". Its line is shown in " + ink + ".", "good");
+    }
+    if (beamRunning && $("repeat-bursts").checked && !replay) {
+      phase = "betweenBursts";
+      $("statusLabel").textContent = "between bursts";
+    } else {
+      beamRunning = paused = false;
+    }
+    updateControls();
+  }
 }
-function draw(){drawBackground();drawAtom();drawIncomingPhotons();drawGrating();drawSpectrumPanel();drawPhotonPath();drawLatestLineFlash();drawInfoBox()}
-$("kickBtn").addEventListener("click",startRandomPhotons);$("replayBtn").addEventListener("click",replayLast);$("clearSpectrumBtn").addEventListener("click",clearSpectrum);$("resetBtn").addEventListener("click",resetToGround);
+function draw() {
+  ctx.setTransform(canvas.width / views[0].w, 0, 0, canvas.height / logicalHeight, 0, 0);
+  ctx.fillStyle = "#000";
+  ctx.fillRect(0, 0, views[0].w, logicalHeight);
+  let top = 0;
+  for (const view of views) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, top, view.w, view.h);
+    ctx.clip();
+    ctx.translate(-view.x, top - view.y);
+    if (view !== detailViews[1]) drawOrbits();
+    if (sourceMode === "random") drawRandomPhotons();
+    else if (view !== detailViews[1]) drawTorch();
+    if (view !== detailViews[0]) {
+      drawGrating();
+      drawSpectrumPanel();
+      drawInfoBox();
+    }
+    drawPhotonPath();
+    if (view !== detailViews[1]) drawParticles();
+    drawHeadings();
+    ctx.restore();
+    top += view.h;
+  }
+  if (views.length > 1) {
+    ctx.fillStyle = "#48617b";
+    ctx.fillRect(0, detailViews[0].h, views[0].w, 1 / viewScale);
+  }
+}
+resizeCanvas();
+new ResizeObserver(resizeCanvas).observe(canvas.parentElement);
+window.addEventListener("resize", resizeCanvas);
+const sourcePreference = "palladium.bohr.lightSource";
+const repeatPreference = "palladium.bohr.repeatBursts";
+try {
+  if (localStorage.getItem(sourcePreference) === "random") $("source-random").checked = true;
+  $("repeat-bursts").checked = localStorage.getItem(repeatPreference) !== "off";
+} catch {}
+$("source-picker").addEventListener("change", () => {
+  applySource();
+  try { localStorage.setItem(sourcePreference, sourceMode); } catch {}
+});
+$("repeat-bursts").addEventListener("change", () => {
+  const repeat = $("repeat-bursts").checked;
+  $("repeat-note").hidden = !repeat;
+  if (!repeat && phase === "betweenBursts") {
+    phase = "done";
+    phaseT = 0;
+    beamRunning = paused = false;
+    $("statusLabel").textContent = "emission recorded";
+  }
+  updateControls();
+  try { localStorage.setItem(repeatPreference, repeat ? "on" : "off"); } catch {}
+});
+$("repeat-note").hidden = !$("repeat-bursts").checked;
+applySource();
+$("kickBtn").addEventListener("click",operateBeam);$("replayBtn").addEventListener("click",replayLast);$("clearSpectrumBtn").addEventListener("click",clearSpectrum);$("resetBtn").addEventListener("click",resetToGround);
 let prev=performance.now();function loop(now){const dt=Math.min(.05,(now-prev)/1000);prev=now;updateAnimation(dt);draw();requestAnimationFrame(loop)}
 renderLineList();updateStatus();requestAnimationFrame(loop);
 </script>
