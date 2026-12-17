@@ -189,7 +189,7 @@
     image.addEventListener("error", () => image.remove(), { once: true });
 
     const caption = document.createElement("figcaption");
-    caption.textContent = "Mugambo Kush Hua";
+    caption.textContent = "Mogambo khush hua!!";
     meme.append(image, caption);
     mount.append(meme);
   }
