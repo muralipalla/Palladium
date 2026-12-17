@@ -28,6 +28,7 @@
 .video-lede { color: #e1eefa; font-size: 1.3rem; line-height: 1.6; }
 .video-intro-copy #video-description, .video-sharing > p, .instagram-instructions p { color: #b5c7dc; line-height: 1.65; }
 .video-highlights { margin: 24px 0; padding-left: 22px; color: #d5e6f6; line-height: 2; }
+.video-highlights a { color: #9ceaf5; text-underline-offset: .2em; }
 .video-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
 .video-page .button { cursor: pointer; font: inherit; font-weight: 700; text-decoration: none; }
 .video-page .button:disabled { opacity: .65; cursor: wait; }
@@ -40,7 +41,7 @@
 .copy-video-row { display: flex; gap: 10px; }
 .copy-video-row input { width: 100%; min-width: 0; padding: 12px 14px; border: 1px solid #3d5879; border-radius: 10px; background: #06162f; color: #e1eefa; font: inherit; }
 .copy-video-row button { flex: 0 0 auto; padding: 12px 16px; border: 1px solid #5683ae; border-radius: 10px; background: #173c61; color: white; font: inherit; font-weight: 700; cursor: pointer; }
-.instagram-instructions { margin-top: 26px; padding: 24px; border: 1px solid #5f4579; border-radius: 15px; background: linear-gradient(125deg, #38244555, #112b4555); scroll-margin-top: 24px; }
+.instagram-instructions { margin-top: 26px; padding: 24px; border: 1px solid #5f4579; border-radius: 15px; background: linear-gradient(125deg, #38244555, #112b4555); scroll-margin-top: 24px; display: grid; grid-template-columns: minmax(160px, 245px) minmax(0, 1fr); align-items: center; gap: clamp(18px, 4vw, 45px); }
 .instagram-instructions h3 { margin: 0; color: #f1f7ff; font-size: 1.3rem; }
 .video-instagram-open { color: #c4b5fd; text-underline-offset: 4px; }
 .video-share-status { min-height: 1.5em; margin: 12px 0 0; color: #a5e7f5; line-height: 1.6; }
@@ -63,7 +64,8 @@
   .video-sharing .share-links { display: grid; grid-template-columns: 1fr 1fr; }
   .video-sharing .share-link { min-width: 0; }
   .copy-video-row { flex-direction: column; }
-  .instagram-instructions { padding: 18px; }
+  .instagram-instructions { padding: 18px; grid-template-columns: 1fr; }
+  .instagram-instructions .reel-stage { max-width: 285px; justify-self: center; }
   .video-actions .button { text-align: center; }
 }
 

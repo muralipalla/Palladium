@@ -6,9 +6,16 @@
   const copyButton = document.getElementById("copyVideoLink");
   const linkInput = document.getElementById("videoLink");
   const copyStatus = document.getElementById("copyVideoStatus");
-  const videoPath = "assets/videos/palladium-tour.mp4";
+  const reelDownload = document.getElementById("downloadReel");
+  const tour = document.getElementById("palladiumTour");
+  const reel = document.getElementById("instagramReel");
   let videoFile = null;
   let preparing = false;
+
+  if (tour && reel) {
+    tour.addEventListener("play", () => reel.pause());
+    reel.addEventListener("play", () => tour.pause());
+  }
 
   if (copyButton && linkInput) {
     copyButton.hidden = false;
@@ -25,7 +32,7 @@
     });
   }
 
-  if (!shareButton || typeof navigator.share !== "function" || typeof navigator.canShare !== "function") return;
+  if (!shareButton || !reelDownload || typeof navigator.share !== "function" || typeof navigator.canShare !== "function") return;
   shareButton.hidden = false;
   document.getElementById("nativeShareHelp").hidden = false;
 
@@ -38,11 +45,11 @@
       shareButton.textContent = "Preparing video…";
       shareStatus.textContent = "Getting the video ready for sharing.";
       try {
-        const response = await fetch(videoPath);
+        const response = await fetch(reelDownload.href);
         if (!response.ok) throw new Error("Video unavailable");
         const blob = await response.blob();
         if (!blob.size) throw new Error("Empty video");
-        const file = new File([blob], "palladium-tour.mp4", { type: "video/mp4" });
+        const file = new File([blob], reelDownload.download, { type: "video/mp4" });
         if (!navigator.canShare({ files: [file] })) {
           shareButton.hidden = true;
           document.getElementById("nativeShareHelp").hidden = true;

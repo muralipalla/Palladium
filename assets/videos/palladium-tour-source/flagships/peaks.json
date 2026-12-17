@@ -1,0 +1,242 @@
+[
+  {
+    "temperature": 3000,
+    "peak": "Peak near 966 nm",
+    "glow": "3000 K · Amber"
+  },
+  {
+    "temperature": 3064,
+    "peak": "Peak near 946 nm",
+    "glow": "3064 K · Amber"
+  },
+  {
+    "temperature": 3128,
+    "peak": "Peak near 926 nm",
+    "glow": "3128 K · Amber"
+  },
+  {
+    "temperature": 3191,
+    "peak": "Peak near 908 nm",
+    "glow": "3191 K · Amber"
+  },
+  {
+    "temperature": 3255,
+    "peak": "Peak near 890 nm",
+    "glow": "3255 K · Amber"
+  },
+  {
+    "temperature": 3319,
+    "peak": "Peak near 873 nm",
+    "glow": "3319 K · Amber"
+  },
+  {
+    "temperature": 3383,
+    "peak": "Peak near 857 nm",
+    "glow": "3383 K · Amber"
+  },
+  {
+    "temperature": 3447,
+    "peak": "Peak near 841 nm",
+    "glow": "3447 K · Amber"
+  },
+  {
+    "temperature": 3511,
+    "peak": "Peak near 825 nm",
+    "glow": "3511 K · Warm white"
+  },
+  {
+    "temperature": 3574,
+    "peak": "Peak near 811 nm",
+    "glow": "3574 K · Warm white"
+  },
+  {
+    "temperature": 3638,
+    "peak": "Peak near 797 nm",
+    "glow": "3638 K · Warm white"
+  },
+  {
+    "temperature": 3702,
+    "peak": "Peak near 783 nm",
+    "glow": "3702 K · Warm white"
+  },
+  {
+    "temperature": 3766,
+    "peak": "Peak near 769 nm",
+    "glow": "3766 K · Warm white"
+  },
+  {
+    "temperature": 3830,
+    "peak": "Peak near 757 nm",
+    "glow": "3830 K · Warm white"
+  },
+  {
+    "temperature": 3894,
+    "peak": "Peak near 744 nm",
+    "glow": "3894 K · Warm white"
+  },
+  {
+    "temperature": 3957,
+    "peak": "Peak near 732 nm",
+    "glow": "3957 K · Warm white"
+  },
+  {
+    "temperature": 4021,
+    "peak": "Peak near 721 nm",
+    "glow": "4021 K · Warm white"
+  },
+  {
+    "temperature": 4085,
+    "peak": "Peak near 709 nm",
+    "glow": "4085 K · Warm white"
+  },
+  {
+    "temperature": 4149,
+    "peak": "Peak near 698 nm",
+    "glow": "4149 K · Warm white"
+  },
+  {
+    "temperature": 4213,
+    "peak": "Peak near 688 nm",
+    "glow": "4213 K · Warm white"
+  },
+  {
+    "temperature": 4277,
+    "peak": "Peak near 678 nm",
+    "glow": "4277 K · Warm white"
+  },
+  {
+    "temperature": 4340,
+    "peak": "Peak near 668 nm",
+    "glow": "4340 K · Warm white"
+  },
+  {
+    "temperature": 4404,
+    "peak": "Peak near 658 nm",
+    "glow": "4404 K · Warm white"
+  },
+  {
+    "temperature": 4468,
+    "peak": "Peak near 649 nm",
+    "glow": "4468 K · Warm white"
+  },
+  {
+    "temperature": 4532,
+    "peak": "Peak near 639 nm",
+    "glow": "4532 K · Warm white"
+  },
+  {
+    "temperature": 4596,
+    "peak": "Peak near 630 nm",
+    "glow": "4596 K · Warm white"
+  },
+  {
+    "temperature": 4660,
+    "peak": "Peak near 622 nm",
+    "glow": "4660 K · Warm white"
+  },
+  {
+    "temperature": 4723,
+    "peak": "Peak near 614 nm",
+    "glow": "4723 K · Warm white"
+  },
+  {
+    "temperature": 4787,
+    "peak": "Peak near 605 nm",
+    "glow": "4787 K · Warm white"
+  },
+  {
+    "temperature": 4851,
+    "peak": "Peak near 597 nm",
+    "glow": "4851 K · Warm white"
+  },
+  {
+    "temperature": 4915,
+    "peak": "Peak near 590 nm",
+    "glow": "4915 K · Warm white"
+  },
+  {
+    "temperature": 4979,
+    "peak": "Peak near 582 nm",
+    "glow": "4979 K · Warm white"
+  },
+  {
+    "temperature": 5043,
+    "peak": "Peak near 575 nm",
+    "glow": "5043 K · Warm white"
+  },
+  {
+    "temperature": 5106,
+    "peak": "Peak near 568 nm",
+    "glow": "5106 K · Warm white"
+  },
+  {
+    "temperature": 5170,
+    "peak": "Peak near 560 nm",
+    "glow": "5170 K · Warm white"
+  },
+  {
+    "temperature": 5234,
+    "peak": "Peak near 554 nm",
+    "glow": "5234 K · Warm white"
+  },
+  {
+    "temperature": 5298,
+    "peak": "Peak near 547 nm",
+    "glow": "5298 K · Warm white"
+  },
+  {
+    "temperature": 5362,
+    "peak": "Peak near 540 nm",
+    "glow": "5362 K · Warm white"
+  },
+  {
+    "temperature": 5426,
+    "peak": "Peak near 534 nm",
+    "glow": "5426 K · Warm white"
+  },
+  {
+    "temperature": 5489,
+    "peak": "Peak near 528 nm",
+    "glow": "5489 K · Warm white"
+  },
+  {
+    "temperature": 5553,
+    "peak": "Peak near 522 nm",
+    "glow": "5553 K · Warm white"
+  },
+  {
+    "temperature": 5617,
+    "peak": "Peak near 516 nm",
+    "glow": "5617 K · Warm white"
+  },
+  {
+    "temperature": 5681,
+    "peak": "Peak near 510 nm",
+    "glow": "5681 K · Warm white"
+  },
+  {
+    "temperature": 5745,
+    "peak": "Peak near 504 nm",
+    "glow": "5745 K · Warm white"
+  },
+  {
+    "temperature": 5809,
+    "peak": "Peak near 499 nm",
+    "glow": "5809 K · Near white"
+  },
+  {
+    "temperature": 5872,
+    "peak": "Peak near 493 nm",
+    "glow": "5872 K · Near white"
+  },
+  {
+    "temperature": 5936,
+    "peak": "Peak near 488 nm",
+    "glow": "5936 K · Near white"
+  },
+  {
+    "temperature": 6000,
+    "peak": "Peak near 483 nm",
+    "glow": "6000 K · Near white"
+  }
+]
