@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="theme-color" content="#06162f">
   <title>Bohr’s Model of Hydrogen · Photon Excitation and Emission</title>
+  <script>
+    const embeddedBohrModel = new URLSearchParams(location.search).get("embed") === "1";
+    if (embeddedBohrModel) document.documentElement.classList.add("embedded");
+  </script>
   <link rel="stylesheet" href="../../css/midnight.css">
 <style>
 :root{--panel:var(--pd-panel);--panel2:var(--pd-well);--line:var(--pd-border);--text:var(--pd-text);--muted:var(--pd-muted);--blue:#60a5fa;--green:#34d399;--amber:#fbbf24;--red:#ef4444}
@@ -50,6 +54,16 @@ button.good{background:var(--green);color:#052e1a}button.secondary{background:#3
 .hint{color:#fde68a;font-weight:800}.lineList{display:grid;gap:8px;margin-top:10px;max-height:245px;overflow:auto}.lineItem{background:rgba(2,6,23,.44);border:1px solid rgba(148,163,184,.12);border-radius:12px;padding:8px 10px;color:#dbeafe;font-size:.92rem}
 @media(max-width:980px){.status{grid-template-columns:1fr 1fr}.bottomPanel{grid-template-columns:1fr}}
 @media(max-width:540px){.wrap{padding-inline:8px}.card{padding:10px}.model-key{gap:.45rem 1rem;padding:.6rem .7rem}}
+html.embedded { color-scheme: dark; }
+.embedded body.midnight-theme { min-height: 0; background: transparent; }
+.embedded .wrap { margin: 0; padding: 0; }
+.embedded :is(.chem-lesson-nav, .hero, .bottomPanel, main h2, .source-controls, .repeat-choice, #replayBtn, #clearSpectrumBtn) { display: none; }
+.embedded main > .card { display: flex; flex-direction: column; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.embedded .mainButtons { gap: .5rem; margin: 0 0 .6rem; }
+.embedded .model-key { gap: .3rem .8rem; padding: .45rem .65rem; font-size: .8rem; }
+.embedded .status { order: 1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; margin: .55rem 0 0; }
+.embedded .pill { padding: .4rem .25rem; }
+.embedded .pill:last-child { display: none; }
 </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-97Q24MY5MH"></script>
@@ -380,7 +394,7 @@ let views = [fullView], viewScale = 1, logicalHeight = fullView.h;
 function resizeCanvas() {
   const width = canvas.getBoundingClientRect().width;
   if (!width) return;
-  views = width < 740 ? detailViews : [fullView];
+  views = width < (embeddedBohrModel ? 500 : 740) ? detailViews : [fullView];
   viewScale = width / views[0].w;
   logicalHeight = views.reduce((height, view) => height + view.h, 0);
   const height = Math.round(viewScale * logicalHeight);
@@ -402,7 +416,7 @@ function drawHeadings() {
   ctx.textAlign = "center";
   ctx.fillText("Hydrogen atom", atom.cx, 107);
   // The grating is narrow. Put its heading beside the screen heading in the compact view.
-  ctx.fillText(views.length === 1 ? "Diffraction grating" : "Grating", grating.x + grating.w / 2, 107);
+  ctx.fillText(views.length === 1 && !embeddedBohrModel ? "Diffraction grating" : "Grating", grating.x + grating.w / 2, 107);
   ctx.fillText("Spectrum screen", spectrum.x + spectrum.w / 2, 107);
   ctx.restore();
 }
@@ -890,10 +904,15 @@ new ResizeObserver(resizeCanvas).observe(canvas.parentElement);
 window.addEventListener("resize", resizeCanvas);
 const sourcePreference = "palladium.bohr.lightSource";
 const repeatPreference = "palladium.bohr.repeatBursts";
-try {
-  if (localStorage.getItem(sourcePreference) === "random") $("source-random").checked = true;
-  $("repeat-bursts").checked = localStorage.getItem(repeatPreference) !== "off";
-} catch {}
+if (embeddedBohrModel) {
+  $("resetBtn").textContent = "Start over";
+  $("wavelengthLabel").parentElement.setAttribute("role", "status");
+} else {
+  try {
+    if (localStorage.getItem(sourcePreference) === "random") $("source-random").checked = true;
+    $("repeat-bursts").checked = localStorage.getItem(repeatPreference) !== "off";
+  } catch {}
+}
 $("source-picker").addEventListener("change", () => {
   applySource();
   try { localStorage.setItem(sourcePreference, sourceMode); } catch {}
@@ -912,7 +931,11 @@ $("repeat-bursts").addEventListener("change", () => {
 });
 $("repeat-note").hidden = !$("repeat-bursts").checked;
 applySource();
-$("kickBtn").addEventListener("click",operateBeam);$("replayBtn").addEventListener("click",replayLast);$("clearSpectrumBtn").addEventListener("click",clearSpectrum);$("resetBtn").addEventListener("click",resetToGround);
+$("kickBtn").addEventListener("click",operateBeam);$("replayBtn").addEventListener("click",replayLast);$("clearSpectrumBtn").addEventListener("click",clearSpectrum);
+$("resetBtn").addEventListener("click", () => {
+  resetToGround();
+  if (embeddedBohrModel) clearSpectrum();
+});
 let prev=performance.now();function loop(now){const dt=Math.min(.05,(now-prev)/1000);prev=now;updateAnimation(dt);draw();requestAnimationFrame(loop)}
 renderLineList();updateStatus();requestAnimationFrame(loop);
 </script>

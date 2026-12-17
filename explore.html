@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#06162f">
-  <title>Unique Features of Palladium</title>
-  <meta name="description" content="Try a blackbody experiment, follow a question into an interactive lesson, and find quizzes and CBSE study checklists.">
+  <title>About the Palladium Interactive Website</title>
+  <meta name="description" content="Visualize complex graphs, explore what scientific models predict, and check your understanding with Palladium’s quizzes.">
   <link rel="canonical" href="https://muralipalla.github.io/Palladium/explore.html">
   <link rel="stylesheet" href="css/style.css?v=midnight-1">
-  <link rel="stylesheet" href="css/discovery.css">
-  <script defer src="js/explore.js"></script>
+  <link rel="stylesheet" href="css/discovery.css?v=about-1">
+  <script defer src="js/explore.js?v=bohr-1"></script>
 </head>
 <body class="midnight-theme discovery-page">
   <header class="discovery-bar">
@@ -24,27 +24,24 @@
   <main class="discovery-shell">
     <section class="explore-intro" aria-labelledby="explore-title">
       <div>
-        <h1 id="explore-title">Unique Features of <span>Palladium</span></h1>
-        <p class="discovery-lede">You can send one electron through a double slit, light up a hydrogen atom or approximate a circle with straight sides. Start with a prediction, change one setting and see what happens.</p>
+        <h1 id="explore-title">About the <span>Palladium</span> Interactive Website</h1>
+        <ol class="explore-goals">
+          <li><strong>Visualize complex graphs.</strong> Compare a wavefunction with its probability density in a <a class="discovery-link" href="simulations/Atom/twoDhydrogen2.html">hydrogen orbital surface plot</a>.</li>
+          <li><strong>Experiment with models and see what they predict.</strong> Use <a class="discovery-link" href="#bohr-demo">Bohr’s model</a> to predict the wavelength of light hydrogen emits when its electron drops to a lower energy level.</li>
+          <li><strong>Check your understanding.</strong> Try a <a class="discovery-link" href="#subject-quizzes">quiz</a> in physics, chemistry, mathematics, or vocabulary.</li>
+        </ol>
         <div class="explore-actions">
           <a class="button primary" href="#questions">Choose a question</a>
           <a class="discovery-link" href="tour.html">Watch the 32-second tour <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <div class="demo-card">
-        <h2>What happens to the spectrum when you double the temperature?</h2>
-        <p>Guess which way the peak will move, then switch temperatures.</p>
-        <fieldset class="demo-temperatures" id="demo-controls" hidden>
-          <legend class="visually-hidden">Blackbody temperature</legend>
-          <label><input type="radio" name="temperature" value="3000" checked>3,000 K</label>
-          <label><input type="radio" name="temperature" value="6000">6,000 K</label>
-        </fieldset>
-        <figure>
-          <img id="demo-plot" src="assets/images/explore-blackbody-3000.webp" width="820" height="390" alt="At 3,000 K the wavelength spectrum peaks at 966 nm, beyond the red end of the visible band.">
-          <figcaption><output id="demo-reading" aria-live="polite">Peak at 966 nm · infrared</output><span>Each curve is scaled to its own peak.</span></figcaption>
-        </figure>
-        <a class="discovery-link" href="simulations/Quantum/quantum_of_light.html#section-1">Try the full blackbody experiment <span aria-hidden="true">→</span></a>
-      </div>
+      <section class="demo-card" aria-labelledby="bohr-demo">
+        <h2 id="bohr-demo">Bohr’s model of hydrogen</h2>
+        <p>Switch on the torch and watch the electron absorb a photon. What color will appear on the spectrum screen when the electron falls from level 3 to level 2?</p>
+        <iframe class="bohr-frame" id="bohr-preview" src="simulations/Atom/bohr_model.html?embed=1" title="Interactive Bohr model of hydrogen with a torch and an emission spectrum" width="620" height="510"></iframe>
+        <p class="demo-note">The model torch includes ultraviolet light. Orbit sizes and animation timing are schematic.</p>
+        <a class="discovery-link" href="simulations/Atom/bohr_model.html">Open the full Bohr model <span aria-hidden="true">→</span></a>
+      </section>
     </section>
 
     <section class="explore-section" id="questions" aria-labelledby="question-title">
@@ -77,7 +74,7 @@
       <h2 id="study-title">Find your next lesson or practise for an exam</h2>
       <div class="study-paths">
         <div><h3>Look up a concept</h3><p>Search for a term such as interference or VSEPR to go straight to a lesson, quiz or curriculum topic.</p><a class="discovery-link" href="search.html">Search concepts →</a></div>
-        <div><h3>Practise a skill</h3><p>Choose a subject quiz or try a word in context.</p><nav aria-label="Subject quizzes"><a href="physics/quizzes.html">Physics</a><a href="chemistry/quizzes.html">Chemistry</a><a href="quizzes/maths_skill_builders.html">Mathematics</a><a href="quizzes/advanced_vocabulary_trainer.html">Vocabulary</a></nav></div>
+        <div><h3 id="subject-quizzes">Practise a skill</h3><p>Choose a subject quiz or try a word in context.</p><nav aria-label="Subject quizzes"><a href="physics/quizzes.html">Physics</a><a href="chemistry/quizzes.html">Chemistry</a><a href="quizzes/maths_skill_builders.html">Mathematics</a><a href="quizzes/advanced_vocabulary_trainer.html">Vocabulary</a></nav></div>
         <div><h3>CBSE Curriculum</h3><p>Find Class XI and XII topics, tick off study passes and save revision notes in this browser.</p><nav aria-label="CBSE Curriculum by subject"><a href="physics/skills.html">Physics</a><a href="chemistry/review.html">Chemistry</a><a href="mathematics/skills.html">Mathematics</a></nav></div>
       </div>
     </section>
