@@ -37,6 +37,8 @@
     "cross-product-v1": "Cross Product of Two Vectors",
     "vector-resolution-v1": "Vector Resolution",
     "vector-magnitude-v1": "Magnitude of a Vector",
+    "cbse-xi-vocabulary": "CBSE-XI-Vocabulary",
+    "cbse-xii-vocabulary": "CBSE-XII-Vocabulary",
     "vocabulary-daily-v1": "Daily Vocabulary",
     "gre-vocabulary-v1": "Advanced Vocabulary",
     "pythagorean-identities-v1": "Pythagorean Identities · Original scoring",

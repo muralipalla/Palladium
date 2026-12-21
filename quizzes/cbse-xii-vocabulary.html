@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06162f">
+  <meta name="description" content="Practise Class XII vocabulary from Flamingo and Vistas. Choose a lesson, match words to meanings, and review your answers.">
+  <title>CBSE-XII-Vocabulary | English | Palladium</title>
+  <link rel="stylesheet" href="../css/midnight.css">
+  <link rel="stylesheet" href="../styles/maths_vector_quiz.css">
+  <link rel="stylesheet" href="../styles/quiz-timer.css">
+  <link rel="stylesheet" href="../css/practice-rewards.css">
+  <link rel="stylesheet" href="../css/cbse-vocabulary.css">
+</head>
+<body class="midnight-theme" data-quiz-id="cbse-xii-vocabulary">
+  <header>
+    <nav class="quiz-topbar" aria-label="Quiz navigation">
+      <a class="palladium-brand" href="../index.html" aria-label="Palladium home">
+        <span class="palladium-mark" aria-hidden="true"><span class="palladium-number">46</span><span class="palladium-symbol">Pd</span></span>
+        <span class="palladium-name">Palla<span class="palladium-dium">dium</span></span>
+      </a>
+      <a class="back-link" href="../index.html#english">English</a>
+    </nav>
+  </header>
+  <main class="quiz-shell">
+    <header class="quiz-heading">
+      <p class="eyebrow">English · Class XII</p>
+      <h1>CBSE-XII-Vocabulary</h1>
+      <p class="quiz-instructions">Match words and expressions from <em>Flamingo</em> and <em>Vistas</em> to their meanings.</p>
+    </header>
+    <noscript>Enable JavaScript to play the vocabulary quiz.</noscript>
+    <div data-quiz-timer data-quiz-target-seconds-per-question="30"></div>
+    <section id="setup" class="quiz-card screen" aria-label="Choose your practice">
+      <div class="vocab-fields">
+        <label>Vocabulary<select id="selection"><option value="marked">Textbook selections</option><option value="all">Include additional chapter words</option></select></label>
+        <label>Book or lesson<select id="scope"></select></label>
+        <label>Practice length<select id="length"><option value="10">Up to 10 questions</option><option value="all">Every word in selection</option></select></label>
+      </div>
+      <p id="coverage" aria-live="polite"></p>
+      <button class="action-button" type="button" id="start">Start quiz</button>
+      <details id="bank"><summary>Explore the word bank and sources</summary>
+        <p>Based on the NCERT 2026–27 reprints. The bank includes vocabulary boxes, glosses and word exercises. “Chapter vocabulary” marks additional words selected from the reading. Longer expressions sometimes appear under their key words. Meanings are written for this quiz.</p>
+        <div id="wordList"></div>
+      </details>
+    </section>
+    <section id="practice" class="quiz-card screen" aria-labelledby="question" hidden>
+      <div class="quiz-meta"><span id="position"></span><span id="score"></span></div>
+      <p id="lesson" class="eyebrow"></p>
+      <h2 id="question" tabindex="-1"></h2>
+      <p id="example" hidden></p>
+      <div id="choices" class="options" role="group" aria-labelledby="question"></div>
+      <p id="feedback" role="status"></p>
+      <button class="action-button" type="button" id="next" hidden>Next question</button>
+    </section>
+    <section id="results" class="quiz-card screen" aria-labelledby="resultTitle" hidden>
+      <h2 id="resultTitle" tabindex="-1">Your result</h2>
+      <p id="summary"></p>
+      <div data-practice-result hidden></div>
+      <div id="review"></div>
+      <button class="action-button" type="button" id="restart">Choose another round</button>
+    </section>
+  </main>
+  <script defer src="../assets/data/cbse-xii-vocabulary.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.2/dist/umd/supabase.min.js"></script>
+  <script defer src="../js/supabase-client.js"></script>
+  <script defer src="../js/quiz-timer.js"></script>
+  <script defer src="../js/progress-store.js"></script>
+  <script defer src="../js/practice-rewards.js"></script>
+  <script defer src="../js/cbse-vocabulary.js"></script>
+</body>
+</html>
