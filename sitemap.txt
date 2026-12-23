@@ -1,0 +1,8 @@
+---
+layout: null
+---
+{%- capture xml_sitemap -%}{% include_relative sitemap.xml %}{%- endcapture -%}
+{%- assign entries = xml_sitemap | split: '<loc>' -%}
+{% for entry in entries offset:1 -%}
+{{ entry | split: '</loc>' | first | strip | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&quot;', '"' | replace: '&apos;', "'" | replace: '&amp;', '&' }}
+{% endfor -%}
