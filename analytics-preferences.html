@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Count my visits | Palladium</title>
+  <link rel="stylesheet" href="css/style.css?v=midnight-1">
+  <link rel="stylesheet" href="css/account.css?v=midnight-1">
+  <style>
+    main { width: min(100% - 2rem, 36rem); margin: 12vh auto 2rem; }
+    main > a { color: var(--pd-link); }
+    section { margin-top: 1.5rem; }
+    h1 { margin-top: 0; }
+    p { line-height: 1.6; }
+    #visit-status { font-weight: 700; }
+  </style>
+  <script defer src="js/site-analytics.js" data-preferences></script>
+</head>
+<body class="midnight-theme">
+  <main>
+    <a href="./">Palladium home</a>
+    <section class="dashboard-card" aria-labelledby="page-title">
+      <h1 id="page-title">Count my visits</h1>
+      <p>Choose whether visits from this browser profile appear in Palladium’s Google Analytics reports. The choice applies to everyone using this profile, on any Wi-Fi network.</p>
+      <p id="visit-status" role="status"></p>
+      <button class="primary-action" type="button" id="change-preference" disabled>Exclude my visits</button>
+      <noscript><p>Turn on JavaScript to change this preference.</p></noscript>
+      <p>Set this once in each profile or device you use. If you clear Palladium’s site data, set it again. Changes apply to future visits.</p>
+    </section>
+  </main>
+</body>
+</html>
