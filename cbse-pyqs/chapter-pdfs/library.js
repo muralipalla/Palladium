@@ -107,6 +107,7 @@
   get('clear-search').addEventListener('click', () => { form.reset(); showSubject(); });
   get('show-more').addEventListener('click', renderMore);
   showSubject();
+  if (location.hash === '#lookup') get('lookup').open = true;
   if (params.get('chapter')) {
     const ci = selected.chapters.findIndex(ch => ch.id === params.get('chapter'));
     if (ci >= 0) get('lookup-chapter').value = String(ci);
