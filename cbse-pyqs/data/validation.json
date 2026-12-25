@@ -1,0 +1,16 @@
+{
+  "questionCount": 10948,
+  "uniquePaperCount": 419,
+  "allExpectedQuestionNumbersPresent": true,
+  "checkedTranscriptions": 14,
+  "reviewDrafts": 10934,
+  "chapterReviewNeeded": 1297,
+  "sourceSnapshots": 13113,
+  "blankOrLowInkImages": [],
+  "errors": [],
+  "flagCounts": {
+    "transcription-and-technical-review": 10934,
+    "chapter-review": 1297
+  },
+  "scope": "Automated structural audit. Individually checked transcriptions have source and subject-specific review notes; the remaining drafts have not had a complete grammar or scientific review."
+}
