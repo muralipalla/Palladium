@@ -8,20 +8,28 @@ import zipfile
 from pathlib import Path
 
 
-def copy_library(site,destination):
+def copy_library(site,destination,*,include_latex=True):
     site=site.resolve();destination=destination.resolve();destination.mkdir(parents=True,exist_ok=True)
     manifest=json.loads((site/'data/manifest.json').read_text(encoding='utf-8'));questions=[];paths=set()
     for subject in manifest['subjects']:
         questions.extend(json.loads((site/'data'/(subject['id']+'.json')).read_text(encoding='utf-8'))['questions'])
     for q in questions:
-        paths.add('latex/questions/'+q['id']+'.tex')
+        if include_latex:paths.add('latex/questions/'+q['id']+'.tex')
         paths.update(part['image'] for part in q['parts']+q.get('contextParts',[]));paths.update(q['figures'])
-    paths.update(p.relative_to(site).as_posix() for p in (site/'latex').rglob('*.tex') if p.parent.name!='questions')
+    if include_latex:
+        paths.update(p.relative_to(site).as_posix() for p in (site/'latex').rglob('*.tex') if p.parent.name!='questions')
+    source_has_chapters=(site/'chapter-pdfs/index.html').is_file()
+    keep_existing_chapters=not source_has_chapters and (destination/'chapter-pdfs/index.html').is_file()
+    if source_has_chapters:
+        paths.update(p.relative_to(site).as_posix() for p in (site/'chapter-pdfs').rglob('*') if p.is_file())
+        paths.update(p.relative_to(site).as_posix() for p in (site/'assets').glob('*/q*-english-boundary-*.png'))
+        paths.update(['paper-archive.html','data/edition-source-corrections.js'])
     paths.update(p.relative_to(site).as_posix() for p in (site/'data').glob('*.json'))
     paths.update(['index.html','pyqs.js','pyqs.css','README.md','review-queue.csv','.gitignore'])
     if (site/'pdf/reviewed-examples.pdf').exists():paths.add('pdf/reviewed-examples.pdf')
     for relative in sorted(paths):
         source=site/relative;target=destination/relative
+        if relative=='index.html' and keep_existing_chapters:target=destination/'paper-archive.html'
         if not source.is_file():raise FileNotFoundError(source)
         if not target.is_relative_to(destination):raise ValueError('Destination traversal')
         target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source,target)
