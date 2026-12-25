@@ -23,13 +23,18 @@ def install_navigation(destination, repository):
         "if (location.protocol === 'file:') {\n"
         "  for (const link of document.querySelectorAll('a[data-file-href]')) {\n"
         "    link.href = link.dataset.fileHref;\n  }\n}\n", encoding='utf-8')
-    for name in ['index.html', 'chapter-pdfs/index.html', 'paper-archive.html']:
-        page = destination / name
+    subject_indexes = sorted((destination / 'chapter-pdfs').glob('*/index.html'))
+    pages = [destination / name for name in ['index.html', 'chapter-pdfs/index.html', 'paper-archive.html']]
+    for page in pages + subject_indexes:
         if not page.exists():
             continue
-        prefix = '../../' if page.parent != destination else '../'
-        assets = '../site-theme/' if page.parent != destination else 'site-theme/'
+        depth = len(page.parent.relative_to(destination).parts)
+        prefix = '../' * (depth + 1)
+        assets = '../' * depth + 'site-theme/'
         html = page.read_text(encoding='utf-8')
+        for subject_page in subject_indexes:
+            route = Path(os.path.relpath(subject_page.parent, page.parent)).as_posix() + '/'
+            html = html.replace('href="' + route + '"', 'href="' + route + 'index.html"')
         html = html.replace('data-originals="no"', 'data-originals="yes"')
         style_base = assets if (theme/'style.css').is_file() else remote+'css/'
         html = html.replace('href="' + prefix + 'css/style.css', 'href="' + style_base + 'style.css')

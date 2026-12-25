@@ -24,6 +24,7 @@ def copy_library(site,destination,*,include_latex=True):
         paths.update(p.relative_to(site).as_posix() for p in (site/'chapter-pdfs').rglob('*') if p.is_file())
         paths.update(p.relative_to(site).as_posix() for p in (site/'assets').glob('*/q*-english-boundary-*.png'))
         paths.update(['paper-archive.html','data/edition-source-corrections.js'])
+        if (site/'sitemap.xml').is_file():paths.add('sitemap.xml')
     paths.update(p.relative_to(site).as_posix() for p in (site/'data').glob('*.json'))
     paths.update(['index.html','pyqs.js','pyqs.css','README.md','review-queue.csv','.gitignore'])
     if (site/'pdf/reviewed-examples.pdf').exists():paths.add('pdf/reviewed-examples.pdf')
@@ -78,6 +79,9 @@ def prepare_site_links(repository,publish):
     path=publish/'sitemap.xml';sitemap=path.read_text(encoding='utf-8')
     if '/cbse-pyqs/' not in sitemap:sitemap=sitemap.replace('</urlset>','  <url>\n    <loc>https://muralipalla.github.io/Palladium/cbse-pyqs/</loc>\n  </url>\n</urlset>')
     path.write_text(sitemap,encoding='utf-8')
+    if (publish/'cbse-pyqs/chapter-pdfs/catalog-data.js').is_file():
+        from chapter_search_pages import build
+        build(publish)
     page=publish/'cbse-pyqs/index.html'
     if (publish/'js/site-analytics.js').is_file():
         html=page.read_text(encoding='utf-8')
