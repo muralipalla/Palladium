@@ -128,6 +128,7 @@ def export_paper(path, source_root, work, site, reviewed):
         for part in parts:
             latex+=r'\begin{center}\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{'+part['image']+r'}\end{center}'+'\n'
         latex+=r'\par\smallskip\hrule\bigskip'+'\n'
+        latex='\n'.join(line.rstrip() for line in latex.splitlines())+'\n'
         (tex_dir/(identifier+'.tex')).write_text(latex,encoding='utf-8')
         display=review['displayText'] if review else clean(draft['extractedText'])
         question=dict(id=identifier,subject=paper['subject'],year=paper['year'],exam=paper['exam'],paperCode=paper['paperCode'],codeStatus=paper['codeStatus'],number=draft['number'],
