@@ -1,0 +1,224 @@
+{
+  "2026-main-042-384358405682-q01": {
+    "chapters": [
+      "electrostatic-potential-and-capacitance"
+    ],
+    "displayText": "In a region, the electric potential varies as \\(V = 10 - 50x\\), where V is in volts and x in meters. The electric field in the region is:\n(A) 10 N/C along +x\n(B) 10 N/C along −x\n(C) 50 N/C along +x\n(D) 50 N/C along −x",
+    "bodyLatex": "In a region, the electric potential varies as $V=10-50x$, where $V$ is in volts and $x$ in meters. The electric field in the region is:\n\\begin{enumerate}\\item[(A)] $10\\,\\mathrm{N/C}$ along $+x$\\item[(B)] $10\\,\\mathrm{N/C}$ along $-x$\\item[(C)] $50\\,\\mathrm{N/C}$ along $+x$\\item[(D)] $50\\,\\mathrm{N/C}$ along $-x$\\end{enumerate}",
+    "verification": "Source English page 5 visually inspected. E_x=-dV/dx=+50 N/C, E_y=E_z=0; one option matches. No givens or units changed. Answer check is for editorial verification only; no answer key is displayed."
+  },
+  "2026-main-042-384358405682-q03": {
+    "chapters": [
+      "moving-charges-and-magnetism"
+    ],
+    "displayText": "A long straight wire of circular cross-section (radius a) carries a steady current I. The current is uniformly distributed across this cross-section. The magnitude of the magnetic field produced at a point at a distance (a/2) from the axis of the wire will be:\n(A) Zero\n(B) \\(\\mu_0 I/(2\\pi a)\\)\n(C) \\(\\mu_0 I/(4\\pi a)\\)\n(D) \\(\\mu_0 I/(6\\pi a)\\)",
+    "bodyLatex": "A long straight wire of circular cross-section (radius $a$) carries a steady current $I$. The current is uniformly distributed across this cross-section. The magnitude of the magnetic field produced at a point at a distance $(a/2)$ from the axis of the wire will be:\n\\begin{enumerate}\\item[(A)] Zero\\item[(B)] $\\dfrac{\\mu_0 I}{2\\pi a}$\\item[(C)] $\\dfrac{\\mu_0 I}{4\\pi a}$\\item[(D)] $\\dfrac{\\mu_0 I}{6\\pi a}$\\end{enumerate}",
+    "verification": "Source English page 5 visually inspected. Uniform current gives I_enc=I r^2/a^2; Ampere's law gives B=mu_0 I r/(2 pi a^2) for 0<=r<=a. At r=a/2, B=mu_0 I/(4 pi a), tending to zero as r tends to zero. Units are tesla; one option matches. Uniformity and steady-current qualifiers retained."
+  },
+  "2026-main-042-384358405682-q24": {
+    "chapters": [
+      "electric-charges-and-fields",
+      "electrostatic-potential-and-capacitance"
+    ],
+    "displayText": "Figure shows a narrow beam of electrons entering with a velocity of \\(3\\times10^7\\,\\mathrm{m/s}\\), symmetrically through the space between two parallel horizontal plates \\(P_1P'_1\\) and \\(P_2P'_2\\) kept 2 cm apart.\nIf each plate is 3 cm long, calculate the potential difference V applied between the plates so that the beam just strikes the end \\(P'_2\\).",
+    "bodyLatex": "Figure shows a narrow beam of electrons entering with a velocity of $3\\times10^7\\,\\mathrm{m/s}$, symmetrically through the space between two parallel horizontal plates $P_1P'_1$ and $P_2P'_2$ kept $2\\,\\mathrm{cm}$ apart.\n\\begin{center}\\includegraphics[width=0.55\\linewidth]{FIGURE_1}\\end{center}\nIf each plate is $3\\,\\mathrm{cm}$ long, calculate the potential difference $V$ applied between the plates so that the beam just strikes the end $P'_2$.",
+    "figures": [
+      {
+        "page": 17,
+        "rect": [
+          185,
+          136,
+          405,
+          253
+        ]
+      }
+    ],
+    "verification": "English page 17 inspected, including diagram labels and the word symmetrically. Under the usual ideal uniform-field, nonrelativistic parallel-plate model, t=L/v=1e-9 s and d/2=(1/2)(e|V|/(md))t^2, so |V|=m d^2 v^2/(e L^2)=2275 V using m=9.1e-31 kg and e=1.6e-19 C. Electron deflection toward the lower plate requires that plate at higher potential. Fringing and relativity are not specified in the source; these assumptions are identified here, not silently added to the transcribed question.",
+    "corrected": {
+      "displayText": "Figure shows a narrow beam of electrons entering with a velocity of \\(3\\times10^7\\,\\mathrm{m/s}\\), symmetrically through the space between two parallel horizontal plates \\(P_1P'_1\\) and \\(P_2P'_2\\) kept 2 cm apart.\nIf each plate is 3 cm long, calculate the potential difference V applied between the plates so that the beam just strikes the end \\(P'_2\\).\nAssume a uniform electric field between the plates, neglect fringing and gravity, and use the nonrelativistic model. The beam enters midway between the plates, parallel to them. State which plate must be at the higher potential.",
+      "bodyLatex": "Figure shows a narrow beam of electrons entering with a velocity of $3\\times10^7\\,\\mathrm{m/s}$, symmetrically through the space between two parallel horizontal plates $P_1P'_1$ and $P_2P'_2$ kept $2\\,\\mathrm{cm}$ apart.\n\\begin{center}\\includegraphics[width=0.55\\linewidth]{FIGURE_1}\\end{center}\nIf each plate is $3\\,\\mathrm{cm}$ long, calculate the potential difference $V$ applied between the plates so that the beam just strikes the end $P'_2$.\nAssume a uniform electric field between the plates, neglect fringing and gravity, and use the nonrelativistic model. The beam enters midway between the plates, parallel to them. State which plate must be at the higher potential.",
+      "changes": "Added the ideal field and nonrelativistic assumptions and made the entry direction in the diagram explicit. Added a polarity request to clarify the sign of the potential difference. These are editorial additions; the original is preserved."
+    }
+  },
+  "2023-main-041-96a77975282e-q38": {
+    "chapters": [
+      "applications-of-derivatives"
+    ],
+    "displayText": "The use of electric vehicles will curb air pollution in the long run.\nThe use of electric vehicles is increasing every year and estimated electric vehicles in use at any time t is given by the function V: \\(V(t)=\\frac{1}{5}t^3-\\frac{5}{2}t^2+25t-2\\), where t represents the time and t=1,2,3,… corresponds to year 2001, 2002, 2003,… respectively.\nBased on the above information, answer the following questions:\n(i) Can the above function be used to estimate number of vehicles in the year 2000? Justify. [2]\n(ii) Prove that the function V(t) is an increasing function. [2]",
+    "bodyLatex": "The use of electric vehicles will curb air pollution in the long run.\n\\begin{center}\\includegraphics[width=0.55\\linewidth]{FIGURE_1}\\end{center}\nThe use of electric vehicles is increasing every year and estimated electric vehicles in use at any time $t$ is given by the function $V$:\n\\[V(t)=\\frac{1}{5}t^3-\\frac{5}{2}t^2+25t-2\\]\nwhere $t$ represents the time and $t=1,2,3,\\ldots$ corresponds to year 2001, 2002, 2003, \\ldots\\ respectively.\n\nBased on the above information, answer the following questions:\n\\begin{enumerate}\\item[(i)] Can the above function be used to estimate number of vehicles in the year 2000? Justify. [2]\n\\item[(ii)] Prove that the function $V(t)$ is an increasing function. [2]\\end{enumerate}",
+    "figures": [
+      {
+        "page": 23,
+        "rect": [
+          158,
+          82,
+          397,
+          231
+        ],
+        "replacementFile": "source-replacements/math-2023-65-2-2-byjus.pdf",
+        "replacementPage": 11
+      }
+    ],
+    "verification": "The English scan on BYJUS PDF page 11 was visually inspected; footer 65/2/2 and printed page 23 match. Q1 and Q37 agree with the official paper. Original grammar is retained. Year 2000 corresponds to t=0, outside the stated positive-integer domain, and V(0)=-2 is an invalid vehicle count. For the stated discrete domain, V(t+1)-V(t)=(3/5)(t-11/3)^2+439/30>0. Thus the sequence is strictly increasing, without adding a continuous-domain assumption. No original answer key was used.",
+    "corrected": {
+      "bodyLatex": "The use of electric vehicles will curb air pollution in the long run.\n\\begin{center}\\includegraphics[width=0.55\\linewidth]{FIGURE_1}\\end{center}\nThe estimated number of electric vehicles in use is modelled by\n\\[V(t)=\\frac{1}{5}t^3-\\frac{5}{2}t^2+25t-2,\\qquad t\\in\\{1,2,3,\\ldots\\},\\]\nwhere $t=1,2,3,\\ldots$ corresponds to the years 2001, 2002, 2003, \\ldots, respectively.\n\\begin{enumerate}\\item[(i)] Can this model be used to estimate the number of vehicles in the year 2000? Justify. [2]\n\\item[(ii)] Prove that the sequence $V(1),V(2),V(3),\\ldots$ is strictly increasing. [2]\\end{enumerate}",
+      "displayText": "The use of electric vehicles will curb air pollution in the long run.\nThe estimated number of electric vehicles in use is modelled by \\(V(t)=\\frac15t^3-\\frac52t^2+25t-2\\), for positive integers t. The values t=1,2,3,… correspond to the years 2001, 2002, 2003,…, respectively.\n(i) Can this model be used to estimate the number of vehicles in the year 2000? Justify. [2]\n(ii) Prove that the sequence V(1),V(2),V(3),… is strictly increasing. [2]",
+      "changes": "Repaired grammar in the model description and year mapping. Rephrased part (ii) as a sequence to retain the stated positive-integer domain. Coefficients, years, subquestions and marks are unchanged; the original wording remains available."
+    }
+  },
+  "2026-main-043-15bbdeaea361-q01": {
+    "chapters": [
+      "coordination-compounds"
+    ],
+    "displayText": "According to Werner’s theory, the primary valencies of the central metal atom:\n(A) are satisfied by neutral molecules or negative ions.\n(B) are equal to its coordination number.\n(C) are satisfied by negative ions.\n(D) are non-ionisable.",
+    "bodyLatex": "According to Werner's theory, the primary valencies of the central metal atom:\n\\begin{enumerate}\\item[(A)] are satisfied by neutral molecules or negative ions.\n\\item[(B)] are equal to its coordination number.\n\\item[(C)] are satisfied by negative ions.\n\\item[(D)] are non-ionisable.\\end{enumerate}",
+    "verification": "English source page 3 visually compared, including all four options. In Werner theory primary valency denotes the oxidation-state valency, satisfied by negative ions and ionisable; coordination number and non-ionisable valencies refer to secondary valency. Thus C is the intended unique option. No numerical givens, qualifiers or wording were altered."
+  },
+  "2026-main-241-243bd4ee628d-q01": {
+    "chapters": [
+      "numbers-quantification-and-numerical-applications"
+    ],
+    "displayText": "The real x for which \\(2(2x+3)-10<6(x-2)\\) is:\n(A) x>2\n(B) x>3\n(C) x>4\n(D) x>−4",
+    "bodyLatex": "The real $x$ for which $2(2x+3)-10<6(x-2)$ is:\n\\begin{enumerate}\\item[(A)] $x>2$\\item[(B)] $x>3$\\item[(C)] $x>4$\\item[(D)] $x>-4$\\end{enumerate}",
+    "verification": "English source page 3 visually inspected. Expanding gives 4x-4<6x-12, hence 8<2x and x>4. The boundary x=4 gives equality and is excluded; x=5 satisfies the inequality and x=3 does not. Option C gives exactly the solution set; other options include invalid values. The strict inequality is preserved.",
+    "corrected": {
+      "displayText": "Which option gives exactly the set of real values of x satisfying \\(2(2x+3)-10<6(x-2)\\)?\n(A) x>2\n(B) x>3\n(C) x>4\n(D) x>−4",
+      "bodyLatex": "Which option gives exactly the set of real values of $x$ satisfying $2(2x+3)-10<6(x-2)$?\n\\begin{enumerate}\\item[(A)] $x>2$\\item[(B)] $x>3$\\item[(C)] $x>4$\\item[(D)] $x>-4$\\end{enumerate}",
+      "changes": "Rephrased the stem to ask for the complete real solution set. The inequality, its strict bound and all four options are unchanged."
+    }
+  },
+  "2026-main-301-00aee93833ae-q03": {
+    "chapters": [
+      "notice-writing"
+    ],
+    "displayText": "Attempt ANY ONE of the two (A) or (B) in about 50 words : [4 marks] (A) You are Sakshi Mathur / Saksham Kher Counsellor of Bright Public School. Draft a notice informing students of Class X about the Annual Aptitude Test to be conducted. This test would provide objective insights into individual strength and areas of improvement to help make better educational decisions. Include other necessary details. Put your notice in a box. OR (B) You are Radhika Behl / Rahul Arora President of the School Community Service Club. To bridge the resource gap and provide free access to educational materials, draft a notice asking students to donate their used text books after the Annual Examination. Include all other necessary details. Put your notice in a box.",
+    "bodyLatex": "Attempt ANY ONE of the two (A) or (B) in about 50 words : [4 marks] (A) You are Sakshi Mathur / Saksham Kher Counsellor of Bright Public School. Draft a notice informing students of Class X about the Annual Aptitude Test to be conducted. This test would provide objective insights into individual strength and areas of improvement to help make better educational decisions. Include other necessary details. Put your notice in a box. OR (B) You are Radhika Behl / Rahul Arora President of the School Community Service Club. To bridge the resource gap and provide free access to educational materials, draft a notice asking students to donate their used text books after the Annual Examination. Include all other necessary details. Put your notice in a box.",
+    "verification": "English pages 9 and 10 visually compared. ANY ONE of A/B, the about-50-word limit, Class X, names, roles, Annual Aptitude Test, donation timing, four marks and the box requirement are retained. This is an open writing task; no unique answer is implied or graded.",
+    "corrected": {
+      "displayText": "Attempt ANY ONE of the two (A) or (B) in about 50 words : [4 marks] (A) You are Sakshi Mathur / Saksham Kher, Counsellor of Bright Public School. Draft a notice informing students of Class X about the Annual Aptitude Test to be conducted. This test would provide objective insights into individual strengths and areas for improvement to help make better educational decisions. Include other necessary details. Put your notice in a box. OR (B) You are Radhika Behl / Rahul Arora, President of the School Community Service Club. To bridge the resource gap and provide free access to educational materials, draft a notice asking students to donate their used textbooks after the Annual Examination. Include all other necessary details. Put your notice in a box.",
+      "bodyLatex": "Attempt ANY ONE of the two (A) or (B) in about 50 words : [4 marks] (A) You are Sakshi Mathur / Saksham Kher, Counsellor of Bright Public School. Draft a notice informing students of Class X about the Annual Aptitude Test to be conducted. This test would provide objective insights into individual strengths and areas for improvement to help make better educational decisions. Include other necessary details. Put your notice in a box. OR (B) You are Radhika Behl / Rahul Arora, President of the School Community Service Club. To bridge the resource gap and provide free access to educational materials, draft a notice asking students to donate their used textbooks after the Annual Examination. Include all other necessary details. Put your notice in a box.",
+      "changes": "Added punctuation around roles; corrected individual strength to individual strengths, areas of improvement to areas for improvement, and text books to textbooks. Names, tasks, alternatives, timing, word limit and box requirement are unchanged."
+    }
+  },
+  "2026-main-001-98119b7e90a1-q05": {
+    "chapters": [
+      "grammar-and-writing"
+    ],
+    "displayText": "Attempt any three of the following four questions in 120 - 150 words each : [3 x 5 = 15 marks] (a) ‘Digital divide’ creates inequalities in access to information, resources and opportunities, impacting education, employment and social participation. Write an analytical essay in 120 - 150 words on the impact of ‘digital divide’ in India and suggest ways to bridge it. Provide examples to illustrate your point of view. (b) Deforestation, urbanization, habitat loss, increased human population density and competition for resources have led to human - animal conflict. Discuss the importance of planned urbanization with reference to wildlife protection and environmental conservation in an essay of 120 - 150 words. Suggest how habitat loss can be contained and coexistence be maintained. (c) ‘Bagless days’ is an educational initiative suggested in various workshops where students attend school without carrying their usual school bags and textbooks. Its aim is to reduce physical strain, enhance mental well-being, reduce academic pressure, encourage experiential learning and skill development. Write an essay in 120 - 150 words on the advantages and challenges of this new initiative. (d) Family and friends are crucial for our well-being, offering emotional support and a sense of belonging. They are vital for navigating life’s challenges and maintaining a positive outlook. Write an article on the role of family and friends in your life in 120 - 150 words. You are Anoop/Anvita.",
+    "bodyLatex": "Attempt any three of the following four questions in 120 - 150 words each : [3 x 5 = 15 marks] (a) ‘Digital divide’ creates inequalities in access to information, resources and opportunities, impacting education, employment and social participation. Write an analytical essay in 120 - 150 words on the impact of ‘digital divide’ in India and suggest ways to bridge it. Provide examples to illustrate your point of view. (b) Deforestation, urbanization, habitat loss, increased human population density and competition for resources have led to human - animal conflict. Discuss the importance of planned urbanization with reference to wildlife protection and environmental conservation in an essay of 120 - 150 words. Suggest how habitat loss can be contained and coexistence be maintained. (c) ‘Bagless days’ is an educational initiative suggested in various workshops where students attend school without carrying their usual school bags and textbooks. Its aim is to reduce physical strain, enhance mental well-being, reduce academic pressure, encourage experiential learning and skill development. Write an essay in 120 - 150 words on the advantages and challenges of this new initiative. (d) Family and friends are crucial for our well-being, offering emotional support and a sense of belonging. They are vital for navigating life’s challenges and maintaining a positive outlook. Write an article on the role of family and friends in your life in 120 - 150 words. You are Anoop/Anvita.",
+    "verification": "English pages 9 and 10 visually compared, including all four alternatives. Attempt any three, the 120–150-word limit for each response, the four topics, the Anoop/Anvita identity and the 3x5 mark allocation are retained. These are open writing tasks, without a unique answer key."
+  },
+  "2023-main-041-96a77975282e-q23": {
+    "chapters": [
+      "three-dimensional-geometry"
+    ],
+    "displayText": "If the equation of a line is \\(x=ay+b, z=cy+d\\), then find the direction ratios of the line and a point on the line. [2]",
+    "bodyLatex": "If the equation of a line is $x=ay+b$, $z=cy+d$, then find the direction ratios of the line and a point on the line. [2]",
+    "verification": "English page 13 visually inspected. Set y=t: (x,y,z)=(b,0,d)+t(a,1,c). Thus direction ratios are (a,1,c) and one point is (b,0,d). The direction vector is nonzero for every real a,c, including a=c=0. No source conditions were changed.",
+    "parts": [
+      {
+        "page": 13,
+        "rect": [
+          36,
+          315.12646484375,
+          527.8819622802735,
+          370
+        ]
+      }
+    ]
+  },
+  "2023-main-041-96a77975282e-q25": {
+    "chapters": [
+      "applications-of-derivatives"
+    ],
+    "displayText": "If the circumference of circle is increasing at the constant rate, prove that rate of change of area of circle is directly proportional to its radius. [2]",
+    "bodyLatex": "If the circumference of circle is increasing at the constant rate, prove that rate of change of area of circle is directly proportional to its radius. [2]",
+    "verification": "English page 13 visually inspected. Let dC/dt=k>0 be the stated constant rate. Since C=2 pi r, dr/dt=k/(2 pi). With A=pi r^2, dA/dt=2 pi r dr/dt=k r. Units are length^2/time; k has units length/time. The constant and increasing qualifiers are retained; the relation also has limiting value zero as r tends to zero.",
+    "parts": [
+      {
+        "page": 13,
+        "rect": [
+          36,
+          507.60650634765625,
+          527.8819622802735,
+          560
+        ]
+      }
+    ],
+    "corrected": {
+      "displayText": "If the circumference of a circle is increasing at a constant rate, prove that the rate of change of its area is directly proportional to its radius. [2]",
+      "bodyLatex": "If the circumference of a circle is increasing at a constant rate, prove that the rate of change of its area is directly proportional to its radius. [2]",
+      "changes": "Added missing articles and replaced repeated of-circle phrases with its area. The constant increasing rate and proportionality task are unchanged."
+    }
+  },
+  "2023-main-041-96a77975282e-q28": {
+    "chapters": [
+      "probability"
+    ],
+    "displayText": "(a) Two balls are drawn at random one by one with replacement from an urn containing equal number of red balls and green balls. Find the probability distribution of number of red balls. Also, find the mean of the random variable. [3]\nOR\n(b) A and B throw a die alternately till one of them gets a ‘6’ and wins the game. Find their respective probabilities of wining, if A starts the game first. [3]",
+    "bodyLatex": "(a) Two balls are drawn at random one by one with replacement from an urn containing equal number of red balls and green balls. Find the probability distribution of number of red balls. Also, find the mean of the random variable. [3]\n\\begin{center}OR\\end{center}\n(b) A and B throw a die alternately till one of them gets a `6' and wins the game. Find their respective probabilities of wining, if A starts the game first. [3]",
+    "verification": "English page 15 visually compared, including with replacement, OR and A starts. Under the standard uniform independent draw model with only the two stated colours, p=1/2 and X~Binomial(2,1/2), so P(X=0,1,2)=(1/4,1/2,1/4) and E[X]=1. For independent fair six-sided throws, let u=P(A wins); u=1/6+(5/6)^2 u, giving u=6/11 and P(B wins)=5/11. With general success probability p>0, these become 1/(2-p) and (1-p)/(2-p), demonstrating why fairness must be specified for the numerical answer. The edited version identifies these model additions and fixes the original spelling wining.",
+    "parts": [
+      {
+        "page": 15,
+        "rect": [
+          36,
+          196.80653381347656,
+          527.8819622802735,
+          347
+        ]
+      }
+    ],
+    "corrected": {
+      "displayText": "(a) Two balls are drawn uniformly at random, independently, one by one with replacement, from an urn containing only red and green balls in equal positive numbers. Find the probability distribution of the number of red balls drawn and its mean. [3]\nOR\n(b) A and B throw a fair six-sided die independently and alternately until one of them gets a 6 and wins the game. Find their respective probabilities of winning if A starts. [3]",
+      "bodyLatex": "(a) Two balls are drawn uniformly at random, independently, one by one with replacement, from an urn containing only red and green balls in equal positive numbers. Find the probability distribution of the number of red balls drawn and its mean. [3]\\par\\begin{center}OR\\end{center}(b) A and B throw a fair six-sided die independently and alternately until one of them gets a 6 and wins the game. Find their respective probabilities of winning if A starts. [3]",
+      "changes": "Corrected wining to winning and repaired grammar. Added uniform independent draws, only two colours in equal positive numbers, and an independent fair six-sided die to make the probability model explicit. These assumptions are additions to the original. Replacement, alternation, A starting, OR and marks are retained."
+    }
+  },
+  "2023-main-041-96a77975282e-q29": {
+    "chapters": [
+      "linear-programming"
+    ],
+    "displayText": "Solve the following linear programming problem graphically: Maximize \\(Z=x+2y\\), subject to \\(x+2y\\ge100\\), \\(2x-y\\le0\\), \\(2x+y\\le200\\), \\(x\\ge0\\), \\(y\\ge0\\). [3]",
+    "bodyLatex": "Solve the following linear programming problem graphically:\n\\[\\text{Maximize } Z=x+2y\\]\nsubject to constraints:\n\\[x+2y\\ge100,\\quad 2x-y\\le0,\\quad 2x+y\\le200,\\quad x\\ge0,\\quad y\\ge0.\\tag*{[3]}\\]",
+    "verification": "English page 15 visually inspected. The printed condition is 2x-y<=0; native text had incorrectly extracted a strict <. All printed weak bounds are retained. For every feasible point, Z=2(2x+y)-3x<=400. The point (0,200) satisfies every constraint and gives Z=400, so this is an achievable maximum, not merely a supremum. The feasible vertices are (0,50), (20,40), (50,100), (0,200), with objective values 100,100,250,400.",
+    "parts": [
+      {
+        "page": 15,
+        "rect": [
+          36,
+          347.7664794921875,
+          527.8819622802735,
+          473
+        ]
+      }
+    ]
+  },
+  "2023-main-041-96a77975282e-q34": {
+    "chapters": [
+      "relations-and-functions"
+    ],
+    "displayText": "A function \\(f:[-4,4]\\to[0,4]\\) is given by \\(f(x)=\\sqrt{16-x^2}\\). Show that f is an onto function but not a one-one function. Further, find all possible values of a for which \\(f(a)=\\sqrt7\\). [5]",
+    "bodyLatex": "A function $f:[-4,4]\\to[0,4]$ is given by $f(x)=\\sqrt{16-x^2}$. Show that $f$ is an onto function but not a one-one function. Further, find all possible values of `$a$' for which $f(a)=\\sqrt7$. [5]",
+    "verification": "English page 17 visually inspected. Native extraction lost both square-root signs; the inspected source has sqrt(16-x^2) and sqrt(7), not 16-x^2 and 7. For any y in [0,4], x=sqrt(16-y^2) lies in the domain and f(x)=y, proving onto. Since f(1)=f(-1)=sqrt(15), the function is not one-one. Solving sqrt(16-a^2)=sqrt(7) yields a=+/-3, both in [-4,4]. At x=+/-4 the output is zero and at x=0 it is four, agreeing with the stated codomain. Source wording and bounds are retained.",
+    "parts": [
+      {
+        "page": 17,
+        "rect": [
+          36,
+          357.7321472167969,
+          527.8819622802735,
+          434
+        ]
+      }
+    ]
+  },
+  "2024-main-041-c6330bd1c028-q07": {
+    "chapters": [
+      "continuity-and-differentiability"
+    ],
+    "displayText": "For what value of k, the function given below is continuous at x=0? \\[f(x)=\\begin{cases}(\\sqrt{4+x}-2)/x,&x\\ne0,\\\\ k,&x=0.\\end{cases}\\] (A) 0  (B) 1/4  (C) 1  (D) 4",
+    "bodyLatex": "For what value of $k$, the function given below is continuous at $x=0$?\n\\[f(x)=\\begin{cases}\\dfrac{\\sqrt{4+x}-2}{x},&x\\ne0,\\\\ k,&x=0.\\end{cases}\\]\n\\begin{enumerate}\\item[(A)] $0$\\item[(B)] $\\frac14$\\item[(C)] $1$\\item[(D)] $4$\\end{enumerate}",
+    "verification": "The English source crop was visually inspected, including the radical, both cases and all four options. For x!=0 and 4+x>=0, rationalizing gives (sqrt(4+x)-2)/x=1/(sqrt(4+x)+2). The two-sided limit at zero is 1/4; continuity therefore requires k=1/4, uniquely option B. The x!=0 expression is considered on its natural real domain x>=-4. Native U+0001 glyphs were inspected as blank separators rather than mathematical symbols; other uncertain glyphs remain drafts."
+  }
+}

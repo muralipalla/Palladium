@@ -91,6 +91,23 @@ async function readCurriculum(page, subject) {
   })));
 }
 
+async function readPYQs(subject) {
+  const response = await fetch(new URL("cbse-pyqs/data/manifest.json", root));
+  if (!response.ok) throw new Error("CBSE question catalogue could not load");
+  const manifest = await response.json();
+  const chosen = subject === "English" ? ["english-core", "english-elective"]
+    : subject === "Mathematics" ? ["mathematics", "applied-mathematics"] : [subject.toLowerCase()];
+  return manifest.subjects.filter(item => chosen.includes(item.id)).flatMap(item => item.chapters.map(chapter => {
+    const href = new URL("cbse-pyqs/", root);
+    href.searchParams.set("subject", item.id);
+    href.searchParams.set("chapter", chapter.id);
+    return { href: href.href, title: chapter.title + " — CBSE PYQs", subject,
+      kind: "CBSE PYQs", context: "Class XII · 2022–2026 · " + item.name,
+      description: "English previous year questions with paper code, year, question number and source snapshots.",
+      keywords: chapter.keywords.join(" ") };
+  }));
+}
+
 export async function loadCatalog() {
   const homeURL = new URL("index.html", root);
   const home = await readPage(homeURL);
@@ -115,6 +132,8 @@ export async function loadCatalog() {
         collections.push(readCollection(entry.href, subject, role === "modules" ? "Interactive module" : "Quiz"));
       } else if (role === "curriculum") {
         collections.push(readCurriculum(entry.href, subject));
+      } else if (role === "pyqs") {
+        collections.push(readPYQs(subject));
       }
     }
   }
