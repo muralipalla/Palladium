@@ -7,7 +7,7 @@ $pyqPort = 8766
 function Test-ChapterLibrary([string]$baseUrl) {
     try {
         $reply = Invoke-WebRequest -UseBasicParsing -Uri ($baseUrl + 'index.html') -TimeoutSec 3
-        return $reply.StatusCode -eq 200 -and ($reply.Headers['Server'] -match 'PalladiumLibrary') -and $reply.Content.Contains('CBSE previous year questions')
+        return $reply.StatusCode -eq 200 -and ($reply.Headers['Server'] -match 'PalladiumLibrary') -and ($reply.Content.Contains('id="lookup-form"') -or $reply.Content.Contains('id="paper-library"'))
     } catch {
         return $false
     }
