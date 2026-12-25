@@ -25,11 +25,15 @@
     state.subject=id;state.page=0;
     const token=++state.token;
     for(const button of $('subjects').querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.subject===id));
-    $('results-status').textContent='Loading this subject…';$('download-latex').disabled=true;
+    $('results-status').textContent='Loading this subject…';
     try{
       if(!cache.has(id))cache.set(id,fetch(`data/${id}.json`).then(r=>{if(!r.ok)throw new Error('Question data could not be loaded.');return r.json();}));
       const data=await cache.get(id);if(token!==state.token)return;
-      state.questions=data.questions;
+      const corrections = window.CBSE_SOURCE_CORRECTIONS || {questions:{},codes:{}};
+      state.questions = data.questions.map(q => {
+        const code = corrections.codes[q.id.replace(/-q\d+$/, '')];
+        return {...q, ...(code ? {paperCode:code} : {}), ...corrections.questions[q.id]};
+      });
       const previous=params.get('chapter') || '';
       $('chapter').replaceChildren(new Option('All chapters',''));
       const counts=new Map();for(const q of state.questions)for(const chapter of q.chapters)counts.set(chapter,(counts.get(chapter)||0)+1);
@@ -63,7 +67,7 @@
     }
     const total=state.filtered.length,first=total?start+1:0,last=Math.min(start+pageSize,total);
     $('results-status').textContent=`${total.toLocaleString()} questions · ${state.filtered.filter(q=>q.status==='draft').length.toLocaleString()} review drafts`;
-    $('page-status').textContent=`${first}–${last} of ${total.toLocaleString()}`;$('previous').disabled=state.page===0;$('next').disabled=start+pageSize>=total;$('empty').hidden=total>0;$('download-latex').disabled=!total;
+    $('page-status').textContent=`${first}–${last} of ${total.toLocaleString()}`;$('previous').disabled=state.page===0;$('next').disabled=start+pageSize>=total;$('empty').hidden=total>0;
   }
 
   async function openQuestion(q){
@@ -91,40 +95,16 @@
     for(const [title,description] of [['Source papers',`${papers.length} unique PDFs · original paper codes retained`],['Question sequence',`${complete} papers match the printed question count; remaining papers need boundary review`],['Review status','Source snapshots accompany drafts. Suggested chapter placement requires review.']]){const cell=text('div','','coverage-cell');cell.append(text('strong',title),text('span',description));coverage.append(cell);}$('coverage').replaceChildren(coverage);
   }
 
-  // A small ZIP writer using the stored method: images are already compressed.
-  const crcTable=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0;});
-  function crc32(bytes){let crc=0xffffffff;for(const b of bytes)crc=crcTable[(crc^b)&255]^(crc>>>8);return(crc^0xffffffff)>>>0;}
-  function zip(files){const encoder=new TextEncoder(),local=[],central=[];let offset=0,centralSize=0;
-    for(const [name,data] of files){const filename=encoder.encode(name),crc=crc32(data),header=new Uint8Array(30+filename.length),view=new DataView(header.buffer);view.setUint32(0,0x04034b50,true);view.setUint16(4,20,true);view.setUint16(6,0x0800,true);view.setUint16(12,33,true);view.setUint32(14,crc,true);view.setUint32(18,data.length,true);view.setUint32(22,data.length,true);view.setUint16(26,filename.length,true);header.set(filename,30);local.push(header,data);
-      const entry=new Uint8Array(46+filename.length),v=new DataView(entry.buffer);v.setUint32(0,0x02014b50,true);v.setUint16(4,20,true);v.setUint16(6,20,true);v.setUint16(8,0x0800,true);v.setUint16(14,33,true);v.setUint32(16,crc,true);v.setUint32(20,data.length,true);v.setUint32(24,data.length,true);v.setUint16(28,filename.length,true);v.setUint32(42,offset,true);entry.set(filename,46);central.push(entry);centralSize+=entry.length;offset+=header.length+data.length;}
-    const end=new Uint8Array(22),v=new DataView(end.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,files.length,true);v.setUint16(10,files.length,true);v.setUint32(12,centralSize,true);v.setUint32(16,offset,true);return new Blob([...local,...central,end],{type:'application/zip'});}
-
-  async function downloadSet(){
-    const selected=state.filtered;
-    if(selected.length>350){$('download-status').textContent=`This selection has ${selected.length} questions. Choose a chapter and, if needed, a year to download up to 350 questions per set.`;return;}
-    $('download-latex').disabled=true;
-    try{
-      const encoder=new TextEncoder(),files=[],unique=new Map();let done=0;
-      for(const q of selected){for(const part of [...q.parts,...(q.contextParts||[])])unique.set(part.image,part.image);for(const figure of q.figures||[])unique.set(figure,figure);}
-      const tasks=[...unique.values()];
-      async function worker(){while(tasks.length){const path=tasks.shift(),response=await fetch(path);if(!response.ok)throw new Error(`Source snapshot unavailable: ${path}`);files.push([path.replace(/^assets\//,'figures/'),new Uint8Array(await response.arrayBuffer())]);$('download-status').textContent=`Preparing source snapshots: ${++done}/${unique.size}`;}}
-      await Promise.all(Array.from({length:Math.min(4,tasks.length)},worker));
-      for(const q of selected)files.push([`questions/${q.id}.tex`,encoder.encode(q.latex.replaceAll('{assets/','{figures/'))]);
-      const preamble=state.manifest.latexPreamble,body=selected.map(q=>`\\input{questions/${q.id}.tex}`).join('\n');
-      files.push(['main.tex',encoder.encode(preamble+'\n\\begin{document}\n\\section*{CBSE Class XII PYQs}\n'+body+'\n\\end{document}\n')]);
-      files.push(['README.txt',encoder.encode('Compile main.tex with XeLaTeX. Every question includes year, printed paper code and question number. Review drafts are unverified; compare with English source snapshots. No answer key is supplied.\n')]);
-      const blob=zip(files),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`CBSE-XII-${state.subject}-${$('chapter').value||'selection'}.zip`;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);$('download-status').textContent=`Downloaded ${selected.length} question sources and ${unique.size} source snapshots. Compile main.tex with XeLaTeX.`;
-    }catch(error){$('download-status').textContent=`Download failed: ${error.message}. No incomplete set was offered.`;}finally{$('download-latex').disabled=!state.filtered.length;}
-  }
-
   for(const id of controls)$(id).addEventListener(id==='query'?'input':'change',filter);
   $('reset').addEventListener('click',()=>{for(const id of controls)$(id).value='';filter();});
   $('previous').addEventListener('click',()=>{state.page--;render();$('questions').scrollIntoView({block:'start'});});
   $('next').addEventListener('click',()=>{state.page++;render();$('questions').scrollIntoView({block:'start'});});
   $('close-dialog').addEventListener('click',()=>$('question-dialog').close());
   $('question-dialog').addEventListener('click',event=>{if(event.target===$('question-dialog'))$('question-dialog').close();});
-  $('download-latex').addEventListener('click',downloadSet);
+
   fetch('data/manifest.json').then(response=>{if(!response.ok)throw new Error('The question library could not load.');return response.json();}).then(manifest=>{
+    const coverCodes = window.CBSE_SOURCE_CORRECTIONS?.codes || {};
+    for (const paper of manifest.papers) if (coverCodes[paper.id]) paper.paperCode = coverCodes[paper.id];
     state.manifest=manifest;$('question-total').textContent=manifest.questionCount.toLocaleString();$('collection-total').textContent=`English question entries · ${manifest.sourceFileCount} source files · ${manifest.uniquePaperCount} unique papers`;$('review-totals').textContent=`${manifest.checkedCount.toLocaleString()} individually checked; ${manifest.draftCount.toLocaleString()} review drafts.`;
     for(const subject of manifest.subjects){const button=text('button',subject.name);button.type='button';button.dataset.subject=subject.id;button.setAttribute('aria-pressed','false');button.addEventListener('click',()=>{params.delete('chapter');params.delete('query');for(const id of controls)params.delete(id);loadSubject(subject.id);});$('subjects').append(button);}
     loadSubject(state.subject);
