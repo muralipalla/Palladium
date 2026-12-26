@@ -1,0 +1,62 @@
+{
+  "2026-main-065-31b04298bb8d-q11": [
+    "database-query-using-sql"
+  ],
+  "2026-main-065-31b04298bb8d-q24": [
+    "database-query-using-sql"
+  ],
+  "2026-compartment-065-b1a55b95ec27-q03": [
+    "societal-impacts"
+  ],
+  "2026-compartment-065-b1a55b95ec27-q24": [
+    "database-query-using-sql"
+  ],
+  "2026-compartment-065-b1a55b95ec27-q27": [
+    "societal-impacts"
+  ],
+  "2025-compartment-065-10f27f862699-q13": [
+    "pandas"
+  ],
+  "2025-compartment-065-10f27f862699-q23": [
+    "societal-impacts"
+  ],
+  "2025-compartment-065-10f27f862699-q29": [
+    "societal-impacts"
+  ],
+  "2024-main-065-5cad918f089f-q04": [
+    "database-query-using-sql"
+  ],
+  "2024-main-065-5cad918f089f-q09": [
+    "database-query-using-sql"
+  ],
+  "2024-compartment-065-00e122ec9687-q04": [
+    "database-query-using-sql"
+  ],
+  "2024-compartment-065-00e122ec9687-q09": [
+    "database-query-using-sql"
+  ],
+  "2024-compartment-065-00e122ec9687-q16": [
+    "societal-impacts"
+  ],
+  "2023-main-065-bf660f7118bf-q12": [
+    "data-visualization"
+  ],
+  "2023-main-065-bf660f7118bf-q20": [
+    "database-query-using-sql"
+  ],
+  "2023-main-065-bf660f7118bf-q29": [
+    "societal-impacts"
+  ],
+  "2023-compartment-065-1d4ceb46c7d6-q17": [
+    "computer-networks"
+  ],
+  "2023-compartment-065-1d4ceb46c7d6-q27": [
+    "pandas"
+  ],
+  "2023-compartment-065-1d4ceb46c7d6-q29": [
+    "societal-impacts"
+  ],
+  "2022-compartment-065-397ee0b6856c-q04": [
+    "computer-networks"
+  ]
+}

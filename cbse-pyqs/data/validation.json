@@ -1,16 +1,17 @@
 {
-  "questionCount": 10948,
-  "uniquePaperCount": 419,
+  "questionCount": 11262,
+  "uniquePaperCount": 429,
   "allExpectedQuestionNumbersPresent": true,
-  "checkedTranscriptions": 14,
-  "reviewDrafts": 10934,
-  "chapterReviewNeeded": 1297,
-  "sourceSnapshots": 13113,
+  "checkedTranscriptions": 39,
+  "reviewDrafts": 11223,
+  "chapterReviewNeeded": 83,
+  "sourceSnapshots": 13488,
+  "chapterStudyQuestions": 6595,
+  "chapterStudyAppearances": 10831,
+  "chapterPDFs": 74,
+  "annualPDFs": 25,
+  "unresolvedGlyphPlaceholders": 0,
   "blankOrLowInkImages": [],
   "errors": [],
-  "flagCounts": {
-    "transcription-and-technical-review": 10934,
-    "chapter-review": 1297
-  },
-  "scope": "Automated structural audit. Individually checked transcriptions have source and subject-specific review notes; the remaining drafts have not had a complete grammar or scientific review."
+  "scope": "Question numbering, mark totals, English source crops, chapter references and PDF destinations were checked across the collection. Individual grammar and subject checks are recorded on the reviewed questions."
 }

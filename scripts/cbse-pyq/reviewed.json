@@ -220,5 +220,223 @@
     "displayText": "For what value of k, the function given below is continuous at x=0? \\[f(x)=\\begin{cases}(\\sqrt{4+x}-2)/x,&x\\ne0,\\\\ k,&x=0.\\end{cases}\\] (A) 0  (B) 1/4  (C) 1  (D) 4",
     "bodyLatex": "For what value of $k$, the function given below is continuous at $x=0$?\n\\[f(x)=\\begin{cases}\\dfrac{\\sqrt{4+x}-2}{x},&x\\ne0,\\\\ k,&x=0.\\end{cases}\\]\n\\begin{enumerate}\\item[(A)] $0$\\item[(B)] $\\frac14$\\item[(C)] $1$\\item[(D)] $4$\\end{enumerate}",
     "verification": "The English source crop was visually inspected, including the radical, both cases and all four options. For x!=0 and 4+x>=0, rationalizing gives (sqrt(4+x)-2)/x=1/(sqrt(4+x)+2). The two-sided limit at zero is 1/4; continuity therefore requires k=1/4, uniquely option B. The x!=0 expression is considered on its natural real domain x>=-4. Native U+0001 glyphs were inspected as blank separators rather than mathematical symbols; other uncertain glyphs remain drafts."
+  },
+  "2026-main-042-709025004578-q01": {
+    "chapters": [
+      "electric-charges-and-fields"
+    ],
+    "displayText": "How many protons are needed to make 1 nC charge ?\n(A) $1.60\\times10^{+28}$\n(B) $1.60\\times10^{+10}$\n(C) $3.1\\times10^{9}$\n(D) $6.25\\times10^{9}$",
+    "bodyLatex": "How many protons are needed to make 1 nC charge ?\n\\begin{enumerate}\\item[(A)] $1.60\\times10^{+28}$\\item[(B)] $1.60\\times10^{+10}$\\item[(C)] $3.1\\times10^{9}$\\item[(D)] $6.25\\times10^{9}$\\end{enumerate}",
+    "verification": "With the CBSE rounded value e = 1.60 × 10⁻¹⁹ C, N = (1 × 10⁻⁹ C)/e = 6.25 × 10⁹. Only D matches. The source explicitly prints positive exponents in A and B.",
+    "corrected": {
+      "displayText": "How many protons have a total charge of 1 nC?\n(A) $1.60\\times10^{+28}$\n(B) $1.60\\times10^{+10}$\n(C) $3.1\\times10^{9}$\n(D) $6.25\\times10^{9}$",
+      "bodyLatex": "How many protons have a total charge of $1\\,\\mathrm{nC}$?\n\\begin{enumerate}\\item[(A)] $1.60\\times10^{+28}$\\item[(B)] $1.60\\times10^{+10}$\\item[(C)] $3.1\\times10^{9}$\\item[(D)] $6.25\\times10^{9}$\\end{enumerate}",
+      "changes": "Clarifies “make 1 nC charge”. All values and answer choices are retained."
+    }
+  },
+  "2026-main-041-68a6722c1b66-q02": {
+    "chapters": [
+      "matrices"
+    ],
+    "displayText": "The number of all possible matrices of order $2\\times3$ with each entry 1 or 2 is :\n(A) 16\n(B) 81\n(C) 64\n(D) 32",
+    "bodyLatex": "The number of all possible matrices of order $2\\times3$ with each entry 1 or 2 is :\n\\begin{enumerate}\\item[(A)] 16\\item[(B)] 81\\item[(C)] 64\\item[(D)] 32\\end{enumerate}",
+    "verification": "Each of the six entries has two independent choices. There are 2⁶ = 64 matrices, so only C matches. A line from the next question was removed."
+  },
+  "2026-main-043-55227293bd99-q04": {
+    "chapters": [
+      "chemical-kinetics"
+    ],
+    "displayText": "For a reaction : $\\mathrm{N_2+3H_2\\longrightarrow 2NH_3}$, the rate of reaction with respect to $\\mathrm{NH_3}$ is\n(A) $+\\frac{1}{3}\\frac{\\Delta[\\mathrm{NH_3}]}{\\Delta t}$\n(B) $-\\frac{1}{2}\\frac{\\Delta[\\mathrm{NH_3}]}{\\Delta t}$\n(C) $+\\frac{1}{4}\\frac{\\Delta[\\mathrm{NH_3}]}{\\Delta t}$\n(D) $+\\frac{1}{2}\\frac{\\Delta[\\mathrm{NH_3}]}{\\Delta t}$",
+    "bodyLatex": "For a reaction : $\\mathrm{N_2+3H_2\\longrightarrow 2NH_3}$, the rate of reaction with respect to $\\mathrm{NH_3}$ is\n\\begin{enumerate}\\item[(A)] $+\\frac{1}{3}\\frac{\\Delta[\\mathrm{NH_3}]}{\\Delta t}$\\item[(B)] $-\\frac{1}{2}\\frac{\\Delta[\\mathrm{NH_3}]}{\\Delta t}$\\item[(C)] $+\\frac{1}{4}\\frac{\\Delta[\\mathrm{NH_3}]}{\\Delta t}$\\item[(D)] $+\\frac{1}{2}\\frac{\\Delta[\\mathrm{NH_3}]}{\\Delta t}$\\end{enumerate}",
+    "verification": "Ammonia is a product with stoichiometric coefficient 2. The normalized average rate is +(1/2)Δ[NH₃]/Δt, in concentration per unit time. Only D matches.",
+    "corrected": {
+      "displayText": "For the reaction $\\mathrm{N_2+3H_2\\longrightarrow 2NH_3}$, which expression gives the average reaction rate in terms of the change in ammonia concentration?\n(A) $+\\frac{1}{3}\\frac{\\Delta[\\mathrm{NH_3}]}{\\Delta t}$\n(B) $-\\frac{1}{2}\\frac{\\Delta[\\mathrm{NH_3}]}{\\Delta t}$\n(C) $+\\frac{1}{4}\\frac{\\Delta[\\mathrm{NH_3}]}{\\Delta t}$\n(D) $+\\frac{1}{2}\\frac{\\Delta[\\mathrm{NH_3}]}{\\Delta t}$",
+      "bodyLatex": "For the reaction $\\mathrm{N_2+3H_2\\longrightarrow 2NH_3}$, which expression gives the average reaction rate in terms of the change in ammonia concentration?\n\\begin{enumerate}\\item[(A)] $+\\frac{1}{3}\\frac{\\Delta[\\mathrm{NH_3}]}{\\Delta t}$\\item[(B)] $-\\frac{1}{2}\\frac{\\Delta[\\mathrm{NH_3}]}{\\Delta t}$\\item[(C)] $+\\frac{1}{4}\\frac{\\Delta[\\mathrm{NH_3}]}{\\Delta t}$\\item[(D)] $+\\frac{1}{2}\\frac{\\Delta[\\mathrm{NH_3}]}{\\Delta t}$\\end{enumerate}",
+      "changes": "Specifies average rate because the paper uses finite concentration and time changes. The equation and all four choices are retained."
+    }
+  },
+  "2026-main-301-1ef936ecc137-q12": {
+    "chapters": [
+      "going-places",
+      "lost-spring",
+      "my-mother-at-sixty-six",
+      "a-thing-of-beauty"
+    ],
+    "displayText": "Answer ANY ONE of the following two questions in 120–150 words.\n(A) Sophie in ‘Going Places’ and Mukesh in ‘Lost Spring’ aspire for a better life yet external forces shape their realities and opportunities. Discuss.\nOR\n(B) How is the transient nature of beauty and life portrayed in the poems ‘My Mother at Sixty Six’ and ‘A Thing of Beauty’ ?",
+    "bodyLatex": "Answer ANY ONE of the following two questions in 120–150 words.\\par (A) Sophie in ‘Going Places’ and Mukesh in ‘Lost Spring’ aspire for a better life yet external forces shape their realities and opportunities. Discuss.\\par\\medskip\\textbf{OR}\\par (B) How is the transient nature of beauty and life portrayed in the poems ‘My Mother at Sixty Six’ and ‘A Thing of Beauty’ ?",
+    "verification": "Both alternatives are present in the printed source. The candidate answers one for five marks. The second alternative straddled the end of the original OCR preview."
+  },
+  "2026-main-041-17e9839359f1-q12": {
+    "chapters": [
+      "differential-equations"
+    ],
+    "displayText": "The order and degree of the differential equation \\(\\frac{d}{dx}(e^y)=0\\) respectively are\n(A) 0, 1\n(B) 1, 1\n(C) 2, 1\n(D) 1, not defined",
+    "bodyLatex": "The order and degree of the differential equation \\(\\frac{d}{dx}(e^y)=0\\) respectively are\\par\n(A) 0, 1\\par\n(B) 1, 1\\par\n(C) 2, 1\\par\n(D) 1, not defined",
+    "verification": "English source p. 9, paper 65/1/1. Differentiating gives eʸy′=0. The highest derivative is y′ and its power is one. Option B."
+  },
+  "2026-main-041-8267ef46e76c-q05": {
+    "chapters": [
+      "differential-equations"
+    ],
+    "displayText": "The order and degree of the differential equation \\(\\frac{d}{dx}(\\sin y)=y^2\\) respectively are\n(A) 1, 1\n(B) 2, 1\n(C) 2, 2\n(D) 1, 2",
+    "bodyLatex": "The order and degree of the differential equation \\(\\frac{d}{dx}(\\sin y)=y^2\\) respectively are\\par\n(A) 1, 1\\par\n(B) 2, 1\\par\n(C) 2, 2\\par\n(D) 1, 2",
+    "verification": "English source p. 5, paper 65/1/2. The equation is (cos y)y′=y². The highest derivative is first order and occurs linearly. Option A."
+  },
+  "2026-main-041-b590cfcdc4e8-q16": {
+    "chapters": [
+      "differential-equations"
+    ],
+    "displayText": "The order and degree of the differential equation \\(\\frac{d}{dx}(y')^3+(y')^3=1\\) respectively are where \\(y'=\\frac{dy}{dx}\\)\n(A) 1, 3\n(B) 2, 1\n(C) 3, 1\n(D) 3, 2",
+    "bodyLatex": "The order and degree of the differential equation \\(\\frac{d}{dx}(y')^3+(y')^3=1\\) respectively are where \\(y'=\\frac{dy}{dx}\\)\\par\n(A) 1, 3\\par\n(B) 2, 1\\par\n(C) 3, 1\\par\n(D) 3, 2",
+    "verification": "English source p. 9, paper 65/1/3. Expanding the derivative gives 3(y′)²y″+(y′)³=1, with order 2 and degree 1. Option B."
+  },
+  "2026-main-041-17e9839359f1-q13": {
+    "chapters": [
+      "vector-algebra"
+    ],
+    "displayText": "The value of \\(p\\) for which vectors \\(\\hat i+2\\hat j+3\\hat k\\) and \\(2\\hat i-p\\hat j+\\hat k\\) are perpendicular to each other is\n(A) 0\n(B) 1\n(C) \\(\\frac52\\)\n(D) \\(-\\frac52\\)",
+    "bodyLatex": "The value of \\(p\\) for which vectors \\(\\hat i+2\\hat j+3\\hat k\\) and \\(2\\hat i-p\\hat j+\\hat k\\) are perpendicular to each other is\\par\n(A) 0\\par\n(B) 1\\par\n(C) \\(\\frac52\\)\\par\n(D) \\(-\\frac52\\)",
+    "verification": "English source p. 9, paper 65/1/1. The dot product is 2−2p+3. Setting it to zero gives p=5/2. Option C."
+  },
+  "2026-main-041-17e9839359f1-q14": {
+    "chapters": [
+      "vector-algebra"
+    ],
+    "displayText": "The value of \\(m\\) for which the points with position vectors \\(-\\hat i-\\hat j+2\\hat k\\), \\(2\\hat i+m\\hat j+5\\hat k\\) and \\(3\\hat i+11\\hat j+6\\hat k\\) are collinear, is\n(A) 8\n(B) \\(-8\\)\n(C) 2\n(D) \\(\\frac52\\)",
+    "bodyLatex": "The value of \\(m\\) for which the points with position vectors \\(-\\hat i-\\hat j+2\\hat k\\), \\(2\\hat i+m\\hat j+5\\hat k\\) and \\(3\\hat i+11\\hat j+6\\hat k\\) are collinear, is\\par\n(A) 8\\par\n(B) \\(-8\\)\\par\n(C) 2\\par\n(D) \\(\\frac52\\)",
+    "verification": "English source p. 9, paper 65/1/1. AB=(3,m+1,3) and AC=(4,12,4). Collinearity requires m+1=9, so m=8. Option A."
+  },
+  "2026-main-041-8267ef46e76c-q21": {
+    "chapters": [
+      "vector-algebra"
+    ],
+    "displayText": "A vector \\(\\vec a\\) of magnitude 14 has direction ratios \\(\\langle 2,3,-6\\rangle\\). Find the projection of the vector \\(\\vec a\\) on \\(\\hat i\\).",
+    "bodyLatex": "A vector \\(\\vec a\\) of magnitude 14 has direction ratios \\(\\langle 2,3,-6\\rangle\\). Find the projection of the vector \\(\\vec a\\) on \\(\\hat i\\).",
+    "verification": "English source p. 13, paper 65/1/2. The direction vector has norm 7. Multiplying by 14/7 gives (4,6,−12). The scalar projection is 4 and the vector projection is 4î."
+  },
+  "2026-main-041-17e9839359f1-q23": {
+    "chapters": [
+      "vector-algebra"
+    ],
+    "displayText": "Find the vector of magnitude 14 in the direction of \\(\\overrightarrow{QP}\\), where P and Q are the points \\((1,3,2)\\) and \\((-1,0,8)\\) respectively.",
+    "bodyLatex": "Find the vector of magnitude 14 in the direction of \\(\\overrightarrow{QP}\\), where P and Q are the points \\((1,3,2)\\) and \\((-1,0,8)\\) respectively.",
+    "verification": "English source p. 15, paper 65/1/1. QP=P−Q=(2,3,−6), with magnitude 7. The requested vector is (4,6,−12)."
+  },
+  "2026-main-041-17e9839359f1-q24": {
+    "chapters": [
+      "vector-algebra"
+    ],
+    "displayText": "Vectors \\(\\vec a=3\\hat i-2\\hat j+2\\hat k\\) and \\(\\vec b=\\hat i+2\\hat k\\) represent the two adjacent sides of a parallelogram. Find the vectors representing its diagonals and hence find their lengths.",
+    "bodyLatex": "Vectors \\(\\vec a=3\\hat i-2\\hat j+2\\hat k\\) and \\(\\vec b=\\hat i+2\\hat k\\) represent the two adjacent sides of a parallelogram. Find the vectors representing its diagonals and hence find their lengths.",
+    "verification": "English source p. 15, paper 65/1/1. With a common vertex, a+b=(4,−2,4) has length 6, and a−b=(2,−2,0) has length 2√2. Reversing a diagonal reverses its vector."
+  },
+  "2026-main-041-b590cfcdc4e8-q24": {
+    "chapters": [
+      "vector-algebra"
+    ],
+    "displayText": "Using vectors, find the area of \\(\\triangle ABC\\) with vertices \\(A(1,2,3)\\), \\(B(2,-1,4)\\) and \\(C(4,5,-1)\\).",
+    "bodyLatex": "Using vectors, find the area of \\(\\triangle ABC\\) with vertices \\(A(1,2,3)\\), \\(B(2,-1,4)\\) and \\(C(4,5,-1)\\).",
+    "verification": "English source p. 13, paper 65/1/3. AB×AC=(9,7,12), so the area is √274/2 square units."
+  },
+  "2026-main-041-d2e213207fe8-q06": {
+    "chapters": [
+      "determinants"
+    ],
+    "displayText": "If \\(B(\\operatorname{adj}B)=\\begin{bmatrix}1/3&0&0\\\\0&1/3&0\\\\0&0&1/3\\end{bmatrix}\\), then the value of \\(\\det(B^{-1})=\\)\n(A) \\(\\frac13\\)\n(B) \\(\\frac19\\)\n(C) 3\n(D) 9",
+    "bodyLatex": "If \\(B(\\operatorname{adj}B)=\\begin{bmatrix}1/3&0&0\\\\0&1/3&0\\\\0&0&1/3\\end{bmatrix}\\), then the value of \\(\\det(B^{-1})=\\)\\par\n(A) \\(\\frac13\\)\\par\n(B) \\(\\frac19\\)\\par\n(C) 3\\par\n(D) 9",
+    "verification": "English source p. 5, paper 65/3/1. B adj(B)=det(B)I gives det(B)=1/3. The reciprocal is 3. Option C."
+  },
+  "2026-main-041-1fb4b53ed719-q17": {
+    "chapters": [
+      "determinants"
+    ],
+    "displayText": "If \\(A(\\operatorname{adj}A)=\\begin{bmatrix}2026&0&0\\\\0&2026&0\\\\0&0&2026\\end{bmatrix}\\), then the value of \\(\\lvert\\operatorname{adj}A\\rvert\\) is equal to\n(A) \\(2026\\)\n(B) \\((2026)^{-1}\\)\n(C) \\((2026)^{-2}\\)\n(D) \\((2026)^2\\)",
+    "bodyLatex": "If \\(A(\\operatorname{adj}A)=\\begin{bmatrix}2026&0&0\\\\0&2026&0\\\\0&0&2026\\end{bmatrix}\\), then the value of \\(\\lvert\\operatorname{adj}A\\rvert\\) is equal to\\par\n(A) \\(2026\\)\\par\n(B) \\((2026)^{-1}\\)\\par\n(C) \\((2026)^{-2}\\)\\par\n(D) \\((2026)^2\\)",
+    "verification": "English source p. 9, paper 65/3/2. det(A)=2026 and for order three det(adj A)=det(A)². Option D."
+  },
+  "2026-main-041-f0050f2d5c02-q25": {
+    "chapters": [
+      "vector-algebra"
+    ],
+    "displayText": "(a) Let two rods placed on the ground be represented by vectors \\(4\\hat i-\\hat j+3\\hat k\\) and \\(-2\\hat i+\\hat j-2\\hat k\\). Find a vector representing a flag-post of height 5 m that has to be erected perpendicular to both the rods.\nOR\n(b) A unit vector \\(\\vec a\\) is such that it makes an angle \\(\\pi/4\\) with x-axis, \\(\\pi/3\\) with y-axis and an acute angle \\(\\theta\\) with z-axis. Find \\(\\theta\\) and the components of \\(\\vec a\\).",
+    "bodyLatex": "(a) Let two rods placed on the ground be represented by vectors \\(4\\hat i-\\hat j+3\\hat k\\) and \\(-2\\hat i+\\hat j-2\\hat k\\). Find a vector representing a flag-post of height 5 m that has to be erected perpendicular to both the rods.\\par\nOR\\par\n(b) A unit vector \\(\\vec a\\) is such that it makes an angle \\(\\pi/4\\) with x-axis, \\(\\pi/3\\) with y-axis and an acute angle \\(\\theta\\) with z-axis. Find \\(\\theta\\) and the components of \\(\\vec a\\).",
+    "verification": "English source p. 13, paper 65/4/1. The cross product is (−1,2,2), with norm 3. Either normal direction has length 5 after scaling by 5/3. In (b) the positive third direction cosine is 1/2, so θ=π/3 and the components are (√2/2,1/2,1/2)."
+  },
+  "2026-main-041-5a8e7a855955-q05": {
+    "chapters": [
+      "determinants"
+    ],
+    "displayText": "If \\(A\\) is a non-singular matrix, then which of the following is not true?\n(A) \\(\\operatorname{adj}A\\) is singular\n(B) \\((\\operatorname{adj}A)^{-1}=\\operatorname{adj}(A^{-1})\\)\n(C) \\(\\lvert A\\rvert\\ne0\\)\n(D) \\(A^{-1}\\) exists",
+    "bodyLatex": "If \\(A\\) is a non-singular matrix, then which of the following is not true?\\par\n(A) \\(\\operatorname{adj}A\\) is singular\\par\n(B) \\((\\operatorname{adj}A)^{-1}=\\operatorname{adj}(A^{-1})\\)\\par\n(C) \\(\\lvert A\\rvert\\ne0\\)\\par\n(D) \\(A^{-1}\\) exists",
+    "verification": "English source p. 5, paper 65/5/1. For nonsingular A, adj(A)=det(A)A⁻¹ is nonsingular. Its inverse equals adj(A⁻¹). Only A is false."
+  },
+  "2026-main-041-0edcdfc272c8-q04": {
+    "chapters": [
+      "inverse-trigonometric-functions"
+    ],
+    "displayText": "For the inverse trigonometric functions, which of the following Principal Value Branch is not correctly defined?\n(A) \\(\\tan^{-1}:\\mathbb R\\to(-\\pi/2,\\pi/2)\\)\n(B) \\(\\sec^{-1}:\\mathbb R-(-1,1)\\to[0,\\pi]-\\{\\pi/2\\}\\)\n(C) \\(\\cot^{-1}:\\mathbb R\\to(0,\\pi)\\)\n(D) \\(\\operatorname{cosec}^{-1}:\\mathbb R-(-1,1)\\to[-\\pi/2,\\pi/2]\\)",
+    "bodyLatex": "For the inverse trigonometric functions, which of the following Principal Value Branch is not correctly defined?\\par\n(A) \\(\\tan^{-1}:\\mathbb R\\to(-\\pi/2,\\pi/2)\\)\\par\n(B) \\(\\sec^{-1}:\\mathbb R-(-1,1)\\to[0,\\pi]-\\{\\pi/2\\}\\)\\par\n(C) \\(\\cot^{-1}:\\mathbb R\\to(0,\\pi)\\)\\par\n(D) \\(\\operatorname{cosec}^{-1}:\\mathbb R-(-1,1)\\to[-\\pi/2,\\pi/2]\\)",
+    "verification": "English source p. 5, paper 65/5/2. Under the CBSE principal-branch convention the range of inverse cosecant excludes zero. Option D omits that exclusion."
+  },
+  "2026-compartment-041-9b6e6d89e67f-q34": {
+    "chapters": [
+      "differential-equations"
+    ],
+    "displayText": "Solve the differential equation \\(x^2\\,dy+y(x+y)\\,dx=0\\), given that \\(y=1\\) when \\(x=1\\).",
+    "bodyLatex": "Solve the differential equation \\(x^2\\,dy+y(x+y)\\,dx=0\\), given that \\(y=1\\) when \\(x=1\\).",
+    "verification": "English source p. 19, paper 65/7/1. Putting u=1/y gives (u/x)′=1/x³. The initial condition gives y=2x/(3x²−1) on the interval containing 1, with x>1/√3."
+  },
+  "2026-compartment-041-6b4eb8ff243d-q34": {
+    "chapters": [
+      "differential-equations"
+    ],
+    "displayText": "Solve the differential equation \\(y+\\frac{d}{dx}(xy)=x(\\sin x+\\log x)\\).",
+    "bodyLatex": "Solve the differential equation \\(y+\\frac{d}{dx}(xy)=x(\\sin x+\\log x)\\).",
+    "verification": "English source p. 19, paper 65/7/3. For x>0, (x²y)′=x²(sin x+ln x). Integration gives x²y=−x² cos x+2x sin x+2 cos x+(x³/3)ln x−x³/9+C."
+  },
+  "2023-main-041-96a77975282e-q04": {
+    "chapters": [
+      "vector-algebra"
+    ],
+    "displayText": "Unit vector along \\(\\overrightarrow{PQ}\\), where coordinates of P and Q respectively are \\((2,1,-1)\\) and \\((4,4,-7)\\), is\n(A) \\(2\\hat i+3\\hat j-6\\hat k\\)\n(B) \\(-2\\hat i-3\\hat j+6\\hat k\\)\n(C) \\(-\\frac{2\\hat i}{7}-\\frac{3\\hat j}{7}+\\frac{6\\hat k}{7}\\)\n(D) \\(\\frac{2\\hat i}{7}+\\frac{3\\hat j}{7}-\\frac{6\\hat k}{7}\\)",
+    "bodyLatex": "Unit vector along \\(\\overrightarrow{PQ}\\), where coordinates of P and Q respectively are \\((2,1,-1)\\) and \\((4,4,-7)\\), is\\par\n(A) \\(2\\hat i+3\\hat j-6\\hat k\\)\\par\n(B) \\(-2\\hat i-3\\hat j+6\\hat k\\)\\par\n(C) \\(-\\frac{2\\hat i}{7}-\\frac{3\\hat j}{7}+\\frac{6\\hat k}{7}\\)\\par\n(D) \\(\\frac{2\\hat i}{7}+\\frac{3\\hat j}{7}-\\frac{6\\hat k}{7}\\)",
+    "verification": "English source p. 5, paper 65/2/2. PQ=(2,3,−6) has norm 7. Dividing each component by 7 gives option D."
+  },
+  "2026-main-042-bbc9339e7e4f-q01": {
+    "chapters": [
+      "electrostatic-potential-and-capacitance"
+    ],
+    "displayText": "In a region electric field is given by \\(\\vec E=4x\\hat i\\) N/C. The potential difference between points A (\\(x=1\\) m) and B (\\(x=3\\) m), \\((V_A-V_B)\\) is\n(A) \\(-16\\) V\n(B) 16 V\n(C) \\(-8\\) V\n(D) 8 V",
+    "bodyLatex": "In a region electric field is given by \\(\\vec E=4x\\hat i\\) N/C. The potential difference between points A (\\(x=1\\) m) and B (\\(x=3\\) m), \\((V_A-V_B)\\) is\\par\n(A) \\(-16\\) V\\par\n(B) 16 V\\par\n(C) \\(-8\\) V\\par\n(D) 8 V",
+    "verification": "English source p. 5, paper 55/1/2. V_A−V_B=∫₁³4x dx=16 V. Option B."
+  },
+  "2026-main-042-8fd8081729a2-q22": {
+    "chapters": [
+      "nuclei"
+    ],
+    "displayText": "(a) Consider the following nuclides: \\({}^{12}_{6}\\mathrm{C}\\), \\({}^{198}_{80}\\mathrm{Hg}\\), \\({}^{14}_{6}\\mathrm{C}\\), \\({}^{197}_{79}\\mathrm{Au}\\). Group them into isotopes and isotones.\n(b) How does the size of a nucleus depend on its mass number \\(A\\)? Hence prove that the density of nucleus is a constant, independent of \\(A\\), for all nuclei.",
+    "bodyLatex": "(a) Consider the following nuclides: \\({}^{12}_{6}\\mathrm{C}\\), \\({}^{198}_{80}\\mathrm{Hg}\\), \\({}^{14}_{6}\\mathrm{C}\\), \\({}^{197}_{79}\\mathrm{Au}\\). Group them into isotopes and isotones.\\par\n(b) How does the size of a nucleus depend on its mass number \\(A\\)? Hence prove that the density of nucleus is a constant, independent of \\(A\\), for all nuclei.",
+    "verification": "English source p. 13, paper 55/2/1. Carbon-12 and carbon-14 are isotopes. Mercury-198 and gold-197 each have 118 neutrons. With the empirical radius R=r₀A^(1/3) and mass approximately Am, the mean density 3m/(4πr₀³) is approximately constant.",
+    "corrected": {
+      "displayText": "(a) Consider the following nuclides: \\({}^{12}_{6}\\mathrm{C}\\), \\({}^{198}_{80}\\mathrm{Hg}\\), \\({}^{14}_{6}\\mathrm{C}\\), \\({}^{197}_{79}\\mathrm{Au}\\). Group them into isotopes and isotones.\n(b) How does the size of a nucleus depend on its mass number \\(A\\)? Using the approximate laws \\(R=r_0 A^{1/3}\\) and \\(M\\simeq A m_N\\), show that the mean nuclear density is approximately independent of \\(A\\).",
+      "bodyLatex": "(a) Consider the following nuclides: \\({}^{12}_{6}\\mathrm{C}\\), \\({}^{198}_{80}\\mathrm{Hg}\\), \\({}^{14}_{6}\\mathrm{C}\\), \\({}^{197}_{79}\\mathrm{Au}\\). Group them into isotopes and isotones.\\par\n(b) How does the size of a nucleus depend on its mass number \\(A\\)? Using the approximate laws \\(R=r_0 A^{1/3}\\) and \\(M\\simeq A m_N\\), show that the mean nuclear density is approximately independent of \\(A\\).",
+      "changes": "The printed wording treats an empirical approximation as exact. The editorial version states the two model assumptions."
+    }
+  },
+  "2026-main-042-8fd8081729a2-q23": {
+    "chapters": [
+      "electrostatic-potential-and-capacitance"
+    ],
+    "displayText": "(a) An electric field \\(\\vec E=E_0\\hat i\\) exists in a region of space. Draw three equipotential surfaces in the region.\n(b) Two point charges \\(-q\\) and \\(+q\\) are located at points \\((-a,0,0)\\) and \\((a,0,0)\\) respectively. Find the electrostatic potential at point \\((x,0,0)\\) where \\(x\\gg a\\).",
+    "bodyLatex": "(a) An electric field \\(\\vec E=E_0\\hat i\\) exists in a region of space. Draw three equipotential surfaces in the region.\\par\n(b) Two point charges \\(-q\\) and \\(+q\\) are located at points \\((-a,0,0)\\) and \\((a,0,0)\\) respectively. Find the electrostatic potential at point \\((x,0,0)\\) where \\(x\\gg a\\).",
+    "verification": "English source p. 13, paper 55/2/1. For nonzero uniform E₀ the equipotentials are planes x=constant. Taking V(∞)=0 gives kq[1/(x−a)−1/(x+a)]≈2kqa/x² on the positive x-axis."
+  },
+  "2023-main-043-2c9c22c61c3f-q35": {
+    "chapters": [
+      "electrochemistry"
+    ],
+    "displayText": "(a) Conductivity of \\(2\\times10^{-3}\\) M methanoic acid is \\(8\\times10^{-5}\\ \\mathrm{S\\,cm^{-1}}\\). Calculate its molar conductivity and degree of dissociation if \\(\\Lambda_m^\\circ\\) for methanoic acid is \\(404\\ \\mathrm{S\\,cm^2\\,mol^{-1}}\\).\n(b) Calculate the \\(\\Delta_rG^\\circ\\) and \\(\\log K_c\\) for the given reaction at 298 K: \\(\\mathrm{Ni(s)}+2\\mathrm{Ag^+(aq)}\\rightleftharpoons\\mathrm{Ni^{2+}(aq)}+2\\mathrm{Ag(s)}\\). Given: \\(E^\\circ_{\\mathrm{Ni^{2+}/Ni}}=-0.25\\) V, \\(E^\\circ_{\\mathrm{Ag^+/Ag}}=+0.80\\) V. \\(1\\,\\mathrm F=96500\\ \\mathrm{C\\,mol^{-1}}\\).",
+    "bodyLatex": "(a) Conductivity of \\(2\\times10^{-3}\\) M methanoic acid is \\(8\\times10^{-5}\\ \\mathrm{S\\,cm^{-1}}\\). Calculate its molar conductivity and degree of dissociation if \\(\\Lambda_m^\\circ\\) for methanoic acid is \\(404\\ \\mathrm{S\\,cm^2\\,mol^{-1}}\\).\\par\n(b) Calculate the \\(\\Delta_rG^\\circ\\) and \\(\\log K_c\\) for the given reaction at 298 K: \\(\\mathrm{Ni(s)}+2\\mathrm{Ag^+(aq)}\\rightleftharpoons\\mathrm{Ni^{2+}(aq)}+2\\mathrm{Ag(s)}\\). Given: \\(E^\\circ_{\\mathrm{Ni^{2+}/Ni}}=-0.25\\) V, \\(E^\\circ_{\\mathrm{Ag^+/Ag}}=+0.80\\) V. \\(1\\,\\mathrm F=96500\\ \\mathrm{C\\,mol^{-1}}\\).",
+    "verification": "English source p. 23, paper 56/2/1. Λm=1000κ/c=40 S cm² mol⁻¹; α=40/404≈0.0990. E°=1.05 V and n=2 give ΔrG°=−202.65 kJ mol⁻¹ and log₁₀K≈35.5 at 298 K."
   }
 }

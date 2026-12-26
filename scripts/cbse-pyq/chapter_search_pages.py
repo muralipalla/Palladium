@@ -1,4 +1,4 @@
-"""Build the four subject indexes and their sitemap from the published chapter catalogue."""
+"""Build the subject indexes and their sitemap from the published chapter catalogue."""
 from collections import Counter
 from html import escape
 import json
@@ -10,6 +10,7 @@ from xml.etree import ElementTree as ET
 BASE = "https://muralipalla.github.io/Palladium/cbse-pyqs/"
 NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 NOTES = {
+    "informatics-practices": "Practise Pandas, plotting, SQL, computer networks and societal impacts. Source references identify the paper containing each code listing or table.",
     "mathematics": "Use the calculus chapters for differentiation and integration, or go directly to a topic such as matrices, vectors or probability.",
     "physics": "Find questions on electric circuits, optics, modern physics and semiconductor electronics. The PDFs retain the figures and alternatives that belong to each question.",
     "chemistry": "Browse physical, inorganic and organic chemistry by chapter. Historical topics are labelled so you can distinguish older examination material.",
@@ -29,7 +30,7 @@ def subject_page(subject, papers, questions, header):
     distinct = Counter()
     for item in questions:
         if item[1] == key:
-            years = [papers[p][1] for p, _, _ in item[5]]
+            years = [papers[ref[0]][1] for ref in item[5]]
             appearances.update(years)
             distinct.update(set(years))
     canonical = BASE + "chapter-pdfs/" + key + "/"
@@ -55,7 +56,7 @@ def subject_page(subject, papers, questions, header):
                        f'<a href="{finder(chapter=chapter["id"])}">Find by source</a></p></div>'
                        f'<a class="pdf" href="{pdf}" aria-label="Open {name} PDF">PDF</a></div>')
     rows = [f'<tr><th scope="row"><a href="{finder(year=y)}">{y}</a></th><td>{by_year[y]}</td>'
-            f'<td>{appearances[y]:,}</td><td>{distinct[y]:,}</td></tr>' for y in sorted(by_year, reverse=True)]
+            f'<td>{appearances[y]:,}</td><td>{distinct[y]:,}</td><td><a href="../../annual/{key}-{y}.pdf">Download PDF</a></td></tr>' for y in sorted(by_year, reverse=True)]
     cards = "\n".join(entries)
     year_rows = "\n".join(rows)
     return f'''<!doctype html>
@@ -75,7 +76,7 @@ def subject_page(subject, papers, questions, header):
 {cards}
 </div></section>
 <section class="year-index" aria-labelledby="years"><h2 id="years">Questions by examination year</h2>
-<table><thead><tr><th scope="col">Year</th><th scope="col">Papers</th><th scope="col">Question appearances</th><th scope="col">Distinct within the year</th></tr></thead><tbody>
+<table><thead><tr><th scope="col">Year</th><th scope="col">Papers</th><th scope="col">Question appearances</th><th scope="col">Distinct within the year</th><th scope="col">Complete main paper</th></tr></thead><tbody>
 {year_rows}
 </tbody></table></section>
 <footer class="pyq-footer"><p>Original question papers are credited to CBSE. Internal choices stay with the printed question. Editorial corrections are labelled in the PDFs.</p>
@@ -92,7 +93,9 @@ def build(repo):
     header = re.search(r'<header class="site-header">.*?</header>', hub, re.S).group()
     header = header.replace('href="../index.html"', 'href="../../../index.html"').replace(
         'href="../search.html"', 'href="../../../search.html"')
-    urls = [BASE]
+    header = header.replace('href="../exam-preparation/', 'href="../../../exam-preparation/')
+    urls = [BASE, BASE + "annual/", BASE + "paper-archive.html", BASE + "chapter-pdfs/Index.pdf", BASE + "pdf/reviewed-examples.pdf"]
+    urls.extend(BASE + "annual/" + p.name for p in sorted((library / "annual").glob("*.pdf")))
     for subject in data["subjects"]:
         folder = shelf / subject["id"]
         (folder / "index.html").write_text(subject_page(subject, data["papers"], data["questions"], header), encoding="utf-8")
@@ -117,6 +120,7 @@ def build(repo):
     first, last = "<!-- CBSE chapter library -->", "<!-- End CBSE chapter library -->"
     content = re.sub(r"  " + re.escape(first) + ".*?" + re.escape(last) + r"\s*\n", "", content, flags=re.S)
     existing = {e.text for e in ET.fromstring(content).iter(f"{{{NS}}}loc")}
+    urls = [BASE.rsplit("cbse-pyqs/", 1)[0] + "exam-preparation/", *urls]
     additions = [f"  <url>\n    <loc>{escape(url)}</loc>\n  </url>\n" for url in urls if url not in existing]
     block = "  " + first + "\n" + "".join(additions) + "  " + last + "\n"
     site_map.write_text(content.replace("</urlset>", block + "</urlset>"), encoding="utf-8")

@@ -24,7 +24,7 @@ def install_navigation(destination, repository):
         "  for (const link of document.querySelectorAll('a[data-file-href]')) {\n"
         "    link.href = link.dataset.fileHref;\n  }\n}\n", encoding='utf-8')
     subject_indexes = sorted((destination / 'chapter-pdfs').glob('*/index.html'))
-    pages = [destination / name for name in ['index.html', 'chapter-pdfs/index.html', 'paper-archive.html']]
+    pages = [destination / name for name in ['index.html', 'chapter-pdfs/index.html', 'paper-archive.html', 'annual/index.html']]
     for page in pages + subject_indexes:
         if not page.exists():
             continue
@@ -32,7 +32,9 @@ def install_navigation(destination, repository):
         prefix = '../' * (depth + 1)
         assets = '../' * depth + 'site-theme/'
         html = page.read_text(encoding='utf-8')
-        for subject_page in subject_indexes:
+        if page.name == 'paper-archive.html':
+            html = html.replace('<html lang="en">', '<html lang="en" data-local-suggestions="yes">')
+        for subject_page in [*subject_indexes, destination/'annual/index.html']:
             route = Path(os.path.relpath(subject_page.parent, page.parent)).as_posix() + '/'
             html = html.replace('href="' + route + '"', 'href="' + route + 'index.html"')
         html = html.replace('data-originals="no"', 'data-originals="yes"')
@@ -42,7 +44,9 @@ def install_navigation(destination, repository):
             'href="https://www.cbse.gov.in/cbsenew/question-paper.html">Original papers',
             'href="' + prefix + 'START_HERE.html">Original papers')
         html = re.sub(r'\s*<script\b[^>]*src="[^"]*site-analytics\.js"[^>]*>\s*</script>', '', html)
-        for filename in ['index.html', 'search.html']:
+        for filename in ['index.html', 'search.html', 'exam-preparation/index.html']:
+            if filename.startswith('exam-preparation/'):
+                html = html.replace('href="' + prefix + 'exam-preparation/"', 'href="' + prefix + filename + '"')
             target = repository / filename
             try:
                 relative = Path(os.path.relpath(target, page.parent)).as_posix()
