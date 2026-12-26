@@ -96,9 +96,10 @@ async function readPYQs(subject) {
   if (!response.ok) throw new Error("CBSE question catalogue could not load");
   const manifest = await response.json();
   const chosen = subject === "English" ? ["english-core", "english-elective"]
-    : subject === "Mathematics" ? ["mathematics", "applied-mathematics"] : [subject.toLowerCase()];
+    : subject === "Mathematics" ? ["mathematics", "applied-mathematics"] : [subject.toLowerCase().replaceAll(" ", "-")];
   return manifest.subjects.filter(item => chosen.includes(item.id)).flatMap(item => item.chapters.map(chapter => {
-    const href = new URL("cbse-pyqs/", root);
+    const archive = ["applied-mathematics", "english-elective"].includes(item.id);
+    const href = new URL(archive ? "cbse-pyqs/paper-archive.html" : "cbse-pyqs/", root);
     href.searchParams.set("subject", item.id);
     href.searchParams.set("chapter", chapter.id);
     return { href: href.href, title: chapter.title + " — CBSE PYQs", subject,
@@ -121,6 +122,17 @@ export async function loadCatalog() {
   }
 
   const collections = [];
+  const examURL = new URL("exam-preparation/", root);
+  const examPage = await readPage(examURL);
+  for (const link of examPage.querySelectorAll("[data-exam-subject]")) {
+    const subject = link.dataset.examSubject;
+    const entry = linkedEntry(link, examURL, subject, "CBSE Curriculum");
+    entries.push(entry);
+    collections.push(readCurriculum(entry.href, subject));
+  }
+  for (const subject of ["Physics", "Chemistry", "Mathematics", "English", "Informatics Practices"]) {
+    collections.push(readPYQs(subject));
+  }
   for (const card of home.querySelectorAll(".subject-card[id]")) {
     const subject = words(card.querySelector("h2"));
     for (const link of card.querySelectorAll("a.app-link")) {

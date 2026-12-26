@@ -10,7 +10,8 @@
   const text = (tag, content, cls) => { const node=document.createElement(tag);node.textContent=content;if(cls)node.className=cls;return node; };
   const getSubject = () => state.manifest.subjects.find(s=>s.id===state.subject);
   const chapterTitle = id => getSubject().chapters.find(c=>c.id===id)?.title || id;
-  const reference = q => `${q.year} · Paper ${q.paperCode} · Question ${q.number}`;
+  const reference = q => [q.year, q.printedSet && 'Set ' + q.printedSet, 'Paper ' + q.paperCode,
+    'Question ' + q.number, q.marks && q.marks + (q.marks === 1 ? ' mark' : ' marks')].filter(Boolean).join(' · ');
   const sourceLink = q => {const a=text('a','Official CBSE bundle ↗');a.href=q.sourceUrl;a.target='_blank';a.rel='noopener';return a;};
   const readable = value => value.replace(/[\uE000-\uF8FF\u0900-\u097F]/g,'').replace(/\s+/g,' ').trim();
 
@@ -44,6 +45,9 @@
       $('syllabus-source').replaceChildren(text('span','Chapter reference: '));
       const link=text('a',`${getSubject().name} · CBSE curriculum`);link.href=getSubject().syllabus;link.target='_blank';link.rel='noopener';$('syllabus-source').append(link);
       renderPapers();filter();
+      const target = params.get('question');
+      const entry = target && state.questions.find(q => q.id === target);
+      if (entry && !$('question-dialog').open) openQuestion(entry);
     }catch(error){$('results-status').textContent=error.message+' Please reload.';}
   }
 
@@ -74,7 +78,11 @@
     $('dialog-reference').textContent=reference(q);$('dialog-body').replaceChildren();
     const body=$('dialog-body');body.append(text('p',`${getSubject().name} · ${q.exam} · source PDF page${q.parts.length>1?'s':''} ${[...new Set(q.parts.map(p=>p.page))].join(', ')}`,'source-label'));
     if(q.codeStatus.includes('review'))body.append(text('p','Paper code was read from the archive filename and needs comparison with the printed header.','dialog-note'));
-    body.append(text('h2','English source snapshot'));
+    const jump = text('button', 'Suggest a correction');
+    jump.type = 'button';
+    jump.className = 'text-button';
+    jump.addEventListener('click', () => body.querySelector('.glyph-review input')?.focus());
+    body.append(jump, text('h2','English source snapshot'));
     if(q.contextParts?.length){const context=document.createElement('details');context.append(text('summary','Shared assertion / reason instructions'),text('p',q.contextNote,'dialog-note'));for(const part of q.contextParts){const image=document.createElement('img');image.src=part.image;image.className='source-image';image.alt=`Shared source instructions, paper ${q.paperCode}, page ${part.page}`;image.loading='lazy';context.append(image);}body.append(context);}
     for(const part of q.parts){const image=document.createElement('img');image.className='source-image';image.src=part.image;image.alt=`English question ${q.number}, paper ${q.paperCode}, ${q.year}, source page ${part.page}`;image.loading='lazy';body.append(image);}
     for(const part of q.parts)if(part.replacementUrl){const note=text('p','The official page is damaged. This English snapshot comes from a matching secondary scan: ','dialog-note');const link=text('a',`replacement PDF, page ${part.replacementPage}`);link.href=part.replacementUrl;link.target='_blank';link.rel='noopener';note.append(link);body.append(note);}
@@ -84,7 +92,9 @@
     body.append(details);
     if(q.corrected){const edited=document.createElement('details');edited.append(text('summary','Edited question — grammar / technical clarification'));const corrected=text('div',q.corrected.displayText,'transcription');edited.append(corrected,text('p',q.corrected.changes,'dialog-note'));body.append(edited);edited.addEventListener('toggle',()=>{if(edited.open&&window.MathJax?.typesetPromise)window.MathJax.typesetPromise([corrected]).catch(()=>{});});}
     if(q.status==='checked'){const review=document.createElement('details');review.append(text('summary','Editorial verification — may reveal the answer'),text('p',q.reviewNote,'dialog-note'));body.append(review);}else body.append(text('p','Grammar and technical review are pending. A corrected version will be added only after comparison with the source.','dialog-note'));
-    body.append(sourceLink(q));$('question-dialog').showModal();
+    if (q.glyphReview) body.append(text('p', q.glyphReview, 'dialog-note'));
+    body.append(window.CBSEGlyphSuggestions.showForm(q, getSubject()), sourceLink(q));
+    $('question-dialog').showModal();
     details.addEventListener('toggle',()=>{if(details.open&&window.MathJax?.typesetPromise)window.MathJax.typesetPromise([content]).catch(()=>{});});
   }
 
@@ -106,7 +116,7 @@
     const coverCodes = window.CBSE_SOURCE_CORRECTIONS?.codes || {};
     for (const paper of manifest.papers) if (coverCodes[paper.id]) paper.paperCode = coverCodes[paper.id];
     state.manifest=manifest;$('question-total').textContent=manifest.questionCount.toLocaleString();$('collection-total').textContent=`English question entries · ${manifest.sourceFileCount} source files · ${manifest.uniquePaperCount} unique papers`;$('review-totals').textContent=`${manifest.checkedCount.toLocaleString()} individually checked; ${manifest.draftCount.toLocaleString()} review drafts.`;
-    for(const subject of manifest.subjects){const button=text('button',subject.name);button.type='button';button.dataset.subject=subject.id;button.setAttribute('aria-pressed','false');button.addEventListener('click',()=>{params.delete('chapter');params.delete('query');for(const id of controls)params.delete(id);loadSubject(subject.id);});$('subjects').append(button);}
+    for(const subject of manifest.subjects){const button=text('button',subject.name);button.type='button';button.dataset.subject=subject.id;button.setAttribute('aria-pressed','false');button.addEventListener('click',()=>{params.delete('question');params.delete('chapter');params.delete('query');for(const id of controls)params.delete(id);loadSubject(subject.id);});$('subjects').append(button);}
     loadSubject(state.subject);
   }).catch(error=>{$('results-status').textContent=error.message;});
 })();

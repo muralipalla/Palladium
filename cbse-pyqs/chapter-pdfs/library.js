@@ -47,7 +47,9 @@
       const item = document.createElement('article');
       item.className = 'result';
       const heading = document.createElement('div');
-      heading.append(text('h3', id), text('p', chapter.title, 'location'));
+      const marks = [...new Set(question[5].map(ref => ref[3]))].sort((a,b) => a-b);
+      const allocation = marks.length === 1 ? marks[0] + (marks[0] === 1 ? ' mark' : ' marks') : marks.join(' / ') + ' marks by source';
+      heading.append(text('h3', id), text('p', chapter.title + ' · ' + allocation, 'location'));
       const open = text('a', 'Open PDF · p. ' + pdfPage);
       open.href = books + chapter.file + '#page=' + pdfPage;
       const details = document.createElement('details');
@@ -55,13 +57,19 @@
       const all = question[5];
       details.append(text('summary', all.length === 1 ? '1 source' : all.length + ' sources'));
       const ul = document.createElement('ul');
-      for (const [paperIndex, number, firstPage] of all) {
-        const [, year, session, code, set, orig, url] = inventory.papers[paperIndex];
+      for (const [paperIndex, number, firstPage, marks] of all) {
+        const [, year, session, code, set, orig, url, paperId] = inventory.papers[paperIndex];
         const li = document.createElement('li');
-        const a = text('a', year + ' ' + session + ' · Set ' + set + ' · Paper ' + code + ' · Q' + number);
+        const a = text('a', year + ' ' + session + ' · Set ' + set + ' · Paper ' + code + ' · Q' + number + ' · ' + marks + (marks === 1 ? ' mark' : ' marks'));
         a.href = localOriginals ? books + '../../' + orig.split('/').map(encodeURIComponent).join('/') + '#page=' + firstPage : url;
         li.append(a);
         if (localOriginals) li.append(document.createTextNode(' · original PDF p. ' + firstPage));
+        const suggest = text('a', 'Suggest a correction');
+        suggest.href = books + '../paper-archive.html?' + new URLSearchParams({
+          subject: selected.id,
+          question: paperId + '-q' + String(number).padStart(2, '0')
+        });
+        li.append(document.createTextNode(' · '), suggest);
         ul.append(li);
       }
       details.append(ul);
