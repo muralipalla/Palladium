@@ -118,7 +118,7 @@ expect(
   /<a\b(?=[^>]*\bhref\s*=\s*(["'])\.\.\/\.\.\/index\.html#physics\1)[^>]*>/i.test(html),
   "The simulation is missing its back link to Physics."
 );
-expectPhysicsModule(expect, "motion-puzzles", "Mechanics/n_body_pursuit.html");
+expectPhysicsModule(expect, "puzzles", "Mechanics/n_body_pursuit.html", "quizzes");
 
 const htmlIds = [...html.matchAll(/\bid\s*=\s*(["'])([^"']+)\1/gi)].map((match) => match[2]);
 const duplicates = [...new Set(htmlIds.filter((id, indexValue) => htmlIds.indexOf(id) !== indexValue))];
