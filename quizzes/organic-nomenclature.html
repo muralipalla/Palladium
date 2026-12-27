@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Practise organic nomenclature with 30 questions on structures, functional groups, numbering and stereochemistry. Check hints and review each explanation." name="description"/>
+<meta content="#06162f" name="theme-color"/>
+<title>Nomenclature in Organic Chemistry Quiz | Chemistry Quizzes | Palladium</title>
+<link href="../css/midnight.css" rel="stylesheet"/>
+<link href="../styles/maths_vector_quiz.css?v=midnight-1" rel="stylesheet"/>
+<link href="../styles/maths_trigonometry_quiz.css?v=1" rel="stylesheet"/>
+<link href="../styles/quiz-timer.css?v=midnight-1" rel="stylesheet"/>
+<link href="../css/practice-rewards.css?v=midnight-1" rel="stylesheet"/>
+
+
+<script defer="" src="../js/site-analytics.js"></script>
+<link href="https://muralipalla.github.io/Palladium/quizzes/organic-nomenclature.html" rel="canonical"/></head>
+<body class="midnight-theme" data-quiz-id="organic-nomenclature-v1" data-quiz-topic="organic-nomenclature">
+<header>
+<nav aria-label="Quiz navigation" class="quiz-topbar">
+<a aria-label="Palladium learning lab — Home" class="palladium-brand" href="../index.html">
+<span aria-hidden="true" class="palladium-mark"><span class="palladium-number">46</span><span class="palladium-symbol">Pd</span></span>
+<span class="palladium-name">Palla<span class="palladium-dium">dium</span></span>
+</a>
+<a class="back-link" href="../chemistry/quizzes.html">Chemistry Quizzes</a>
+</nav>
+</header>
+<main class="quiz-shell">
+<header class="quiz-heading">
+
+<h1>Nomenclature in Organic Chemistry</h1>
+<div class="quiz-instructions"><p>Answer 30 questions, one mark each. Open a hint when you need one. After submitting, review the naming rule behind each answer.</p><p><a href="../chemistry/concepts/organic-nomenclature.html">Read the nomenclature notes</a></p></div>
+</header>
+<div data-quiz-timer></div>
+<section aria-label="Nomenclature in Organic Chemistry quiz" class="quiz-card">
+<p class="screen" id="loadStatus" role="status">Loading quiz…</p>
+<p class="bank-error" hidden="" id="loadError" role="alert"></p>
+<section class="screen" hidden="" id="quizScreen">
+<div class="quiz-meta"><span aria-live="polite" id="progress">Question 1 of 30</span><span id="timer">00:00</span></div>
+<div aria-hidden="true" class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+<h2 id="question" tabindex="-1">Loading question…</h2>
+<div aria-labelledby="question" class="options" id="options" role="group"></div>
+<details class="quiz-hint" data-question-hint="" hidden="">
+<summary>Hint</summary>
+<p></p>
+</details>
+
+<p aria-live="polite" class="quiz-status" id="quizStatus"></p>
+<div class="quiz-navigation">
+<div class="nav-side"><button class="action-button secondary" id="prevBtn" type="button">Previous</button><button class="action-button secondary" id="nextBtn" type="button">Next</button></div>
+<button class="action-button" hidden="" id="submitBtn" type="button">Submit</button>
+</div>
+</section>
+<section class="screen result-screen" hidden="" id="resultScreen">
+<h2 id="resultTitle" tabindex="-1">Result</h2>
+<div data-practice-result="" hidden=""></div>
+<div class="result-grid">
+<div class="result-box"><strong id="finalScore">0/30</strong><span>marks</span></div>
+<div class="result-box"><strong id="finalPercent">0%</strong><span>score percentage</span></div>
+<div class="result-box"><strong id="finalTime">00:00</strong><span>time</span></div>
+</div>
+
+<h3>Answers and explanations</h3>
+<div class="review-list" id="reviewList"></div>
+<div class="result-actions"><button class="action-button" id="againBtn" type="button">New quiz</button><a class="all-quizzes-link" href="../chemistry/quizzes.html">Chemistry Quizzes</a></div>
+</section>
+</section>
+</main>
+<script defer="" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.2/dist/umd/supabase.min.js"></script>
+<script defer="" src="../js/supabase-client.js"></script>
+<script defer="" src="../js/quiz-timer.js?v=stopwatch-1"></script>
+<script defer="" src="../js/progress-store.js?v=focus-rewards-1"></script>
+<script defer="" src="../js/practice-rewards.js?v=mugambo-comic-1"></script>
+
+<script id="quiz-bank" type="application/json">
+[
+  {
+    "id": "organic-nomenclature",
+    "quizId": "organic-nomenclature-v1",
+    "title": "Nomenclature in Organic Chemistry",
+    "questionCount": 30,
+    "marksPerQuestion": 1,
+    "showExplanations": true,
+    "questions": [
+      {
+        "id": "org-name-01",
+        "prompt": "Which unbranched alkane has the condensed structure CH₃(CH₂)₄CH₃?",
+        "options": [
+          "Hexane",
+          "Butane",
+          "Pentane",
+          "Heptane"
+        ],
+        "answer": "Hexane",
+        "hint": "Expand the repeated group before counting the end carbons.",
+        "explanation": "The four CH₂ groups lie between two CH₃ groups. Six carbons connected by single bonds give hexane."
+      },
+      {
+        "id": "org-name-02",
+        "prompt": "Which condensed structure represents 2-methylpropane?",
+        "options": [
+          "(CH₃)₃CH",
+          "CH₃CH₂CH₂CH₃",
+          "(CH₃)₄C",
+          "CH₃CH₂CH(CH₃)CH₃"
+        ],
+        "answer": "(CH₃)₃CH",
+        "hint": "Draw propane and replace a hydrogen on its middle carbon with methyl.",
+        "explanation": "The middle CH is bonded to three methyl groups. The molecule has four carbons and a three-carbon parent."
+      },
+      {
+        "id": "org-name-03",
+        "prompt": "Name CH₃CH₂CH₂CH(CH₃)CH₃.",
+        "options": [
+          "2-methylpentane",
+          "3-methylpentane",
+          "2-methylbutane",
+          "Hexane"
+        ],
+        "answer": "2-methylpentane",
+        "hint": "Try numbering the longest chain from each end.",
+        "explanation": "The longest path contains five carbons. The methyl branch is at C2 from the right and C4 from the left, giving 2-methylpentane."
+      },
+      {
+        "id": "org-name-04",
+        "prompt": "What is the parent chain length in CH₃CH₂CH(CH₂CH₂CH₃)CH₂CH₃?",
+        "options": [
+          "6 carbons",
+          "5 carbons",
+          "7 carbons",
+          "8 carbons"
+        ],
+        "answer": "6 carbons",
+        "hint": "Follow a path into the group in parentheses without passing through the branching carbon twice.",
+        "explanation": "From the end of the three-carbon arm, pass through the branch point and out along either two-carbon arm. The longest path has 3 + 1 + 2 = 6 carbons."
+      },
+      {
+        "id": "org-name-05",
+        "prompt": "Which locant sequence should be used for the methyl groups in CH₃CH(CH₃)CH₂CH₂C(CH₃)₂CH₃?",
+        "options": [
+          "2,2,5",
+          "2,5,5",
+          "2,3,5",
+          "1,1,4"
+        ],
+        "answer": "2,2,5",
+        "hint": "Write all three locants in ascending order for each direction.",
+        "explanation": "The two possible sequences on the hexane chain are 2,5,5 and 2,2,5. The first entries tie, and the second entry of 2 gives the lower sequence."
+      },
+      {
+        "id": "org-name-06",
+        "prompt": "A heptane parent has an ethyl group at C4 and methyl groups at C2 and C3. Which systematically ordered name describes this compound?",
+        "options": [
+          "4-ethyl-2,3-dimethylheptane",
+          "2,3-dimethyl-4-ethylheptane",
+          "4-ethyl-2,3-diethylheptane",
+          "2,3-diethyl-4-methylheptane"
+        ],
+        "answer": "4-ethyl-2,3-dimethylheptane",
+        "hint": "For simple branches, alphabetize the underlying substituent names.",
+        "explanation": "The two methyl groups take dimethyl. In alphabetizing these simple substituents, compare ethyl with methyl, so 4-ethyl is written first."
+      },
+      {
+        "id": "org-name-07",
+        "prompt": "Name the alkene CH₃CH₂CH=CH₂.",
+        "options": [
+          "But-1-ene",
+          "But-2-ene",
+          "Propene",
+          "But-1-yne"
+        ],
+        "answer": "But-1-ene",
+        "hint": "The bond locant is the lower number of its two carbon atoms.",
+        "explanation": "There are four carbons, and numbering from the terminal CH₂ places the double bond between C1 and C2."
+      },
+      {
+        "id": "org-name-08",
+        "prompt": "Which formula describes pent-2-yne?",
+        "options": [
+          "CH₃C≡CCH₂CH₃",
+          "HC≡CCH₂CH₂CH₃",
+          "CH₃CH=CHCH₂CH₃",
+          "CH₃C≡CCH₃"
+        ],
+        "answer": "CH₃C≡CCH₂CH₃",
+        "hint": "Count five carbons and put the triple bond between C2 and C3.",
+        "explanation": "The chain CH₃–C≡C–CH₂–CH₃ contains five carbons with the triple bond starting at C2."
+      },
+      {
+        "id": "org-name-09",
+        "prompt": "Name CH₂=CHCH=CH₂.",
+        "options": [
+          "Buta-1,3-diene",
+          "Buta-1,2-diene",
+          "But-2-ene",
+          "Pent-1-ene"
+        ],
+        "answer": "Buta-1,3-diene",
+        "hint": "Locate both double bonds separately.",
+        "explanation": "The four-carbon parent has double bonds between C1 and C2 and between C3 and C4. Two ene units give the ending diene."
+      },
+      {
+        "id": "org-name-10",
+        "prompt": "For CH₂=CHCH₂C≡CH, which end is carbon 1 in the systematic enyne name?",
+        "options": [
+          "The terminal CH₂ of the double bond",
+          "The terminal CH of the triple bond",
+          "The central CH₂",
+          "The internal carbon of the triple bond"
+        ],
+        "answer": "The terminal CH₂ of the double bond",
+        "hint": "First compare the full set of multiple-bond locants.",
+        "explanation": "Either end gives the set 1,4. In this tie, the double bond gets the lower locant. The resulting name is pent-1-en-4-yne."
+      },
+      {
+        "id": "org-name-11",
+        "prompt": "Which name describes CH₃CH(OH)CH₂CH₃ when stereochemistry is unspecified?",
+        "options": [
+          "Butan-2-ol",
+          "Butan-1-ol",
+          "Butan-2-one",
+          "2-methylpropan-1-ol"
+        ],
+        "answer": "Butan-2-ol",
+        "hint": "Locate the carbon that bears OH within the longest chain.",
+        "explanation": "The four-carbon chain is unbranched. The hydroxyl group is on C2 when numbered from the nearer end."
+      },
+      {
+        "id": "org-name-12",
+        "prompt": "Which name follows from CH₂=CHCH₂OH?",
+        "options": [
+          "Prop-2-en-1-ol",
+          "Prop-1-en-1-ol",
+          "Propan-1-ol",
+          "Propanal"
+        ],
+        "answer": "Prop-2-en-1-ol",
+        "hint": "Decide which locant takes priority when an alcohol and an alkene share a chain.",
+        "explanation": "The hydroxyl end is C1, and the double bond lies between C2 and C3. Combining the two positions gives prop-2-en-1-ol."
+      },
+      {
+        "id": "org-name-13",
+        "prompt": "Which condensed structure corresponds to 2-methylpropanal?",
+        "options": [
+          "(CH₃)₂CHCHO",
+          "CH₃CH₂CH₂CHO",
+          "CH₃C(=O)CH₂CH₃",
+          "(CH₃)₂CHCH₂OH"
+        ],
+        "answer": "(CH₃)₂CHCHO",
+        "hint": "Count the CHO carbon as C1 of propanal.",
+        "explanation": "The three-carbon aldehyde parent bears a methyl group on C2. That carbon is consequently a CH bonded to two CH₃ groups and CHO."
+      },
+      {
+        "id": "org-name-14",
+        "prompt": "Which compound is represented by CH₃CH₂C(=O)CH₂CH₃?",
+        "options": [
+          "Pentan-3-one",
+          "Pentan-2-one",
+          "Pentanal",
+          "Pentan-3-ol"
+        ],
+        "answer": "Pentan-3-one",
+        "hint": "Number the carbonyl carbon within the five-carbon chain.",
+        "explanation": "The carbonyl carbon lies between two ethyl groups. It is C3 from either end and is part of a ketone."
+      },
+      {
+        "id": "org-name-15",
+        "prompt": "Name CH₃CH(OH)COOH, giving the carboxylic acid its usual suffix and leaving stereochemistry unspecified.",
+        "options": [
+          "2-hydroxypropanoic acid",
+          "3-hydroxypropanoic acid",
+          "2-oxopropanoic acid",
+          "2-hydroxypropanal"
+        ],
+        "answer": "2-hydroxypropanoic acid",
+        "hint": "Begin the parent chain at the carboxyl carbon.",
+        "explanation": "COOH supplies the acid suffix and its carbon is C1. The three-carbon chain has a hydroxyl group at C2."
+      },
+      {
+        "id": "org-name-16",
+        "prompt": "Which carbon is C1 in the open-chain acid CH₃CH₂CH₂COOH?",
+        "options": [
+          "The carboxyl carbon",
+          "The CH₂ next to COOH",
+          "The middle CH₂ farther from COOH",
+          "The terminal CH₃ carbon"
+        ],
+        "answer": "The carboxyl carbon",
+        "hint": "The acid carbon is included in the parent chain.",
+        "explanation": "Butanoic acid counts all four carbons. Numbering starts at the carboxyl carbon, and the terminal methyl carbon is C4."
+      },
+      {
+        "id": "org-name-17",
+        "prompt": "Choose the ester name for CH₃C(=O)OCH₂CH₂CH₃.",
+        "options": [
+          "Propyl ethanoate",
+          "Ethyl propanoate",
+          "Methyl butanoate",
+          "Butyl methanoate"
+        ],
+        "answer": "Propyl ethanoate",
+        "hint": "Identify the oxygen-linked alkyl group and the acid-derived group separately.",
+        "explanation": "The single-bonded oxygen carries propyl. The acid-derived part contains two carbons, including the carbonyl carbon, and gives ethanoate."
+      },
+      {
+        "id": "org-name-18",
+        "prompt": "Which formula represents methyl propanoate?",
+        "options": [
+          "CH₃CH₂C(=O)OCH₃",
+          "CH₃C(=O)OCH₂CH₃",
+          "CH₃CH₂CH₂COOH",
+          "CH₃CH₂OCH₂CH₃"
+        ],
+        "answer": "CH₃CH₂C(=O)OCH₃",
+        "hint": "In an ester name, the first word gives the group attached to the single-bonded oxygen.",
+        "explanation": "The oxygen carries CH₃. The propanoate part is CH₃CH₂C(=O)O–, giving CH₃CH₂C(=O)OCH₃."
+      },
+      {
+        "id": "org-name-19",
+        "prompt": "Name CH₃OCH₂CH₂CH₃ using alkoxyalkane nomenclature.",
+        "options": [
+          "1-methoxypropane",
+          "2-methoxypropane",
+          "Ethoxyethane",
+          "Butan-1-ol"
+        ],
+        "answer": "1-methoxypropane",
+        "hint": "Use the longer carbon chain as the parent and follow its bond to oxygen.",
+        "explanation": "The unbranched three-carbon side is propane. A methoxy group attaches at C1."
+      },
+      {
+        "id": "org-name-20",
+        "prompt": "Name CH₃CH₂CH₂C≡N as a nitrile.",
+        "options": [
+          "Butanenitrile",
+          "Propanenitrile",
+          "Pentanenitrile",
+          "Butanamide"
+        ],
+        "answer": "Butanenitrile",
+        "hint": "Include the carbon attached by a triple bond to nitrogen.",
+        "explanation": "The nitrile carbon and the three carbons of the propyl segment form a four-carbon parent, giving butanenitrile."
+      },
+      {
+        "id": "org-name-21",
+        "prompt": "Which name locates the methyl group correctly in CH₃CH₂C(=O)NHCH₃?",
+        "options": [
+          "N-methylpropanamide",
+          "2-methylpropanamide",
+          "Butanamide",
+          "N-ethylethanamide"
+        ],
+        "answer": "N-methylpropanamide",
+        "hint": "Find the parent on the carbonyl side, then inspect the atom bearing the methyl group.",
+        "explanation": "The parent is propanamide. The additional methyl group bonds directly to the amide nitrogen, so its locant is N."
+      },
+      {
+        "id": "org-name-22",
+        "prompt": "Which formula is propan-2-amine?",
+        "options": [
+          "CH₃CH(NH₂)CH₃",
+          "CH₃CH₂CH₂NH₂",
+          "CH₃CH₂NHCH₃",
+          "CH₃CH(OH)CH₃"
+        ],
+        "answer": "CH₃CH(NH₂)CH₃",
+        "hint": "Attach an amino group to the middle carbon of propane.",
+        "explanation": "Replacing a C2 hydrogen of propane with NH₂ gives CH₃CH(NH₂)CH₃. The amine is on the middle carbon."
+      },
+      {
+        "id": "org-name-23",
+        "prompt": "Which principal suffix is appropriate for HOCH₂CH₂CHO?",
+        "options": [
+          "-al",
+          "-ol",
+          "-one",
+          "-oic acid"
+        ],
+        "answer": "-al",
+        "hint": "Identify both functional groups and compare their seniority.",
+        "explanation": "The terminal CHO group is an aldehyde and takes precedence over the alcohol. The resulting name is 3-hydroxypropanal."
+      },
+      {
+        "id": "org-name-24",
+        "prompt": "On a saturated six-carbon ring, one H is replaced by an ethyl group. What is the name?",
+        "options": [
+          "Ethylcyclohexane",
+          "Methylcycloheptane",
+          "Ethylbenzene",
+          "Cyclooctane"
+        ],
+        "answer": "Ethylcyclohexane",
+        "hint": "The two-carbon group is outside the ring.",
+        "explanation": "The ring parent is cyclohexane, and its only substituent is ethyl. All six positions in the unsubstituted ring are equivalent."
+      },
+      {
+        "id": "org-name-25",
+        "prompt": "Two bromines occupy opposite carbon atoms on a benzene ring. Which numerical locants describe them?",
+        "options": [
+          "1,4",
+          "1,2",
+          "1,3",
+          "1,1"
+        ],
+        "answer": "1,4",
+        "hint": "Count around the ring starting at a substituted carbon.",
+        "explanation": "Starting at C1, the opposite carbon is three bonds away in either direction. It is C4."
+      },
+      {
+        "id": "org-name-26",
+        "prompt": "A phenol ring bears a methyl group on a carbon directly adjacent to the carbon carrying OH. Which numbered name fits?",
+        "options": [
+          "2-methylphenol",
+          "3-methylphenol",
+          "4-methylphenol",
+          "2-methoxyphenol"
+        ],
+        "answer": "2-methylphenol",
+        "hint": "For phenol, the carbon bearing OH is C1.",
+        "explanation": "Number the ring from the hydroxyl-bearing carbon toward the methyl group. The adjacent carbon becomes C2."
+      },
+      {
+        "id": "org-name-27",
+        "prompt": "Which of these double bonds can show E/Z isomerism?",
+        "options": [
+          "CH₃CH=CHCH₃",
+          "CH₂=CHCH₃",
+          "CH₂=C(CH₃)₂",
+          "(CH₃)₂C=CHCH₃"
+        ],
+        "answer": "CH₃CH=CHCH₃",
+        "hint": "Each double-bond carbon must carry two distinguishable substituents.",
+        "explanation": "In but-2-ene each alkene carbon carries H and CH₃. Each other option has an alkene carbon with two identical substituents."
+      },
+      {
+        "id": "org-name-28",
+        "prompt": "An alkene carbon bears Cl and H. The other alkene carbon bears Br and CH₃. Cl and Br lie on the same side of the double bond. Which descriptor applies?",
+        "options": [
+          "Z",
+          "E",
+          "R",
+          "S"
+        ],
+        "answer": "Z",
+        "hint": "Compare atomic numbers at each end before comparing sides.",
+        "explanation": "Cl outranks H at one end, and Br outranks the carbon of CH₃ at the other. The two higher-priority groups are on the same side, giving Z."
+      },
+      {
+        "id": "org-name-29",
+        "prompt": "At the stereogenic carbon of butan-2-ol, which group has the second-highest CIP priority?",
+        "options": [
+          "Ethyl (–CH₂CH₃)",
+          "Hydroxyl (–OH)",
+          "Methyl (–CH₃)",
+          "Hydrogen (–H)"
+        ],
+        "answer": "Ethyl (–CH₂CH₃)",
+        "hint": "Ethyl and methyl tie at their directly attached carbon. Compare the next atoms.",
+        "explanation": "Oxygen ranks first and H last. The ethyl carbon is attached to C,H,H while the methyl carbon is attached to H,H,H. Ethyl ranks second."
+      },
+      {
+        "id": "org-name-30",
+        "prompt": "At a tetrahedral stereocentre, priority 4 points directly toward the viewer. The projected path 1 → 2 → 3 is clockwise. What is the configuration?",
+        "options": [
+          "S",
+          "R",
+          "E",
+          "Z"
+        ],
+        "answer": "S",
+        "hint": "The usual clockwise test assumes that priority 4 points away.",
+        "explanation": "With priority 4 away, clockwise gives R. Here priority 4 points toward the viewer, so the observed sense is reversed and the configuration is S."
+      }
+    ]
+  }
+]
+</script><script defer="" src="../js/maths-vector-quiz.js?v=embedded-bank-1"></script>
+</body>
+</html>
