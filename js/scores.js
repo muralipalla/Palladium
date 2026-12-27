@@ -28,6 +28,7 @@
   const labels = {
     "general-chemistry-v1": "Custom Chemistry Quiz", "physics-daily-practice-v1": "Physics Daily Practice Quiz",
     "ionic-formula-v1": "Ionic Formula Quiz",
+    "organic-nomenclature-v1": "Nomenclature in Organic Chemistry",
     "multiplication-practice-v1": "Multiplication Practice", "oxidation-numbers-v1": "Oxidation Numbers",
     "trig-angles-v1": "Trigonometric Angles", "units-and-dimensions-v1": "Units and Dimensions",
     "pythagorean-identities-v1": "Pythagorean Identities · Levels 2 and 3",

@@ -512,10 +512,15 @@
 
   async function loadTopic() {
     try {
-      const response = await fetch(DATA_URL, { cache: "no-store" });
-      if (!response.ok) throw new Error("Question bank request failed.");
-
-      const topics = await response.json();
+      const embeddedBank = document.querySelector("script#quiz-bank[type='application/json']");
+      let topics;
+      if (embeddedBank) {
+        topics = JSON.parse(embeddedBank.textContent);
+      } else {
+        const response = await fetch(DATA_URL, { cache: "no-store" });
+        if (!response.ok) throw new Error("Question bank request failed.");
+        topics = await response.json();
+      }
       topic = topics.find(item => item.id === document.body.dataset.quizTopic);
       if (!topic || topic.questions.length < topic.questionCount) {
         throw new Error("This quiz is not configured correctly.");
