@@ -12,6 +12,7 @@
 <link href="../styles/maths_trigonometry_quiz.css?v=1" rel="stylesheet"/>
 <link href="../styles/quiz-timer.css?v=midnight-1" rel="stylesheet"/>
 <link href="../css/practice-rewards.css?v=midnight-1" rel="stylesheet"/>
+<link href="../styles/organic-nomenclature-quiz.css" rel="stylesheet"/>
 
 
 <script defer="" src="../js/site-analytics.js"></script>
@@ -30,7 +31,7 @@
 <header class="quiz-heading">
 
 <h1>Nomenclature in Organic Chemistry</h1>
-<div class="quiz-instructions"><p>Answer 30 questions, one mark each. Open a hint when you need one. After submitting, review the naming rule behind each answer.</p><p><a href="../chemistry/concepts/organic-nomenclature.html">Read the nomenclature notes</a></p></div>
+<div class="quiz-instructions"><p>Answer 30 questions, one mark each. Use hints as needed and review the explanations after submitting.</p><p>In skeletal drawings, each unlabelled line end or corner is a carbon atom. Most hydrogens bonded to carbon are omitted.</p><p><a href="../chemistry/concepts/organic-nomenclature.html">Read the nomenclature notes</a></p></div>
 </header>
 <div data-quiz-timer></div>
 <section aria-label="Nomenclature in Organic Chemistry quiz" class="quiz-card">
@@ -39,7 +40,10 @@
 <section class="screen" hidden="" id="quizScreen">
 <div class="quiz-meta"><span aria-live="polite" id="progress">Question 1 of 30</span><span id="timer">00:00</span></div>
 <div aria-hidden="true" class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+<div class="quiz-prompt">
 <h2 id="question" tabindex="-1">Loading question…</h2>
+<div data-question-figure></div>
+</div>
 <div aria-labelledby="question" class="options" id="options" role="group"></div>
 <details class="quiz-hint" data-question-hint="" hidden="">
 <summary>Hint</summary>
@@ -86,6 +90,10 @@
       {
         "id": "org-name-01",
         "prompt": "Which unbranched alkane has the condensed structure CH₃(CH₂)₄CH₃?",
+        "figure": {
+          "src": "structures/chain.svg",
+          "alt": "An unbranched zigzag of five single bonds."
+        },
         "options": [
           "Hexane",
           "Butane",
@@ -99,6 +107,24 @@
       {
         "id": "org-name-02",
         "prompt": "Which condensed structure represents 2-methylpropane?",
+        "optionFigures": {
+          "(CH₃)₃CH": {
+            "src": "structures/fork.svg",
+            "alt": "Three single bonds extend from the same carbon."
+          },
+          "CH₃CH₂CH₂CH₃": {
+            "src": "structures/zigzag.svg",
+            "alt": "An unbranched zigzag of three single bonds."
+          },
+          "(CH₃)₄C": {
+            "src": "structures/cross.svg",
+            "alt": "Four single bonds extend from the same carbon."
+          },
+          "CH₃CH₂CH(CH₃)CH₃": {
+            "src": "structures/side-arm.svg",
+            "alt": "A three-bond zigzag with a single branch at the right bend."
+          }
+        },
         "options": [
           "(CH₃)₃CH",
           "CH₃CH₂CH₂CH₃",
@@ -112,6 +138,10 @@
       {
         "id": "org-name-03",
         "prompt": "Name CH₃CH₂CH₂CH(CH₃)CH₃.",
+        "figure": {
+          "src": "structures/short-branch.svg",
+          "alt": "A four-bond zigzag with a one-carbon branch at the right bend."
+        },
         "options": [
           "2-methylpentane",
           "3-methylpentane",
@@ -125,6 +155,10 @@
       {
         "id": "org-name-04",
         "prompt": "What is the parent chain length in CH₃CH₂CH(CH₂CH₂CH₃)CH₂CH₃?",
+        "figure": {
+          "src": "structures/three-arms.svg",
+          "alt": "Three arms of two, three and two carbons meet at a central CH."
+        },
         "options": [
           "6 carbons",
           "5 carbons",
@@ -138,6 +172,10 @@
       {
         "id": "org-name-05",
         "prompt": "Which locant sequence should be used for the methyl groups in CH₃CH(CH₃)CH₂CH₂C(CH₃)₂CH₃?",
+        "figure": {
+          "src": "structures/three-branches.svg",
+          "alt": "A five-bond zigzag with one short branch near the left end and two at the same bend near the right end."
+        },
         "options": [
           "2,2,5",
           "2,5,5",
@@ -151,6 +189,10 @@
       {
         "id": "org-name-06",
         "prompt": "A heptane parent has an ethyl group at C4 and methyl groups at C2 and C3. Which systematically ordered name describes this compound?",
+        "figure": {
+          "src": "structures/mixed-branches.svg",
+          "alt": "Three branches on consecutive carbons of a seven-carbon chain. Two have one carbon each and the third has two."
+        },
         "options": [
           "4-ethyl-2,3-dimethylheptane",
           "2,3-dimethyl-4-ethylheptane",
@@ -164,6 +206,10 @@
       {
         "id": "org-name-07",
         "prompt": "Name the alkene CH₃CH₂CH=CH₂.",
+        "figure": {
+          "src": "structures/terminal-double.svg",
+          "alt": "A four-carbon zigzag with a double bond at the right end."
+        },
         "options": [
           "But-1-ene",
           "But-2-ene",
@@ -177,6 +223,24 @@
       {
         "id": "org-name-08",
         "prompt": "Which formula describes pent-2-yne?",
+        "optionFigures": {
+          "CH₃C≡CCH₂CH₃": {
+            "src": "structures/internal-triple.svg",
+            "alt": "A carbon–carbon triple bond between a methyl and an ethyl group."
+          },
+          "HC≡CCH₂CH₂CH₃": {
+            "src": "structures/terminal-triple.svg",
+            "alt": "A terminal H bonded to a triple-bonded carbon pair followed by a three-carbon chain."
+          },
+          "CH₃CH=CHCH₂CH₃": {
+            "src": "structures/internal-double.svg",
+            "alt": "A zigzag with a carbon–carbon double bond between a methyl and an ethyl group."
+          },
+          "CH₃C≡CCH₃": {
+            "src": "structures/symmetric-triple.svg",
+            "alt": "A carbon–carbon triple bond between two methyl groups."
+          }
+        },
         "options": [
           "CH₃C≡CCH₂CH₃",
           "HC≡CCH₂CH₂CH₃",
@@ -190,6 +254,10 @@
       {
         "id": "org-name-09",
         "prompt": "Name CH₂=CHCH=CH₂.",
+        "figure": {
+          "src": "structures/two-doubles.svg",
+          "alt": "A four-carbon zigzag with a double bond at each end."
+        },
         "options": [
           "Buta-1,3-diene",
           "Buta-1,2-diene",
@@ -203,6 +271,10 @@
       {
         "id": "org-name-10",
         "prompt": "For CH₂=CHCH₂C≡CH, which end is carbon 1 in the systematic enyne name?",
+        "figure": {
+          "src": "structures/double-and-triple.svg",
+          "alt": "The left end has a double bond. A CH₂ links it to a carbon–carbon triple bond ending in H at the right."
+        },
         "options": [
           "The terminal CH₂ of the double bond",
           "The terminal CH of the triple bond",
@@ -216,6 +288,10 @@
       {
         "id": "org-name-11",
         "prompt": "Which name describes CH₃CH(OH)CH₂CH₃ when stereochemistry is unspecified?",
+        "figure": {
+          "src": "structures/side-oh.svg",
+          "alt": "A four-carbon zigzag with OH at the left bend, drawn without wedges."
+        },
         "options": [
           "Butan-2-ol",
           "Butan-1-ol",
@@ -229,6 +305,10 @@
       {
         "id": "org-name-12",
         "prompt": "Which name follows from CH₂=CHCH₂OH?",
+        "figure": {
+          "src": "structures/terminal-oh.svg",
+          "alt": "A double bond at the left of a three-carbon chain and OH at the right end."
+        },
         "options": [
           "Prop-2-en-1-ol",
           "Prop-1-en-1-ol",
@@ -242,6 +322,24 @@
       {
         "id": "org-name-13",
         "prompt": "Which condensed structure corresponds to 2-methylpropanal?",
+        "optionFigures": {
+          "(CH₃)₂CHCHO": {
+            "src": "structures/branched-cho.svg",
+            "alt": "Two methyl groups join a CH bonded to a terminal CHO."
+          },
+          "CH₃CH₂CH₂CHO": {
+            "src": "structures/straight-cho.svg",
+            "alt": "An unbranched four-carbon chain ending in CHO."
+          },
+          "CH₃C(=O)CH₂CH₃": {
+            "src": "../chemistry/concepts/structures/butanone.svg",
+            "alt": "A carbonyl group between a methyl and an ethyl group."
+          },
+          "(CH₃)₂CHCH₂OH": {
+            "src": "structures/branched-oh.svg",
+            "alt": "Two methyl groups join a CH bonded to CH₂OH."
+          }
+        },
         "options": [
           "(CH₃)₂CHCHO",
           "CH₃CH₂CH₂CHO",
@@ -255,6 +353,10 @@
       {
         "id": "org-name-14",
         "prompt": "Which compound is represented by CH₃CH₂C(=O)CH₂CH₃?",
+        "figure": {
+          "src": "structures/central-carbonyl.svg",
+          "alt": "A carbonyl group with an ethyl group on each side."
+        },
         "options": [
           "Pentan-3-one",
           "Pentan-2-one",
@@ -268,6 +370,10 @@
       {
         "id": "org-name-15",
         "prompt": "Name CH₃CH(OH)COOH, giving the carboxylic acid its usual suffix and leaving stereochemistry unspecified.",
+        "figure": {
+          "src": "structures/oh-cooh.svg",
+          "alt": "A CH bearing OH is bonded to a methyl group and a COOH group. No wedges are shown."
+        },
         "options": [
           "2-hydroxypropanoic acid",
           "3-hydroxypropanoic acid",
@@ -281,6 +387,10 @@
       {
         "id": "org-name-16",
         "prompt": "Which carbon is C1 in the open-chain acid CH₃CH₂CH₂COOH?",
+        "figure": {
+          "src": "structures/terminal-cooh.svg",
+          "alt": "A straight chain of three carbons attached to a carboxyl group on the right."
+        },
         "options": [
           "The carboxyl carbon",
           "The CH₂ next to COOH",
@@ -294,6 +404,10 @@
       {
         "id": "org-name-17",
         "prompt": "Choose the ester name for CH₃C(=O)OCH₂CH₂CH₃.",
+        "figure": {
+          "src": "structures/ester-long.svg",
+          "alt": "A methyl group on the carbonyl side and a three-carbon chain bonded to the single-bonded oxygen."
+        },
         "options": [
           "Propyl ethanoate",
           "Ethyl propanoate",
@@ -307,6 +421,24 @@
       {
         "id": "org-name-18",
         "prompt": "Which formula represents methyl propanoate?",
+        "optionFigures": {
+          "CH₃CH₂C(=O)OCH₃": {
+            "src": "../chemistry/concepts/structures/methyl-propanoate.svg",
+            "alt": "An ethyl group bonded to the carbonyl carbon and a methyl group on the single-bonded oxygen."
+          },
+          "CH₃C(=O)OCH₂CH₃": {
+            "src": "structures/ester-short.svg",
+            "alt": "A methyl group bonded to the carbonyl carbon and an ethyl group on the single-bonded oxygen."
+          },
+          "CH₃CH₂CH₂COOH": {
+            "src": "structures/terminal-cooh.svg",
+            "alt": "A straight chain of three carbons attached to a carboxyl group on the right."
+          },
+          "CH₃CH₂OCH₂CH₃": {
+            "src": "structures/central-oxygen.svg",
+            "alt": "An oxygen atom joining two ethyl groups."
+          }
+        },
         "options": [
           "CH₃CH₂C(=O)OCH₃",
           "CH₃C(=O)OCH₂CH₃",
@@ -320,6 +452,10 @@
       {
         "id": "org-name-19",
         "prompt": "Name CH₃OCH₂CH₂CH₃ using alkoxyalkane nomenclature.",
+        "figure": {
+          "src": "structures/ether.svg",
+          "alt": "Oxygen joins a methyl group and a three-carbon chain."
+        },
         "options": [
           "1-methoxypropane",
           "2-methoxypropane",
@@ -333,6 +469,10 @@
       {
         "id": "org-name-20",
         "prompt": "Name CH₃CH₂CH₂C≡N as a nitrile.",
+        "figure": {
+          "src": "structures/triple-n.svg",
+          "alt": "Three singly bonded carbons lead to a carbon triple-bonded to nitrogen."
+        },
         "options": [
           "Butanenitrile",
           "Propanenitrile",
@@ -346,6 +486,10 @@
       {
         "id": "org-name-21",
         "prompt": "Which name locates the methyl group correctly in CH₃CH₂C(=O)NHCH₃?",
+        "figure": {
+          "src": "structures/carbonyl-nh.svg",
+          "alt": "An ethyl group attaches to the carbonyl carbon, which also bonds to NH bearing a methyl group."
+        },
         "options": [
           "N-methylpropanamide",
           "2-methylpropanamide",
@@ -359,6 +503,24 @@
       {
         "id": "org-name-22",
         "prompt": "Which formula is propan-2-amine?",
+        "optionFigures": {
+          "CH₃CH(NH₂)CH₃": {
+            "src": "structures/side-nh.svg",
+            "alt": "A three-carbon chain with NH₂ at the middle carbon."
+          },
+          "CH₃CH₂CH₂NH₂": {
+            "src": "../chemistry/concepts/structures/propanamine.svg",
+            "alt": "A three-carbon chain with NH₂ at one end."
+          },
+          "CH₃CH₂NHCH₃": {
+            "src": "structures/central-nh.svg",
+            "alt": "An NH group between an ethyl and a methyl group."
+          },
+          "CH₃CH(OH)CH₃": {
+            "src": "structures/central-oh.svg",
+            "alt": "A three-carbon chain with OH at the middle carbon."
+          }
+        },
         "options": [
           "CH₃CH(NH₂)CH₃",
           "CH₃CH₂CH₂NH₂",
@@ -372,6 +534,10 @@
       {
         "id": "org-name-23",
         "prompt": "Which principal suffix is appropriate for HOCH₂CH₂CHO?",
+        "figure": {
+          "src": "structures/oh-cho.svg",
+          "alt": "An OH group at one end of a three-carbon chain and CHO at the other."
+        },
         "options": [
           "-al",
           "-ol",
@@ -385,6 +551,10 @@
       {
         "id": "org-name-24",
         "prompt": "On a saturated six-carbon ring, one H is replaced by an ethyl group. What is the name?",
+        "figure": {
+          "src": "structures/saturated-ring.svg",
+          "alt": "A saturated six-membered ring with a two-carbon side chain."
+        },
         "options": [
           "Ethylcyclohexane",
           "Methylcycloheptane",
@@ -398,6 +568,10 @@
       {
         "id": "org-name-25",
         "prompt": "Two bromines occupy opposite carbon atoms on a benzene ring. Which numerical locants describe them?",
+        "figure": {
+          "src": "structures/opposite.svg",
+          "alt": "A benzene ring with bromines on opposite corners."
+        },
         "options": [
           "1,4",
           "1,2",
@@ -411,6 +585,10 @@
       {
         "id": "org-name-26",
         "prompt": "A phenol ring bears a methyl group on a carbon directly adjacent to the carbon carrying OH. Which numbered name fits?",
+        "figure": {
+          "src": "structures/adjacent.svg",
+          "alt": "A benzene ring with OH and CH₃ at neighbouring corners."
+        },
         "options": [
           "2-methylphenol",
           "3-methylphenol",
@@ -424,6 +602,24 @@
       {
         "id": "org-name-27",
         "prompt": "Which of these double bonds can show E/Z isomerism?",
+        "optionFigures": {
+          "CH₃CH=CHCH₃": {
+            "src": "structures/alkene-pair.svg",
+            "alt": "Each double-bond carbon has a methyl group and a hydrogen."
+          },
+          "CH₂=CHCH₃": {
+            "src": "structures/alkene-one.svg",
+            "alt": "Two hydrogens on the left alkene carbon, hydrogen and methyl on the right."
+          },
+          "CH₂=C(CH₃)₂": {
+            "src": "structures/alkene-two.svg",
+            "alt": "Two hydrogens on the left alkene carbon and two methyl groups on the right."
+          },
+          "(CH₃)₂C=CHCH₃": {
+            "src": "structures/alkene-three.svg",
+            "alt": "Two methyl groups on the left alkene carbon, hydrogen and methyl on the right."
+          }
+        },
         "options": [
           "CH₃CH=CHCH₃",
           "CH₂=CHCH₃",
@@ -437,6 +633,10 @@
       {
         "id": "org-name-28",
         "prompt": "An alkene carbon bears Cl and H. The other alkene carbon bears Br and CH₃. Cl and Br lie on the same side of the double bond. Which descriptor applies?",
+        "figure": {
+          "src": "structures/halogens.svg",
+          "alt": "Cl above H on the left and Br above CH₃ on the right of the double bond."
+        },
         "options": [
           "Z",
           "E",
@@ -450,6 +650,10 @@
       {
         "id": "org-name-29",
         "prompt": "At the stereogenic carbon of butan-2-ol, which group has the second-highest CIP priority?",
+        "figure": {
+          "src": "structures/side-oh.svg",
+          "alt": "A four-carbon zigzag with OH at the left bend, drawn without wedges."
+        },
         "options": [
           "Ethyl (–CH₂CH₃)",
           "Hydroxyl (–OH)",
@@ -463,6 +667,10 @@
       {
         "id": "org-name-30",
         "prompt": "At a tetrahedral stereocentre, priority 4 points directly toward the viewer. The projected path 1 → 2 → 3 is clockwise. What is the configuration?",
+        "figure": {
+          "src": "structures/priority-view.svg",
+          "alt": "View along the bond to group 4. Group 4 is in front at the centre, with 1 at the top, 2 at lower right and 3 at lower left."
+        },
         "options": [
           "S",
           "R",
@@ -476,6 +684,6 @@
     ]
   }
 ]
-</script><script defer="" src="../js/maths-vector-quiz.js?v=embedded-bank-1"></script>
+</script><script defer="" src="../js/maths-vector-quiz.js?v=quiz-figures-1"></script>
 </body>
 </html>

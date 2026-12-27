@@ -25,6 +25,7 @@
     loadStatus: document.getElementById("loadStatus"),
     loadError: document.getElementById("loadError")
   };
+  const questionFigure = document.querySelector("[data-question-figure]");
   const questionHint = document.querySelector("[data-question-hint]");
   const hintText = questionHint?.querySelector("p");
   const syllabusControls = document.querySelector("[data-syllabus-controls]");
@@ -290,6 +291,14 @@
     elements.timer.textContent = formatTime(elapsedSeconds);
   }
 
+  function createFigure({ src, alt }) {
+    const image = document.createElement("img");
+    image.className = "quiz-figure";
+    image.src = src;
+    image.alt = alt;
+    return image;
+  }
+
   function createOptionButton(option, index, selectedAnswer, item) {
     const button = document.createElement("button");
     const letter = document.createElement("span");
@@ -306,6 +315,12 @@
 
     text.textContent = option;
     button.append(letter, text);
+    // Look up the drawing by answer text so it follows the shuffled choice.
+    const figure = item.optionFigures?.[option];
+    if (figure) {
+      button.append(createFigure(figure));
+      button.setAttribute("aria-description", figure.alt);
+    }
     if (item.mathOptions?.[option]) void renderOptionMath(text, option, item.mathOptions[option]);
     else void renderSimpleMath(text, option);
     button.addEventListener("click", () => selectAnswer(option));
@@ -352,6 +367,10 @@
     const selectedAnswer = answers[current];
 
     elements.question.textContent = item.prompt;
+    if (questionFigure) {
+      questionFigure.replaceChildren();
+      if (item.figure) questionFigure.append(createFigure(item.figure));
+    }
     if (window.MathJax) elements.question.removeAttribute("aria-label");
     if (item.mathPrompt) void renderPromptMath(item);
     else void renderSimpleMath(elements.question, item.prompt);
@@ -430,6 +449,9 @@
     userLine.textContent = "Your answer: " + (answer || "Not answered");
     correctLine.textContent = "Correct answer: " + item.answer;
     container.append(heading, userLine, correctLine);
+    if (item.figure) heading.after(createFigure(item.figure));
+    if (!isCorrect && item.optionFigures?.[answer]) userLine.after(createFigure(item.optionFigures[answer]));
+    if (item.optionFigures?.[item.answer]) correctLine.after(createFigure(item.optionFigures[item.answer]));
     if (item.mathPrompt) void renderReviewPrompt(heading, item, index);
     else void renderSimpleMath(heading, heading.textContent);
     if (item.mathOptions?.[answer]) void renderReviewAnswer(userLine, "Your answer: ", answer, item.mathOptions[answer]);
