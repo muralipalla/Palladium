@@ -1,8 +1,8 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,booktabs,enumitem,xcolor}
-\usepackage{tikz}
-\usepackage[margin=23mm]{geometry}
+\usepackage{tikz,graphicx}
+\usepackage[margin=21mm]{geometry}
 \usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
 \hypersetup{pdftitle={Nomenclature in Organic Chemistry}}
 \setlength{\parindent}{0pt}
@@ -14,52 +14,396 @@
 \title{\textbf{Nomenclature in Organic Chemistry}}
 \author{Chemistry Concepts}
 \date{}
+
+
+\definecolor{carbon}{HTML}{B22E36}
+\definecolor{hetero}{HTML}{164CB0}
+\definecolor{position}{HTML}{036956}
+\tikzset{molecule/.style={x=10mm,y=10mm,draw=carbon,line width=1pt,
+    line cap=round,line join=round,baseline=(current bounding box.center)},
+    atom/.style={inner sep=1.2pt,fill=white,text=hetero,font=\sffamily\bfseries},
+    alkyl/.style={atom,text=carbon},
+    locant/.style={text=position,font=\sffamily\bfseries\small,inner sep=1pt}}
+\newcommand{\carbonyl}[2]{%
+  \draw (#1,#2) ++(-.055,0) -- ++(0,.90);
+  \draw (#1,#2) ++(.055,0) -- ++(0,.90);
+  \node[atom] at (#1,{#2+.93}) {O};}
+\newcommand{\benzene}{%
+  \draw (0,1) -- (.866,.5) -- (.866,-.5) -- (0,-1)
+        -- (-.866,-.5) -- (-.866,.5) -- cycle;
+  \draw (.03,.80) -- (.68,.425) (.68,-.425) -- (.03,-.80)
+        (-.70,-.375) -- (-.70,.375);}
+
+\newcommand{\molPropanolEnd}{%
+\begin{tikzpicture}[molecule]
+\draw (0,0) -- (1,.58) -- (2,0) -- (3,.58);
+  \node[atom,anchor=west] at (2.85,.58) {OH};
+  \node[locant] at (0,-.33) {3};
+  \node[locant] at (1,.92) {2};
+  \node[locant] at (2,-.33) {1};
+\end{tikzpicture}%
+}
+
+\newcommand{\molPropanolMiddle}{%
+\begin{tikzpicture}[molecule]
+\draw (0,0) -- (1,.58) -- (2,0) (1,.58) -- (1,1.47);
+  \node[atom,xshift=4pt] at (1,1.47) {OH};
+  \node[locant] at (0,-.33) {1};
+  \node[locant] at (1,.20) {2};
+  \node[locant] at (2,-.33) {3};
+\end{tikzpicture}%
+}
+
+\newcommand{\molMethoxyethane}{%
+\begin{tikzpicture}[molecule]
+\draw (0,0) -- (1,.58) -- (2,0) -- (3,.58);
+  \node[atom] at (1,.58) {O};
+\end{tikzpicture}%
+}
+
+\newcommand{\molBranchedAlcohol}{%
+\begin{tikzpicture}[molecule]
+\draw (0,0) -- (1,.58) -- (2,0) -- (3,.58) (1,.58) -- (1,1.55);
+  \node[alkyl,xshift=5pt] at (1,1.55) {CH$_3$};
+  \node[atom,anchor=west] at (2.85,.58) {OH};
+  \node[locant] at (0,-.34) {3};
+  \node[locant] at (1,.18) {2};
+  \node[locant] at (2,-.34) {1};
+\end{tikzpicture}%
+}
+
+\newcommand{\molBranches}{%
+\begin{tikzpicture}[molecule]
+\draw (0,0) -- (1,.58) -- (2,0) -- (3,.58) -- (4,0) -- (5,.58);
+  \draw (.48,1.50) -- (1,.58) -- (1.52,1.50) (2,0) -- (2,-1.05) -- (3,-1.63);
+  \foreach \x/\y/\i in {0/-.34/1,1/.18/2,2/.40/3,3/.93/4,4/-.34/5,5/.93/6}
+    \node[locant] at (\x,\y) {\i};
+\end{tikzpicture}%
+}
+
+\newcommand{\molPentTwoYne}{%
+\begin{tikzpicture}[molecule]
+\draw (0,0) -- (3.12,0) -- (4.08,.56);
+  \draw (1.04,.12) -- (2.08,.12) (1.04,-.12) -- (2.08,-.12);
+  \foreach \x/\y/\i in {0/-.38/1,1.04/-.38/2,2.08/-.38/3,3.12/-.38/4,4.08/.18/5}
+    \node[locant] at (\x,\y) {\i};
+\end{tikzpicture}%
+}
+
+\newcommand{\molButadiene}{%
+\begin{tikzpicture}[molecule]
+\draw (0,0) -- (1,.58) -- (2,0) -- (3,.58);
+  \draw (.08,-.12) -- (1,.41) (2,.17) -- (2.92,.70);
+  \foreach \x/\y/\i in {0/-.44/1,1/.94/2,2/-.36/3,3/1.02/4}
+    \node[locant] at (\x,\y) {\i};
+\end{tikzpicture}%
+}
+
+\newcommand{\molPropanoicAcid}{%
+\begin{tikzpicture}[molecule]
+\draw (0,.58) -- (1,0) -- (2,.58);
+  \carbonyl{2}{.58}
+  \draw (2,.58) -- (3,0);
+  \node[atom,anchor=west] at (2.82,0) {OH};
+\end{tikzpicture}%
+}
+
+\newcommand{\molPropanamide}{%
+\begin{tikzpicture}[molecule]
+\draw (0,.58) -- (1,0) -- (2,.58);
+  \carbonyl{2}{.58}
+  \draw (2,.58) -- (3,0);
+  \node[atom,anchor=west] at (2.82,0) {NH$_2$};
+\end{tikzpicture}%
+}
+
+\newcommand{\molPropanal}{%
+\begin{tikzpicture}[molecule]
+\draw (0,.58) -- (1,0) -- (2,.58);
+  \carbonyl{2}{.58}
+  \draw (2,.58) -- (3,0);
+  \node[atom,anchor=west] at (2.82,0) {H};
+\end{tikzpicture}%
+}
+
+\newcommand{\molMethylPropanoate}{%
+\begin{tikzpicture}[molecule]
+\draw (0,.58) -- (1,0) -- (2,.58);
+  \carbonyl{2}{.58}
+
+  \draw (2,.58) -- (3,0) -- (4,.58);
+  \node[atom] at (3,0) {O};
+\end{tikzpicture}%
+}
+
+\newcommand{\molPropanenitrile}{%
+\begin{tikzpicture}[molecule]
+\draw (0,.58) -- (1,0) -- (3.18,0);
+  \draw (2.04,.12) -- (3.18,.12) (2.04,-.12) -- (3.18,-.12);
+  \node[atom] at (3.18,0) {N};
+\end{tikzpicture}%
+}
+
+\newcommand{\molButanone}{%
+\begin{tikzpicture}[molecule]
+\draw (0,.58) -- (1,0) -- (2,.58);
+  \carbonyl{2}{.58}
+
+  \draw (2,.58) -- (3,0);
+\end{tikzpicture}%
+}
+
+\newcommand{\molPropanamine}{%
+\begin{tikzpicture}[molecule]
+\draw (0,0) -- (1,.58) -- (2,0);
+  \draw (2,0) -- (3,.58);
+  \node[atom,anchor=west] at (2.85,.58) {NH$_2$};
+\end{tikzpicture}%
+}
+
+\newcommand{\molHydroxypropanal}{%
+\begin{tikzpicture}[molecule]
+\draw (0,.58) -- (1,0) -- (2,.58);
+  \carbonyl{2}{.58}
+
+  \draw (-1,0) -- (0,.58) (2,.58) -- (3,0);
+  \node[atom,anchor=east] at (-.81,0) {HO};
+  \node[atom] at (3,0) {H};
+  \node[locant] at (0,.95) {3};
+  \node[locant] at (1,-.37) {2};
+  \node[locant] at (2,.16) {1};
+\end{tikzpicture}%
+}
+
+\newcommand{\molNMethylethanamide}{%
+\begin{tikzpicture}[molecule]
+\draw (0,0) -- (1,.58) -- (2,0) -- (3,.58);
+  \carbonyl{1}{.58}
+  \node[atom] at (2,0) {N};
+  \node[atom] at (2,-.37) {H};
+\end{tikzpicture}%
+}
+
+\newcommand{\molMethylcyclohexane}{%
+\begin{tikzpicture}[molecule]
+\draw (0,1) -- (.866,.5) -- (.866,-.5) -- (0,-1)
+        -- (-.866,-.5) -- (-.866,.5) -- cycle (0,1) -- (0,2);
+\end{tikzpicture}%
+}
+
+\newcommand{\molChlorophenol}{%
+\begin{tikzpicture}[molecule]
+\benzene
+  \draw (0,1) -- (0,2) (.866,.5) -- (1.732,1);
+  \node[atom,xshift=4pt] at (0,2) {OH};
+  \node[atom] at (1.732,1) {Cl};
+\end{tikzpicture}%
+}
+
+\newcommand{\molBenzoicAcid}{%
+\begin{tikzpicture}[molecule]
+\benzene
+  \draw (.866,.5) -- (1.866,1.08) -- (2.866,.5);
+  \carbonyl{1.866}{1.08}
+  \node[atom,anchor=west] at (2.70,.5) {OH};
+\end{tikzpicture}%
+}
+
+\newcommand{\molButanolWedge}{%
+\begin{tikzpicture}[molecule]
+\draw (0,0) -- (1,.58) -- (2,0) -- (3,.58);
+  \fill[hetero] (1,.58) -- (.89,1.41) -- (1.11,1.41) -- cycle;
+  \node[atom,xshift=4pt] at (1,1.69) {OH};
+  \node[locant] at (1,.18) {2};
+\end{tikzpicture}%
+}
+
+\newcommand{\molBranchedPentane}{%
+\begin{tikzpicture}[molecule]
+\draw (0,0) -- (1,.58) -- (2,0) -- (3,.58) -- (4,0) (2,0) -- (2,-1);
+\end{tikzpicture}%
+}
+
+\newcommand{\molTrimethylpentane}{%
+\begin{tikzpicture}[molecule]
+\draw (0,0) -- (1,.58) -- (2,0) -- (3,.58) -- (4,0);
+  \draw (.49,1.48) -- (1,.58) -- (1.51,1.48) (3,.58) -- (3,1.61);
+\end{tikzpicture}%
+}
+
+\newcommand{\molEthylMethylhexane}{%
+\begin{tikzpicture}[molecule]
+\draw (0,0) -- (1,.58) -- (2,0) -- (3,.58) -- (4,0) -- (5,.58);
+  \draw (1,.58) -- (1,1.64) (3,.58) -- (3,1.64) -- (4,2.22);
+\end{tikzpicture}%
+}
+
+\newcommand{\molAlkenol}{%
+\begin{tikzpicture}[molecule]
+\draw (0,0) -- (1,.58) -- (2,0) -- (3,.58) (2,0) -- (2,-.95);
+  \draw (.08,-.12) -- (1,.41);
+  \node[atom,xshift=4pt] at (2,-1) {OH};
+\end{tikzpicture}%
+}
+
+\newcommand{\molOxoacid}{%
+\begin{tikzpicture}[molecule]
+\draw (0,0) -- (1,.58) -- (2,0) -- (3,.58) -- (4,0);
+  \carbonyl{1}{.58}
+  \carbonyl{3}{.58}
+  \node[atom,anchor=west] at (3.83,0) {OH};
+\end{tikzpicture}%
+}
+
+\newcommand{\molEthylPropanoate}{%
+\begin{tikzpicture}[molecule]
+\draw (0,.58) -- (1,0) -- (2,.58);
+  \carbonyl{2}{.58}
+
+  \draw (2,.58) -- (3,0) -- (4,.58) -- (5,0);
+  \node[atom] at (3,0) {O};
+\end{tikzpicture}%
+}
+
+\newcommand{\molMethylbutanal}{%
+\begin{tikzpicture}[molecule]
+\draw (0,0) -- (1,.58) -- (2,0) -- (3,.58) -- (4,0);
+  \draw (1,.58) -- (1,1.55);
+  \carbonyl{3}{.58}
+  \node[atom] at (4,0) {H};
+\end{tikzpicture}%
+}
+
+\newcommand{\molDichlorobenzene}{%
+\begin{tikzpicture}[molecule]
+\benzene
+  \draw (0,1) -- (0,2) (.866,-.5) -- (1.732,-1);
+  \node[atom] at (0,2) {Cl};
+  \node[atom] at (1.732,-1) {Cl};
+\end{tikzpicture}%
+}
+
+\newcommand{\molHalogenAlkene}{%
+\begin{tikzpicture}[molecule]
+\draw (-.86,.60) -- (0,0) -- (-.86,-.60)
+        (2.16,.60) -- (1.30,0) -- (2.16,-.60)
+        (0,.06) -- (1.30,.06) (0,-.06) -- (1.30,-.06);
+  \node[alkyl] at (0,0) {C};
+  \node[alkyl] at (1.3,0) {C};
+  \node[atom] at (-.86,.60) {Br};
+  \node[atom] at (2.16,-.60) {Cl};
+  \node[alkyl] at (-.86,-.60) {H};
+  \node[alkyl] at (2.16,.60) {H};
+\end{tikzpicture}%
+}
+
+\newcommand{\molMethylpropanenitrile}{%
+\begin{tikzpicture}[molecule]
+\draw (0,.61) -- (1,.03) -- (0,-.55) (1,.03) -- (3.22,.03);
+  \draw (2.08,.15) -- (3.22,.15) (2.08,-.09) -- (3.22,-.09);
+  \node[atom] at (3.22,.03) {N};
+\end{tikzpicture}%
+}
+
+\newcommand{\molDichloroheptenone}{%
+\begin{tikzpicture}[molecule]
+\draw (0,1.95) -- (0,.72) -- (1.24,0) -- (2.48,.72)
+        -- (3.72,0) -- (4.96,.72) -- (6.20,0);
+  \draw (.15,.82) -- (1.25,.19) (0,.72) -- (-1.24,0);
+  \node[alkyl,xshift=5pt] at (0,2.02) {CH$_3$};
+  \node[alkyl,anchor=west] at (6.03,0) {CH$_3$};
+  \node[atom] at (-1.24,0) {Cl};
+  \fill[hetero] (2.48,.72) -- (2.36,1.74) -- (2.60,1.74) -- cycle;
+  \node[atom] at (2.48,2.02) {Cl};
+  \draw (4.89,.69) -- (4.89,1.90) (5.03,.69) -- (5.03,1.90);
+  \node[atom] at (4.96,2.02) {O};
+  \foreach \x/\y/\i in {6.32/-.47/1,4.96/.26/2,3.72/-.40/3,2.48/.26/4,1.24/-.40/5,0/.26/6,-.56/2.02/7}
+    \node[locant] at (\x,\y) {\i};
+\end{tikzpicture}%
+}
+
+\newcommand{\struct}[2]{\resizebox{#1mm}{!}{#2}}
+\newcommand{\sketch}[2]{\par\smallskip{\centering\struct{#1}{#2}\par}\smallskip}
+
 \begin{document}
 \maketitle
 
 \section{What can a name tell you?}
 
-Two bottles carry the molecular formula $\mathrm{C_3H_8O}$. Both contain alcohols.
-In one, the hydroxyl group is attached to an end carbon. In the other, it is
-attached to the middle carbon. Which part of a name could tell the bottles apart?
-\[
-\begin{aligned}
-\mathrm{CH_3CH_2CH_2OH} &\quad\text{propan-1-ol}\\
-\mathrm{CH_3CH(OH)CH_3} &\quad\text{propan-2-ol}
-\end{aligned}
-\]
-The two names share \emph{prop}, a three-carbon parent, and \emph{ol}, an alcohol
-ending. The number immediately before \emph{ol} is a \textbf{locant}. Move the
-hydroxyl group and that number changes. Turning the drawing around leaves the
-connections, and therefore the name, the same.
+Two bottles contain alcohols with the same molecular formula, $\mathrm{C_3H_8O}$.
+In one molecule the OH group is on an end carbon. In the other it is on the
+middle carbon. Which part of the name tells you where to put the OH?
 
-\subsection{Reading a condensed structure}
-In $\mathrm{CH_3CH(CH_3)CH_2OH}$, read the outside groups in sequence. The
-parentheses attach a second $\mathrm{CH_3}$ group to the preceding $\mathrm{CH}$.
-The final $\mathrm{CH_2OH}$ has an oxygen bonded to both carbon and hydrogen.
-In $\mathrm{CH_3OCH_3}$ the oxygen sits between two carbons. It is an ether.
-A molecular formula alone can leave both the connectivity and the functional
-group undecided.
+\begin{center}
+\begin{tabular}{cc}
+\struct{42}{\molPropanolEnd} & \struct{28}{\molPropanolMiddle}\\[3pt]
+\textbf{Propan-1-ol} & \textbf{Propan-2-ol}\\
+$\mathrm{CH_3CH_2CH_2OH}$ & $\mathrm{CH_3CH(OH)CH_3}$\\
+\end{tabular}
+\end{center}
 
-\subsection{A first pass through a name}
-\begin{enumerate}
-\item Identify the functional groups. Decide which group supplies the main ending.
-\item Choose the parent chain or ring and number it.
-\item Locate multiple bonds and branches. Assemble the prefixes, parent and ending.
-\item Draw back the structure from your name. Check the carbon count, the
-attachment points and the bond orders against the original.
-\end{enumerate}
+Both names start with \emph{prop}, for three carbons, and end with \emph{ol},
+for an alcohol. The number just before \emph{ol} is a \textbf{locant}. It tells
+you which carbon carries the OH group. The two compounds are
+\textbf{constitutional isomers}. They have the same molecular formula and
+different connections between atoms.
+
+\subsection{Reading a bond-line drawing}
+
+\begin{itemize}
+\item Each unlabelled end, bend or junction represents a carbon atom.
+A labelled end represents the atom or group shown there.
+\item One, two or three parallel lines represent a single, double or triple bond.
+For each neutral carbon here, add enough hydrogen atoms to make four bonds.
+\item Read labels such as OH, Cl and N explicitly. Small green numbers mark
+positions on the parent. They help you follow the drawing.
+\end{itemize}
+
+Try the middle carbon of propan-2-ol. It has two bonds to carbon and one to
+oxygen. The fourth bond is to hydrogen, so that part of the condensed formula
+is $\mathrm{CH(OH)}$.
+
+\subsection{Can the same formula also describe an ether?}
+
+\sketch{35}{\molMethoxyethane}
+
+In \textbf{methoxyethane}, $\mathrm{CH_3OCH_2CH_3}$, oxygen joins two
+carbons. Count the hydrogens on the three carbons. The total is $3+2+3=8$.
+This third isomer also has the formula $\mathrm{C_3H_8O}$. Its oxygen has
+two carbon neighbours, while the oxygen in either alcohol has a hydrogen
+and a carbon as neighbours.
 
 \newpage
 \section{Choose and number the parent}
 
-For a simple acyclic alkane, trace the longest continuous carbon chain.
-A chain may turn into a branch on the page, and each carbon can appear only
-once along the path. In a molecule with a principal characteristic group,
-first choose a parent that expresses the maximum number of these groups
-by suffix. Among otherwise eligible carbon chains, prefer the longer one.
-For equal-length candidates, multiple bonds and further tie-breakers can matter.
+A \textbf{parent} is the chain or ring that gives the molecule the main part
+of its name. A \textbf{substituent} takes the place of a hydrogen on that parent.
+A one-carbon branch ($\mathrm{-CH_3}$) is called \emph{methyl}. A two-carbon branch ($\mathrm{-CH_2CH_3}$) is called \emph{ethyl}. A continuous path can turn at a junction,
+but it can visit each carbon only once.
 
+\subsection{Build one name from the drawing}
+
+\sketch{40}{\molBranchedAlcohol}
+
+Read the condensed formula $\mathrm{CH_3CH(CH_3)CH_2OH}$ from left to right. The group in
+parentheses attaches to the carbon immediately before it. Which branch corresponds to the group in parentheses?
+
+\begin{enumerate}
+\item \textbf{Find the group.} The molecule is an alcohol, so use the ending
+\emph{ol}. Keep the carbon bearing OH in the parent.
+\item \textbf{Trace the chain.} The longest eligible path has three carbons.
+All the carbon--carbon bonds are single, so add \emph{an} to \emph{prop} to give \emph{propan}.
+\item \textbf{Choose a direction.} Start at the OH end. The alcohol group
+gets position 1, giving \emph{propan-1-ol}.
+\item \textbf{Add the branch.} The remaining carbon is a methyl group on C2.
+The complete name is \textbf{2-methylpropan-1-ol}.
+\end{enumerate}
+
+Check your answer by counting carbons. Three in the parent and one in the
+branch account for all four. Counting every carbon as part of one chain
+would give a different structure.
+
+\subsection{Carbon counts and stems}
 \begin{center}
 \begin{tabular}{@{}llllllllll@{}}
 \toprule
@@ -69,102 +413,179 @@ meth & eth & prop & but & pent & hex & hept & oct & non & dec\\
 \bottomrule
 \end{tabular}
 \end{center}
-An open-chain saturated hydrocarbon with five carbons is pentane.
-A methyl group ($\mathrm{-CH_3}$) or an ethyl group ($\mathrm{-CH_2CH_3}$)
-is named as a branch when it lies outside the chosen parent.
+
+An unbranched, saturated chain of five carbons gives \textbf{pentane}.
+The same five carbons can form a branched structure. In that case, trace
+the longest available chain before choosing a stem.
+
+A \textbf{prefix} such as \emph{methyl} comes before the parent name. A \textbf{suffix} such as \emph{ol} goes at the end. For the open chains here, first include as many groups as possible
+of the kind that supplies the principal suffix. Then choose the longest
+eligible carbon chain. If chains of equal length compete, compare their
+numbers of multiple bonds, then double bonds. The IUPAC guide linked at
+the end gives the remaining tie-breakers.
+
+\newpage
+\section{Locants, branches and multiple bonds}
 
 \subsection{Which end is carbon 1?}
-For the simple carbon chains here, compare the possible directions in this order:
-the locants of the principal suffix group, then those of multiple bonds, then
-those of substituents named by prefixes. Within a set, sort the numbers and
-compare them one at a time. The smaller number at the first difference decides.
-For instance, $(2,2,4)$ precedes $(2,4,4)$ because the second entries are 2 and 4.
-If substituent locant sets tie, give the lower locant to the prefix cited first.
+
+For the simple chains here, compare the two directions in the following
+order. Stop as soon as a comparison decides the numbering.
+
+\begin{enumerate}
+\item Give the group named by the main suffix the lowest possible locants.
+\item Next compare the positions of all carbon--carbon double and triple bonds.
+\item Then compare the positions of the groups named by prefixes.
+\end{enumerate}
+
+Within each step, list the locants in increasing order and compare them one
+by one. For example, $(2,2,4)$ comes before $(2,4,4)$ because the second
+entries are 2 and 4. If the prefix positions still tie, give the lower
+number to the prefix cited first.
 
 \subsection{Write the branches}
-Use \emph{di}, \emph{tri} or \emph{tetra} for repeated simple substituents,
-and give a locant for every occurrence. Cite different simple prefixes in
-alphabetical order, ignoring those multiplicative prefixes. In
-\textbf{3-ethyl-2,2-dimethylhexane}, ethyl precedes methyl even though its
-locant is larger. Commas separate successive numbers. Hyphens separate
-numbers from words. Write the substituent and the parent together.
+
+\sketch{56}{\molBranches}
+
+Read the six numbered carbons from left to right. Two methyl groups attach
+to C2. The two-carbon arm at C3 is an ethyl group. Starting at the other
+end would give $(4,5,5)$ in place of $(2,2,3)$.
+
+The name is \textbf{3-ethyl-2,2-dimethylhexane}. Write simple prefixes
+alphabetically, ignoring \emph{di}, \emph{tri} and \emph{tetra} when they
+count repeated groups. That puts ethyl before methyl. Use one locant for
+each occurrence, commas between numbers and hyphens between numbers and words.
 
 \subsection{Double and triple bonds}
-Use \emph{ene} for a double bond and \emph{yne} for a triple bond. Cite the
-lower-numbered end of the bond. Thus $\mathrm{CH_3C{\equiv}CCH_2CH_3}$ is
-\textbf{pent-2-yne}. Two double bonds at 1 and 3 in a four-carbon chain give
-\textbf{buta-1,3-diene}. If opposite directions give the same complete set of
-multiple-bond locants in an enyne, assign the lower locant to the double bond.
+\begin{center}
+\begin{tabular}{cc}
+\struct{44}{\molPentTwoYne} & \struct{34}{\molButadiene}\\[3pt]
+\textbf{Pent-2-yne} & \textbf{Buta-1,3-diene}\\
+\end{tabular}
+\end{center}
+
+The ending \emph{ane} indicates a saturated hydrocarbon. Change it to
+\emph{ene} for a double bond or \emph{yne} for a triple bond. Use the
+lower-numbered end of each multiple bond as its locant. The triple
+bond in pent-2-yne joins C2 and C3. The four carbons along the straight
+segment include the two ends of that triple bond. In buta-1,3-diene, \emph{di} tells you there are two double bonds. They begin at C1 and C3. If a double and a triple bond give the same
+set of locants in either direction, the double bond gets the lower number.
 
 \newpage
 \section{Which group supplies the suffix?}
 
-Among the classes listed below, a class higher in the table has priority for
-the principal ending. The examples use a simple open chain in which the
-carbon of $\mathrm{COOH}$, $\mathrm{CHO}$, $\mathrm{CONH_2}$ or
-$\mathrm{C{\equiv}N}$ belongs to the parent.
+A \textbf{functional group} is an atom or group of atoms with a characteristic pattern
+of bonding and reactivity. When several groups occur in one molecule, choose the main ending from the highest applicable row. The carbon of an aldehyde,
+carboxylic acid, amide or nitrile counts toward the open-chain parent here.
 
 \begin{center}
-\begin{tabular}{@{}lll@{}}
+\begin{tabular}{@{}lcll@{}}
 \toprule
-Class & Example structure & Example name\\
+Class & Bond-line drawing & Condensed formula & Name\\
 \midrule
-Carboxylic acid & $\mathrm{CH_3CH_2COOH}$ & propanoic acid\\
-Ester & $\mathrm{CH_3CH_2C(=O)OCH_3}$ & methyl propanoate\\
-Amide & $\mathrm{CH_3CH_2CONH_2}$ & propanamide\\
-Nitrile & $\mathrm{CH_3CH_2C{\equiv}N}$ & propanenitrile\\
-Aldehyde & $\mathrm{CH_3CH_2CHO}$ & propanal\\
-Ketone & $\mathrm{CH_3C(=O)CH_2CH_3}$ & butan-2-one\\
-Alcohol & $\mathrm{CH_3CH(OH)CH_3}$ & propan-2-ol\\
-Amine & $\mathrm{CH_3CH_2CH_2NH_2}$ & propan-1-amine\\
+Carboxylic acid & \struct{33}{\molPropanoicAcid} & $\mathrm{CH_3CH_2COOH}$ & propanoic acid\\\addlinespace[8pt]
+Ester & \struct{37}{\molMethylPropanoate} & $\mathrm{CH_3CH_2C(=O)OCH_3}$ & methyl propanoate\\\addlinespace[8pt]
+Amide & \struct{33}{\molPropanamide} & $\mathrm{CH_3CH_2CONH_2}$ & propanamide\\\addlinespace[8pt]
+Nitrile & \struct{33}{\molPropanenitrile} & $\mathrm{CH_3CH_2C{\equiv}N}$ & propanenitrile\\\addlinespace[8pt]
+Aldehyde & \struct{33}{\molPropanal} & $\mathrm{CH_3CH_2CHO}$ & propanal\\\addlinespace[8pt]
+Ketone & \struct{27}{\molButanone} & $\mathrm{CH_3C(=O)CH_2CH_3}$ & butan-2-one\\\addlinespace[8pt]
+Alcohol & \struct{21}{\molPropanolMiddle} & $\mathrm{CH_3CH(OH)CH_3}$ & propan-2-ol\\\addlinespace[8pt]
+Amine & \struct{33}{\molPropanamine} & $\mathrm{CH_3CH_2CH_2NH_2}$ & propan-1-amine\\\addlinespace[8pt]
 \bottomrule
 \end{tabular}
 \end{center}
 
+\subsection{Read the neighbours of a carbonyl carbon}
+
+Find the $\mathrm{C{=}O}$ unit in the first three rows. In the acid, the
+carbonyl carbon also bonds to OH. In the ester, it bonds to an oxygen that
+leads to another carbon. In the amide, it bonds to nitrogen.
+
+Now compare propanal and butan-2-one. An aldehyde carbonyl carbon has at
+least one H attached. A ketone carbonyl carbon has two carbon neighbours.
+These neighbours tell you whether to use \emph{al} or \emph{one}.
+
+When you add a suffix beginning with a vowel, drop the final \emph{e} of
+the parent hydrocarbon here. For example, propane becomes propanal, and
+butane becomes butan-2-one.
+
+\newpage
+\section{Combining functional groups}
+
 \subsection{One molecule, two functional groups}
-In $\mathrm{HOCH_2CH_2CHO}$, the aldehyde supplies \emph{al} and its carbon
-is C1. The hydroxyl group on C3 is expressed by the prefix \emph{hydroxy}.
-The result is \textbf{3-hydroxypropanal}. Other useful prefixes include
-\emph{amino} for $\mathrm{-NH_2}$ and \emph{oxo} for a ketone carbonyl when a
-more senior group supplies the suffix.
+
+\sketch{48}{\molHydroxypropanal}
+
+In $\mathrm{HOCH_2CH_2CHO}$ the aldehyde is higher in the table than the
+alcohol. The aldehyde supplies \emph{al}, and its carbon is C1. The OH
+group on C3 becomes the prefix \emph{hydroxy}. The result is
+\textbf{3-hydroxypropanal}.
+
+Other useful prefixes include \emph{amino} for $\mathrm{-NH_2}$ and
+\emph{oxo} for a ketone carbonyl when a more senior group supplies the suffix.
+The halogens use \emph{fluoro}, \emph{chloro}, \emph{bromo} and \emph{iodo}.
 
 \subsection{Look on both sides of oxygen}
-For a simple ester, identify the group bonded to the single-bonded oxygen.
-Its alkyl name is the first word. The second word names the acid-derived
-part, including the carbonyl carbon, with the ending \emph{oate}.
-For an ether such as $\mathrm{CH_3OCH_2CH_3}$, use ethane as the parent
-and $\mathrm{CH_3O-}$ as a methoxy substituent. The name is \textbf{methoxyethane}.
+
+\begin{center}
+\begin{tabular}{cc}
+\struct{45}{\molMethylPropanoate} & \struct{35}{\molMethoxyethane}\\[3pt]
+\textbf{Methyl propanoate} & \textbf{Methoxyethane}\\
+\end{tabular}
+\end{center}
+
+In the ester, find the oxygen with two single bonds. Follow its bond away
+from the carbonyl to find the methyl group. That gives the first word.
+Count the carbonyl carbon and the two carbons to its left. The three-carbon
+acid part gives the second word, \emph{propanoate}.
+
+In the ether, the longer carbon chain gives ethane. The oxygen and its
+attached methyl group form the prefix \emph{methoxy}. Join them to give
+\textbf{methoxyethane}.
 
 \subsection{When an attachment is on nitrogen}
-In $\mathrm{CH_3CONHCH_3}$, the second methyl group is bonded to the amide
-nitrogen. The italic locant \emph{N} identifies that atom in
-\textbf{\emph{N}-methylethanamide}. A numerical locant would point to a
-carbon in the parent. Halogens on a carbon parent take prefixes such as
-\emph{fluoro}, \emph{chloro}, \emph{bromo} and \emph{iodo}.
+
+\sketch{39}{\molNMethylethanamide}
+
+In $\mathrm{CH_3CONHCH_3}$, one methyl group is attached directly to
+the carbonyl carbon. Together they form the two-carbon parent of the amide.
+The other methyl group attaches to nitrogen. The italic locant \emph{N}
+identifies this attachment in \textbf{\emph{N}-methylethanamide}.
 
 \newpage
 \section{Rings and stereochemistry}
 
-A saturated ring of six carbons is cyclohexane. With a single methyl
-substituent the name is \textbf{methylcyclohexane}. Any ring carbon could
-serve as C1 before substitution. For two identical substituents on a simple
-ring, start at one of them and compare the two directions around the ring.
-In a benzene ring, neighbouring positions give 1,2, a single intervening
-carbon gives 1,3, and opposite positions give 1,4.
+\subsection{Reading a ring}
+
+\begin{center}
+\begin{tabular}{ccc}
+\struct{20}{\molMethylcyclohexane} & \struct{32}{\molChlorophenol} & \struct{44}{\molBenzoicAcid}\\[3pt]
+\textbf{Methylcyclohexane} & \textbf{2-Chlorophenol} & \textbf{Benzoic acid}\\
+\end{tabular}
+\end{center}
+
+A six-carbon ring with single bonds is cyclohexane. Replacing one hydrogen
+by a methyl group gives methylcyclohexane. Every position on the original
+ring is equivalent, so a single methyl group needs no number.
+
+In the benzene drawings, the alternating double bonds are one way to represent
+the aromatic ring. Start at C1 and count around the ring. A neighbouring
+carbon is C2, the next carbon along is C3, and the opposite
+carbon is C4.
+
+\subsection{Reading a ring suffix}
+
+In phenol the ring carbon bearing OH is C1. A chlorine atom next to it gives
+\textbf{2-chlorophenol}. In benzoic acid the carboxyl carbon lies outside
+the ring. The whole acid has seven carbons.
 
 \subsection{What a flat formula leaves open}
-The formula $\mathrm{CH_3CH{=}CHCH_3}$ specifies but-2-ene. It allows two
-arrangements around the double bond. A double bond can take an \emph{E} or
-\emph{Z} descriptor when each end bears two distinguishable substituents.
-Rank the substituents at each end separately using the Cahn--Ingold--Prelog
-(CIP) rules. First compare the atomic numbers of the directly attached atoms.
-For a tie, compare the next attached atoms, in descending priority, until
-the first difference.
 
-In but-2-ene, carbon outranks hydrogen at each end. The higher-priority
-groups on the same side give \emph{Z}, and on opposite sides give \emph{E}.
-In $\mathrm{CH_2{=}CHCH_3}$, one end has two hydrogens, so this double bond
-has no such pair of configurations.
+The formula $\mathrm{CH_3CH{=}CHCH_3}$ identifies but-2-ene. It leaves two
+arrangements possible because each double-bond carbon carries two different
+groups. Compare the groups at each end separately using the
+Cahn--Ingold--Prelog (CIP) rules. With different atoms directly attached,
+the atom of higher atomic number has higher priority.
 
 \begin{center}
 \begin{tikzpicture}[x=0.8cm,y=0.75cm,line width=0.6pt]
@@ -185,82 +606,120 @@ has no such pair of configurations.
 \end{tikzpicture}
 \end{center}
 
-\subsection{A tetrahedral centre}
-For four different groups bonded to a tetrahedral carbon, assign priorities
-1 through 4. View the centre with group 4 pointing away. The path
-$1\to2\to3$ clockwise gives \emph{R}, and anticlockwise gives \emph{S}.
-If group 4 points straight toward you, reverse the result. For example, the
-central carbon in $\mathrm{CH_3CH(OH)CH_2CH_3}$ has the priority order
-$\mathrm{OH}>\mathrm{CH_2CH_3}>\mathrm{CH_3}>\mathrm{H}$. The ethyl and
-methyl groups tie at the first carbon, but the next comparison is
-$(\mathrm{C,H,H})$ against $(\mathrm{H,H,H})$. The condensed formula
-alone leaves the configuration unspecified.
+At each end, carbon outranks hydrogen. When the two higher-priority groups
+are on the same side, use \emph{Z}. When they are on opposite sides, use
+\emph{E}. In $\mathrm{CH_2{=}CHCH_3}$ the terminal carbon has two hydrogens,
+so an \emph{E} or \emph{Z} descriptor does not apply.
 
-\subsection{Reading a ring suffix}
-A benzene ring bearing one hydroxyl group is phenol. For a substituted
-phenol, the ring carbon bearing that group is C1. A chlorine atom on a
-neighbouring carbon gives \textbf{2-chlorophenol}. When a carboxyl group
-is attached to benzene, the parent name \textbf{benzoic acid} includes
-the external carboxyl carbon. The ring has six carbons and the whole acid
-has seven.
+\newpage
+\section{Reading a solid wedge}
+
+An ordinary line shows a bond. A solid wedge widens toward an atom
+that projects towards you. A hashed wedge would show a bond projecting away from you. These conventions
+let a flat drawing distinguish two spatial arrangements of the same four
+groups around a tetrahedral carbon.
+
+\sketch{38}{\molButanolWedge}
+
+\subsection{Which group has priority?}
+
+This drawing specifies one form of butan-2-ol. At C2 the OH group comes
+towards you. The two carbon bonds lie in the plane of the drawing, so the
+unshown hydrogen points away. To assign \emph{R} or \emph{S}, use CIP to
+rank the four groups at C2. The earlier functional-group table answers a
+different question, namely which group supplies the ending of the name.
+
+\begin{enumerate}
+\item Compare the directly attached atoms. Oxygen has priority 1 and
+hydrogen has priority 4. The other two atoms are both carbon.
+\item To break this tie, compare the atoms attached to those carbons,
+excluding the bond back to C2. List them in decreasing atomic number.
+Ethyl gives $(\mathrm{C,H,H})$ and methyl gives $(\mathrm{H,H,H})$.
+Carbon outranks hydrogen, so ethyl has priority 2 and methyl has priority 3.
+\item With group 4 pointing away, follow $1\to2\to3$. Clockwise gives
+\emph{R}, and anticlockwise gives \emph{S}. Reverse the result if group 4
+points directly toward you.
+\end{enumerate}
+
+Here OH is above C2, ethyl is to the lower right and methyl to the lower
+left. That is a clockwise turn, so this drawing represents
+\textbf{(2\emph{R})-butan-2-ol}. The condensed formula
+$\mathrm{CH_3CH(OH)CH_2CH_3}$ alone leaves that choice open.
+
+\subsection{Before trying the examples}
+
+First work out the name from the connections. Add stereochemical descriptors
+only when the drawing or the question specifies the spatial arrangement.
+A plain line to OH in these examples leaves the configuration at that carbon unspecified.
 
 \newpage
 \section{Worked examples}
 
 \subsection{Example 1. Follow a chain through a branch}
 Name $\mathrm{CH_3CH_2CH(CH_2CH_3)CH_3}$.
+\sketch{43}{\molBranchedPentane}
 
-\textbf{Solution.} Trace a path from the left end through the central carbon
-and out through the ethyl group in parentheses. It has five carbons. The
-remaining methyl group attaches to C3, giving \textbf{3-methylpentane}.
+\textbf{Solution.} Follow the top zigzag through the centre. It includes the
+ethyl group shown in parentheses. The path has five carbons and leaves one
+methyl group at C3, giving \textbf{3-methylpentane}.
 
 \subsection{Example 2. Decide at the first difference}
 Name $\mathrm{CH_3C(CH_3)_2CH_2CH(CH_3)CH_3}$.
+\sketch{44}{\molTrimethylpentane}
 
 \textbf{Solution.} A five-carbon chain leaves three methyl groups. The two
 directions give $(2,2,4)$ and $(2,4,4)$. The second entry decides the
 numbering. The name is \textbf{2,2,4-trimethylpentane}.
 
 \subsection{Example 3. Numbering and alphabetical order}
-Name $\mathrm{CH_3CH(CH_3)CH_2CH(CH_2CH_3)CH_2CH_3}$.
+Name this structure.
+\[
+\mathrm{CH_3CH(CH_3)CH_2CH(CH_2CH_3)CH_2CH_3}
+\]
+\sketch{50}{\molEthylMethylhexane}
 
 \textbf{Solution.} The longest chain has six carbons. Number it to place
-methyl at C2 and ethyl at C4, which gives a lower set than 3 and 5.
-Cite ethyl first in the written name, \textbf{4-ethyl-2-methylhexane}.
+methyl at C2 and ethyl at C4, giving $(2,4)$ instead of $(3,5)$.
+Cite ethyl first in the name, \textbf{4-ethyl-2-methylhexane}.
 
+\newpage
 \subsection{Example 4. An alcohol with a double bond}
 Name $\mathrm{CH_2{=}CHCH(OH)CH_3}$.
+\sketch{34}{\molAlkenol}
 
-\textbf{Solution.} Numbering from the methyl end puts the hydroxyl group at
-C2. The double bond then joins C3 and C4. The name is \textbf{but-3-en-2-ol}.
-The terminal alkene carbon bears two hydrogen atoms.
+\textbf{Solution.} Starting from the methyl end puts OH at C2, which takes
+priority over giving the double bond position 1. The double bond joins C3
+and C4. The name is \textbf{but-3-en-2-ol}.
 
 \subsection{Example 5. A carbonyl inside an acid chain}
 Name $\mathrm{CH_3C(=O)CH_2COOH}$.
+\sketch{47}{\molOxoacid}
 
 \textbf{Solution.} Count the carboxyl carbon as C1 of butanoic acid. The
-second carbonyl lies on C3 and is expressed by \emph{oxo}. The name is
+other carbonyl lies on C3 and takes the prefix \emph{oxo}. The name is
 \textbf{3-oxobutanoic acid}.
 
-\newpage
 \subsection{Example 6. Read an ester in two pieces}
 Name $\mathrm{CH_3CH_2C(=O)OCH_2CH_3}$.
+\sketch{49}{\molEthylPropanoate}
 
 \textbf{Solution.} The single-bonded oxygen carries an ethyl group. The acid
-part has three carbons when its carbonyl carbon is counted. Put the two
-pieces together to obtain \textbf{ethyl propanoate}.
+part has three carbons including its carbonyl carbon. The name is
+\textbf{ethyl propanoate}.
 
+\newpage
 \subsection{Example 7. Draw a structure from its name}
 Write a condensed structure for 3-methylbutanal.
 
 \textbf{Solution.} Begin at the aldehyde end. C1 is $\mathrm{CHO}$, C2 is
-$\mathrm{CH_2}$, and C3 bears a methyl branch. Written from the other end,
-the structure is $\mathrm{CH_3CH(CH_3)CH_2CHO}$. It has five carbons in all,
-with four in the parent.
+$\mathrm{CH_2}$ and C3 bears a methyl branch. Written from the other end,
+the structure is $\mathrm{CH_3CH(CH_3)CH_2CHO}$.
+\sketch{42}{\molMethylbutanal}
 
 \subsection{Example 8. Number a benzene ring}
 Two identical chlorine substituents have exactly one ring carbon between
 them along the shorter path around benzene. Name the compound using locants.
+\sketch{29}{\molDichlorobenzene}
 
 \textbf{Solution.} Start at one substituted carbon and count along the shorter
 path. The intervening carbon is C2 and the other substituted carbon is C3.
@@ -269,22 +728,57 @@ The name is \textbf{1,3-dichlorobenzene}.
 \subsection{Example 9. Rank each end of an alkene}
 One carbon of a double bond bears Br and H, and the other bears Cl and H.
 The Br and Cl are on opposite sides. Assign the double-bond descriptor.
+\sketch{35}{\molHalogenAlkene}
 
 \textbf{Solution.} Br outranks H at one end and Cl outranks H at the other.
 The higher-priority pair lies on opposite sides, giving \textbf{\emph{E}}.
-The comparison is made separately at each carbon.
 
 \subsection{Example 10. Check the parent carbon count}
 Write a condensed structure for 2-methylpropanenitrile.
 
-\textbf{Solution.} The carbon of the nitrile group is C1. Attach a methyl
-branch at C2 in the three-carbon parent. The structure is
-$\mathrm{(CH_3)_2CHC{\equiv}N}$, with four carbons in all.
+\textbf{Solution.} The nitrile carbon is C1. Attach a methyl branch at C2
+of the three-carbon parent. The structure is $\mathrm{(CH_3)_2CHC{\equiv}N}$.
+\sketch{39}{\molMethylpropanenitrile}
+
+\newpage
+\section{Putting it together}
+
+How would you name this molecule? Trace the seven numbered carbons, including
+the methyl group at the upper left. First identify the carbonyl, then look
+at the double bond and the solid wedge.
+
+\sketch{106}{\molDichloroheptenone}
+
+\subsection{Build the name from the connections}
+
+\begin{enumerate}
+\item \textbf{Choose the parent.} The ketone supplies the suffix \emph{one}.
+Number from the right to put the carbonyl at C2. The carbon--carbon double
+bond then starts at C5, giving \textbf{hept-5-en-2-one}.
+\item \textbf{Add the prefixes.} The chlorine atoms are attached to C4 and
+C6, giving \textbf{4,6-dichlorohept-5-en-2-one}.
+\end{enumerate}
+
+\subsection{Read the spatial information}
+
+\textbf{At the double bond.} At C5, the chain through C4 outranks the
+unshown H. At C6, Cl outranks the methyl carbon C7. The C4 chain and the
+Cl on C6 lie on opposite sides of the double bond, giving $5\mathit{E}$.
+
+\textbf{At the wedge.} At C4, Cl comes towards you and the unshown H points
+away. Cl ranks first and H fourth. To compare the two carbon paths, count
+the double bond at C5 as a bond to C6 and a duplicate of C6 for CIP ranking.
+C5 therefore gives $(\mathrm{C,C,H})$ while C3 gives $(\mathrm{C,H,H})$.
+The order $\mathrm{Cl}\to\mathrm{C5}\to\mathrm{C3}$ is anticlockwise, giving
+$4\mathit{S}$.
+
+The full name is \textbf{(4\emph{S},5\emph{E})-4,6-dichlorohept-5-en-2-one}.
 
 \section{Further reading}
 The \href{https://iupac.qmul.ac.uk/BriefGuide/organic.html}{IUPAC Brief Guide
-to the Nomenclature of Organic Chemistry} gives the full sequence for choosing
-a parent and examples beyond simple carbon chains. The
-\href{https://iupac.qmul.ac.uk/BlueBook/P9.html}{IUPAC Blue Book, Chapter P-9}
-explains stereochemical descriptors and the detailed CIP rules.
+to the Nomenclature of Organic Chemistry} explains parent selection and
+numbering. The \href{https://iupac.qmul.ac.uk/BlueBook/P9.html}{IUPAC Blue
+Book, Chapter P-9} covers stereochemical descriptors and the full CIP rules.
+
+
 \end{document}

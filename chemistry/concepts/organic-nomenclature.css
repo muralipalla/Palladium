@@ -1,0 +1,156 @@
+.lesson-heading {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+.structure, .molecule-set {
+  margin: 1.1rem 0;
+  background: #fff;
+  color: #102b44;
+  border-radius: .6rem;
+  padding: 1.1rem;
+}
+
+.structure {
+  width: fit-content;
+  max-width: 100%;
+  padding-inline: clamp(1rem, 4vw, 2.2rem);
+}
+
+.structure img, .molecule-set img, .group-table img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.molecule-set {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1.35rem 1rem;
+}
+
+.molecule-set figure {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  margin: 0;
+  gap: 1rem;
+  min-width: 0;
+  text-align: center;
+}
+
+.molecule-set figure > div {
+  align-self: center;
+}
+
+.molecule-set figcaption {
+  font-weight: 650;
+  font-size: .98rem;
+  line-height: 1.32;
+}
+
+.molecule-set figcaption span {
+  display: block;
+  font-weight: 400;
+  margin-top: .3rem;
+  color: #344e67;
+}
+
+.molecule-set.intro {
+  margin: 0;
+  padding-block: 1.7rem;
+}
+
+.molecule-set.rings {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.lesson-body .group-table {
+  background: #fff;
+  color: #102b44;
+  border-radius: .5rem;
+  overflow: hidden;
+}
+
+.lesson-body .group-table td, .lesson-body .group-table th {
+  border-color: #d7e2ea;
+}
+
+.group-table tbody th {
+  font-weight: 650;
+}
+
+.group-table img {
+  max-width: min(100%, 10.5rem);
+}
+
+@media (max-width: 62rem) {
+  .lesson-heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6rem;
+  }
+
+  .lesson-heading h1 {
+    max-width: none;
+  }
+
+  .molecule-set.intro {
+    width: min(100%, 31rem);
+  }
+}
+
+@media (max-width: 62rem) and (min-width: 54.01rem), (max-width: 44rem) {
+  .lesson-body .group-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+
+  .group-table tbody {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: #d7e2ea;
+  }
+
+  .group-table tr {
+    display: grid;
+    background: #fff;
+    grid-template-rows: auto 1fr auto auto;
+    padding: .75rem;
+  }
+
+  .lesson-body .group-table tbody :is(th, td) {
+    border: 0;
+    padding: .25rem;
+    text-align: center !important;
+    align-self: center;
+  }
+
+  .molecule-set.rings {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.8rem;
+  }
+}
+
+@media (max-width: 32rem) {
+  .group-table tbody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lesson-heading h1 {
+    font-size: clamp(2rem, 9vw, 2.65rem);
+  }
+  .molecule-set.intro {
+    padding: 1rem .65rem;
+    gap: .45rem;
+  }
+  .molecule-set figcaption {
+    font-size: .86rem;
+  }
+  .molecule-set.oxygen {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6rem;
+  }
+}
