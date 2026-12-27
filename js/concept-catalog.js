@@ -142,6 +142,8 @@ export async function loadCatalog() {
       entries.push(entry);
       if (role === "modules" || role === "quizzes") {
         collections.push(readCollection(entry.href, subject, role === "modules" ? "Interactive module" : "Quiz"));
+      } else if (role === "concepts") {
+        collections.push(readCollection(entry.href, subject, "Concept notes"));
       } else if (role === "curriculum") {
         collections.push(readCurriculum(entry.href, subject));
       } else if (role === "pyqs") {

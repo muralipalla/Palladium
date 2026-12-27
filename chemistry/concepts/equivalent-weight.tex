@@ -1,0 +1,385 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,enumitem}
+\usepackage[margin=23mm]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Equivalent weight and n-factor}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlist{nosep,topsep=4pt}
+\renewcommand{\arraystretch}{1.25}
+\setcounter{secnumdepth}{0}
+\raggedbottom
+\title{\textbf{Equivalent weight and $n$-factor}}
+\author{Chemistry Concepts}
+\date{}
+\begin{document}
+\maketitle
+
+\section{What does an equivalent count?}
+
+Imagine two beakers. One contains one mole of hydrochloric acid and the other
+contains one mole of sulphuric acid. How much sodium hydroxide would each need
+for complete neutralization?
+\[
+\begin{aligned}
+\mathrm{HCl}+\mathrm{NaOH} &\longrightarrow \mathrm{NaCl}+\mathrm{H_2O}\\
+\mathrm{H_2SO_4}+2\mathrm{NaOH} &\longrightarrow \mathrm{Na_2SO_4}+2\mathrm{H_2O}
+\end{aligned}
+\]
+The first beaker needs one mole of base. The second needs two, because each
+molecule of sulphuric acid can give up two protons in this reaction. A mole
+counts molecules or other specified entities. An \emph{equivalent} counts
+their capacity to react, measured here in moles of protons transferred.
+
+The \emph{$n$-factor} tells us how many equivalents one mole supplies or
+consumes in the stated reaction. Here hydrochloric acid supplies one
+equivalent per mole and sulphuric acid supplies two. If only the first proton
+of sulphuric acid is neutralized, its $n$-factor is one.
+
+\subsection{From reacting masses to moles}
+
+Early studies of neutralization compared the masses of different bases that
+react with a fixed mass of acid. Such masses have the same neutralizing
+capacity. In modern terms, we can calculate a mass with a given capacity from
+the balanced equation and the molar mass.
+\href{https://chemed.chem.purdue.edu/genchem/history/richter.html}{Historical note from Purdue University}.
+
+\section{Equivalent weight and normality}
+
+For a specified reaction, one equivalent (eq) corresponds to one mole of
+protons transferred, one mole of electrons exchanged, or one mole of unit
+charges of one sign in an ionic reaction.
+\href{https://www.old.goldbook.iupac.org/plain/E02192-plain.html}{IUPAC Gold Book, equivalent entity}.
+
+\textbf{Equivalent weight} $E$ is the mass per equivalent. If one mole has
+mass $M$ and supplies $n$ equivalents, then
+\[
+E=\frac{M}{n}
+\qquad
+\frac{\mathrm{g\,mol^{-1}}}{\mathrm{eq\,mol^{-1}}}=\mathrm{g\,eq^{-1}}.
+\]
+For a sample of mass $m$ containing $\nu$ moles, the number of equivalents is
+$q=m/E=\nu n$. For example, $49\,\mathrm{g}$ of sulphuric acid is half a mole
+and supplies one equivalent in complete neutralization.
+
+\textbf{Normality} $N$ is the number of equivalents per litre of solution.
+For volume $V$ in litres and molarity $c$ in $\mathrm{mol\,L^{-1}}$,
+\[
+N=\frac{q}{V}=cn .
+\]
+The unit symbol $\mathrm{N}$ means $\mathrm{eq\,L^{-1}}$. Consider a single
+stock solution of $0.10\,\mathrm{M}$ phosphoric acid. It is $0.10\,\mathrm{N}$
+for transfer of the first proton and $0.20\,\mathrm{N}$ for transfer of the
+first two. The stock concentration is the same in both calculations.
+
+\newpage
+\section{Finding the factor in ionic reactions}
+
+\subsection{Acids and bases}
+
+For an acid, count the protons transferred per molecule to reach the specified
+product. The entries below use rounded molar masses. Each phosphate row
+starts with the original acid.
+
+\begin{center}
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Acid & Product with sodium hydroxide & $n$ & $E$ ($\mathrm{g\,eq^{-1}}$)\\
+\midrule
+$\mathrm{HCl}$ & $\mathrm{NaCl}$ & 1 & 36.5\\
+$\mathrm{H_2SO_4}$ & $\mathrm{Na_2SO_4}$ & 2 & 49\\
+$\mathrm{H_3PO_4}$ & $\mathrm{NaH_2PO_4}$ & 1 & 98\\
+$\mathrm{H_3PO_4}$ & $\mathrm{Na_2HPO_4}$ & 2 & 49\\
+$\mathrm{H_3PO_4}$ & $\mathrm{Na_3PO_4}$ & 3 & $98/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For a base, count protons accepted per formula unit. Each hydroxide ion
+consumes one proton to form water. On complete neutralization,
+$\mathrm{NaOH}$, $\mathrm{Ca(OH)_2}$ and $\mathrm{Al(OH)_3}$ consume one,
+two and three protons respectively. Ammonia accepts one proton to form
+$\mathrm{NH_4^+}$, so its factor is one.
+
+\subsection{Carbonates and precipitation}
+
+Carbonate consumes one proton to form hydrogen carbonate. A second proton
+gives carbon dioxide and water. Both sodium carbonate and calcium carbonate
+therefore have $n=2$ for complete reaction with acid.
+\[
+\begin{aligned}
+\mathrm{CO_3^{2-}}+\mathrm{H^+}&\longrightarrow\mathrm{HCO_3^-}\\
+\mathrm{HCO_3^-}+\mathrm{H^+}&\longrightarrow\mathrm{CO_2}+\mathrm{H_2O}
+\end{aligned}
+\]
+In precipitation, count the magnitude of charge of the reacting cation
+\emph{or} anion. For example,
+\[
+\mathrm{Ca^{2+}}+2\mathrm{F^-}\longrightarrow\mathrm{CaF_2(s)} .
+\]
+One mole of calcium ions supplies two equivalents of positive charge. Two
+moles of fluoride ions supply two equivalents of negative charge. Counting
+both signs together would count the same combination twice.
+
+\subsection{Complex formation}
+
+For a metal--ligand reaction, state the combining unit or use the mole ratio
+directly. For example, one EDTA ligand binds one calcium ion. Several donor
+atoms on that ligand coordinate to the same ion, but the ligand-to-metal mole
+ratio is still $1:1$.
+
+\newpage
+\section{Finding the factor in redox reactions}
+
+Write the half-reaction for the named product. Count the electrons gained or
+lost and divide by the coefficient of the species whose factor is wanted.
+Both oxidation and reduction give a positive $n$.
+
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Substance and reaction & Change per formula unit & $n$\\
+\midrule
+$\mathrm{KMnO_4}$ in acid, to $\mathrm{Mn^{2+}}$ & $\mathrm{Mn}:\ +7\to+2$ & 5\\
+$\mathrm{KMnO_4}$ in neutral or weak base, to $\mathrm{MnO_2}$ & $\mathrm{Mn}:\ +7\to+4$ & 3\\
+$\mathrm{KMnO_4}$ in strong base, to $\mathrm{MnO_4^{2-}}$ & $\mathrm{Mn}:\ +7\to+6$ & 1\\
+$\mathrm{K_2Cr_2O_7}$ in acid, to $\mathrm{Cr^{3+}}$ & Two Cr atoms each gain $3\,\mathrm{e^-}$ & 6\\
+$\mathrm{FeSO_4}$ oxidized to iron(III) & One Fe atom loses $1\,\mathrm{e^-}$ & 1\\
+$\mathrm{H_2O_2}$ reduced to water & Two O atoms each gain $1\,\mathrm{e^-}$ & 2\\
+$\mathrm{H_2O_2}$ oxidized to oxygen & Two O atoms each lose $1\,\mathrm{e^-}$ & 2\\
+$\mathrm{I_2}$ reduced to iodide & Two I atoms each gain $1\,\mathrm{e^-}$ & 2\\
+$\mathrm{Na_2S_2O_3}$ oxidized by iodine & Two thiosulphate ions lose $2\,\mathrm{e^-}$ & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For instance, in the thiosulphate half-reaction,
+\[
+2\mathrm{S_2O_3^{2-}}\longrightarrow\mathrm{S_4O_6^{2-}}+2\mathrm{e^-}.
+\]
+Two electrons leave \emph{two} thiosulphate ions. Each mole of sodium
+thiosulphate therefore supplies one mole of electrons in this reaction.
+
+\section{Using equivalents at a titration}
+
+At the equivalence point, the amount of titrant added matches the amount of
+analyte required by the balanced equation. If both reactants are counted in
+the same reacting unit, their numbers of equivalents are equal.
+\[
+q_A=q_B \qquad N_A V_A=N_B V_B .
+\]
+Use litres for $q=NV$ when $N$ is in $\mathrm{eq\,L^{-1}}$. In the equality
+above, a common conversion factor cancels, so both volumes may be in mL.
+
+For the balanced equation $aA+bB\longrightarrow\text{products}$, the mole
+ratio at equivalence is $\nu_A/\nu_B=a/b$. Since $a n_A=b n_B$, the same
+ratio gives $\nu_A n_A=\nu_B n_B$.
+
+\subsection{A method for calculations}
+\begin{enumerate}
+\item Identify the reacting species, medium and final products.
+\item Balance the reaction or half-reaction and count the protons, electrons
+or unit charges per formula unit.
+\item Convert the given mass, moles or solution volume to equivalents with
+$q=m/E=\nu n=NV$.
+\item Match the two reacting capacities. For a mixture, add the contributions
+on the same side. In a back titration, subtract the excess from the amount added.
+\item Convert the result to the requested unit and check it against the mole ratio.
+\end{enumerate}
+
+\newpage
+\section{Worked examples}
+
+\subsection{Example 1. Sulphuric acid}
+Find the equivalent weight of $\mathrm{H_2SO_4}$ for complete neutralization.
+
+\textbf{Solution.} One mole has a mass of $98\,\mathrm{g}$ and consumes two
+moles of hydroxide. Hence $E=98/2=49\,\mathrm{g\,eq^{-1}}$.
+
+\subsection{Example 2. Partial neutralization of phosphoric acid}
+Find the equivalent weight of $\mathrm{H_3PO_4}$ when it is converted into
+$\mathrm{Na_2HPO_4}$.
+
+\textbf{Solution.} The product retains one of the original three acidic
+hydrogens. Two protons have been neutralized per molecule, so
+$E=98/2=49\,\mathrm{g\,eq^{-1}}$ for this conversion.
+
+\subsection{Example 3. Normality from molarity}
+Using $0.25\,\mathrm{mol\,L^{-1}}$ as a hypothetical dissolved concentration
+of $\mathrm{Ca(OH)_2}$, what normality follows for complete neutralization?
+
+\textbf{Solution.} One mole consumes two moles of protons. The formal
+calculation gives $N=0.25\times2=0.50\,\mathrm{eq\,L^{-1}}$.
+The assumed concentration exceeds the solubility in pure water at room
+temperature. At $20\,^\circ\mathrm{C}$ about $1.7\,\mathrm{g}$ dissolves per
+litre, or about $0.023\,\mathrm{mol\,L^{-1}}$.
+\href{https://pubchem.ncbi.nlm.nih.gov/compound/Calcium-Hydroxide}{Calcium hydroxide solubility data, PubChem}.
+
+\subsection{Example 4. Acid--base titration}
+A $25\,\mathrm{mL}$ sample of hydrochloric acid is completely neutralized by
+$20\,\mathrm{mL}$ of $0.10\,\mathrm{N}$ sodium hydroxide. Find the normality
+of the acid.
+
+\textbf{Solution.} The base supplies $0.10\times0.020=0.0020\,\mathrm{eq}$.
+The acid supplies the same amount in $0.025\,\mathrm{L}$, so its normality
+is $0.0020/0.025=0.080\,\mathrm{N}$.
+
+\subsection{Example 5. Mass of sodium carbonate}
+Find the mass of anhydrous $\mathrm{Na_2CO_3}$ required to neutralize
+$100\,\mathrm{mL}$ of $0.20\,\mathrm{N}$ hydrochloric acid, taking carbonate
+all the way to carbon dioxide and water.
+
+\textbf{Solution.} The acid supplies $0.20\times0.100=0.020\,\mathrm{eq}$.
+Carbonate consumes two protons per formula unit, so $E=106/2=53\,\mathrm{g\,eq^{-1}}$.
+The required mass is $0.020\times53=1.06\,\mathrm{g}$.
+
+\newpage
+\subsection{Example 6. Normality of permanganate}
+Find the normality of $0.02\,\mathrm{M}$ potassium permanganate in acid when
+the reduction product is $\mathrm{Mn^{2+}}$.
+
+\textbf{Solution.} Manganese changes from $+7$ to $+2$ and gains five
+electrons per permanganate ion. Thus $N=0.02\times5=0.10\,\mathrm{N}$.
+
+\subsection{Example 7. One oxidant, three products}
+Find the equivalent weight of $\mathrm{KMnO_4}$ in acidic, neutral and
+strongly alkaline media for reduction to $\mathrm{Mn^{2+}}$, $\mathrm{MnO_2}$
+and $\mathrm{MnO_4^{2-}}$, respectively. Use $M=158\,\mathrm{g\,mol^{-1}}$.
+
+\textbf{Solution.} Starting from $+7$, manganese ends at $+2$, $+4$ or $+6$.
+The respective electron counts are 5, 3 and 1. Dividing the same molar mass
+by each count gives $158/5=31.6$, $158/3\approx52.67$ and $158/1=158$,
+all in $\mathrm{g\,eq^{-1}}$.
+
+\subsection{Example 8. Oxalic acid and permanganate}
+A $25\,\mathrm{mL}$ sample of oxalic acid requires $20\,\mathrm{mL}$ of
+$0.02\,\mathrm{M}$ potassium permanganate in acidic medium. Find the
+molarity of the acid. The products are carbon dioxide and $\mathrm{Mn^{2+}}$.
+
+\textbf{Solution.} Each permanganate ion gains five electrons. Each of the
+two carbon atoms in oxalic acid goes from $+3$ to $+4$, so each acid molecule
+loses two electrons. The oxidant accepts $0.020\times0.02\times5=0.0020\,\mathrm{eq}$.
+The acid therefore contains $0.0020/2=0.0010\,\mathrm{mol}$, giving
+$c=0.0010/0.025=0.040\,\mathrm{mol\,L^{-1}}$.
+
+\subsection{Example 9. A mixture of acids}
+A mixture contains $0.49\,\mathrm{g}$ of sulphuric acid and $0.63\,\mathrm{g}$
+of oxalic acid dihydrate, $\mathrm{H_2C_2O_4\cdot 2H_2O}$. How many mL of
+$0.10\,\mathrm{N}$ sodium hydroxide are required for complete neutralization?
+
+\textbf{Solution.} Both acids supply two protons per formula unit. Their
+equivalent weights are $98/2=49$ and $126/2=63\,\mathrm{g\,eq^{-1}}$.
+The waters of crystallization contribute mass. The two acid contributions add
+to $0.49/49+0.63/63=0.020\,\mathrm{eq}$. The base volume is
+$0.020/0.10=0.20\,\mathrm{L}=200\,\mathrm{mL}$.
+
+\subsection{Example 10. Stopping at hydrogen phosphate}
+How much $0.20\,\mathrm{M}$ sodium hydroxide converts $100\,\mathrm{mL}$ of
+$0.10\,\mathrm{M}$ phosphoric acid completely to $\mathrm{Na_2HPO_4}$?
+
+\textbf{Solution.} The specified product requires two moles of hydroxide per mole of acid.
+\[
+\mathrm{H_3PO_4}+2\mathrm{NaOH}\longrightarrow\mathrm{Na_2HPO_4}+2\mathrm{H_2O}.
+\]
+The acid contains $0.100\times0.10=0.010\,\mathrm{mol}$. The base must
+supply $0.020\,\mathrm{mol}$, requiring $0.020/0.20=0.10\,\mathrm{L}=100\,\mathrm{mL}$.
+
+\newpage
+\subsection{Example 11. Iron(II) and oxalate in a mixture}
+A solution of $\mathrm{Fe^{2+}}$ and $\mathrm{C_2O_4^{2-}}$ requires $40\,\mathrm{mL}$
+of $0.02\,\mathrm{M}$ permanganate in acid for complete oxidation to
+$\mathrm{Fe^{3+}}$ and carbon dioxide. If the sample contains
+$2.0\times10^{-3}\,\mathrm{mol}$ of iron(II), how many moles of oxalate does it contain?
+Permanganate is reduced to $\mathrm{Mn^{2+}}$.
+
+\textbf{Solution.} The oxidant accepts $0.040\times0.02\times5=0.0040\,\mathrm{eq}$.
+Iron(II) provides $0.0020\,\mathrm{eq}$ by losing one electron per ion.
+Oxalate provides the remaining $0.0020\,\mathrm{eq}$. Each ion loses two
+electrons, giving $0.0020/2=1.0\times10^{-3}\,\mathrm{mol}$ of oxalate.
+
+\subsection{Example 12. Carbonate purity by back titration}
+A $1.00\,\mathrm{g}$ sample containing calcium carbonate is treated with
+$50\,\mathrm{mL}$ of $0.50\,\mathrm{N}$ hydrochloric acid. The excess acid
+requires $20\,\mathrm{mL}$ of $0.25\,\mathrm{N}$ sodium hydroxide. Find the
+percentage by mass of calcium carbonate, assuming it alone consumes acid
+and that the back titration measures only excess hydrochloric acid.
+
+\textbf{Solution.} Initially there are $0.050\times0.50=0.025\,\mathrm{eq}$
+of acid. The excess is $0.020\times0.25=0.005\,\mathrm{eq}$. The carbonate
+consumes $0.020\,\mathrm{eq}$. With $E=100/2=50\,\mathrm{g\,eq^{-1}}$, this
+accounts for $1.00\,\mathrm{g}$, or $100\%$ of the sample using the stated data.
+
+\subsection{Example 13. A metal displacing hydrogen}
+A $0.24\,\mathrm{g}$ metal sample reacts completely with acid to liberate
+$224\,\mathrm{mL}$ of hydrogen. Find the metal's equivalent weight. Use the
+ideal-gas molar volume $22.4\,\mathrm{L\,mol^{-1}}$ at $0\,^\circ\mathrm{C}$
+and $1\,\mathrm{atm}$.
+
+\textbf{Solution.} The gas amount is $0.224/22.4=0.010\,\mathrm{mol}$.
+From $2\mathrm{H^+}+2\mathrm{e^-}\longrightarrow\mathrm{H_2}$, the metal
+supplies $0.020\,\mathrm{eq}$. Its equivalent weight is
+$0.24/0.020=12\,\mathrm{g\,eq^{-1}}$.
+
+\subsection{Example 14. Disproportionation of chlorine}
+Find the equivalent weight of $\mathrm{Cl_2}$ in the following reaction.
+Use the total amount of chlorine consumed and count internal electron
+transfer once. Take
+$M=71\,\mathrm{g\,mol^{-1}}$.
+\[
+\mathrm{Cl_2}+2\mathrm{OH^-}\longrightarrow\mathrm{Cl^-}+\mathrm{ClO^-}+\mathrm{H_2O}.
+\]
+
+\textbf{Solution.} For each mole of chlorine molecules consumed, one mole of
+Cl atoms goes from $0$ to $-1$ and one mole goes from $0$ to $+1$. One mole
+of electrons is exchanged internally. Adding the loss to the gain would
+count it twice. On the stated basis, $n=1$ and $E=71\,\mathrm{g\,eq^{-1}}$.
+
+\newpage
+\subsection{Example 15. Hydrogen peroxide as a reductant}
+A $25\,\mathrm{mL}$ sample of $\mathrm{H_2O_2}$ solution requires $30\,\mathrm{mL}$
+of $0.02\,\mathrm{M}$ acidified potassium permanganate. Find the molarity of
+hydrogen peroxide when the products are oxygen and $\mathrm{Mn^{2+}}$.
+
+\textbf{Solution.} Permanganate accepts $0.030\times0.02\times5=0.0030\,\mathrm{eq}$.
+Each peroxide molecule supplies two electrons.
+\[
+\mathrm{H_2O_2}\longrightarrow\mathrm{O_2}+2\mathrm{H^+}+2\mathrm{e^-}.
+\]
+The sample contains $0.0030/2=0.0015\,\mathrm{mol}$ of peroxide, so
+$c=0.0015/0.025=0.060\,\mathrm{mol\,L^{-1}}$.
+
+\section{Quick reference}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Situation & Count or calculate & Example\\
+\midrule
+Acid or base & Protons exchanged & $\mathrm{NH_3}$ to $\mathrm{NH_4^+}$: $n=1$\\
+Carbonate & Protons accepted & $\mathrm{CO_3^{2-}}$ to $\mathrm{CO_2}$: $n=2$\\
+Reductant & Electrons lost & $\mathrm{Fe^{2+}}$ to $\mathrm{Fe^{3+}}$: $n=1$\\
+Oxidant & Electrons gained & $\mathrm{MnO_4^-}$ to $\mathrm{Mn^{2+}}$: $n=5$\\
+Normality & $N=cn$ & $0.1\,\mathrm{M}$ $\mathrm{H_2SO_4}$: $0.2\,\mathrm{N}$ for both protons\\
+Equivalent weight & $E=M/n$ & $\mathrm{K_2Cr_2O_7}$ to $\mathrm{Cr^{3+}}$: $294/6=49\,\mathrm{g\,eq^{-1}}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Checks before using an answer}
+\begin{itemize}
+\item Name the product. Conversion of phosphoric acid to dihydrogen
+phosphate, hydrogen phosphate or phosphate gives three different answers.
+\item In a redox half-reaction, check atoms and charge on each side.
+Divide the electron count by the coefficient of the substance of interest.
+\item Use the molar mass of the actual sample. A hydrate includes its waters
+of crystallization.
+\item Keep molarity and normality distinct. With molarities, include the
+reaction coefficients or $n$-factors. With normalities, those factors are
+already included.
+\end{itemize}
+
+Return to the balanced equation whenever a factor seems uncertain. It tells
+you what one mole does in the particular reaction you are measuring.
+\end{document}
