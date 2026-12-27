@@ -89,7 +89,7 @@ expect(
   "The simulation is missing its back link to Physics."
 );
 
-expectPhysicsModule(expect, "motion-puzzles", "Mechanics/rolling_circles.html");
+expectPhysicsModule(expect, "puzzles", "Mechanics/rolling_circles.html", "quizzes");
 
 const htmlIds = [...html.matchAll(/\bid\s*=\s*(["'])([^"']+)\1/gi)].map(match => match[2]);
 const duplicates = [...new Set(htmlIds.filter((id, indexValue) => htmlIds.indexOf(id) !== indexValue))];
