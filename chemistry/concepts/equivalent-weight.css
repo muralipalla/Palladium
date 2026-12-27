@@ -1,0 +1,276 @@
+.notes {
+  --mint: #94e4ce;
+  --hairline: #34506a;
+  --secondary: #c0cfdd;
+}
+
+.notes main {
+  width: min(calc(100% - 2.5rem), 72rem);
+  margin: 0 auto;
+  padding: 2rem 0 5rem;
+}
+
+.notes a {
+  color: var(--mint);
+  text-underline-offset: .22em;
+}
+
+.lesson-heading {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding: clamp(2.4rem, 6vw, 5rem) 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.lesson-heading h1 {
+  margin: 0;
+  max-width: 17ch;
+  font: 500 clamp(2.65rem, 5.8vw, 4.8rem)/1.04 Georgia, serif;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.lesson-heading h1 i {
+  color: var(--mint);
+}
+
+.lesson-heading p {
+  max-width: 58ch;
+  margin: 1.15rem 0 0;
+  color: var(--secondary);
+  line-height: 1.65;
+}
+
+.reaction-pair {
+  margin: 0;
+  padding: clamp(1rem, 2.8vw, 2rem);
+  border: 1px solid #3e6c70;
+  border-radius: .8rem;
+  background: linear-gradient(120deg, #103438, #0c2535);
+}
+
+.reaction-pair figcaption, .contents h2 {
+  margin: 0 0 .85rem;
+  color: var(--mint);
+  font: 650 .84rem/1.4 system-ui, sans-serif;
+  letter-spacing: .035em;
+}
+
+.reaction-pair .display-math {
+  margin: 0;
+  background: transparent;
+  padding: .3rem 0;
+  font-size: clamp(1rem, 1.7vw, 1.35rem);
+}
+
+.lesson-layout {
+  display: grid;
+  grid-template-columns: 13.5rem minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+  margin-top: 2.5rem;
+}
+
+.contents {
+  position: sticky;
+  top: 1.25rem;
+  max-height: calc(100vh - 2.5rem);
+  overflow: auto;
+}
+
+.contents ul {
+  list-style: none;
+  padding: 0 0 0 .85rem;
+  border-left: 1px solid var(--hairline);
+  margin: 0;
+}
+
+.contents li + li {
+  margin-top: .25rem;
+}
+
+.contents a {
+  display: inline-block;
+  padding: .28rem 0;
+  color: var(--secondary);
+  font-size: .95rem;
+  text-decoration: none;
+}
+
+.contents a:hover, .contents a:focus-visible {
+  color: var(--mint);
+  text-decoration: underline;
+}
+
+.note-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  margin: 1.2rem 0 0;
+}
+
+.note-files a {
+  color: var(--mint);
+  text-decoration: underline;
+}
+
+.lesson-body {
+  min-width: 0;
+  max-width: 48rem;
+  font-size: 1.04rem;
+  line-height: 1.72;
+}
+
+.lesson-body h2, .lesson-body h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.lesson-body h2 {
+  margin: 0 0 1rem;
+  font: 500 clamp(1.65rem, 3vw, 2.3rem)/1.16 Georgia, serif;
+  letter-spacing: -.025em;
+}
+
+.lesson-body h3 {
+  margin: 1.6rem 0 .6rem;
+  font-size: 1.16rem;
+  color: var(--mint);
+}
+
+.lesson-body p {
+  margin: .65rem 0 1rem;
+}
+
+.lesson-body section {
+  scroll-margin-top: 1rem;
+}
+
+.lesson-body > section + section {
+  margin-top: 2.1rem;
+  padding-top: 2.1rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.lesson-body li + li {
+  margin-top: .35rem;
+}
+
+.display-math, .table-scroll {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.display-math {
+  margin: .9rem 0;
+  padding: 1rem;
+  background: #102a40;
+  border-radius: .45rem;
+}
+
+.display-math math {
+  width: max-content;
+  margin-inline: auto;
+}
+
+.table-scroll {
+  margin: 1rem 0;
+}
+
+.lesson-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .94rem;
+  line-height: 1.5;
+}
+
+.lesson-body th, .lesson-body td {
+  padding: .65rem .75rem;
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: middle;
+}
+
+.lesson-body thead {
+  color: var(--mint);
+  background: #102c40;
+}
+
+.example {
+  padding: 1rem 1.25rem;
+  background: #0c223a;
+  border: 1px solid var(--hairline);
+  border-radius: .55rem;
+  margin-block: 1rem;
+}
+
+.example h3 {
+  margin: .15rem 0 .55rem;
+}
+
+.example summary {
+  cursor: pointer;
+  width: fit-content;
+  padding-block: .25rem;
+  color: var(--mint);
+  font-size: .95rem;
+  font-weight: 650;
+}
+
+.example details[open] {
+  border-top: 1px solid var(--hairline);
+  padding-top: .55rem;
+}
+
+.example details p:last-child {
+  margin-bottom: .25rem;
+}
+
+@media (max-width: 54rem) {
+  .lesson-heading, .lesson-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lesson-heading {
+    gap: 1.6rem;
+  }
+  .lesson-heading h1 {
+    max-width: none;
+  }
+  .reaction-pair {
+    width: fit-content;
+    max-width: 100%;
+  }
+  .contents {
+    position: static;
+    max-height: none;
+  }
+  .contents ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .2rem 1rem;
+  }
+  .contents li + li {
+    margin: 0;
+  }
+}
+
+@media (max-width: 34rem) {
+  .notes main {
+    width: calc(100% - 2rem);
+    padding-top: 1rem;
+  }
+  .collection-breadcrumb {
+    font-size: .8rem;
+  }
+  .lesson-layout {
+    margin-top: 1.5rem;
+  }
+  .example {
+    padding: .85rem;
+  }
+  .lesson-body th, .lesson-body td {
+    padding: .45rem;
+  }
+}
