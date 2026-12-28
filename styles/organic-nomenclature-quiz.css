@@ -2,7 +2,7 @@ h1 {
   overflow-wrap: anywhere;
 }
 
-/* Use a light background for the red bonds and blue atom labels in the notes. */
+/* Match the black panels behind the structures in the nomenclature notes. */
 .quiz-figure {
   display: block;
   width: 100%;
@@ -10,7 +10,9 @@ h1 {
   height: 144px;
   padding: 10px;
   object-fit: contain;
-  background: #fff;
+  background: #000;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
   border-radius: 7px;
 }
 

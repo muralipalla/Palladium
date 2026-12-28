@@ -4,10 +4,11 @@
 <defs>
 <path id='g1-79' d='M7.985-3.731C7.985-5.924 7.189-7.811 4.331-7.811C1.309-7.811 .665-5.727 .665-3.731C.665-1.691 1.375 .24 4.32 .24C7.135 .24 7.985-1.495 7.985-3.731ZM6.382-3.905C6.382-2.935 6.382-.633 4.331-.633C2.269-.633 2.269-2.913 2.269-3.905C2.269-4.865 2.269-6.96 4.32-6.96C6.382-6.96 6.382-4.887 6.382-3.905Z'/>
 </defs>
+<rect x='-72.995' y='-77.483' width='120.36' height='27.902' fill='#000'/>
 <g id='page27'>
-<path d='M-69.508-57.555L-41.164-73.996L-12.816-57.555L15.531-73.996L43.879-57.555' stroke='#b22e36' fill='none' stroke-width='.996' stroke-linecap='round' stroke-linejoin='round'/>
-<path d='M-18.344-52.57H-7.285V-62.535H-18.344Z' fill='#fff'/>
-<g fill='#164cb0' transform='matrix(1 0 0 1 52.36 3.788)'>
+<path d='M-69.508-57.555L-41.164-73.996L-12.816-57.555L15.531-73.996L43.879-57.555' stroke='#fff' fill='none' stroke-width='1.68' stroke-linecap='round' stroke-linejoin='round'/>
+<path d='M-18.344-52.57H-7.285V-62.535H-18.344Z' fill='#000'/>
+<g fill='#ffe047' stroke='#ffe047' stroke-width='.30' stroke-linejoin='round' transform='matrix(1 0 0 1 52.36 3.788)'>
 <use x='-69.509' y='-57.554' xlink:href='#g1-79'/>
 </g>
 </g>
