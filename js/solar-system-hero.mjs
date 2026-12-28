@@ -1,31 +1,10 @@
-const viewer = document.getElementById("solarSystemViewer");
-const loading = document.getElementById("solarSystemLoading");
-const errorMessage = document.getElementById("solarSystemError");
-const label = document.getElementById("solarSystemLabel");
-const resetButton = document.getElementById("solarResetButton");
-const motionButton = document.getElementById("solarMotionButton");
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
-let THREE;
-let OrbitControls;
-
-if (viewer) loadSolarSystem();
-
-async function loadSolarSystem() {
-  try {
-    const [threeModule, controlsModule] = await Promise.all([
-      import("three"),
-      import("three/addons/controls/OrbitControls.js")
-    ]);
-    THREE = threeModule;
-    OrbitControls = controlsModule.OrbitControls;
-    initializeSolarSystem();
-  } catch (error) {
-    console.error("Could not initialize the solar system.", error);
-    showError();
-  }
-}
-
-function initializeSolarSystem() {
+export function initializeSolarSystem(viewer, onContextLost) {
+  const label = document.getElementById("solarSystemLabel");
+  const resetButton = document.getElementById("solarResetButton");
+  const motionButton = document.getElementById("solarMotionButton");
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let motionPaused = prefersReducedMotion.matches;
   let isVisible = true;
@@ -35,7 +14,8 @@ function initializeSolarSystem() {
   scene.fog = new THREE.FogExp2(0x020617, 0.012);
 
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 160);
-  const defaultCameraPosition = new THREE.Vector3(0, 14, 31);
+  // Leave room for Neptune on the near side of its orbit in the 4:3 frame.
+  const defaultCameraPosition = new THREE.Vector3(0, 16, 36);
   camera.position.copy(defaultCameraPosition);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -43,9 +23,12 @@ function initializeSolarSystem() {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
-  viewer.prepend(renderer.domElement);
+  const canvas = renderer.domElement;
+  canvas.tabIndex = 0;
+  canvas.setAttribute("role", "img");
+  canvas.setAttribute("aria-label", "Interactive solar system. Use the arrow keys to rotate, plus or minus to zoom, and R to reset.");
 
-  const controls = new OrbitControls(camera, renderer.domElement);
+  const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
   controls.dampingFactor = 0.055;
   controls.enablePan = true;
@@ -87,6 +70,7 @@ function initializeSolarSystem() {
   );
   sun.add(corona);
 
+  // Schematic circular orbits with constant angular speeds in radians per animation second.
   const planetData = [
     { name: "Mercury", color: 0xa8a29e, radius: 0.24, distance: 3.1, speed: 0.78, spin: 0.35, angle: 0.3 },
     { name: "Venus", color: 0xe7b86a, radius: 0.38, distance: 4.4, speed: 0.58, spin: -0.12, angle: 2.2 },
@@ -224,7 +208,7 @@ function initializeSolarSystem() {
   }
 
   function updatePointer(event) {
-    const bounds = renderer.domElement.getBoundingClientRect();
+    const bounds = canvas.getBoundingClientRect();
     pointer.x = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
     pointer.y = -((event.clientY - bounds.top) / bounds.height) * 2 + 1;
     label.style.left = `${event.clientX - bounds.left}px`;
@@ -246,27 +230,27 @@ function initializeSolarSystem() {
     label.hidden = false;
   }
 
-  renderer.domElement.addEventListener("pointermove", event => {
+  canvas.addEventListener("pointermove", event => {
     const planet = planetAtPointer(event);
-    renderer.domElement.style.cursor = planet ? "pointer" : "grab";
+    canvas.style.cursor = planet ? "pointer" : "grab";
     showPlanetLabel(planet || selectedPlanet);
   });
 
-  renderer.domElement.addEventListener("pointerdown", () => {
-    viewer.focus({ preventScroll: true });
+  canvas.addEventListener("pointerdown", () => {
+    canvas.focus({ preventScroll: true });
   });
 
-  renderer.domElement.addEventListener("pointerleave", () => {
-    renderer.domElement.style.cursor = "grab";
+  canvas.addEventListener("pointerleave", () => {
+    canvas.style.cursor = "grab";
     if (!selectedPlanet) label.hidden = true;
   });
 
-  renderer.domElement.addEventListener("click", event => {
+  canvas.addEventListener("click", event => {
     selectedPlanet = planetAtPointer(event);
     showPlanetLabel(selectedPlanet);
   });
 
-  viewer.addEventListener("keydown", event => {
+  canvas.addEventListener("keydown", event => {
     const key = event.key;
     if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "+", "=", "-", "_", "r", "R"].includes(key)) return;
     event.preventDefault();
@@ -287,31 +271,52 @@ function initializeSolarSystem() {
     controls.update();
   });
 
-  resetButton.addEventListener("click", resetCamera);
-  motionButton.addEventListener("click", () => setMotionPaused(!motionPaused));
-  prefersReducedMotion.addEventListener("change", event => setMotionPaused(event.matches));
-
   const resizeObserver = new ResizeObserver(resize);
-  resizeObserver.observe(viewer);
-
   const visibilityObserver = new IntersectionObserver(entries => {
     isVisible = entries[0]?.isIntersecting ?? true;
   }, { threshold: 0.01 });
-  visibilityObserver.observe(viewer);
 
-  renderer.domElement.addEventListener("webglcontextlost", event => {
-    event.preventDefault();
-    showError();
-  });
+  const listeners = new AbortController();
+  const { signal } = listeners;
+  let frame;
 
-  const clock = new THREE.Clock();
+  function dispose() {
+    window.cancelAnimationFrame(frame);
+    listeners.abort();
+    resizeObserver.disconnect();
+    visibilityObserver.disconnect();
+    controls.dispose();
+    renderer.dispose();
+    label.hidden = true;
+  }
+
+  // Only attach the canvas after WebGL has rendered a complete frame.
+  try {
+    resize();
+    renderer.render(scene, camera);
+    if (renderer.getContext().isContextLost()) throw new Error("WebGL context lost");
+  } catch (error) {
+    dispose();
+    throw error;
+  }
+
   setMotionPaused(motionPaused);
-  resize();
-  loading.hidden = true;
+  resetButton.addEventListener("click", resetCamera, { signal });
+  motionButton.addEventListener("click", () => setMotionPaused(!motionPaused), { signal });
+  prefersReducedMotion.addEventListener("change", event => setMotionPaused(event.matches), { signal });
+  resizeObserver.observe(viewer);
+  visibilityObserver.observe(viewer);
+  canvas.addEventListener("webglcontextlost", event => {
+    event.preventDefault();
+    dispose();
+    onContextLost();
+  }, { once: true });
 
-  function animate() {
-    window.requestAnimationFrame(animate);
-    const delta = Math.min(clock.getDelta(), 0.05);
+  let previousTime = performance.now();
+  function animate(time) {
+    frame = window.requestAnimationFrame(animate);
+    const delta = Math.max(0, Math.min((time - previousTime) / 1000, 0.05));
+    previousTime = time;
     if (!isVisible) return;
 
     if (!motionPaused) {
@@ -329,19 +334,6 @@ function initializeSolarSystem() {
     renderer.render(scene, camera);
   }
 
-  animate();
-
-  function showError() {
-    loading.hidden = true;
-    errorMessage.hidden = false;
-    motionButton.disabled = true;
-    resetButton.disabled = true;
-  }
-}
-
-function showError() {
-  if (loading) loading.hidden = true;
-  if (errorMessage) errorMessage.hidden = false;
-  if (motionButton) motionButton.disabled = true;
-  if (resetButton) resetButton.disabled = true;
+  frame = window.requestAnimationFrame(animate);
+  return canvas;
 }
