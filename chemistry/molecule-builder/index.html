@@ -12,7 +12,7 @@
   <script defer src="molecule.js"></script>
   <script defer src="drawing.js"></script>
   <script defer src="naming.js"></script>
-  <script defer src="builder.js?v=finish-1"></script>
+  <script defer src="builder.js?v=finish-2"></script>
   <script defer src="../../js/site-analytics.js"></script>
 </head>
 <body class="midnight-theme">
@@ -43,7 +43,7 @@
       </div>
     </header>
 
-    <section class="workbench" aria-label="Molecule editor">
+    <section class="workbench" aria-label="Molecule editor" inert>
       <aside aria-label="Drawing tools">
         <div class="tabs" aria-label="Tool categories">
           <button data-panel="bonds" aria-pressed="true">Bonds</button>
@@ -87,8 +87,8 @@
               <circle cx="170" cy="41" r="4" fill="var(--mint)"/>
               <path d="m173 45 6 27 5-9 9 13 5-4-9-12 10-2Z" stroke="#081b31" stroke-width="2" fill="var(--mint)"/>
             </svg>
-            <strong>Click to place your first carbon</strong>
-            <span>Keep clicking to build a chain, or choose a ring.</span>
+            <strong>Loading drawing tools…</strong>
+            <span></span>
           </div>
           <div class="zoom">
             <button id="minus" title="Zoom out" aria-label="Zoom out">−</button>

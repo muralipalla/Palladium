@@ -17,7 +17,7 @@ async function check(browser, touch) {
   await page.goto(new URL("chemistry/modules.html", root).href);
   const press = (selector, position) => touch ? page.tap(selector, { position }) : page.click(selector, { position });
   await press('a[href="molecule-builder/index.html"]');
-  await page.waitForSelector("#finish");
+  await page.waitForSelector('.workbench:not([inert]) #canvas[data-mode="1"]');
   const canvas = page.locator("#canvas");
   const formula = () => page.textContent("#formula");
   const mode = () => canvas.getAttribute("data-mode");

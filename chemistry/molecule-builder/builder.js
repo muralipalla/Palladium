@@ -366,4 +366,5 @@
 
   new ResizeObserver(() => { fit(false); render(); }).observe(canvas);
   choose("1");
+  $(".workbench").removeAttribute("inert");
 })();
