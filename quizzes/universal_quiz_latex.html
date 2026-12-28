@@ -390,7 +390,7 @@
   <script defer src="../js/site-analytics.js"></script>
   <link rel="stylesheet" href="../styles/quiz-timer.css?v=midnight-1">
   <link rel="stylesheet" href="../css/practice-rewards.css?v=midnight-1">
-  <link id="physicsTheme" rel="stylesheet" href="../styles/physics-quiz.css" media="not all">
+  <link id="physicsTheme" rel="stylesheet" href="../styles/physics-quiz.css?v=motion-in-a-plane" media="not all">
   <script>
     const isPhysicsQuiz = new URLSearchParams(window.location.search).get("subject")?.toLowerCase() === "physics";
     if (isPhysicsQuiz) {
@@ -532,10 +532,10 @@
     <div id="resultArea" style="display:none;"></div>
   </div>
 
-  <dialog id="motionGraphDialog" class="motion-graph-dialog" aria-label="Enlarged motion graph">
-    <form method="dialog"><button type="submit">Close graph</button></form>
-    <p>Graph at full size. Scroll sideways on smaller screens to see the whole graph.</p>
-    <div class="motion-graph-scroll" tabindex="0" role="region" aria-label="Full-size graph, scroll horizontally">
+  <dialog id="motionGraphDialog" class="motion-graph-dialog" aria-label="Enlarged figure">
+    <form method="dialog"><button type="submit">Close</button></form>
+    <p>Scroll sideways on smaller screens to see the full figure.</p>
+    <div class="motion-graph-scroll" tabindex="0" role="region" aria-label="Full-size figure, scroll horizontally">
       <img id="enlargedMotionGraph" width="560" height="390" alt="">
     </div>
   </dialog>
@@ -7761,7 +7761,7 @@
       document.title = "Kinematics | Palladium";
       document.getElementById("quizTitle").textContent = "Kinematics";
       document.getElementById("quizSubtitle").textContent = "Choose topics and the number of questions for your practice.";
-      document.getElementById("setupNote").textContent = "Up to 10 questions are selected for you. Change the number beside each topic to choose what to practise. Check Answer shows an explanation.";
+      document.getElementById("setupNote").textContent = "Start with 10 mixed questions, change the counts, or use Only this topic to select a full set. Check Answer shows the worked solution.";
       document.getElementById("toolsToggleBtn").style.display = "none";
     }
 
@@ -7884,16 +7884,25 @@
       await typesetElement(element);
     }
 
+    function questionPrompt(q) {
+      const prompt = q.promptLatex || q.promptMd || q.prompt || "";
+      if (!isPhysicsQuiz || !q.figure) return prompt;
+      const { image, alt } = q.figure;
+      return prompt + `<img class="motion-question-graph motion-diagram" src="${escapeHtml(image)}"
+        width="560" height="280" alt="${escapeHtml(alt)}">`;
+    }
+
     function addMotionGraphControls(element) {
       element.querySelectorAll("img.motion-question-graph").forEach(image => {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "motion-graph-open";
-        button.textContent = "Enlarge graph";
+        button.textContent = image.classList.contains("motion-diagram") ? "Enlarge figure" : "Enlarge graph";
         button.addEventListener("click", event => {
           event.preventDefault();
           event.stopPropagation();
           const enlarged = document.getElementById("enlargedMotionGraph");
+          enlarged.height = Number(image.getAttribute("height"));
           enlarged.src = image.src;
           enlarged.alt = image.alt;
           document.getElementById("motionGraphDialog").showModal();
@@ -8038,6 +8047,8 @@
               ${escapeHtml(group.topicId)} · ${escapeHtml(group.chapterName)} · ${escapeHtml(group.difficulty)} · ${group.questions.length} available
             </div>
           </div>
+          ${isPhysicsQuiz ? `<button type="button" class="topic-only" data-index="${index}"
+            aria-label="Only this topic — ${escapeHtml(group.topic)} (${escapeHtml(group.difficulty)})">Only this topic</button>` : ""}
           <input
             class="topic-count"
             type="number"
@@ -8050,6 +8061,15 @@
         </div>
       `).join("");
 
+      list.querySelectorAll(".topic-only").forEach(button => {
+        button.addEventListener("click", () => {
+          list.querySelectorAll(".topic-count").forEach(input => {
+            input.value = input.dataset.index === button.dataset.index ? input.max : 0;
+          });
+          updateSelectedCount();
+          document.getElementById("startQuizBtn").focus();
+        });
+      });
       document.querySelectorAll(".topic-count").forEach(input => {
         input.addEventListener("input", updateSelectedCount);
         input.addEventListener("change", () => {
@@ -8192,7 +8212,7 @@
       instructions.textContent = q.bankInstructions || "";
       instructions.hidden = !q.bankInstructions;
 
-      await renderLatexText(q.promptLatex || q.promptMd || q.prompt || "", document.getElementById("question"));
+      await renderLatexText(questionPrompt(q), document.getElementById("question"));
 
       const hints = q.hintsLatex || q.hintsMd || q.hints || [];
       const hintBox = document.getElementById("hint");
@@ -8540,7 +8560,7 @@
         currentQuiz.forEach((q, i) => {
           const answer = getCorrectAnswerFor(q);
           const explanation = q.explanationLatex || q.explanationMd || q.explanation || "";
-          const prompt = q.promptLatex || q.promptMd || q.prompt || "";
+          const prompt = questionPrompt(q);
           summary += `<details><summary>${i + 1}. ${prompt}</summary><p><strong>Correct answer:</strong> ${answer}</p><p>${explanation}</p></details>`;
         });
         summary += `</section>`;

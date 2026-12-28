@@ -285,7 +285,14 @@ function testPagesAndQuestionIntegrity() {
     for (const name of names) assert.equal(literal(read('quizzes/' + file), name), literal(before, name), file + ': educational data changed');
   }
   const changedData = cp.execFileSync('git', ['diff', '--name-only', '--diff-filter=a', 'HEAD', '--', 'assets/data', 'assets/graphs'], { cwd: root, encoding: 'utf8' }).trim().split('\n').filter(Boolean);
-  assert.deepEqual(changedData.filter(file => !['assets/data/question_banks/PHYSICS_BANK.md', 'assets/data/question_banks/maths_calculus.json', 'assets/data/question_banks/maths_exponents.json', 'assets/data/question_banks/maths_logarithms.json'].includes(file)), [], 'Other existing banks and scientific graphs must remain unchanged');
+  const indexFile = 'assets/data/question_banks/questionbank_index.json';
+  assert.deepEqual(changedData.filter(file => ![indexFile, 'assets/data/question_banks/PHYSICS_BANK.md', 'assets/data/question_banks/maths_calculus.json', 'assets/data/question_banks/maths_exponents.json', 'assets/data/question_banks/maths_logarithms.json'].includes(file)), [], 'Other existing banks and scientific graphs must remain unchanged');
+  if (changedData.includes(indexFile)) {
+    const before = JSON.parse(cp.execFileSync('git', ['show', 'HEAD:' + indexFile], { cwd: root, encoding: 'utf8' }));
+    const after = JSON.parse(read(indexFile));
+    assert.deepEqual(after.banks.splice(before.banks.length).map(bank => bank.id), ['physics-projectile-motion', 'physics-circular-motion']);
+    assert.deepEqual(after, before, 'Existing bank registrations must be preserved');
+  }
   if (changedData.includes('assets/data/question_banks/maths_calculus.json')) {
     const original = JSON.parse(cp.execFileSync('git', ['show', 'HEAD:assets/data/question_banks/maths_calculus.json'], { cwd: root, encoding: 'utf8' }));
     const revised = JSON.parse(read('assets/data/question_banks/maths_calculus.json'));

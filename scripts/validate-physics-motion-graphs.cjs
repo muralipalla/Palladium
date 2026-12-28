@@ -141,8 +141,8 @@ const physicsQuestions = index.banks.filter(item => item.subject === "Physics").
   const data = JSON.parse(read(item.file.slice(3)));
   return (Array.isArray(data) ? data : data.questions).map(q => ({ ...q, bankId: item.id, selectionGroup: item.selectionGroup || null }));
 });
-assert.equal(physicsQuestions.length, 80);
-assert.equal(new Set(physicsQuestions.map(q => q.id)).size, 80);
+assert.equal(physicsQuestions.length, 120);
+assert.equal(new Set(physicsQuestions.map(q => q.id)).size, 120);
 assert.equal(index.banks.filter(item => item.subject === "Chemistry").length, 1);
 
 // Exercise the actual selection function rather than duplicating its grouping rules.
@@ -152,7 +152,11 @@ assert.ok(groupFunction.startsWith("    function buildTopicGroups()"));
 assert.ok(quizPage.includes("selectionGroup: bank.selectionGroup || null"));
 const buildGroups = new Function("allQuestions", "let topicGroups = [];\n" + groupFunction + "\nbuildTopicGroups(); return topicGroups;");
 const groups = buildGroups(physicsQuestions);
-assert.equal(groups.length, 5, "Four existing Physics rows plus one graphical row");
+assert.equal(groups.length, 7);
+assert.deepEqual(groups.filter(g => g.chapterId === "PH-M2").map(g => [g.topicId, g.topic, g.questions.length]), [
+  ["PH-M2-C1", "Projectile motion", 20],
+  ["PH-M2-C2", "Circular motion", 20]
+]);
 const graphical = groups.filter(group => group.bankId === graphBank.id);
 assert.equal(graphical.length, 1);
 assert.equal(graphical[0].topic, "Graphical questions");
@@ -165,12 +169,13 @@ for (const question of graphical[0].questions) {
   assert.equal(question.difficulty, original.difficulty);
   assert.equal(question.answerLatex, original.answerLatex);
 }
-const legacy = physicsQuestions.filter(q => q.bankId !== graphBank.id);
-assert.deepEqual(groups.filter(group => group.bankId !== graphBank.id), buildGroups(legacy), "Existing Physics groups stay unchanged");
-assert.deepEqual(groups.filter(group => group.bankId !== graphBank.id).map(group => group.questions.length), [10, 10, 20, 20]);
+const originalMotion = item => item.bankId !== graphBank.id && item.chapterId !== "PH-M2";
+const legacy = physicsQuestions.filter(originalMotion);
+assert.deepEqual(groups.filter(originalMotion), buildGroups(legacy), "Existing Physics groups stay unchanged");
+assert.deepEqual(groups.filter(originalMotion).map(group => group.questions.length), [10, 10, 20, 20]);
 const chemistryBank = index.banks.find(item => item.subject === "Chemistry");
 const chemistryData = JSON.parse(read(chemistryBank.file.slice(3)));
 const chemistryQuestions = (Array.isArray(chemistryData) ? chemistryData : chemistryData.questions).map(q => ({ ...q, bankId: chemistryBank.id }));
 const groupSummary = source => buildGroups(source).map(({ questions, ...group }) => ({ ...group, questionIds: questions.map(q => q.id) }));
 assert.deepEqual(groupSummary(chemistryQuestions), groupSummary(chemistryQuestions.map(q => ({ ...q, selectionGroup: null }))), "Optional grouping leaves Chemistry unchanged");
-console.log("PASS: 20 independently solved graph questions, unique correct choices and SI units; all 20 SVGs match their labelled axes, points and exact tangent; one Graphical questions group of 20; all three Physics banks load with 80 unique questions; existing Physics and Chemistry groups unchanged.");
+console.log("PASS: 20 independently solved graph questions and calibrated SVGs. Seven Kinematics groups load with 120 unique questions. Existing Physics and Chemistry groups are unchanged.");
