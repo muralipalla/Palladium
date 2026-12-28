@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06162f">
+  <meta name="description" content="Read 30 skeletal drawings of alkanes, alkenes and alkynes. Identify each hydrocarbon by its IUPAC name.">
+  <title>Hydrocarbon Names Quiz | Chemistry Quizzes | Palladium</title>
+  <link rel="canonical" href="https://muralipalla.github.io/Palladium/quizzes/hydrocarbon-names.html">
+  <link rel="stylesheet" href="../css/midnight.css">
+  <link rel="stylesheet" href="../styles/maths_vector_quiz.css?v=midnight-1">
+  <link rel="stylesheet" href="../styles/quiz-timer.css?v=midnight-1">
+  <link rel="stylesheet" href="../css/practice-rewards.css?v=midnight-1">
+  <link rel="stylesheet" href="../styles/hydrocarbon-quiz.css">
+  <script defer src="../js/site-analytics.js"></script>
+</head>
+<body class="midnight-theme" data-quiz-id="hydrocarbon-names-v1" data-mode="names">
+  <header>
+    <nav class="quiz-topbar" aria-label="Quiz navigation">
+      <a class="palladium-brand" href="../index.html" aria-label="Palladium learning lab — Home">
+        <span class="palladium-mark" aria-hidden="true"><span class="palladium-number">46</span><span class="palladium-symbol">Pd</span></span>
+        <span class="palladium-name">Palla<span class="palladium-dium">dium</span></span>
+      </a>
+      <a class="back-link" href="../chemistry/quizzes.html">Chemistry Quizzes</a>
+    </nav>
+  </header>
+  <main class="quiz-shell">
+    <header class="quiz-heading">
+      <p class="eyebrow">Organic chemistry · 30 questions</p>
+      <h1>Hydrocarbon Names</h1>
+      <p class="intro">Choose the IUPAC name for each skeletal drawing. Focus on connectivity and omit E/Z and R/S descriptors. Each name earns one mark.</p>
+      <div class="study-links">
+        <a href="hydrocarbon-formulas.html">Hydrocarbon Formulas Quiz</a>
+        <a href="../chemistry/concepts/organic-nomenclature.html">Nomenclature notes</a>
+      </div>
+    </header>
+    <div class="tools">
+      <details>
+        <summary>How to read a drawing</summary>
+        <p>Each line end, corner and junction represents a carbon atom. Parallel lines show a double or triple bond between the same two atoms. Count both ends of a triple bond even when the chain runs straight through it.</p>
+        <p>Trace the longest chain that includes the double or triple bond, if present. Give that bond the lowest possible position before considering the branches. For an alkane, compare branch positions in order from each end.</p>
+        <p>Both quizzes use the same 10 alkanes, 10 alkenes and 10 alkynes. The order changes within each level.</p>
+      </details>
+      <details>
+        <summary>Stopwatch</summary>
+        <div data-quiz-timer></div>
+      </details>
+    </div>
+    <section class="quiz-card" aria-label="Hydrocarbon Names quiz">
+      <p id="loadStatus" class="screen" role="status">Loading the quiz…</p>
+      <section id="quizScreen" class="screen" hidden>
+        <div class="quiz-meta"><span id="progress" aria-live="polite"></span><span id="level"></span></div>
+        <div class="progress-track" aria-hidden="true"><div id="progressBar" class="progress-bar"></div></div>
+        <h2 id="question" tabindex="-1">What is the IUPAC name of this hydrocarbon?</h2>
+        <div id="structure" class="drawing"></div>
+        <details class="quiz-hint">
+          <summary>Hint · Show carbon positions</summary>
+          <p id="hint"></p>
+        </details>
+        <div class="options" id="options" role="group" aria-labelledby="question"></div>
+
+        <div class="quiz-navigation">
+          <button id="prevBtn" type="button" class="action-button secondary">Previous</button>
+          <span id="quizStatus" role="status"></span>
+          <button id="nextBtn" type="button" class="action-button">Next</button>
+          <button id="submitBtn" type="button" class="action-button" hidden>Submit</button>
+        </div>
+        <p id="feedback" role="alert"></p>
+      </section>
+      <section id="resultScreen" class="screen result-screen" hidden>
+        <h2 id="resultTitle" tabindex="-1">Result</h2>
+        <div data-practice-result hidden></div>
+        <div class="result-grid">
+          <div class="result-box"><strong id="finalScore"></strong><span>marks</span></div>
+          <div class="result-box"><strong id="finalPercent"></strong><span>score</span></div>
+          <div class="result-box"><strong id="finalTime"></strong><span>time</span></div>
+        </div>
+        <p id="breakdown"></p>
+        <div class="result-actions">
+          <button id="againBtn" type="button" class="action-button">New quiz</button>
+          <a class="all-quizzes-link" href="hydrocarbon-formulas.html">Try the Hydrocarbon Formulas Quiz</a>
+        </div>
+        <h3>Answers and explanations</h3>
+        <p class="review-key">The numbers mark one valid numbering of the parent chain.</p>
+        <label id="filter"><input type="checkbox" id="missed"> Only show questions to revisit</label>
+        <div id="reviewList" class="review-list"></div>
+        <a class="all-quizzes-link" href="#resultTitle">Back to result</a>
+      </section>
+    </section>
+  </main>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.2/dist/umd/supabase.min.js"></script>
+  <script defer src="../js/supabase-client.js"></script>
+  <script defer src="../js/quiz-timer.js?v=stopwatch-1"></script>
+  <script defer src="../js/progress-store.js?v=focus-rewards-1"></script>
+  <script defer src="../js/practice-rewards.js?v=mugambo-comic-1"></script>
+  <script defer src="../js/hydrocarbon-bank.js"></script>
+  <script defer src="../js/hydrocarbon-drawing.js"></script>
+  <script defer src="../js/hydrocarbon-quiz.js"></script>
+</body>
+</html>

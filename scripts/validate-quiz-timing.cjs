@@ -264,9 +264,11 @@ function literal(text, name) {
 
 function testPagesAndQuestionIntegrity() {
   const pages = fs.readdirSync(path.join(root, 'quizzes')).filter(file => file.endsWith('.html') && read('quizzes/' + file).includes('../js/progress-store.js'));
-  assert.equal(pages.length, 29);
+  assert.equal(pages.length, 31);
   assert.ok(pages.includes("geometric_progressions_quiz.html"));
   assert.ok(pages.includes("organic-nomenclature.html"));
+  assert.ok(pages.includes("hydrocarbon-formulas.html"));
+  assert.ok(pages.includes("hydrocarbon-names.html"));
   for (const grade of ['xi', 'xii']) assert.ok(pages.includes('cbse-' + grade + '-vocabulary.html'));
   const timedPages = [...pages, 'einstein_two_mile_trap.html', 'calculus_evaluation_of_limits.html'];
   for (const file of timedPages) {

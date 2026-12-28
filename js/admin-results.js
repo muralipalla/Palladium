@@ -27,6 +27,8 @@
     "physics-daily-practice-v1": "Custom Physics Quiz",
     "ionic-formula-v1": "Ionic Formula Quiz",
     "organic-nomenclature-v1": "Nomenclature in Organic Chemistry",
+    "hydrocarbon-formulas-v1": "Hydrocarbon Formulas",
+    "hydrocarbon-names-v1": "Hydrocarbon Names",
     "multiplication-practice-v1": "Multiplication Practice",
     "oxidation-numbers-v1": "Oxidation Numbers",
     "trig-angles-v1": "Trigonometric Angles",
