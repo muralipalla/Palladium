@@ -1,0 +1,433 @@
+[
+  {
+    "id": "geometric-progressions",
+    "quizId": "geometric-progressions-v1",
+    "title": "Geometric Progressions",
+    "questionCount": 10,
+    "marksPerQuestion": 1,
+    "showExplanations": true,
+    "questions": [
+      {
+        "id": "gp-01",
+        "prompt": "Which list of four numbers forms a geometric progression (GP)?",
+        "options": ["2, 5, 8, 11", "3, −6, 12, −24", "1, 4, 9, 16", "8, 4, 2, 0"],
+        "answer": "3, −6, 12, −24",
+        "hint": "Divide each term after the first by the one just before it. Look for three equal ratios.",
+        "explanation": "Multiplying by −2 takes 3 to −6, then −6 to 12, then 12 to −24. The other lists change ratio at least once."
+      },
+      {
+        "id": "gp-02",
+        "prompt": "What is the common ratio of the GP 81, 27, 9, 3, …?",
+        "options": ["3", "−3", "1/3", "−1/3"],
+        "answer": "1/3",
+        "hint": "Use the second term as the numerator and the first as the denominator.",
+        "explanation": "The common ratio is 27/81 = 1/3. Multiplying 27 by 1/3 gives the next term, 9."
+      },
+      {
+        "id": "gp-03",
+        "prompt": "What is the next term of the GP −48, 24, −12, 6, …?",
+        "options": ["3", "−3", "−6", "−12"],
+        "answer": "−3",
+        "hint": "Look at how the sign and the magnitude change at each step.",
+        "explanation": "The ratio is −12/24 = −1/2. The next term is 6 × (−1/2) = −3."
+      },
+      {
+        "id": "gp-04",
+        "prompt": "A GP begins with −5, −5, −5. What is its 100th term?",
+        "options": ["−500", "5", "0", "−5"],
+        "answer": "−5",
+        "hint": "Which multiplier leaves a nonzero number unchanged?",
+        "explanation": "The ratio is 1, so every term is −5. Multiplying −5 by 100 would give the sum of 100 terms."
+      },
+      {
+        "id": "gp-05",
+        "prompt": "What is the sixth term of the GP 2, 6, 18, …?",
+        "options": ["486", "162", "1458", "728"],
+        "answer": "486",
+        "hint": "Count the multiplications needed to go from the first term to the sixth.",
+        "explanation": "The ratio is 3. Starting at 2 and multiplying by 3 five times gives 2 × 3⁵ = 486."
+      },
+      {
+        "id": "gp-06",
+        "prompt": "A GP has first term 5 and common ratio −2. What is its seventh term?",
+        "options": ["−320", "320", "−640", "160"],
+        "answer": "320",
+        "hint": "Check whether the number of negative factors is odd or even.",
+        "explanation": "There are six steps from the first term to the seventh. Since (−2)⁶ = 64, the term is 5 × 64 = 320."
+      },
+      {
+        "id": "gp-07",
+        "prompt": "Which term of the GP 4, 8, 16, … is equal to 512?",
+        "options": ["6th", "7th", "8th", "9th"],
+        "answer": "8th",
+        "hint": "Divide 512 by the first term. How many doublings does this represent?",
+        "explanation": "512 ÷ 4 = 128 = 2⁷. Seven doublings after the first term give the eighth term."
+      },
+      {
+        "id": "gp-08",
+        "prompt": "A GP starts at 96 and has common ratio 1/2. Which is the first term strictly less than 12?",
+        "mathPrompt": {
+          "before": "A GP starts at 96 and has common ratio ",
+          "tex": "\\frac{1}{2}",
+          "after": ". Which is the first term strictly less than 12?"
+        },
+        "options": ["12", "6", "3", "1.5"],
+        "answer": "6",
+        "hint": "Halve each term until you cross the stated bound. Check the term just before it.",
+        "explanation": "The terms are 96, 48, 24, 12, 6 and so on. The fourth term equals 12, so it fails the strict inequality. The next term, 6, is the first one below 12."
+      },
+      {
+        "id": "gp-09",
+        "prompt": "Which expression gives the nth term of the GP 7, 14, 28, … for n = 1, 2, 3, …?",
+        "options": ["7 × 2ⁿ", "2 × 7ⁿ⁻¹", "7 × 2ⁿ⁻¹", "7n"],
+        "answer": "7 × 2ⁿ⁻¹",
+        "hint": "Test the first three indices. Two of the expressions agree at both n = 1 and n = 2.",
+        "explanation": "Start with 7 and double it n − 1 times to get 7 × 2ⁿ⁻¹. The expression 7n gives 21 at n = 3, but the third term is 28.",
+        "mathOptions": {
+          "7 × 2ⁿ": "7\\times 2^n",
+          "2 × 7ⁿ⁻¹": "2\\times 7^{n-1}",
+          "7 × 2ⁿ⁻¹": "7\\times 2^{n-1}",
+          "7n": "7n"
+        }
+      },
+      {
+        "id": "gp-10",
+        "prompt": "For n = 1, 2, 3, … the nth term of a GP is 3 × 4ⁿ. What is its first term?",
+        "options": ["3", "4", "12", "48"],
+        "answer": "12",
+        "hint": "Substitute the first allowed value of n.",
+        "explanation": "The first index is 1. The first term is 3 × 4 = 12. The coefficient 3 would be the value at index 0.",
+        "mathPrompt": {
+          "before": "For n = 1, 2, 3, … the nth term of a GP is ",
+          "tex": "3\\times 4^n",
+          "after": ". What is its first term?"
+        }
+      },
+      {
+        "id": "gp-11",
+        "prompt": "The fourth term of a GP is 54 and its common ratio is 3. What is the first term?",
+        "options": ["18", "6", "2", "162"],
+        "answer": "2",
+        "hint": "Work backwards one position at a time, dividing by the common ratio.",
+        "explanation": "Starting at the fourth term and dividing by 3 three times gives 54 → 18 → 6 → 2."
+      },
+      {
+        "id": "gp-12",
+        "prompt": "The third term of a GP is 12 and the sixth term is −96. What is the real common ratio?",
+        "options": ["−8", "2", "−2", "−4"],
+        "answer": "−2",
+        "hint": "How many factors of the ratio separate the third and sixth terms?",
+        "explanation": "Three steps give 12 × r³ = −96, so r³ = −8. The only real cube root is −2."
+      },
+      {
+        "id": "gp-13",
+        "prompt": "A GP has second term 6 and fourth term 54. Which list gives all possible real common ratios?",
+        "options": ["3 only", "−3 only", "9 and −9", "3 and −3"],
+        "answer": "3 and −3",
+        "hint": "Going forward two positions multiplies a term by the square of the ratio.",
+        "explanation": "Dividing the fourth term by the second gives r² = 54/6 = 9. Both 3 and −3 work. The corresponding first terms are 2 and −2."
+      },
+      {
+        "id": "gp-14",
+        "prompt": "All terms of a GP are positive. Its third term is 20 and its fifth term is 80. What is its second term?",
+        "options": ["5", "10", "40", "−10"],
+        "answer": "10",
+        "hint": "Use the two given terms to find the positive ratio, then go back one step.",
+        "explanation": "Two steps multiply 20 by 4, so r² = 4. Positivity gives r = 2. The second term is 20 ÷ 2 = 10."
+      },
+      {
+        "id": "gp-15",
+        "prompt": "The fifth term of a GP is −7 and its common ratio is −3. What is the eighth term?",
+        "options": ["−189", "63", "189", "−63"],
+        "answer": "189",
+        "hint": "Count the steps from position 5 to position 8. You do not need the first term.",
+        "explanation": "Multiplying by −3 three times takes −7 to 21, then −63, then 189."
+      },
+      {
+        "id": "gp-16",
+        "prompt": "A GP has common ratio −4 and a nonzero first term. If you keep only the terms in odd positions, what is the common ratio of the new GP?",
+        "options": ["−8", "8", "−16", "16"],
+        "answer": "16",
+        "hint": "Each step in the shorter list spans two steps in the original GP.",
+        "explanation": "Between successive retained terms the multiplier is (−4) × (−4) = 16. The two sign changes cancel."
+      },
+      {
+        "id": "gp-17",
+        "prompt": "The terms of a finite GP with at least two nonzero terms are written in reverse order. Its original common ratio was −2. What is the new ratio?",
+        "options": ["−1/2", "1/2", "2", "−2"],
+        "answer": "−1/2",
+        "hint": "Reversing a step undoes multiplication by the original common ratio.",
+        "explanation": "To move back one place, divide by −2. That is equivalent to multiplying by −1/2."
+      },
+      {
+        "id": "gp-18",
+        "prompt": "A GP of nonzero terms has common ratio 3. Multiply every term by −2. What is the new common ratio?",
+        "options": ["−6", "6", "3", "−3"],
+        "answer": "3",
+        "hint": "Write the first two new terms using a for the original first term. Divide the second by the first.",
+        "explanation": "The first two terms change from a and 3a to −2a and −6a. The common factor −2 cancels when dividing, leaving a ratio of 3."
+      },
+      {
+        "id": "gp-19",
+        "prompt": "The first two terms of a GP add to 28. The common ratio is 3. What is the third term?",
+        "options": ["21", "63", "84", "7"],
+        "answer": "63",
+        "hint": "Call the first term a. The second term is three times as large.",
+        "explanation": "The first two terms satisfy a + 3a = 28, so a = 7. The next two terms are 21 and 63."
+      },
+      {
+        "id": "gp-20",
+        "prompt": "A GP has second term 4 and fifth term 108. What is the sum of the third and fourth terms?",
+        "options": ["16", "36", "48", "52"],
+        "answer": "48",
+        "hint": "Find the multiplier for one step from the multiplier for three steps.",
+        "explanation": "Over three steps the multiplier is 108/4 = 27, so the real ratio is 3. The missing terms are 12 and 36. Their sum is 48."
+      },
+      {
+        "id": "gp-21",
+        "prompt": "What is the geometric mean of 12 and 27?",
+        "options": ["15", "18", "19.5", "39"],
+        "answer": "18",
+        "hint": "The geometric mean of two positive numbers is the positive square root of their product.",
+        "explanation": "The product is 12 × 27 = 324. Its positive square root is 18, so 12, 18, 27 form a GP with ratio 3/2."
+      },
+      {
+        "id": "gp-22",
+        "prompt": "Which pair of positive numbers, inserted in the order shown between 2 and 54, makes a four-term GP?",
+        "options": ["6, 18", "4, 8", "18, 36", "6, 27"],
+        "answer": "6, 18",
+        "hint": "Two inserted numbers create three equal ratio steps.",
+        "explanation": "Three steps multiply the first term by 54/2 = 27. The ratio is 3, so the progression is 2, 6, 18, 54."
+      },
+      {
+        "id": "gp-23",
+        "prompt": "Three positive geometric means are inserted between 1 and 81. What is the sum of the three inserted numbers?",
+        "options": ["27", "39", "40", "120"],
+        "answer": "39",
+        "hint": "Find the ratio over four steps. Exclude both endpoints from the sum.",
+        "explanation": "Since 3⁴ = 81, the positive progression is 1, 3, 9, 27, 81. The inserted terms add to 3 + 9 + 27 = 39."
+      },
+      {
+        "id": "gp-24",
+        "prompt": "The numbers 9, x, 16 are consecutive terms of a GP with a negative common ratio. What is x?",
+        "options": ["12", "−12", "−7", "−144"],
+        "answer": "−12",
+        "hint": "The middle term squared equals the product of its neighbours. Use the sign of the ratio to choose a root.",
+        "explanation": "The middle term satisfies x² = 9 × 16 = 144. Multiplying 9 by a negative ratio makes x negative, so x = −12."
+      },
+      {
+        "id": "gp-25",
+        "prompt": "For which value of x do x − 2, x, x + 3 form a GP in that order?",
+        "options": ["−6", "1", "5", "6"],
+        "answer": "6",
+        "hint": "Expand the product of the outside terms and equate it to the square of the middle term.",
+        "explanation": "Equating products gives x² = (x − 2)(x + 3) = x² + x − 6. Thus x = 6. The terms 4, 6, 9 have the same ratio 3/2."
+      },
+      {
+        "id": "gp-26",
+        "prompt": "Three consecutive real terms of a GP have product −125. What is the middle term?",
+        "options": ["−25", "−5", "5", "25"],
+        "answer": "−5",
+        "hint": "Replace the product of the two outside terms by the square of the middle term.",
+        "explanation": "If the middle term is b, the product of all three is b² × b = b³. Since b³ = −125, the middle term is −5."
+      },
+      {
+        "id": "gp-27",
+        "prompt": "In a GP, the second term is 3 and the eighth term is 192. What is the product of the fourth and sixth terms?",
+        "options": ["24", "195", "576", "1152"],
+        "answer": "576",
+        "hint": "Compare the sums of the position numbers in the two pairs.",
+        "explanation": "Both products contain two factors of the first term and eight factors of the ratio, since 1 + 7 = 3 + 5. The required product is 3 × 192 = 576."
+      },
+      {
+        "id": "gp-28",
+        "prompt": "Two positive numbers have arithmetic mean 13 and geometric mean 12. What is the difference between the larger and smaller numbers?",
+        "options": ["1", "5", "10", "12"],
+        "answer": "10",
+        "hint": "Find the sum and product. The square of the difference equals the square of the sum minus four times the product.",
+        "explanation": "The sum is 26 and the product is 144. The squared difference is 26² − 4 × 144 = 100. The positive difference is 10, as the numbers are 18 and 8."
+      },
+      {
+        "id": "gp-29",
+        "prompt": "What is the sum of the first six terms of the GP 3, 6, 12, …?",
+        "options": ["96", "189", "192", "381"],
+        "answer": "189",
+        "hint": "Double the sum and subtract the original sum. Which terms cancel?",
+        "explanation": "Let S = 3 + 6 + 12 + 24 + 48 + 96. Subtracting S from 2S cancels all but the endpoints, giving S = 192 − 3 = 189."
+      },
+      {
+        "id": "gp-30",
+        "prompt": "What is the sum of the first five terms of the GP 4, −8, 16, …?",
+        "options": ["−44", "20", "44", "124"],
+        "answer": "44",
+        "hint": "Write out all five terms with their signs before adding.",
+        "explanation": "The first five terms give 4 − 8 + 16 − 32 + 64 = 44. Adding the magnitudes instead would give 124."
+      },
+      {
+        "id": "gp-31",
+        "prompt": "What is the sum of the first five terms of the GP 80, 40, 20, …?",
+        "options": ["150", "155", "157.5", "160"],
+        "answer": "155",
+        "hint": "The ratio is less than 1, but the question stops after exactly five terms.",
+        "explanation": "Halving gives 80, 40, 20, 10, 5. Adding these five terms gives 155. The infinite sum would be 160."
+      },
+      {
+        "id": "gp-32",
+        "prompt": "A GP has first term 7 and common ratio 1. What is the sum of the first 12 terms?",
+        "options": ["7", "12", "77", "84"],
+        "answer": "84",
+        "hint": "Write out the first few terms. The usual sum formula with denominator 1 − r cannot be used when r = 1.",
+        "explanation": "Every term equals 7. Adding 12 copies of 7 gives 12 × 7 = 84."
+      },
+      {
+        "id": "gp-33",
+        "prompt": "How many terms of the GP 5, 10, 20, … must be added, starting with 5, to obtain 635?",
+        "options": ["6", "7", "8", "9"],
+        "answer": "7",
+        "hint": "Divide the target sum by 5, then add 1 to obtain a power of 2.",
+        "explanation": "The sum of n terms is 5 × (2ⁿ − 1). Dividing 635 by 5 gives 127, so 2ⁿ = 128 = 2⁷. Exactly seven terms are needed."
+      },
+      {
+        "id": "gp-34",
+        "prompt": "In a GP, the sum of the first four terms is 45 and the sum of the first five terms is 93. What is the fifth term?",
+        "options": ["3", "45", "48", "138"],
+        "answer": "48",
+        "hint": "Which term is included in the longer sum but absent from the shorter one?",
+        "explanation": "Subtract the two partial sums. The first four terms cancel, leaving the fifth term, 93 − 45 = 48."
+      },
+      {
+        "id": "gp-35",
+        "prompt": "The first three terms of a GP add to 14. The common ratio is 2. What is the sum of its first six terms?",
+        "options": ["28", "98", "112", "126"],
+        "answer": "126",
+        "hint": "Each term in the second group of three is three positions after its partner in the first group.",
+        "explanation": "The last three terms sum to 2³ × 14 = 112. Adding the first group gives 14 + 112 = 126."
+      },
+      {
+        "id": "gp-36",
+        "prompt": "An infinite geometric series has first term 8. Which common ratio gives a finite sum?",
+        "options": ["−3/2", "−1", "−3/4", "1"],
+        "answer": "−3/4",
+        "hint": "For a nonzero first term, compare the absolute value of each ratio with 1.",
+        "explanation": "A geometric series with a nonzero first term converges exactly when |r| < 1. Only −3/4 meets that condition. At either endpoint, 1 or −1, the terms do not approach zero."
+      },
+      {
+        "id": "gp-37",
+        "prompt": "What is the sum to infinity of 18 + 6 + 2 + … if the terms form a GP?",
+        "options": ["24", "26", "27", "54"],
+        "answer": "27",
+        "hint": "Find the ratio, check its magnitude, then divide the first term by 1 − r.",
+        "explanation": "The ratio is 1/3, whose magnitude is less than 1. The sum is 18 ÷ (1 − 1/3) = 18 ÷ (2/3) = 27."
+      },
+      {
+        "id": "gp-38",
+        "prompt": "What is the sum to infinity of the geometric series 12 − 6 + 3 − 1.5 + …?",
+        "options": ["6", "8", "9", "24"],
+        "answer": "8",
+        "hint": "Keep the negative sign of the common ratio when forming 1 − r.",
+        "explanation": "The ratio is −1/2, so the series converges. The denominator is 1 − (−1/2) = 3/2, giving 12 ÷ (3/2) = 8."
+      },
+      {
+        "id": "gp-39",
+        "prompt": "An infinite geometric series has first term 9 and sum 15. What is its common ratio?",
+        "options": ["2/5", "3/5", "−2/5", "5/3"],
+        "answer": "2/5",
+        "hint": "After removing the first term, the remaining series is a scaled copy of the original series.",
+        "explanation": "The remaining sum is 15 − 9 = 6. It equals 15r, so r = 6/15 = 2/5. Its magnitude is less than 1."
+      },
+      {
+        "id": "gp-40",
+        "prompt": "An infinite geometric series has common ratio −1/3 and sum 24. What is the first term?",
+        "mathPrompt": {
+          "before": "An infinite geometric series has common ratio ",
+          "tex": "-\\frac{1}{3}",
+          "after": " and sum 24. What is the first term?"
+        },
+        "options": ["8", "16", "18", "32"],
+        "answer": "32",
+        "hint": "Multiply the sum by 1 − r to recover the first term.",
+        "explanation": "The ratio has magnitude 1/3, so the sum exists. The first term is 24 × (1 + 1/3) = 24 × (4/3) = 32."
+      },
+      {
+        "id": "gp-41",
+        "prompt": "The infinite geometric series 16 + 8 + 4 + … has sum 32. How much of the sum remains after the first four terms?",
+        "options": ["1", "2", "4", "8"],
+        "answer": "2",
+        "hint": "The remainder is the sum of all terms from the fifth onwards, including the fifth.",
+        "explanation": "The first four terms add to 16 + 8 + 4 + 2 = 30. The remaining sum is 32 − 30 = 2. The fifth term alone is 1."
+      },
+      {
+        "id": "gp-42",
+        "prompt": "What happens to the partial sums of the series 5 − 5 + 5 − 5 + … as more terms are added?",
+        "options": ["They approach 0.", "They approach 5.", "They approach 2.5.", "They alternate between 5 and 0."],
+        "answer": "They alternate between 5 and 0.",
+        "hint": "Compare sums containing an even number of terms with sums containing an odd number.",
+        "explanation": "Each pair cancels. Every even partial sum is 0 and every odd partial sum is 5. These values remain distinct, so the series has no ordinary sum to infinity."
+      },
+      {
+        "id": "gp-43",
+        "prompt": "The decimal 0.272727… repeats the block 27 forever. Which fraction equals this decimal?",
+        "options": ["27/100", "3/11", "27/90", "27/1000"],
+        "answer": "3/11",
+        "hint": "Write the decimal as a sum starting with 0.27 + 0.0027 + 0.000027. How many places does each block shift?",
+        "explanation": "Each block shifts two decimal places, so the ratio is 1/100. The sum is (27/100) ÷ (1 − 1/100) = 27/99 = 3/11."
+      },
+      {
+        "id": "gp-44",
+        "prompt": "A sheet of paper starts as one layer. Each fold doubles the number of layers. How many layers are there after six folds?",
+        "options": ["12", "32", "64", "128"],
+        "answer": "64",
+        "hint": "The single layer is the starting state, before any folds.",
+        "explanation": "Six folds mean six doublings from 1. The number of layers is 1 × 2⁶ = 64."
+      },
+      {
+        "id": "gp-45",
+        "prompt": "A shop discounts an item priced at ₹2,000 by 10%. It then takes another 10% off the reduced price. What is the final price?",
+        "options": ["₹1,600", "₹1,620", "₹1,800", "₹1,980"],
+        "answer": "₹1,620",
+        "hint": "What fraction of the current price remains after each discount?",
+        "explanation": "Each reduction leaves 90% of the current price. The first discount gives ₹1,800 and the second gives ₹1,800 × 0.9 = ₹1,620."
+      },
+      {
+        "id": "gp-46",
+        "prompt": "Each of three filters transmits 80% of the light reaching it. With no other losses, what percentage of the original light passes through all three?",
+        "options": ["40%", "51.2%", "64%", "80%"],
+        "answer": "51.2%",
+        "hint": "Each filter acts on the light that passed through the previous one.",
+        "explanation": "The transmitted fraction is 0.8 × 0.8 × 0.8 = 0.512. Thus 51.2% of the original light emerges."
+      },
+      {
+        "id": "gp-47",
+        "prompt": "The first square in a pattern has side length 16 cm. Each new square has half the side length of the previous one. What is the area of the fourth square?",
+        "options": ["2 cm²", "4 cm²", "16 cm²", "32 cm²"],
+        "answer": "4 cm²",
+        "hint": "Find the fourth side length, then square it. Halving a side divides the area by four.",
+        "explanation": "The first four side lengths are 16, 8, 4 and 2 cm. The fourth area is 2 cm × 2 cm = 4 cm²."
+      },
+      {
+        "id": "gp-48",
+        "prompt": "On day 1, Meera saves ₹10. Each day she saves twice the amount she saved the day before. How much has she saved in total by the end of day 7?",
+        "options": ["₹640", "₹1,260", "₹1,270", "₹1,280"],
+        "answer": "₹1,270",
+        "hint": "Add all seven daily amounts. The deposit on the seventh day is just one term.",
+        "explanation": "The seven deposits in rupees are 10, 20, 40, 80, 160, 320 and 640. Their sum is ₹1,270."
+      },
+      {
+        "id": "gp-49",
+        "prompt": "A tile pattern has 3 tiles in its first row. Each new row has twice as many tiles as the previous row. What is the minimum number of rows needed to have at least 93 tiles in total?",
+        "options": ["4", "5", "6", "7"],
+        "answer": "5",
+        "hint": "Keep a running total of tiles. A total equal to the target is enough.",
+        "explanation": "The first four rows contain 3 + 6 + 12 + 24 = 45 tiles. The fifth adds 48, bringing the total to exactly 93. Four rows fall short, so five are needed."
+      },
+      {
+        "id": "gp-50",
+        "prompt": "A ball is dropped from 12 m. After each impact it rises to half its previous fall height, then falls back to the ground. In this ideal model, what is the limiting total vertical distance travelled over infinitely many bounces?",
+        "options": ["18 m", "24 m", "36 m", "48 m"],
+        "answer": "36 m",
+        "hint": "Count the initial fall once. Each rebound height contributes both an upward and a downward trip.",
+        "explanation": "The rebound heights sum to 6 + 3 + 1.5 + … = 6 ÷ (1 − 1/2) = 12 m. The limiting distance is 12 + 2 × 12 = 36 m. Every finite number of bounces gives less."
+      }
+    ]
+  }
+]

@@ -10,7 +10,7 @@ function read(relativePath) {
     failures.push(`Missing file: ${relativePath}`);
     return "";
   }
-  return fs.readFileSync(filePath, "utf8");
+  return fs.readFileSync(filePath, "utf8").replace(/\r\n/g, "\n");
 }
 
 function expect(condition, message) {
@@ -132,9 +132,11 @@ expect(foundationTheme.includes("input::placeholder {\n  color: var(--pd-muted)"
 
 const index = read("index.html");
 const mathsSection = index.match(/<article\b[^>]*\bid="mathematics"[^>]*>[\s\S]*?<\/article>/)?.[0] || "";
-for (const route of ["mathematics/modules.html", "quizzes/maths_skill_builders.html", "mathematics/skills.html"]) {
+for (const route of ["mathematics/modules.html", "quizzes/maths_skill_builders.html"]) {
   expect(mathsSection.includes(`href="${route}"`), `Mathematics must link to ${route}.`);
 }
+expect(index.includes('href="exam-preparation/#curriculum"'), "Home must link to the curriculum collection.");
+expect(read("exam-preparation/index.html").includes('href="../mathematics/skills.html"'), "The curriculum must link to Mathematics skills.");
 
 const modules = read("mathematics/modules.html");
 expect(modules.includes('href="../calculus/index.html"'), "Mathematics Interactive Modules must link to the Calculus chapter.");
@@ -161,7 +163,7 @@ const skillBuilders = read(path.join("quizzes", "maths_skill_builders.html"));
 expect(skillBuilders.includes("<h1>Mathematics Quizzes</h1>"), "The quiz collection is missing its title.");
 const expectedTopics = [
   "basic_arithmetic_skill_builder.html", "exponents_skill_builder.html", "logarithms_skill_builder.html",
-  "algebraic_inequalities_skill_builder.html", "permutations_combinations_level_1.html",
+  "algebraic_inequalities_skill_builder.html", "permutations_combinations_level_1.html", "geometric_progressions_quiz.html",
   "trigonometry_skill_builder.html", "vectors_skill_builder.html", "calculus_skill_builder.html"
 ];
 const topicRoutes = [...skillBuilders.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)]

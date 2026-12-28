@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Try 10 random questions from a bank of 50 on geometric progressions. Practise common ratios, terms, geometric means, finite and infinite series, with hints and worked solutions.">
+  <meta name="theme-color" content="#06162f">
+  <title>Geometric Progressions Quiz | Palladium</title>
+  <link rel="canonical" href="https://muralipalla.github.io/Palladium/quizzes/geometric_progressions_quiz.html">
+  <link rel="stylesheet" href="../css/midnight.css">
+  <link rel="stylesheet" href="../styles/maths_vector_quiz.css?v=midnight-1">
+  <link rel="stylesheet" href="../styles/maths_trigonometry_quiz.css?v=1">
+  <link rel="stylesheet" href="../styles/quiz-timer.css?v=midnight-1">
+  <link rel="stylesheet" href="../css/practice-rewards.css?v=midnight-1">
+  <style>
+    .quiz-heading { margin-bottom: 16px; }
+    .quiz-heading p:last-child { margin: 14px 0 0; color: var(--muted); line-height: 1.55; }
+    .quiz-heading strong { color: var(--text); }
+    .timing { margin-bottom: 16px; }
+    .timing summary { width: fit-content; color: var(--accent); font-weight: 700; cursor: pointer; }
+    .screen { padding: clamp(18px, 3vw, 30px); }
+    .progress-track, #question { margin-bottom: 20px; }
+    #question { min-height: 0; }
+    .option { font-size: 1.1rem; }
+    .quiz-hint p, .review-item { line-height: 1.55; }
+    .result-actions { margin-bottom: 28px; }
+    @media (min-width: 360px) {
+      .options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .option { padding: 10px; gap: 8px; font-size: 1rem; }
+      .quiz-navigation { flex-direction: row; }
+      .quiz-navigation button { padding-inline: 8px; }
+    }
+  </style>
+  <script>
+    window.MathJax = { startup: { typeset: false } };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" onload="window.dispatchEvent(new Event('quiz-math-ready'))"></script>
+  <script defer src="../js/site-analytics.js"></script>
+</head>
+<body class="midnight-theme" data-quiz-topic="geometric-progressions" data-quiz-bank="../assets/data/question_banks/maths_geometric_progressions.json">
+  <header>
+    <nav class="quiz-topbar" aria-label="Quiz navigation">
+      <a class="palladium-brand" href="../index.html" aria-label="Palladium learning lab — Home">
+        <span class="palladium-mark" aria-hidden="true"><span class="palladium-number">46</span><span class="palladium-symbol">Pd</span></span>
+        <span class="palladium-name">Palla<span class="palladium-dium">dium</span></span>
+      </a>
+      <a class="back-link" href="maths_skill_builders.html">Mathematics Quizzes</a>
+    </nav>
+  </header>
+  <main class="quiz-shell">
+    <header class="quiz-heading">
+      <p class="eyebrow">Mathematics · Class XI</p>
+      <h1>Geometric Progressions</h1>
+      <p><strong>10 random questions from 50.</strong> All GP terms and ratios are real. Use hints freely and submit your answers to see worked solutions.</p>
+    </header>
+    <details class="timing">
+      <summary>Stopwatch and time recording</summary>
+      <div data-quiz-timer></div>
+    </details>
+    <section class="quiz-card" aria-label="Geometric progressions quiz">
+      <p id="loadStatus" class="screen" role="status">Loading quiz…</p>
+      <p id="loadError" class="bank-error" role="alert" hidden></p>
+      <section id="quizScreen" class="screen" hidden>
+        <div class="quiz-meta"><span id="progress" aria-live="polite">Question 1 of 10</span><span id="timer">00:00</span><span>1 mark</span></div>
+        <div class="progress-track" aria-hidden="true"><div id="progressBar" class="progress-bar"></div></div>
+        <h2 id="question" tabindex="-1">Loading question…</h2>
+        <div id="options" class="options" role="group" aria-labelledby="question"></div>
+        <details class="quiz-hint" data-question-hint hidden>
+          <summary>Hint</summary>
+          <p></p>
+        </details>
+        <p id="quizStatus" class="quiz-status" aria-live="polite"></p>
+        <div class="quiz-navigation">
+          <button id="prevBtn" class="action-button secondary" type="button">Previous</button>
+          <button id="nextBtn" class="action-button" type="button">Next</button>
+          <button id="submitBtn" class="action-button" type="button" hidden>Submit</button>
+        </div>
+      </section>
+      <section id="resultScreen" class="screen result-screen" hidden>
+        <h2 id="resultTitle" tabindex="-1">Result</h2>
+        <div data-practice-result hidden></div>
+        <div class="result-grid">
+          <div class="result-box"><strong id="finalScore">0/10</strong><span>marks</span></div>
+          <div class="result-box"><strong id="finalPercent">0%</strong><span>score percentage</span></div>
+          <div class="result-box"><strong id="finalTime">00:00</strong><span>time</span></div>
+        </div>
+        <div class="result-actions">
+          <button id="againBtn" class="action-button" type="button">New quiz</button>
+          <a class="all-quizzes-link" href="maths_skill_builders.html">All mathematics quizzes</a>
+        </div>
+        <h3>Answers and Worked Solutions</h3>
+        <div id="reviewList" class="review-list"></div>
+      </section>
+    </section>
+  </main>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.2/dist/umd/supabase.min.js"></script>
+  <script defer src="../js/supabase-client.js"></script>
+  <script defer src="../js/quiz-timer.js?v=stopwatch-1"></script>
+  <script defer src="../js/progress-store.js?v=focus-rewards-1"></script>
+  <script defer src="../js/practice-rewards.js?v=mugambo-comic-1"></script>
+  <script defer src="../js/maths-vector-quiz.js?v=math-render-3"></script>
+</body>
+</html>
