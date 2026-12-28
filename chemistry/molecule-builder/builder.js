@@ -4,6 +4,9 @@
   const $ = selector => document.querySelector(selector);
   const canvas = $("#canvas"), hint = $("#hint"), guide = $("dialog");
   const drawing = $("#drawing"), preview = $("#preview"), reveal = $("#reveal");
+  const finish = $("#finish");
+  const touch = matchMedia("(pointer: coarse)").matches;
+  const click = touch ? "Tap" : "Click";
   const mint = "#66efce";
   const bondNames = ["", "Single", "Double", "Triple"];
   const ringNames = { r3: "Three-membered ring", r4: "Four-membered ring", r5: "Five-membered ring", r6: "Six-membered ring", benzene: "Benzene" };
@@ -46,22 +49,24 @@
   function instructions() {
     hint.classList.remove("warning");
     let message;
-    if (tool === "move") message = "Drag an atom to reposition it, or drag empty space to pan.";
-    else if (tool === "erase") message = "Click an atom or bond to remove it. Undo restores the last edit.";
+    if (tool === "finished") {
+      const numbered = answer?.locants.length && $("#numbers").checked;
+      message = (numbered ? "Gold numbers mark the parent atoms. " : "") + click + " an atom to resume drawing.";
+    } else if (tool === "move") message = "Drag an atom to reposition it, or drag empty space to pan.";
+    else if (tool === "erase") message = click + " an atom or bond to remove it. Undo restores the last edit.";
     else if (M.isRing(tool)) {
-      message = !m.atoms.length ? "Click to place the centre of the ring." :
-        "Click an atom to attach a ring or a bond to share that edge.";
+      message = !m.atoms.length ? click + " to place the centre of the ring." :
+        click + " an atom to attach a ring or a bond to share that edge.";
     } else if (M.groups[tool]) {
-      message = m.atoms.length ? "Click a carbon to add " + M.groups[tool][0] + ", or click empty space to aim from the highlighted carbon." :
-        "Click to place a carbon with " + M.groups[tool][0] + " attached.";
+      message = m.atoms.length ? click + " a carbon to add " + M.groups[tool][0] + ", or aim from the green highlight by selecting empty space." :
+        click + " to place a carbon with " + M.groups[tool][0] + " attached.";
     } else if (!m.atoms.length) message = bondNames[tool] + " bond selected. Each unlabelled end or corner represents a carbon atom.";
-    else if (answer) message = (answer.locants.length && $("#numbers").checked ? "Gold numbers mark the parent atoms. " : "") +
-      "Select an atom to continue drawing.";
-    else if (m.atoms.length === 1) message = "Click away from the first carbon to draw a " + bondNames[tool].toLowerCase() + " bond.";
-    else if (tool !== "1") message = "Click a bond to make it " + bondNames[tool].toLowerCase() + ", or click empty space to extend the chain.";
-    else message = "Click empty space to extend, select an atom to branch, or drag between atoms to join them.";
+    else if (m.atoms.length === 1) message = click + " empty space to draw a " + bondNames[tool].toLowerCase() + " bond.";
+    else if (tool !== "1") message = click + " a bond to make it " + bondNames[tool].toLowerCase() + " or empty space to extend.";
+    else message = click + " empty space to extend or an atom to branch.";
+    if (m.atoms.length && bondTool() && !touch) message += " Right-click or press Esc to finish.";
     hint.textContent = message;
-    if (m.atoms.length && !M.connected(m)) warn("Separate fragments. Drag a bond between atoms to join them, or undo the cut.");
+    if (m.atoms.length && !M.connected(m)) warn("Separate fragments. Choose Single and drag between atoms to join them, or undo the cut.");
   }
 
   function point(x, y) {
@@ -85,21 +90,26 @@
     preview.setAttribute("transform", transform);
     preview.replaceChildren();
     drawing.innerHTML = D.molecule(scene, {
-      labels: $("#labels").checked, selected: answer || tool === "erase" || tool === "move" ? -1 : scene.active,
+      labels: $("#labels").checked, selected: ["finished", "erase", "move"].includes(tool) ? -1 : scene.active,
       locants: answer && $("#numbers").checked ? answer.locants : []
     });
     $(".empty").hidden = !!scene.atoms.length;
-    const title = M.isRing(tool) ? "Click to place a ring" : M.groups[tool] ? "Click to place a carbon with " + M.groups[tool][0] :
-      "Click to place your first carbon";
+    const title = M.isRing(tool) ? click + " to place a ring" : M.groups[tool] ? click + " to place a carbon with " + M.groups[tool][0] :
+      click + " to place your first carbon";
     $(".empty strong").textContent = title;
     $(".empty span").textContent = M.isRing(tool) ? "Choose a bond or functional group to build on it." :
-      "Keep clicking to build a chain, or choose a ring.";
+      click + " again to build a chain, or choose a ring.";
   }
   function update() {
     const blank = !m.atoms.length;
     $("#back").disabled = !past.length;
     $("#forward").disabled = !future.length;
     $("#clear").disabled = blank;
+    const finished = tool === "finished";
+    finish.disabled = blank || finished;
+    finish.classList.toggle("finished", finished);
+    $("#finish span").textContent = finished ? "Finished" : "Finish Drawing";
+    $("#finish use").setAttribute("href", finished ? "#check" : "#hand");
     for (const button of document.querySelectorAll(".bar [data-tool]")) button.disabled = blank;
     $("#formula").textContent = blank ? "—" : M.formula(m);
     $("#answer").hidden = !answer;
@@ -117,7 +127,7 @@
     pending = false;
     answer = null;
     m = next;
-    if (!m.atoms.length && ["erase", "move"].includes(tool)) choose("1");
+    if (!m.atoms.length && ["finished", "erase", "move"].includes(tool)) choose("1");
     if (m.atoms.length) Namer.start().catch(() => {}); // Warm up during drawing. Reveal reports load failures.
     fit(center);
     update();
@@ -135,15 +145,26 @@
   }
   function choose(key) {
     if (!m.atoms.length && ["erase", "move"].includes(key)) return;
+    if (key !== "finished" && (answer || pending)) {
+      Namer.cancel();
+      pending = false;
+      answer = null;
+    }
     tool = key;
     canvas.dataset.mode = key;
+    canvas.classList.remove("can-resume");
     document.querySelectorAll("[data-tool]").forEach(button => {
       button.setAttribute("aria-pressed", button.dataset.tool === key);
     });
-    const panel = $('[data-tool="' + key + '"]').closest("section");
+    const panel = $('[data-tool="' + key + '"]')?.closest("section");
     if (panel?.parentNode === $("aside")) openPanel(panel.id);
-    instructions();
-    render();
+    update();
+  }
+  // Finishing changes the interaction mode only. Undo still targets the last
+  // chemical edit, and a pending pointer release cannot add an extra atom.
+  function finishDrawing() {
+    drag = null;
+    choose(m.atoms.length ? "finished" : "1");
   }
   function openPanel(id) {
     document.querySelectorAll("[data-panel]").forEach(tab => {
@@ -183,26 +204,35 @@
   }
 
   function apply(p, start) {
+    if (tool === "finished") {
+      const { atom } = D.hit(m, p, view.scale);
+      if (atom >= 0) {
+        m.active = atom;
+        choose("1");
+      }
+      return;
+    }
     try {
       const next = edit(p, start);
       if (next) {
         commit(next);
         if (M.isRing(tool) || M.groups[tool]) choose("1");
-      } else {
-        if (answer && bondTool()) answer = null;
-        update();
-      }
+      } else update();
     } catch (error) { preview.replaceChildren(); warn(error.message); }
   }
 
   function hover(p, keyboard = false) {
-    if (answer && !keyboard && !drag && bondTool()) { preview.replaceChildren(); return; }
     const { atom, bond } = D.hit(m, p, view.scale);
+    if (tool === "finished") {
+      canvas.classList.toggle("can-resume", atom >= 0);
+      preview.innerHTML = keyboard ? D.dot(p, 9 / view.scale, "none", 'stroke="#ffda84" stroke-width="2"') : "";
+      return;
+    }
     let ghost = "";
     const color = tool === "erase" ? "#ff929e" : mint;
     if (atom >= 0) ghost = D.dot(m.atoms[atom], 14, "none", 'stroke="' + color + '" stroke-width="2"');
     else if (bond >= 0) ghost = D.bondLines(m, m.bonds[bond], color, 5);
-    if (m.atoms.length && (M.isRing(tool) || M.groups[tool] || (bondTool() && (drag || (atom < 0 && bond < 0))))) {
+    if (m.atoms.length && (M.isRing(tool) || M.groups[tool] || (bondTool() && (drag?.atom >= 0 || (atom < 0 && bond < 0))))) {
       try {
         const next = edit(p, drag?.atom);
         if (next) {
@@ -215,6 +245,11 @@
     preview.innerHTML = '<g opacity=".75" stroke-dasharray="' + (atom >= 0 || bond >= 0 ? "none" : "5 5") + '">' + ghost + '</g>';
   }
 
+  canvas.addEventListener("contextmenu", e => {
+    if (!m.atoms.length) return;
+    e.preventDefault();
+    finishDrawing();
+  });
   canvas.addEventListener("pointerdown", e => {
     if (!e.isPrimary || e.button !== 0) return;
     cursor = null;
@@ -238,13 +273,17 @@
         Object.assign(next.atoms[drag.atom], p);
         render(next);
       }
-    } else if (bondTool() && drag.atom >= 0) hover(p);
+    } else if (bondTool()) hover(p);
   });
   canvas.addEventListener("pointerup", e => {
     if (!e.isPrimary || !drag) return;
     const to = local(e), p = point(to.x, to.y);
     const { atom, moved, from } = drag;
     drag = null;
+    if (tool === "finished") {
+      if (!moved && atom >= 0 && D.hit(m, p, view.scale).atom === atom) apply(p);
+      return;
+    }
     if (moved && tool === "move") {
       if (atom < 0) return;
       const next = structuredClone(m);
@@ -275,10 +314,12 @@
   $("#back").onclick = () => history(past, future);
   $("#forward").onclick = () => history(future, past);
   $("#clear").onclick = () => { choose("1"); commit(M.empty()); };
+  finish.onclick = finishDrawing;
   document.querySelectorAll("[data-tool]").forEach(b => b.onclick = () => choose(b.dataset.tool));
   document.querySelectorAll("[data-panel]").forEach(b => b.onclick = () => openPanel(b.dataset.panel));
   reveal.onclick = () => {
     if (answer) { answer = null; update(); return; }
+    finishDrawing();
     if (!M.connected(m)) { instructions(); return; }
     if (!m.atoms.some(a => a.el === "C")) { warn("An organic structure needs at least one carbon."); return; }
     pending = true;
@@ -294,13 +335,19 @@
     });
   };
   document.addEventListener("keydown", e => {
-    if (guide.open || drag || e.altKey) return;
+    if (guide.open || e.altKey) return;
     const key = e.key.toLowerCase();
+    if (key === "escape") {
+      e.preventDefault();
+      finishDrawing();
+      return;
+    }
+    if (drag) return;
     if (e.ctrlKey || e.metaKey) {
       if (!["z", "y"].includes(key)) return;
       (key === "y" || e.shiftKey ? $("#forward") : $("#back")).click();
-    } else if (["1", "2", "3", "m", "e", "escape"].includes(key)) {
-      choose(({ m: "move", e: "erase", escape: "1" })[key] || key);
+    } else if (["1", "2", "3", "m", "e"].includes(key)) {
+      choose(({ m: "move", e: "erase" })[key] || key);
     } else if (e.target === canvas && (key.startsWith("arrow") || key === "enter")) {
       cursor ||= { x: width()/2, y: height()/2 };
       const step = e.shiftKey ? 4 : 19;
@@ -319,5 +366,4 @@
 
   new ResizeObserver(() => { fit(false); render(); }).observe(canvas);
   choose("1");
-  update();
 })();
