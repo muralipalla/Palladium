@@ -214,10 +214,90 @@ const Molecule = (() => {
     return tidy(next, bond);
   }
 
-  // Only copy the new positions. Atom maps preserve indices through layout.
-  function tidy(m, invertBond = -1) {
-    if (!m.bonds.length || !connected(m)) return m;
-    const beforeEZ = alkeneSites(m);
+  // On an open chain choose a long carbon backbone before placing branches.
+  // Two walks to the farthest end give a tree diameter. Break equivalent
+  // choices by sketch position so reversing the click order has no effect.
+  function zigzag(m, sites, invertBond) {
+    if (m.bonds.length !== m.atoms.length - 1) return;
+    const adjacent = m.atoms.map(() => []);
+    m.bonds.forEach(({ a, b, order }, bond) => {
+      adjacent[a].push({ to: b, order, bond });
+      adjacent[b].push({ to: a, order, bond });
+    });
+    const leftFirst = (i, j) => m.atoms[i].x - m.atoms[j].x || m.atoms[i].y - m.atoms[j].y;
+    function tree(i, prev, from = i) {
+      // When two arms are equivalent, retain the one that already extends
+      // the zigzag horizontally. Tidying a second time should not swap them.
+      const span = child => Math.abs(m.atoms[child.end].x - m.atoms[from].x);
+      const rank = (a, b) => b.score - a.score || b.order - a.order ||
+        atomicNumber[m.atoms[b.to].el] - atomicNumber[m.atoms[a.to].el];
+      const children = adjacent[i].filter(e => e.to !== prev)
+        .map(e => ({ ...e, ...tree(e.to, i, from) }))
+        .sort((a, b) => rank(a, b) || span(b) - span(a) || leftFirst(a.to, b.to));
+      if (prev >= 0 && children.length === 3 && !rank(children[1], children[2])) {
+        const alignment = e => Math.cos(angle(m.atoms[prev], m.atoms[i]) - angle(m.atoms[i], m.atoms[e.to]));
+        if (alignment(children[1]) < alignment(children[2])) [children[1], children[2]] = [children[2], children[1]];
+      }
+      const weight = m.atoms[i].el === "C" ? m.atoms.length + 1 : 1;
+      return { children, score: weight + (children[0]?.score || 0), end: children[0]?.end ?? i };
+    }
+    const first = m.atoms.reduce((best, _, i) => leftFirst(i, best) < 0 ? i : best, 0);
+    const start = tree(first, -1).end;
+    const root = tree(start, -1);
+    const points = [];
+    points[start] = { x: 0, y: 0 };
+    const assigned = new Map(sites.filter(s => s.ez).map(s => [s.bond, s]));
+    let bent = false, folded = false;
+    function extend(i, prev, incoming, heading, lastTurn, main, mirror) {
+      const { children, order, bond, to } = incoming;
+      points[to] = step(points[i], heading);
+      if (!children.length) return;
+      const next = children[0];
+      // A linear sp segment carries the last bend through to the next
+      // corner. It never consumes an alternating turn.
+      if (order === 3 || next.order === 3 || (order === 2 && next.order === 2)) {
+        extend(to, i, next, heading, lastTurn, main, mirror);
+        return;
+      }
+      if (main) bent = true;
+      let bend = -lastTurn;
+      const site = assigned.get(bond);
+      if (site) {
+        // Use the sides of the actual chain neighbours. A higher-priority
+        // branch (e.g. chlorine) can reverse the E/Z letter for this path.
+        const changedEnd = site.refs.includes(prev) !== site.refs.includes(next.to);
+        const sameSide = (site.relation === "cis") !== changedEnd;
+        if (sameSide !== (bond === invertBond)) {
+          bend = lastTurn;
+          if (main) folded = true;
+        }
+      }
+      children.forEach((child, k) => {
+        // The main path turns 60° (a 120° bond angle). Distribute side
+        // branches over the remaining 240° sector.
+        const delta = bend * (1 - 4 * k / children.length);
+        const flip = k && mirror && child.order === 1 ? -1 : 1;
+        extend(to, i, child, heading + delta, flip * Math.sign(delta) * turn, main && k === 0, mirror);
+      });
+    }
+    // Try the other bend at flexible branches before handing crowded
+    // structures or overlapping cis chains to the general layout engine.
+    function fits(mirror) {
+      extend(start, -1, root.children[0], -turn / 2, -turn, true, mirror);
+      for (let i = 0; i < points.length; i++) for (let j = 0; j < i; j++) {
+        if (distance(points[i], points[j]) < .8 * length) return false;
+      }
+      return true;
+    }
+    if (!fits(false) && !fits(true)) return;
+    // Keep the two slopes at ±30° for ordinary chains. Centre a bent
+    // backbone or a wholly linear molecule about a horizontal axis.
+    const axis = bent && !folded ? 0 : Math.round(angle(points[start], points[root.end]) / (turn / 2));
+    return { points, axis };
+  }
+
+  // Atom maps preserve indices through the general layout used for rings.
+  function generalLayout(m, invertBond) {
     const graph = graphFor(m, new Map(), true);
     graph.ensureHelperArrays(OCL.Molecule.cHelperParities);
     if (invertBond >= 0) {
@@ -235,6 +315,13 @@ const Molecule = (() => {
           !Number.isFinite(x) || !Number.isFinite(y)) throw Error("Invalid atom positions.");
       points[i] = { x, y };
     }
+    return { points };
+  }
+
+  function tidy(m, invertBond = -1) {
+    if (!m.bonds.length || !connected(m)) return m;
+    const beforeEZ = alkeneSites(m);
+    const { points, axis } = zigzag(m, beforeEZ, invertBond) || generalLayout(m, invertBond);
     const sizes = m.bonds.map(({ a, b }) => distance(points[a], points[b])).sort((a, b) => a - b);
     const scale = length / sizes[Math.floor(sizes.length / 2)];
     if (!Number.isFinite(scale)) throw Error("Invalid bond lengths.");
@@ -249,13 +336,16 @@ const Molecule = (() => {
     let best = Infinity;
     for (const sign of [1, -1]) {
       for (let k = 0; k < 12; k++) {
+        if (axis !== undefined && (k + sign * axis) % 6 !== 0) continue;
         const cos = scale * Math.cos(k * turn / 2), sin = scale * Math.sin(k * turn / 2);
         const positions = points.map(p => {
           const x = p.x - after.x, y = sign * (p.y - after.y);
           return { x: before.x + x * cos - y * sin, y: before.y + x * sin + y * cos };
         });
         const cost = positions.reduce((sum, p, i) => sum + distance(p, m.atoms[i]) ** 2, 0);
-        if (cost < best) {
+        // A straight sketch can have equally close mirror images. Ignore
+        // rounding differences caused by summing the atoms in reverse.
+        if (best === Infinity || cost < best - 1e-10 * Math.max(1, best)) {
           best = cost;
           result.atoms.forEach((p, i) => Object.assign(p, positions[i]));
         }

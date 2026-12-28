@@ -181,6 +181,53 @@ async function run() {
   expect(shorter, "2-propylpent-1-ene", "C₈H₁₆");
   M.erase(shorter, 0, -1);
   expect(shorter, "2-ethylpent-1-ene", "C₇H₁₄");
+  // Construct the same sketch from either end. Compare the signed turns
+  // in chemical order, independently of the editor's atom indices.
+  function checkZigzag(orders, turns, label, flat = false) {
+    let baseline;
+    for (const reverse of [true, false]) {
+      const m = M.empty();
+      const indices = Array.from({ length: orders.length + 1 }, (_, i) => reverse ? orders.length - i : i);
+      for (const [j, i] of indices.entries()) {
+        M.add(m, { x: 65 * i, y: !flat && i % 2 ? -38 : 0 }, "C", j - 1, orders[reverse ? i : i - 1]);
+      }
+      const clean = checkLayout(m, label);
+      const points = indices.map(i => clean.atoms[i]);
+      let sign;
+      for (const [j, expected] of turns.entries()) {
+        const [a, b, c] = points.slice(j, j + 3);
+        const bend = M.angle(b, c) - M.angle(a, b);
+        const degrees = Math.round(Math.atan2(Math.sin(bend), Math.cos(bend)) * 180 / Math.PI);
+        if (degrees && !sign) sign = Math.sign(degrees);
+        assert.equal(degrees || 0, expected ? expected * sign * 60 : 0, label + " at C" + (j + 2) + " reverse=" + reverse);
+      }
+      if (baseline) points.forEach((p, i) => assert.ok(M.distance(p, baseline[i]) < .001, label + " changed with drawing order"));
+      baseline = points;
+    }
+  }
+  checkZigzag([3,1,1,1,2,1], [0,1,-1,1,-1], "hept-5-en-1-yne");
+  checkZigzag([1,1,1,1,1,1,1], [1,-1,1,-1,1,-1], "octane");
+  checkZigzag([1,1,1,1], [1,-1,1], "pentane from a straight sketch", true);
+  checkZigzag([1,2,1,2,1], [1,-1,1,-1], "hexa-2,4-diene");
+  checkZigzag([1,1,3,1,1,1], [1,0,0,-1,1], "hept-3-yne");
+  checkZigzag([1,2,2,1,1], [1,0,-1,1], "hexa-2,3-diene");
+  // Equivalent methyl groups must not exchange positions on successive
+  // finishes. Include a Z configuration and a halogen that reverses priority.
+  const fork = M.empty();
+  M.add(fork, origin);
+  for (let i = 1; i <= 6; i++) M.add(fork, { x: 64 * i, y: i % 2 ? -37 : 0 }, "C", i - 1, i === 1 ? 3 : 1);
+  M.add(fork, M.step(fork.atoms[5], -Math.PI / 2), "C", 5);
+  for (const original of [fork, terminal, chloro, z, diene]) {
+    const back = structuredClone(original), last = back.atoms.length - 1;
+    back.atoms.reverse();
+    back.bonds.reverse();
+    for (const b of back.bonds) [b.a, b.b] = [last - b.b, last - b.a];
+    const clean = M.tidy(original), again = M.tidy(clean), other = M.tidy(back);
+    clean.atoms.forEach((p, i) => {
+      assert.ok(M.distance(p, again.atoms[i]) < .001, "second finish moved a branch");
+      assert.ok(M.distance(p, other.atoms[last - i]) < .001, "opposite end changed the layout");
+    });
+  }
   // Start with deliberately uneven lengths and nonstandard bends.
   for (const [orders, angles] of [
     [[1, 1, 1], [120, 120]], [[1, 2, 1], [120, 120]], [[1, 3, 1], [180, 180]],

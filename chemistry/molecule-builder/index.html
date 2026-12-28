@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="../../css/style.css?v=midnight-1">
   <link rel="stylesheet" href="builder.css?v=ez-1">
   <script defer src="../../vendor/openchemlib/openchemlib-minimal.js"></script>
-  <script defer src="molecule.js?v=ez-1"></script>
+  <script defer src="molecule.js?v=zigzag-1"></script>
   <script defer src="drawing.js?v=ez-1"></script>
   <script defer src="naming.js?v=ez-1"></script>
   <script defer src="builder.js?v=ez-1"></script>
@@ -170,7 +170,7 @@
     <h2 id="guide-title">How to draw</h2>
     <p><b>Build a chain.</b> Click or tap once to place a carbon. Tap empty space to extend the chain from the green highlight. To branch, select an earlier carbon, then tap where the branch should end. Drag from one atom to another to close a ring.</p>
     <p><b>Finish drawing.</b> Tap <strong>Finish Drawing</strong> below the canvas, right-click the canvas or press <kbd>Esc</kbd>. Revealing the name also finishes the drawing. Tapping empty space leaves your molecule unchanged.</p>
-    <p><b>Check the layout.</b> Finishing uses <a href="https://github.com/cheminfo/openchemlib-js">OpenChemLib</a> to even out bond lengths and tidy rings. Open chains typically zigzag at 120°, including at ordinary double bonds. Triple-bond segments are straight. These angles are drawing conventions. Use <strong>Original sketch</strong> and <strong>Tidy layout</strong> to compare the two views before editing again.</p>
+    <p><b>Check the layout.</b> Finish drawing to even out bond lengths. Open chains follow a 120° zigzag from either end. Triple-bond segments stay straight. A double bond can change the zigzag to preserve the groups’ positions on each side. These angles are drawing conventions. The builder uses <a href="https://github.com/cheminfo/openchemlib-js">OpenChemLib</a> for rings and crowded structures. Use <strong>Original sketch</strong> and <strong>Tidy layout</strong> to compare the two views before editing again.</p>
     <p><b>Read E/Z.</b> Each carbon of a C=C needs two different groups. Compare the higher-priority group at each end. Start with the attached atoms. Higher atomic number wins. If they tie, compare the next atoms out. Opposite sides give <i>E</i> and the same side gives <i>Z</i>. Chlorine outranks methyl in 2-chlorobut-2-ene. A terminal =CH₂ has two identical hydrogens and has no E/Z designation.</p>
     <p><b>Change E/Z.</b> Finish drawing to see the configuration of a clear sketch. Choose <strong>E</strong> or <strong>Z</strong> for the violet bond. A crossed double bond indicates unspecified geometry, including after <strong>Unset</strong>. Use <strong>Next C=C</strong> to select another double bond. The builder skips aromatic bonds, small ring double bonds and cumulated systems.</p>
     <p><b>Choose the parent chain.</b> For a simple alkene, use the CBSE rule in NCERT Class XI, Hydrocarbons §9.3.2. Take the longest chain containing the C=C and number from the end nearer the double bond. In the terminal =CH₂ example, start with CH₂ as C1, then C2 and the four-carbon arm. The other three carbons form a propyl group at C2. This gives <strong>2-propylhex-1-ene</strong>, also written <strong>2-propyl-1-hexene</strong>.</p>
