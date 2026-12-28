@@ -63,6 +63,61 @@ const Molecule = (() => {
     };
   }
 
+  // Let OpenChemLib place a copy of the connectivity graph. Atom map numbers
+  // keep the positions tied to our indices even if the library reorders atoms.
+  // Never import its interpretation of bond orders, hydrogens or stereochemistry.
+  function tidy(m) {
+    if (!m.bonds.length || !connected(m)) return m;
+    const graph = new OCL.Molecule(m.atoms.length, m.bonds.length);
+    m.atoms.forEach(({ el, x, y }, i) => {
+      const j = graph.addAtom(atomicNumber[el]);
+      graph.setAtomMapNo(j, i + 1);
+      graph.setAtomX(j, x);
+      graph.setAtomY(j, y);
+    });
+    for (const { a, b, order } of m.bonds) graph.setBondOrder(graph.addBond(a, b), order);
+    // Respect which side of a double bond each substituent was drawn on
+    // when the sketch makes that clear. Naming still uses connectivity only.
+    graph.ensureHelperArrays(OCL.Molecule.cHelperParities);
+    graph.inventCoordinates();
+    const points = [];
+    for (let j = 0; j < m.atoms.length; j++) {
+      const i = graph.getAtomMapNo(j) - 1;
+      const x = graph.getAtomX(j), y = graph.getAtomY(j);
+      if (!m.atoms[i] || points[i] || graph.getAtomicNo(j) !== atomicNumber[m.atoms[i].el] ||
+          !Number.isFinite(x) || !Number.isFinite(y)) throw Error("Invalid atom positions.");
+      points[i] = { x, y };
+    }
+    const sizes = m.bonds.map(({ a, b }) => distance(points[a], points[b])).sort((a, b) => a - b);
+    const scale = length / sizes[Math.floor(sizes.length / 2)];
+    if (!Number.isFinite(scale)) throw Error("Invalid bond lengths.");
+    // Keep the sketch's centre. Of the standard orientations (30° steps
+    // and their reflections), pick the one that moves the atoms least.
+    const centre = atoms => ({
+      x: atoms.reduce((sum, p) => sum + p.x, 0) / atoms.length,
+      y: atoms.reduce((sum, p) => sum + p.y, 0) / atoms.length
+    });
+    const before = centre(m.atoms), after = centre(points);
+    const result = structuredClone(m);
+    let best = Infinity;
+    for (const sign of [1, -1]) {
+      for (let k = 0; k < 12; k++) {
+        const cos = scale * Math.cos(k * turn / 2), sin = scale * Math.sin(k * turn / 2);
+        const positions = points.map(p => {
+          const x = p.x - after.x, y = sign * (p.y - after.y);
+          return { x: before.x + x * cos - y * sin, y: before.y + x * sin + y * cos };
+        });
+        const cost = positions.reduce((sum, p, i) => sum + distance(p, m.atoms[i]) ** 2, 0);
+        if (cost < best) {
+          best = cost;
+          result.atoms.forEach((p, i) => Object.assign(p, positions[i]));
+        }
+      }
+    }
+    if (!Number.isFinite(best)) throw Error("Invalid sketch coordinates.");
+    return validate(result);
+  }
+
   function add(m, point, el = "C", from = -1, order = 1) {
     const i = m.atoms.push({ ...point, el }) - 1;
     if (from >= 0) m.bonds.push({ a: from, b: i, order });
@@ -261,5 +316,5 @@ const Molecule = (() => {
   }
 
   return { groups, length, empty, distance, angle, step, sub, neighbours, hydrogens, formula, connected,
-    toIR, add, connect, erase, validate, directions, isRing, place, example };
+    toIR, tidy, add, connect, erase, validate, directions, isRing, place, example };
 })();

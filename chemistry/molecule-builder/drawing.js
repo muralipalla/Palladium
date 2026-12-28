@@ -2,6 +2,10 @@ const Drawing = (() => {
   "use strict";
   const M = Molecule;
   const ink = "#e3efff", mint = "#66efce", bg = "#08182c";
+  const paperColors = {
+    C: "#142438", O: "#bf2636", N: "#1556b3", S: "#926200",
+    F: "#117340", Cl: "#117340", Br: "#a14113", I: "#6f36a3"
+  };
   const dot = (p, r, fill, extra = "") =>
     '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + r + '" fill="' + fill + '" ' + extra + '/>';
 
@@ -49,17 +53,31 @@ const Drawing = (() => {
     return 0;
   }
 
-  function bondLines(m, edge, color = ink, weight = 3.4) {
+  function bondLines(m, edge, color = ink, weight = 3.4, labels = false) {
     const { a, b, order } = edge;
     const p = m.atoms[a], q = m.atoms[b];
-    const side = order === 2 ? ringSide(m, a, b) : 0;
+    let side = order === 2 ? ringSide(m, a, b) : 0;
+    let insetA = true, insetB = true;
+    // At a skeletal alkene bend, run one stroke right through the corner
+    // and shorten its parallel partner. Leave a terminal end flush.
+    if (order === 2 && !side && !labels && p.el === "C" && q.el === "C") {
+      const left = M.neighbours(m, a).filter(i => i !== b);
+      const right = M.neighbours(m, b).filter(i => i !== a);
+      insetA = !!left.length;
+      insetB = !!right.length;
+      for (const i of [...left, ...right]) {
+        const r = m.atoms[i];
+        const cross = (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x);
+        if (Math.abs(cross) > .01) { side = Math.sign(cross); break; }
+      }
+    }
     const offsets = order === 1 ? [0] : order === 3 ? [-8, 0, 8] : side ? [0, 9 * side] : [-4, 4];
     const size = M.distance(p, q);
     return '<g transform="translate(' + p.x + ' ' + p.y + ') rotate(' + M.angle(p, q) * 180 / Math.PI +
       ')" stroke="' + color + '" stroke-linecap="round" stroke-width="' + weight + '">' +
       offsets.map(y => {
         const inset = side && y ? Math.min(10, size / 4) : 0;
-        return '<path d="M' + inset + ' ' + y + 'H' + (size - inset) + '"/>';
+        return '<path d="M' + (insetA ? inset : 0) + ' ' + y + 'H' + (insetB ? size - inset : size) + '"/>';
       }).join("") + '</g>';
   }
 
@@ -81,11 +99,13 @@ const Drawing = (() => {
     return best;
   }
 
-  function molecule(m, { labels = false, locants = [], mini = false, selected = -1 } = {}) {
+  function molecule(m, { labels = false, locants = [], mini = false, selected = -1, paper = false } = {}) {
     const h = M.hydrogens(m);
+    const line = paper ? paperColors.C : ink;
+    const background = paper ? "#fff" : mini ? "#132f4f" : bg;
     const weight = mini ? 6 : 3.4;
     const parts = m.bonds.map((edge, i) =>
-      '<g data-bond="' + i + '">' + bondLines(m, edge, ink, weight) + '</g>');
+      '<g data-bond="' + i + '">' + bondLines(m, edge, line, weight, labels) + '</g>');
     const font = mini ? 35 : 21;
     m.atoms.forEach((p, i) => {
       const adjacent = M.neighbours(m, i);
@@ -106,20 +126,51 @@ const Drawing = (() => {
         const text = flip ? hydrogen + p.el : p.el + hydrogen;
         const shift = (flip ? -1 : 1) * font * (h[i] === 0 ? 0 : h[i] === 1 ? .36 : .57);
         parts.push('<text y="' + font * .34 + '" x="' + shift + '" font-family="Arial,sans-serif" font-size="' + font +
-          '" font-weight="bold" text-anchor="middle" fill="currentColor" paint-order="stroke" stroke="' +
-          (mini ? "#132f4f" : bg) + '" stroke-linejoin="round" stroke-width="8">' + text + '</text>');
+          '" font-weight="bold" text-anchor="middle" fill="' + (paper ? paperColors[p.el] : "currentColor") +
+          '" paint-order="stroke" stroke="' + background + '" stroke-linejoin="round" stroke-width="8">' + text + '</text>');
       } else if (i === selected || straight) {
-        parts.push('<circle r="' + (i === selected ? 4 : 3.1) + '" fill="' + (i === selected ? mint : ink) + '"/>');
+        parts.push('<circle r="' + (i === selected ? 4 : 3.1) + '" fill="' + (i === selected ? mint : line) + '"/>');
       }
       if (locants[i]) {
         const pos = numberPosition(m, i, adjacent, visible, visible && h[i] ? (flip ? -1 : 1) : 0);
         parts.push('<text x="' + pos.x + '" y="' + (pos.y + 5) +
-          '" text-anchor="middle" fill="#ffda84" font-size="16" font-weight="700" paint-order="stroke" stroke="' +
-          bg + '" stroke-width="5">' + locants[i] + '</text>');
+          '" text-anchor="middle" fill="' + (paper ? "#955400" : "#ffda84") +
+          '" font-size="16" font-weight="700" paint-order="stroke" stroke="' +
+          background + '" stroke-width="5">' + locants[i] + '</text>');
       }
       parts.push('</g>');
     });
     return parts.join("");
+  }
+
+  // Render the molecule itself, independent of the canvas zoom, pan and
+  // selection. Leave room around the outer atoms for hydrogens and locants.
+  async function png(m, { labels, locants }) {
+    const box = bounds(m);
+    const w = box.width + 132, h = box.height + 120;
+    const extent = Math.max(w, h);
+    const scale = Math.min(3200 / extent, Math.max(5, 1500 / extent));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.ceil(w * scale);
+    canvas.height = Math.ceil(h * scale);
+    const viewBox = [box.x - w / 2, box.y - h / 2, w, h].join(" ");
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif" width="' + canvas.width +
+      '" height="' + canvas.height + '" viewBox="' + viewBox + '">' +
+      molecule(m, { labels, locants, paper: true }) + '</svg>';
+    const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+    try {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(image, 0, 0);
+      return await new Promise((resolve, reject) =>
+        canvas.toBlob(blob => blob ? resolve(blob) : reject(Error("PNG encoding failed.")), "image/png"));
+    } finally {
+      URL.revokeObjectURL(url);
+    }
   }
 
   function thumbnail(m) {
@@ -138,5 +189,5 @@ const Drawing = (() => {
     return '<svg aria-hidden="true" viewBox="0 0 30 30"><polygon points="' + points.join(" ") + '"/>' +
       (key === "benzene" ? '<circle cx="15" cy="15" r="6.7"/>' : "") + '</svg>';
   }
-  return { dot, bounds, hit, bondLines, molecule, thumbnail, polygon };
+  return { dot, bounds, hit, bondLines, molecule, png, thumbnail, polygon };
 })();

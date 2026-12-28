@@ -8,11 +8,12 @@
   <title>Organic Molecule Builder | Palladium</title>
   <link rel="canonical" href="https://muralipalla.github.io/Palladium/chemistry/molecule-builder/">
   <link rel="stylesheet" href="../../css/style.css?v=midnight-1">
-  <link rel="stylesheet" href="builder.css?v=examples-1">
-  <script defer src="molecule.js?v=examples-1"></script>
-  <script defer src="drawing.js"></script>
+  <link rel="stylesheet" href="builder.css?v=layout-1">
+  <script defer src="../../vendor/openchemlib/openchemlib-minimal.js"></script>
+  <script defer src="molecule.js?v=layout-1"></script>
+  <script defer src="drawing.js?v=layout-1"></script>
   <script defer src="naming.js"></script>
-  <script defer src="builder.js?v=examples-1"></script>
+  <script defer src="builder.js?v=layout-1"></script>
   <script defer src="../../js/site-analytics.js"></script>
 </head>
 <body class="midnight-theme">
@@ -26,6 +27,8 @@
     <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12 12 28 2 12Z"/><circle cx="12" cy="12" r="3.5"/></symbol>
     <symbol id="hand" viewBox="0 0 24 24"><path d="M7 13V5a1.7 1.7 0 0 1 3.4 0v6-8a1.7 1.7 0 0 1 3.4 0v8-6.5a1.7 1.7 0 0 1 3.4 0V12 8a1.7 1.7 0 0 1 3.4 0v6c0 5-3 8-7.5 8-3 0-5-1.5-7-4l-3.5-5a1.8 1.8 0 0 1 2.7-2.3Z"/></symbol>
     <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+    <symbol id="swap" viewBox="0 0 24 24"><path d="M3 7h17l-4-4M21 17H4l4 4"/></symbol>
     <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.6 2.5c-1 .6-1.6 1-1.6 2.5m0 3v.1"/></symbol>
     <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
   </svg>
@@ -90,6 +93,7 @@
             <strong>Loading drawing tools…</strong>
             <span></span>
           </div>
+          <button id="export" title="Save the whole structure on white" disabled><svg aria-hidden="true"><use href="#download"/></svg>Export PNG</button>
           <div class="zoom">
             <button id="minus" title="Zoom out" aria-label="Zoom out">−</button>
             <button id="center" title="Fit drawing" aria-label="Fit drawing"><svg><use href="#fit"/></svg></button>
@@ -98,9 +102,10 @@
         </div>
         <div class="drawing-status">
           <div id="hint" role="status"></div>
-          <button id="finish" aria-keyshortcuts="Escape" disabled>
+          <button id="finish" title="Finish and tidy the structure" aria-keyshortcuts="Escape" disabled>
             <svg aria-hidden="true"><use href="#hand"/></svg><span>Finish Drawing</span>
           </button>
+          <button id="layout" hidden><svg aria-hidden="true"><use href="#swap"/></svg><span>Original sketch</span></button>
         </div>
         <div class="result">
           <div class="formula"><h2>Formula</h2><output id="formula">—</output></div>
@@ -127,7 +132,9 @@
     <form method="dialog"><button aria-label="Close guide">×</button></form>
     <h2 id="guide-title">How to draw</h2>
     <p><b>Build a chain.</b> Click or tap once to place a carbon. Tap empty space to extend the chain from the green highlight. To branch, select an earlier carbon, then tap where the branch should end. Drag from one atom to another to close a ring.</p>
-    <p><b>Finish drawing.</b> Tap <strong>Finish Drawing</strong> below the canvas, right-click the canvas or press <kbd>Esc</kbd>. Revealing the name also finishes the drawing. The highlight and dotted preview disappear. Tapping empty space leaves your molecule unchanged.</p>
+    <p><b>Finish drawing.</b> Tap <strong>Finish Drawing</strong> below the canvas, right-click the canvas or press <kbd>Esc</kbd>. Revealing the name also finishes the drawing. Tapping empty space leaves your molecule unchanged.</p>
+    <p><b>Check the layout.</b> Finishing uses <a href="https://github.com/cheminfo/openchemlib-js">OpenChemLib</a> to even out bond lengths and tidy rings. Open chains typically zigzag at 120°, including at ordinary double bonds. Triple-bond segments are straight. These angles are drawing conventions. Use <strong>Original sketch</strong> and <strong>Tidy layout</strong> to compare the two views before editing again.</p>
+    <p><b>Export PNG.</b> Save the whole structure on a white background at any zoom level. The image includes the C and H labels and parent numbers you have turned on. It leaves out the grid, controls and name.</p>
     <p><b>Resume.</b> Click or tap an atom to start a single bond from it. You can also choose a tool to edit the drawing.</p>
     <p><b>On a phone or tablet,</b> use the tabs above the canvas to choose bonds, rings, groups or halogens. A single tap works like a click. Use the curved arrow pointing left to undo.</p>
     <p><b>Change a bond.</b> Choose Single, Double or Triple, then click a bond or draw a new one. The editor fills unused valences with hydrogen. Turn on Show C &amp; H to check them.</p>

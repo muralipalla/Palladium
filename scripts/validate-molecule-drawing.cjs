@@ -1,6 +1,7 @@
 // Run with Playwright installed. Pass the site root URL to test a deployment.
 // Without a URL this exercises the local files through the Chemistry collection.
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 const { chromium } = require("playwright");
@@ -21,6 +22,19 @@ async function check(browser, touch) {
   const canvas = page.locator("#canvas");
   const formula = () => page.textContent("#formula");
   const mode = () => canvas.getAttribute("data-mode");
+  const positions = () => page.locator("#drawing [data-atom]").evaluateAll(nodes => nodes.map(node => {
+    const { e, f } = node.transform.baseVal.getItem(0).matrix;
+    return { x: e, y: f };
+  }));
+  const exportPNG = async () => {
+    const [download] = await Promise.all([page.waitForEvent("download"), press("#export")]);
+    assert.match(download.suggestedFilename(), /\.png$/);
+    const data = fs.readFileSync(await download.path());
+    assert.equal(data.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+    const longest = Math.max(data.readUInt32BE(16), data.readUInt32BE(20));
+    assert.ok(longest >= 1500 && longest <= 3200);
+    return data;
+  };
   const atom = async i => {
     const { x, y } = await page.evaluate(i => {
       const node = document.querySelector('#drawing [data-atom="' + i + '"]');
@@ -38,23 +52,34 @@ async function check(browser, touch) {
     assert.equal(await mode(), "finished");
     assert.equal(await active.count(), 0);
     assert.equal(await page.locator("#preview > *").count(), 0);
-    await draw(112, -85);
+    await draw(-width / 2 + 22, -height / 2 + 20);
     assert.equal(await formula(), expected, "empty space must not change a finished structure");
     assert.equal(await mode(), "finished");
     assert.equal(await page.locator("#preview > *").count(), 0);
   };
 
   assert.ok(await page.isDisabled("#finish"));
+  assert.ok(await page.isDisabled("#export"));
   await draw(-80, 20);
-  await draw(0, -25);
+  await draw(-23, -37);
   await draw(80, 20);
   assert.equal(await active.count(), 1);
   assert.equal(await formula(), "C₃H₈");
   const finish = await page.locator("#finish").boundingBox();
   assert.ok(finish.x >= 0 && finish.x + finish.width <= page.viewportSize().width);
   if (touch) assert.ok(finish.height >= 44);
+  const sketch = await positions();
   await press("#finish");
   await checkFinished("C₃H₈");
+  const tidy = await positions();
+  assert.notDeepEqual(tidy, sketch);
+  for (const i of [0, 2]) {
+    assert.ok(Math.abs(Math.hypot(tidy[i].x - tidy[1].x, tidy[i].y - tidy[1].y) - 76) < .01);
+  }
+  await press("#layout");
+  assert.deepEqual(await positions(), sketch);
+  await press("#layout");
+  assert.deepEqual(await positions(), tidy);
   await atom(1);
   assert.equal(await active.count(), 1);
   assert.equal(await mode(), "1");
@@ -98,6 +123,7 @@ async function check(browser, touch) {
   await press("#clear");
   assert.equal(await mode(), "1");
   assert.ok(await page.isDisabled("#finish"));
+  assert.ok(await page.isDisabled("#export"));
 
   const examples = page.locator("#examples");
   assert.equal(await examples.getByRole("button").count(), 6);
@@ -119,8 +145,22 @@ async function check(browser, touch) {
   assert.equal(await formula(), "C₄H₈O₂", "undo should restore the ester");
   await press("#forward");
   assert.equal(await formula(), "C₄H₉N", "redo should restore the amine");
+  await press("#reveal");
+  await page.waitForSelector("#answer:visible");
+  await press(".bar label");
+  const numbered = await exportPNG();
+  await press("#plus");
+  await press("#plus");
+  assert.ok(numbered.equals(await exportPNG()), "zoom must not change the PNG");
+  await press("#numbers");
+  const labelled = await exportPNG();
+  assert.ok(!numbered.equals(labelled), "the numbering switch should affect the PNG");
+  await press(".bar label");
+  assert.ok(!labelled.equals(await exportPNG()), "the label switch should affect the PNG");
+  assert.equal(await page.textContent("#name"), "2-methylprop-2-en-1-amine");
+  assert.equal(await mode(), "finished");
   assert.deepEqual(errors, []);
-  console.log((touch ? "Touch" : "Desktop") + " passed finish, resume, branch, history, clear and new example names.");
+  console.log((touch ? "Touch" : "Desktop") + " passed layout, restore, resume, branch, history, clear, names and PNG downloads.");
   await page.close();
 }
 

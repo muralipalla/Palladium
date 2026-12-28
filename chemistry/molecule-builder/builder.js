@@ -4,7 +4,7 @@
   const $ = selector => document.querySelector(selector);
   const canvas = $("#canvas"), hint = $("#hint"), guide = $("dialog");
   const drawing = $("#drawing"), preview = $("#preview"), reveal = $("#reveal");
-  const finish = $("#finish");
+  const finish = $("#finish"), layout = $("#layout"), save = $("#export");
   const touch = matchMedia("(pointer: coarse)").matches;
   const click = touch ? "Tap" : "Click";
   const mint = "#66efce";
@@ -16,6 +16,7 @@
   };
   const past = [], future = [];
   let m = M.empty(), tool = "1", answer = null, pending = false, drag = null, cursor = null;
+  let layouts = null, layoutFailed = false, saving = false;
   let view = { x: 0, y: 0, scale: 1 };
   const width = () => canvas.clientWidth;
   const height = () => canvas.clientHeight;
@@ -54,7 +55,7 @@
     let message;
     if (tool === "finished") {
       const numbered = answer?.locants.length && $("#numbers").checked;
-      message = (numbered ? "Gold numbers mark the parent atoms. " : "") + click + " an atom to resume drawing.";
+      message = (numbered ? "Gold numbers mark the parent atoms. " : "Finished. ") + click + " an atom to resume drawing.";
     } else if (tool === "move") message = "Drag an atom to reposition it, or drag empty space to pan.";
     else if (tool === "erase") message = click + " an atom or bond to remove it. Undo restores the last edit.";
     else if (M.isRing(tool)) {
@@ -69,6 +70,7 @@
     else message = click + " empty space to extend or an atom to branch.";
     if (m.atoms.length && bondTool() && !touch) message += " Right-click or press Esc to finish.";
     hint.textContent = message;
+    if (layoutFailed) warn("Couldn’t tidy this structure. Your sketch is unchanged. " + click + " an atom to resume.");
     if (m.atoms.length && !M.connected(m)) warn("Separate fragments. Choose Single and drag between atoms to join them, or undo the cut.");
   }
 
@@ -82,19 +84,24 @@
   function fit(force = true) {
     if (!m.atoms.length) { view = { x: 0, y: 0, scale: 1 }; return; }
     const box = D.bounds(m);
-    const scale = Math.min((width() - 34) / (box.width + 105), (height() - 48) / (box.height + 88));
+    const scale = Math.min(force ? 1.25 : view.scale, (width() - 34) / (box.width + 105), (height() - 68) / (box.height + 88));
     if (!force && Math.abs(box.x - view.x) + box.width / 2 + 44 < width() / (2 * view.scale) &&
-        Math.abs(box.y - view.y) + box.height / 2 + 35 < height() / (2 * view.scale)) return;
-    view = { x: box.x, y: box.y + 8, scale: Math.min(force ? 1.25 : view.scale, scale) };
+        (box.y - view.y + box.height / 2 + 44) * view.scale < height() / 2 - 58 &&
+        (view.y - box.y + box.height / 2 + 44) * view.scale < height() / 2) return;
+    // Keep tall structures clear of the export and zoom controls.
+    const offset = Math.max(8, box.height / 2 + 44 - (height() / 2 - 58) / scale);
+    view = { x: box.x, y: box.y + offset, scale };
   }
+  const displayOptions = () => ({
+    labels: $("#labels").checked, locants: answer && $("#numbers").checked ? answer.locants : []
+  });
   function render(scene = m) {
     const transform = "translate(" + width()/2 + " " + height()/2 + ") scale(" + view.scale + ") translate(" + -view.x + " " + -view.y + ")";
     drawing.setAttribute("transform", transform);
     preview.setAttribute("transform", transform);
     preview.replaceChildren();
     drawing.innerHTML = D.molecule(scene, {
-      labels: $("#labels").checked, selected: ["finished", "erase", "move"].includes(tool) ? -1 : scene.active,
-      locants: answer && $("#numbers").checked ? answer.locants : []
+      ...displayOptions(), selected: ["finished", "erase", "move"].includes(tool) ? -1 : scene.active
     });
     $(".empty").hidden = !!scene.atoms.length;
     const title = M.isRing(tool) ? click + " to place a ring" : M.groups[tool] ? click + " to place a carbon with " + M.groups[tool][0] :
@@ -108,7 +115,11 @@
     $("#back").disabled = !past.length;
     $("#forward").disabled = !future.length;
     $("#clear").disabled = blank;
+    save.disabled = blank || saving;
     const finished = tool === "finished";
+    finish.hidden = !!layouts;
+    layout.hidden = !layouts;
+    $("#layout span").textContent = m === layouts?.original ? "Tidy layout" : "Original sketch";
     finish.disabled = blank || finished;
     finish.classList.toggle("finished", finished);
     $("#finish span").textContent = finished ? "Finished" : "Finish Drawing";
@@ -129,6 +140,8 @@
     Namer.cancel();
     pending = false;
     answer = null;
+    layouts = null;
+    layoutFailed = false;
     m = next;
     if (!m.atoms.length && ["finished", "erase", "move"].includes(tool)) choose("1");
     if (m.atoms.length) Namer.start().catch(() => {}); // Warm up during drawing. Reveal reports load failures.
@@ -148,6 +161,10 @@
   }
   function choose(key) {
     if (!m.atoms.length && ["erase", "move"].includes(key)) return;
+    if (key !== "finished") {
+      layouts = null;
+      layoutFailed = false;
+    }
     if (key !== "finished" && (answer || pending)) {
       Namer.cancel();
       pending = false;
@@ -163,10 +180,22 @@
     if (panel?.parentNode === $("aside")) openPanel(panel.id);
     update();
   }
-  // Finishing changes the interaction mode only. Undo still targets the last
-  // chemical edit, and a pending pointer release cannot add an extra atom.
+  // Keep the two views separate from chemical edit history. Repeated finish
+  // and name requests should preserve the view the learner chose.
   function finishDrawing() {
     drag = null;
+    if (tool !== "finished" && m.atoms.length) {
+      try {
+        const tidy = M.tidy(m);
+        if (tidy.atoms.some((p, i) => M.distance(p, m.atoms[i]) > .1)) {
+          layouts = { original: m, tidy };
+          m = tidy;
+        }
+      } catch {
+        layoutFailed = true;
+      }
+      fit();
+    }
     choose(m.atoms.length ? "finished" : "1");
   }
   function openPanel(id) {
@@ -318,6 +347,30 @@
   $("#forward").onclick = () => history(future, past);
   $("#clear").onclick = () => { choose("1"); commit(M.empty()); };
   finish.onclick = finishDrawing;
+  layout.onclick = () => {
+    m = m === layouts.original ? layouts.tidy : layouts.original;
+    fit();
+    update();
+  };
+  save.onclick = async () => {
+    save.disabled = saving = true;
+    const filename = "molecule-" + M.formula(m) + ".png";
+    try {
+      const blob = await D.png(m, displayOptions());
+      const link = document.createElement("a");
+      link.download = filename;
+      link.href = URL.createObjectURL(blob);
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+    } catch {
+      warn("Couldn’t export the image. Try Export PNG again.");
+    } finally {
+      saving = false;
+      save.disabled = !m.atoms.length;
+    }
+  };
   document.querySelectorAll("[data-tool]").forEach(b => b.onclick = () => choose(b.dataset.tool));
   document.querySelectorAll("[data-panel]").forEach(b => b.onclick = () => openPanel(b.dataset.panel));
   reveal.onclick = () => {
