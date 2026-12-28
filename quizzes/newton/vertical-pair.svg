@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="256" viewBox="0 0 420 256" role="img" aria-labelledby="title desc">
+<title id="title">One-dimensional motion · schematic</title>
+<desc id="desc">A 65 N force pulls upward on the 2 kg block A. A vertical rope links it to the 3 kg block B below.</desc>
+<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M24 0 H0 V24" fill="none" stroke="#173454" stroke-width="1"/></pattern></defs>
+<rect width="100%" height="100%" fill="#081b33"/>
+<rect width="100%" height="100%" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif" font-weight="bold">
+<g transform="translate(188 61) rotate(-90)">
+<path d="M0 0 H38" fill="none" stroke="#ffcf70" stroke-width="5"/>
+<path d="M51 0 l-17 -10 v20 Z" fill="#ffcf70"/>
+</g>
+<text x="212" y="43" font-size="21" fill="#ffcf70" text-anchor="start">65 N</text>
+<rect x="143" y="61" width="90" height="64" rx="5" fill="#8ad9ff" stroke="#09223b" stroke-width="2"/>
+<path d="M148 66 h80" fill="none" stroke="#ffffff77" stroke-width="3"/>
+<path d="M146 120 h84" fill="none" stroke="#09223b33" stroke-width="6"/>
+<text x="188" y="90" font-size="22" fill="#09223b" text-anchor="middle">A</text>
+<text x="188" y="112" font-size="19" fill="#09223b" text-anchor="middle">2 kg</text>
+<path d="M188 125 V179" fill="none" stroke="#bed0e7" stroke-width="6"/>
+<path d="M188 125 V179" fill="none" stroke="#536d90" stroke-width="3" stroke-dasharray="4 4"/>
+<text x="215" y="159" font-size="20" fill="#d4e6ff" text-anchor="start">T = ?</text>
+<rect x="143" y="179" width="90" height="64" rx="5" fill="#c5b4ff" stroke="#09223b" stroke-width="2"/>
+<path d="M148 184 h80" fill="none" stroke="#ffffff77" stroke-width="3"/>
+<path d="M146 238 h84" fill="none" stroke="#09223b33" stroke-width="6"/>
+<text x="188" y="208" font-size="22" fill="#09223b" text-anchor="middle">B</text>
+<text x="188" y="230" font-size="19" fill="#09223b" text-anchor="middle">3 kg</text>
+</g>
+</svg>

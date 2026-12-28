@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="190" viewBox="0 0 420 190" role="img" aria-labelledby="title desc">
+<title id="title">One-dimensional motion · schematic</title>
+<desc id="desc">A is on the left of B on a level track. A rightward push on A keeps the blocks together. A pushes B to the right with 14 N.</desc>
+<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M24 0 H0 V24" fill="none" stroke="#173454" stroke-width="1"/></pattern></defs>
+<rect width="100%" height="100%" fill="#081b33"/>
+<rect width="100%" height="100%" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif" font-weight="bold">
+<path d="M27 146 l-9 9 M39 146 l-9 9 M51 146 l-9 9 M63 146 l-9 9 M75 146 l-9 9 M87 146 l-9 9 M99 146 l-9 9 M111 146 l-9 9 M123 146 l-9 9 M135 146 l-9 9 M147 146 l-9 9 M159 146 l-9 9 M171 146 l-9 9 M183 146 l-9 9 M195 146 l-9 9 M207 146 l-9 9 M219 146 l-9 9 M231 146 l-9 9 M243 146 l-9 9 M255 146 l-9 9 M267 146 l-9 9 M279 146 l-9 9 M291 146 l-9 9 M303 146 l-9 9 M315 146 l-9 9 M327 146 l-9 9 M339 146 l-9 9 M351 146 l-9 9 M363 146 l-9 9 M375 146 l-9 9 M387 146 l-9 9 M399 146 l-9 9" fill="none" stroke="#4e7199" stroke-width="2"/>
+<path d="M16 144 h388" fill="none" stroke="#9dbbe0" stroke-width="3"/>
+<rect x="124" y="72" width="86" height="72" rx="5" fill="#8ad9ff" stroke="#09223b" stroke-width="2"/>
+<path d="M129 77 h76" fill="none" stroke="#ffffff77" stroke-width="3"/>
+<path d="M127 139 h80" fill="none" stroke="#09223b33" stroke-width="6"/>
+<text x="167" y="105" font-size="22" fill="#09223b" text-anchor="middle">A</text>
+<text x="167" y="127" font-size="19" fill="#09223b" text-anchor="middle">2 kg</text>
+<rect x="210" y="72" width="86" height="72" rx="5" fill="#c5b4ff" stroke="#09223b" stroke-width="2"/>
+<path d="M215 77 h76" fill="none" stroke="#ffffff77" stroke-width="3"/>
+<path d="M213 139 h80" fill="none" stroke="#09223b33" stroke-width="6"/>
+<text x="253" y="105" font-size="22" fill="#09223b" text-anchor="middle">B</text>
+<text x="253" y="127" font-size="19" fill="#09223b" text-anchor="middle">5 kg</text>
+<g transform="translate(28 108) rotate(0)">
+<path d="M0 0 H83" fill="none" stroke="#ffcf70" stroke-width="5"/>
+<path d="M96 0 l-17 -10 v20 Z" fill="#ffcf70"/>
+</g>
+<text x="76" y="93" font-size="20" fill="#ffcf70" text-anchor="middle">Push</text>
+<path d="M210 72 V49" fill="none" stroke="#9dbbe0" stroke-width="2"/>
+<g transform="translate(210 49) rotate(0)">
+<path d="M0 0 H97" fill="none" stroke="#ffcf70" stroke-width="5"/>
+<path d="M110 0 l-17 -10 v20 Z" fill="#ffcf70"/>
+</g>
+<text x="265" y="34" font-size="20" fill="#ffcf70" text-anchor="middle">A on B · 14 N</text>
+</g>
+</svg>

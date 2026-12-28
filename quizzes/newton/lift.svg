@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="204" viewBox="0 0 420 204" role="img" aria-labelledby="title desc">
+<title id="title">One-dimensional motion · schematic</title>
+<desc id="desc">A 4 kg block rides on the lift floor. The lift’s velocity points up and its acceleration of 2 m/s² points down.</desc>
+<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M24 0 H0 V24" fill="none" stroke="#173454" stroke-width="1"/></pattern></defs>
+<rect width="100%" height="100%" fill="#081b33"/>
+<rect width="100%" height="100%" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif" font-weight="bold">
+<path d="M99 177 V24 H277 V177" fill="none" stroke="#7493bc" stroke-width="4"/>
+<path d="M102 179 l-9 9 M114 179 l-9 9 M126 179 l-9 9 M138 179 l-9 9 M150 179 l-9 9 M162 179 l-9 9 M174 179 l-9 9 M186 179 l-9 9 M198 179 l-9 9 M210 179 l-9 9 M222 179 l-9 9 M234 179 l-9 9 M246 179 l-9 9 M258 179 l-9 9 M270 179 l-9 9 M282 179 l-9 9" fill="none" stroke="#4e7199" stroke-width="2"/>
+<path d="M91 177 h194" fill="none" stroke="#9dbbe0" stroke-width="3"/>
+<rect x="141" y="105" width="94" height="72" rx="5" fill="#8ad9ff" stroke="#09223b" stroke-width="2"/>
+<path d="M146 110 h84" fill="none" stroke="#ffffff77" stroke-width="3"/>
+<path d="M144 172 h88" fill="none" stroke="#09223b33" stroke-width="6"/>
+<text x="188" y="148" font-size="21" fill="#09223b" text-anchor="middle">4 kg</text>
+<text x="188" y="63" font-size="20" fill="#d4e6ff" text-anchor="middle">Lift</text>
+<g transform="translate(63 153) rotate(-90)">
+<path d="M0 0 H80" fill="none" stroke="#66f1be" stroke-width="5" stroke-dasharray="10 5"/>
+<path d="M93 0 l-17 -10 v20 Z" fill="#66f1be"/>
+</g>
+<text x="63" y="44" font-size="22" fill="#66f1be" text-anchor="middle">v</text>
+<g transform="translate(345 60) rotate(90)">
+<path d="M0 0 H80" fill="none" stroke="#66f1be" stroke-width="5" stroke-dasharray="10 5"/>
+<path d="M93 0 l-17 -10 v20 Z" fill="#66f1be"/>
+</g>
+<text x="345" y="44" font-size="20" fill="#66f1be" text-anchor="middle">a = 2 m/s²</text>
+</g>
+</svg>

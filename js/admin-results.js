@@ -25,6 +25,7 @@
   const quizLabels = {
     "general-chemistry-v1": "Custom Chemistry Quiz",
     "physics-daily-practice-v1": "Custom Physics Quiz",
+    "newtons-laws-v1": "Newton’s Laws of Motion",
     "ionic-formula-v1": "Ionic Formula Quiz",
     "organic-nomenclature-v1": "Nomenclature in Organic Chemistry",
     "hydrocarbon-formulas-v1": "Hydrocarbon Formulas",
