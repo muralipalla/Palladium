@@ -143,29 +143,66 @@ const Drawing = (() => {
     return parts.join("");
   }
 
+  // Break long names at spaces or after a hyphen when possible. Measure the
+  // actual font so digits, punctuation and wide letters all fit the page.
+  function nameLines(ctx, name, width) {
+    const lines = [];
+    let line = "";
+    for (const char of name) {
+      if (ctx.measureText(line + char).width > width) {
+        if (char === " ") { lines.push(line); line = ""; continue; }
+        // Keep locants such as "2,4-" with the group they describe.
+        const boundary = line.match(/^.*(?: |[a-z)]-)/i);
+        const split = boundary?.[0].length || line.lastIndexOf("-") + 1 || line.length;
+        lines.push(line.slice(0, split).trimEnd());
+        line = line.slice(split);
+      }
+      line += char;
+    }
+    lines.push(line.trim());
+    return lines;
+  }
+
   // Render the molecule itself, independent of the canvas zoom, pan and
   // selection. Leave room around the outer atoms for hydrogens and locants.
-  async function png(m, { labels, locants }) {
+  async function png(m, { labels, locants, name }) {
     const box = bounds(m);
-    const w = box.width + 132, h = box.height + 120;
-    const extent = Math.max(w, h);
-    const scale = Math.min(3200 / extent, Math.max(5, 1500 / extent));
+    const w = Math.max(box.width + 132, name ? 250 : 0), h = box.height + 120;
     const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+    const size = Math.min(26, Math.max(16, w / 21));
+    const font = "bold " + size + "px Arial,sans-serif";
+    const lineHeight = size * 1.3, textWidth = w - 48;
+    ctx.font = font;
+    const lines = name ? nameLines(ctx, name, textWidth) : [];
+    const total = name ? h + (lines.length + 2) * lineHeight : h;
+    const extent = Math.max(w, total);
+    const scale = Math.min(3200 / extent, Math.max(5, 1500 / extent));
     canvas.width = Math.ceil(w * scale);
-    canvas.height = Math.ceil(h * scale);
+    canvas.height = Math.ceil(total * scale);
     const viewBox = [box.x - w / 2, box.y - h / 2, w, h].join(" ");
     const svg = '<svg xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif" width="' + canvas.width +
-      '" height="' + canvas.height + '" viewBox="' + viewBox + '">' +
+      '" height="' + Math.ceil(h * scale) + '" viewBox="' + viewBox + '">' +
       molecule(m, { labels, locants, paper: true }) + '</svg>';
     const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
     try {
       const image = new Image();
       image.src = url;
       await image.decode();
-      const ctx = canvas.getContext("2d");
       ctx.fillStyle = "#fff";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(image, 0, 0);
+      if (name) {
+        ctx.scale(scale, scale);
+        ctx.textAlign = "center";
+        ctx.font = font;
+        ctx.fillStyle = paperColors.C;
+        const first = h + size * .75;
+        lines.forEach((line, i) => ctx.fillText(line, w / 2, first + i * lineHeight, textWidth));
+        ctx.fillStyle = "#14685f";
+        ctx.font = "bold " + size * .95 + 'px "Segoe UI","DejaVu Sans",sans-serif';
+        ctx.fillText(M.formula(m), w / 2, first + lines.length * lineHeight + size * .15, textWidth);
+      }
       return await new Promise((resolve, reject) =>
         canvas.toBlob(blob => blob ? resolve(blob) : reject(Error("PNG encoding failed.")), "image/png"));
     } finally {

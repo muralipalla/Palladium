@@ -4,7 +4,7 @@
   const $ = selector => document.querySelector(selector);
   const canvas = $("#canvas"), hint = $("#hint"), guide = $("dialog");
   const drawing = $("#drawing"), preview = $("#preview"), reveal = $("#reveal");
-  const finish = $("#finish"), layout = $("#layout"), save = $("#export");
+  const finish = $("#finish"), layout = $("#layout"), save = $("#export"), caption = $("#caption");
   const touch = matchMedia("(pointer: coarse)").matches;
   const click = touch ? "Tap" : "Click";
   const mint = "#66efce";
@@ -110,12 +110,16 @@
     $(".empty span").textContent = M.isRing(tool) ? "Choose a bond or functional group to build on it." :
       click + " again to build a chain, or choose a ring.";
   }
+  function updateExport() {
+    caption.disabled = save.disabled = !m.atoms.length || saving || !!pending;
+    $("#export span").textContent = pending === "export" ? "Checking…" : "Export PNG";
+  }
   function update() {
     const blank = !m.atoms.length;
     $("#back").disabled = !past.length;
     $("#forward").disabled = !future.length;
     $("#clear").disabled = blank;
-    save.disabled = blank || saving;
+    updateExport();
     const finished = tool === "finished";
     finish.hidden = !!layouts;
     layout.hidden = !layouts;
@@ -130,9 +134,9 @@
     $("#name").textContent = answer?.name || "";
     $("#other").textContent = answer?.other ? "Also called " + answer.other : "";
     $("#numbering").hidden = !answer?.locants.length;
-    reveal.disabled = blank || pending;
+    reveal.disabled = blank || !!pending;
     reveal.classList.toggle("showing", !!answer);
-    $("#reveal span").textContent = pending ? "Checking name…" : answer ? "Hide name" : "Reveal IUPAC name";
+    $("#reveal span").textContent = pending === "reveal" ? "Checking name…" : answer ? "Hide name" : "Reveal IUPAC name";
     instructions();
     render();
   }
@@ -352,11 +356,12 @@
     fit();
     update();
   };
-  save.onclick = async () => {
-    save.disabled = saving = true;
+  async function download(name) {
+    saving = true;
+    updateExport();
     const filename = "molecule-" + M.formula(m) + ".png";
     try {
-      const blob = await D.png(m, displayOptions());
+      const blob = await D.png(m, { ...displayOptions(), name });
       const link = document.createElement("a");
       link.download = filename;
       link.href = URL.createObjectURL(blob);
@@ -368,28 +373,47 @@
       warn("Couldn’t export the image. Try Export PNG again.");
     } finally {
       saving = false;
-      save.disabled = !m.atoms.length;
+      updateExport();
     }
+  }
+  caption.onchange = instructions;
+  save.onclick = () => {
+    if (!caption.checked) download();
+    else if (answer) download(answer.name);
+    else checkName("export");
   };
   document.querySelectorAll("[data-tool]").forEach(b => b.onclick = () => choose(b.dataset.tool));
   document.querySelectorAll("[data-panel]").forEach(b => b.onclick = () => openPanel(b.dataset.panel));
   reveal.onclick = () => {
     if (answer) { answer = null; update(); return; }
     finishDrawing();
-    if (!M.connected(m)) { instructions(); return; }
-    if (!m.atoms.some(a => a.el === "C")) { warn("An organic structure needs at least one carbon."); return; }
-    pending = true;
+    checkName("reveal");
+  };
+
+  // A caption uses the same verified result as Reveal, but must not change
+  // the learner's view, finish an active sketch or expose hidden numbers.
+  function checkName(purpose) {
+    const forPNG = purpose === "export";
+    const report = message => warn(message + (forPNG ? " Uncheck IUPAC name & formula to export the drawing alone." : ""));
+    if (!M.connected(m)) {
+      if (forPNG) report("Join the fragments to include a name.");
+      else instructions();
+      return;
+    }
+    if (!m.atoms.some(a => a.el === "C")) { report("An organic structure needs at least one carbon."); return; }
+    pending = purpose;
     update();
     Namer.reveal(M.toIR(m), (value, error) => {
       pending = false;
-      answer = value;
+      if (!forPNG) answer = value;
       update();
-      if (error) warn(error);
+      if (error) { report(error); return; }
+      if (forPNG) { download(value.name); return; }
       if (answer && $("#answer").getBoundingClientRect().bottom > innerHeight) {
         $("#answer").scrollIntoView({ block: "nearest" });
       }
     });
-  };
+  }
   document.addEventListener("keydown", e => {
     if (guide.open || e.altKey) return;
     const key = e.key.toLowerCase();
