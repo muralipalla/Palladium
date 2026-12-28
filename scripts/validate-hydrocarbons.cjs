@@ -63,6 +63,45 @@ function parseFormula(formula) {
   return { graph, hydrogens };
 }
 
+// Enumerate every leaf-to-leaf path in both directions, independent of the
+// declared backbone. For these open chains there is at most one multiple bond.
+// See https://iupac.qmul.ac.uk/BlueBook/P4.html (P-44 and P-45.2).
+function checkParent(graph, length, name) {
+  function branchSize(atom, from) {
+    let size = 1;
+    for (const next of graph[atom].keys()) if (next !== from) size += branchSize(next, atom);
+    return size;
+  }
+
+  function priority(chain) {
+    const locant = chain.findIndex((atom, i) => i > 0 && graph[atom].get(chain[i - 1]) > 1);
+    const arms = [];
+    chain.forEach((atom, i) => {
+      for (const next of graph[atom].keys()) {
+        if (!chain.includes(next)) arms.push({ position: i + 1, size: branchSize(next, atom) });
+      }
+    });
+    // Lower values win. A missing multiple bond ranks after every possible
+    // locant. For tied branch positions compare ethyl before methyl.
+    return [-chain.length, locant < 0 ? graph.length : locant, -arms.length,
+      ...arms.map(a => a.position), ...arms.sort((a, b) => b.size - a.size).map(a => a.position)];
+  }
+
+  // The drawing stores the numbered parent before its branches.
+  const declared = priority(Array.from({ length }, (_, i) => i));
+  function visit(chain) {
+    const end = chain.at(-1);
+    if (chain.length > 1 && graph[end].size === 1) {
+      const rank = priority(chain);
+      const first = rank.findIndex((value, i) => value !== declared[i]);
+      assert.ok(first === -1 || declared[first] < rank[first], name + " parent chain or numbering");
+      return;
+    }
+    for (const next of graph[end].keys()) if (!chain.includes(next)) visit([...chain, next]);
+  }
+  graph.forEach((edges, atom) => { if (edges.size === 1) visit([atom]); });
+}
+
 // The bank uses open chains with at most one multiple bond and only methyl/ethyl arms.
 function checkMolecule({ name, bonds, branches, condensed, counts, carbons, hydrogens }) {
   const drawing = [new Map()];
@@ -85,6 +124,7 @@ function checkMolecule({ name, bonds, branches, condensed, counts, carbons, hydr
   const stem = { 3: "prop", 4: "but", 5: "pent", 6: "hex", 7: "hept" }[bonds.length + 1];
   const multiple = bonds.filter(order => order > 1);
   assert.ok(multiple.length <= 1, name);
+  checkParent(drawing, bonds.length + 1, name);
   const type = multiple[0] || 1;
   const position = multiple.length && stem !== "prop" ? "-" + (bonds.indexOf(type) + 1) + "-" : "";
   assert.equal(name, prefixes.join("-") + stem + position + ["", "ane", "ene", "yne"][type]);
@@ -100,12 +140,18 @@ function checkMolecule({ name, bonds, branches, condensed, counts, carbons, hydr
 }
 
 assert.equal(questions.length, 30);
-const structures = new Set(), families = [0, 0, 0], levels = [0, 0, 0];
+const structures = new Set(), families = [0, 0, 0];
+const nameLevels = [0, 0, 0], formulaLevels = [0, 0, 0];
 for (const [i, q] of questions.entries()) {
   assert.equal(q.id, String(i + 1).padStart(2, "0"));
   assert.equal(q.name, targets[i]);
-  assert.ok([1, 2, 3].includes(q.level) && q.hint.trim() && q.explanation.trim(), q.id);
-  levels[q.level - 1]++;
+  assert.ok([1, 2, 3].includes(q.level) && q.hint?.trim() && q.explanation?.trim(), q.id + " naming");
+  assert.ok([1, 2, 3].includes(q.formulaLevel) && q.formulaHint?.trim() && q.formulaExplanation?.trim(),
+    q.id + " formulas");
+  assert.notEqual(q.hint.trim(), q.formulaHint.trim(), q.id + " shared hint");
+  assert.notEqual(q.explanation.trim(), q.formulaExplanation.trim(), q.id + " shared explanation");
+  nameLevels[q.level - 1]++;
+  formulaLevels[q.formulaLevel - 1]++;
   const { key, type } = checkMolecule(q);
   families[type - 1]++;
   structures.add(key);
@@ -113,10 +159,12 @@ for (const [i, q] of questions.entries()) {
   assert.equal(q.choices.length, 4, q.name);
   assert.equal(new Set(options).size, 4, q.name + " duplicate structures");
   assert.equal(new Set(q.choices.map(choice => choice.name)).size, 4, q.name + " duplicate names");
+  assert.equal(new Set(q.choices.map(choice => choice.condensed)).size, 4, q.name + " duplicate formulas");
   assert.equal(q.choices[options.indexOf(key)]?.name, q.name, q.id);
   assert.equal(q.choices[options.indexOf(key)]?.condensed, q.condensed, q.id);
 }
 assert.equal(structures.size, 30);
 assert.deepEqual(families, [10, 10, 10]);
-assert.deepEqual(levels, [10, 12, 8]);
-console.log("Hydrocarbons passed: 30 unique targets, 10 per family, 120 choices, names, valences and formulas.");
+assert.deepEqual(nameLevels, [12, 12, 6]);
+assert.deepEqual(formulaLevels, [11, 14, 5]);
+console.log("Hydrocarbons passed: 30 unique targets, 10 per family, 120 choices, parent chains, numbering, names, valences, formulas and both sets of levels and hints.");

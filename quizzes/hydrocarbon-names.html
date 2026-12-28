@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="../styles/maths_vector_quiz.css?v=midnight-1">
   <link rel="stylesheet" href="../styles/quiz-timer.css?v=midnight-1">
   <link rel="stylesheet" href="../css/practice-rewards.css?v=midnight-1">
-  <link rel="stylesheet" href="../styles/hydrocarbon-quiz.css?v=contrast-1">
+  <link rel="stylesheet" href="../styles/hydrocarbon-quiz.css?v=skills-2">
   <script defer src="../js/site-analytics.js"></script>
 </head>
 <body class="midnight-theme" data-quiz-id="hydrocarbon-names-v1" data-mode="names">
@@ -37,8 +37,10 @@
     <div class="tools">
       <details>
         <summary>How to read a drawing</summary>
-        <p>Each line end, corner and junction represents a carbon atom. Parallel lines show a double or triple bond between the same two atoms. Count both ends of a triple bond even when the chain runs straight through it.</p>
-        <p>Trace the longest chain that includes the double or triple bond, if present. Give that bond the lowest possible position before considering the branches. For an alkane, compare branch positions in order from each end.</p>
+        <p>Each line end, corner and junction represents one carbon atom, even where four bonds meet. Parallel lines show a double or triple bond between the same two atoms. Count both ends of a triple bond even when the chain runs straight through it.</p>
+        <p><strong>Choose the parent chain.</strong> For these open-chain hydrocarbons, trace the longest continuous carbon chain. If paths are equally long, prefer one containing the double or triple bond. Among otherwise equivalent paths, choose the one that leaves more branches.</p>
+        <p><strong>Number the chain.</strong> Give the double or triple bond the lower possible position. If there is no multiple bond or its position is tied, compare the branch numbers in increasing order from each end. Choose the lower number at the first difference.</p>
+        <p><strong>Assemble the name.</strong> List the branches alphabetically, ignoring prefixes such as di- and tri-. Use commas between numbers and hyphens between numbers and words. Use the parent stem with -ane for single bonds only, -ene for a double bond or -yne for a triple bond.</p>
         <p>Both quizzes use the same 10 alkanes, 10 alkenes and 10 alkynes. The order changes within each level.</p>
       </details>
       <details>
@@ -54,7 +56,7 @@
         <h2 id="question" tabindex="-1">What is the IUPAC name of this hydrocarbon?</h2>
         <div id="structure" class="drawing"></div>
         <details class="quiz-hint">
-          <summary>Hint · Show carbon positions</summary>
+          <summary>Hint · Mark the carbons</summary>
           <p id="hint"></p>
         </details>
         <div class="options" id="options" role="group" aria-labelledby="question"></div>
@@ -93,8 +95,8 @@
   <script defer src="../js/quiz-timer.js?v=stopwatch-1"></script>
   <script defer src="../js/progress-store.js?v=focus-rewards-1"></script>
   <script defer src="../js/practice-rewards.js?v=mugambo-comic-1"></script>
-  <script defer src="../js/hydrocarbon-bank.js"></script>
-  <script defer src="../js/hydrocarbon-drawing.js"></script>
-  <script defer src="../js/hydrocarbon-quiz.js"></script>
+  <script defer src="../js/hydrocarbon-bank.js?v=skills-2"></script>
+  <script defer src="../js/hydrocarbon-drawing.js?v=skills-2"></script>
+  <script defer src="../js/hydrocarbon-quiz.js?v=skills-2"></script>
 </body>
 </html>
