@@ -57,7 +57,10 @@
     let message;
     if (tool === "finished") {
       const numbered = answer?.locants.length && $("#numbers").checked;
-      message = (numbered ? "Gold numbers mark the parent atoms. " : "Finished. ") + click + " an atom to resume drawing.";
+      const highlighted = answer?.locants.length && $("#highlight-parent").checked;
+      const status = highlighted ? "Gold marks the parent structure. " :
+        numbered ? "Gold numbers mark the parent atoms. " : "Finished. ";
+      message = status + click + " an atom to resume drawing.";
       if (focus >= 0) message = "Set the highlighted bond’s direction below. " + click + " an atom to resume.";
       if (focusBond >= 0) message = focus >= 0 ? "Violet marks the C=C for E/Z. Green marks the bond for R/S." :
         "Compare the higher-priority group at each end of the violet C=C.";
@@ -102,9 +105,15 @@
     const offset = Math.max(8, box.height / 2 + 44 - (height() / 2 - 58) / scale);
     view = { x: box.x, y: box.y + offset, scale };
   }
-  const displayOptions = () => ({
-    labels: $("#labels").checked, locants: answer && $("#numbers").checked ? answer.locants : [], sites, alkenes
-  });
+  function displayOptions() {
+    // Both overlays use the same verified mapping, even when numbers are hidden.
+    const parent = answer?.locants || [];
+    return {
+      labels: $("#labels").checked, sites, alkenes,
+      locants: $("#numbers").checked ? parent : [],
+      highlight: $("#highlight-parent").checked ? parent : []
+    };
+  }
   function render(scene = m) {
     const transform = "translate(" + width()/2 + " " + height()/2 + ") scale(" + view.scale + ") translate(" + -view.x + " " + -view.y + ")";
     drawing.setAttribute("transform", transform);
@@ -175,6 +184,12 @@
     $("#name").textContent = answer?.name || "";
     $("#other").textContent = answer?.other ? "Also called " + answer.other : "";
     $("#numbering").hidden = !answer?.locants.length;
+    if (answer?.locants.length) {
+      const parent = answer.locants;
+      const bonds = m.bonds.filter(({ a, b }) => parent[a] && parent[b]);
+      const cyclic = bonds.length >= parent.filter(Boolean).length;
+      $("#highlight-label").textContent = cyclic ? "Highlight parent ring" : "Highlight parent chain";
+    }
     reveal.disabled = blank || !!pending;
     reveal.classList.toggle("showing", !!answer);
     $("#reveal span").textContent = pending === "reveal" ? "Checking name…" : answer ? "Hide name" : "Reveal IUPAC name";
@@ -387,7 +402,7 @@
   $("#center").onclick = () => { fit(); render(); };
   $("#guide").onclick = () => guide.showModal();
   $("#labels").onchange = () => render();
-  $("#numbers").onchange = () => { instructions(); render(); };
+  $("#numbering").onchange = () => { instructions(); render(); };
   $("#back").onclick = () => history(past, future);
   $("#forward").onclick = () => history(future, past);
   $("#clear").onclick = () => { choose("1"); commit(M.empty()); };
