@@ -98,8 +98,29 @@ async function check(browser, touch) {
   await press("#clear");
   assert.equal(await mode(), "1");
   assert.ok(await page.isDisabled("#finish"));
+
+  const examples = page.locator("#examples");
+  assert.equal(await examples.getByRole("button").count(), 6);
+  for (const [label, expected, name] of [
+    ["Ester", "C₄H₈O₂", "ethyl ethanoate"],
+    ["Branched amine", "C₄H₉N", "2-methylprop-2-en-1-amine"]
+  ]) {
+    const button = examples.getByRole("button", { name: label, exact: true });
+    if (touch) await button.tap();
+    else await button.click();
+    assert.ok(await page.isHidden("#answer"));
+    assert.equal(await formula(), expected);
+    await press("#reveal");
+    await page.waitForSelector("#answer:visible");
+    assert.equal(await page.textContent("#name"), name);
+    assert.equal(await mode(), "finished");
+  }
+  await press("#back");
+  assert.equal(await formula(), "C₄H₈O₂", "undo should restore the ester");
+  await press("#forward");
+  assert.equal(await formula(), "C₄H₉N", "redo should restore the amine");
   assert.deepEqual(errors, []);
-  console.log((touch ? "Touch" : "Desktop") + " passed finish, resume, branch, history, automatic finish and clear.");
+  console.log((touch ? "Touch" : "Desktop") + " passed finish, resume, branch, history, clear and new example names.");
   await page.close();
 }
 

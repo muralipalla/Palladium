@@ -129,9 +129,9 @@ output, #name { font-size: 1.35rem; line-height: 1.22; font-weight: 650; overflo
 #reveal.showing { background: transparent; color: var(--mint); border-color: #44878b; }
 #reveal.showing:hover { background: #104044; }
 .examples { gap: 20px; margin: 23px 0; }
-#examples { flex: 1; display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
-#examples button { min-height: 72px; padding: 6px 9px; gap: 11px; font-size: .88rem; line-height: 1.3; font-weight: 550; text-align: left; }
-#examples svg { width: 39%; max-width: 92px; height: 54px; flex-shrink: 0; stroke: none; }
+#examples { flex: 1; display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 10px; }
+#examples button { flex-direction: column; padding: 7px 4px 9px; gap: 4px; font-size: .84rem; line-height: 1.3; font-weight: 550; }
+#examples svg { width: 90%; max-width: 108px; height: 52px; overflow: visible; stroke: none; }
 footer { color: var(--muted); font-size: .83rem; line-height: 1.55; }
 footer p { margin: 0; }
 footer a { white-space: nowrap; }
@@ -149,7 +149,7 @@ dialog button { float: right; font-size: 1.6rem; line-height: 1; }
   #groups .tools { gap: 5px 7px; }
   #groups button { height: 45px; }
   .examples { margin-block: 14px; }
-  #examples button { min-height: 65px; }
+  #examples svg { height: 47px; }
 }
 @media (max-width: 1020px) {
   .examples { display: block; }
@@ -182,7 +182,7 @@ dialog button { float: right; font-size: 1.6rem; line-height: 1; }
   .result { min-height: 75px; flex-wrap: wrap; }
   #answer { order: 3; width: 100%; padding: 11px 0 0; border: none; border-top: 1px solid var(--line); }
   .formula { max-width: 45%; }
-  #examples { grid-template-columns: repeat(2,1fr); }
+  #examples { grid-template-columns: repeat(3,minmax(0,1fr)); }
   footer { display: block; }
 }
 @media (max-width: 580px) {
@@ -207,8 +207,8 @@ dialog button { float: right; font-size: 1.6rem; line-height: 1; }
   #finish svg { width: 17px; }
   .result { padding: 12px; gap: 8px; }
   #reveal { font-size: .84rem; min-height: 44px; padding-inline: 10px; }
-  #examples button { font-size: .77rem; gap: 6px; }
-  #examples svg { width: 42%; }
+  #examples { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #examples button { font-size: .8rem; }
   .examples { margin: 15px 0; }
 }
 @media (max-width: 365px) {

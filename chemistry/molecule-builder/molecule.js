@@ -237,14 +237,26 @@ const Molecule = (() => {
       m = place(m, key === "aromatic" ? "benzene" : "r6", first, -1, -1);
       return place(m, key === "aromatic" ? "COOH" : "O", null, 0, -1);
     }
-    let i = add(m, first);
-    for (const [dir, order] of (key === "alcohol"
-      ? [[-.5, 1], [.5, 1], [-.5, 1]]
-      : [[-.5, 2], [.5, 1], [.5, 3], [.5, 1]])) {
-      i = add(m, step(m.atoms[i], dir * turn), key === "alcohol" && i === 2 ? "O" : "C", i, order);
-    }
-    if (key === "alcohol") add(m, step(m.atoms[1], -Math.PI / 2), "C", 1);
-    m.active = 0;
+    const start = add(m, first);
+    const up = -turn / 2, down = turn / 2;
+    if (key === "ester") {
+      // Extend the palette's methyl ester to CH3–C(=O)–O–CH2–CH3.
+      attach(m, start, up, "COOMe", 1);
+      const end = m.atoms.length - 1;
+      add(m, step(m.atoms[end], down), "C", end);
+    } else if (key === "alcohol" || key === "amine") {
+      // The amine has a terminal double bond, CH2=C(CH3)–CH2–NH2.
+      const fork = add(m, step(first, up), "C", start, key === "amine" ? 2 : 1);
+      const end = add(m, step(m.atoms[fork], down), "C", fork);
+      attach(m, end, up, key === "amine" ? "NH2" : "OH", 1);
+      add(m, step(m.atoms[fork], -Math.PI / 2), "C", fork);
+    } else if (key === "enyne") {
+      let i = start;
+      for (const [direction, order] of [[up, 2], [down, 1], [down, 3], [down, 1]]) {
+        i = add(m, step(m.atoms[i], direction), "C", i, order);
+      }
+    } else throw Error("Unknown molecule example: " + key);
+    m.active = start;
     return validate(m);
   }
 
