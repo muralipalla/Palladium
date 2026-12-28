@@ -604,5 +604,5 @@ const Molecule = (() => {
   }
 
   return { groups, length, empty, distance, angle, step, sub, neighbours, hydrogens, formula, connected,
-    toIR, stereoSites, setStereo, alkeneSites, setAlkene, tidy, add, connect, erase, validate, directions, isRing, place, example };
+    toIR, graphFor, stereoSites, setStereo, alkeneSites, setAlkene, tidy, add, connect, erase, validate, directions, isRing, place, example };
 })();

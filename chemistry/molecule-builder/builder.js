@@ -23,6 +23,7 @@
   const width = () => canvas.clientWidth;
   const height = () => canvas.clientHeight;
   const bondTool = () => Boolean(Number(tool));
+  const viewer = createMoleculeViewer(() => ({ m, ...displayOptions() }));
 
   for (const [key, title] of Object.entries(ringNames)) {
     $("#rings .tools").insertAdjacentHTML("beforeend", '<button data-tool="' + key + '" title="' + title +
@@ -95,7 +96,7 @@
     return { x: e.clientX - rect.left, y: e.clientY - rect.top };
   }
   function fit(force = true) {
-    if (!m.atoms.length) { view = { x: 0, y: 0, scale: 1 }; return; }
+    if (!m.atoms.length || !width() || !height()) { view = { x: 0, y: 0, scale: 1 }; return; }
     const box = D.bounds(m);
     const scale = Math.min(force ? 1.25 : view.scale, (width() - 34) / (box.width + 105), (height() - 68) / (box.height + 88));
     if (!force && Math.abs(box.x - view.x) + box.width / 2 + 44 < width() / (2 * view.scale) &&
@@ -115,6 +116,7 @@
     };
   }
   function render(scene = m) {
+    viewer.refresh();
     const transform = "translate(" + width()/2 + " " + height()/2 + ") scale(" + view.scale + ") translate(" + -view.x + " " + -view.y + ")";
     drawing.setAttribute("transform", transform);
     preview.setAttribute("transform", transform);
@@ -165,6 +167,7 @@
   }
   function update() {
     const blank = !m.atoms.length;
+    $("#show-3d").disabled = blank;
     $("#back").disabled = !past.length;
     $("#forward").disabled = !future.length;
     $("#clear").disabled = blank;
@@ -524,7 +527,7 @@
   document.querySelectorAll("[data-panel]").forEach(b => b.onclick = () => openPanel(b.dataset.panel));
   reveal.onclick = () => {
     if (answer) { answer = null; update(); return; }
-    finishDrawing();
+    if (!viewer.active) finishDrawing();
     checkName("reveal");
   };
 
@@ -553,7 +556,7 @@
     }, { sites, alkenes });
   }
   document.addEventListener("keydown", e => {
-    if (guide.open || e.altKey) return;
+    if (guide.open || e.altKey || viewer.active || e.defaultPrevented) return;
     const key = e.key.toLowerCase();
     if (key === "escape") {
       e.preventDefault();
@@ -582,7 +585,9 @@
     e.preventDefault();
   });
 
-  new ResizeObserver(() => { fit(false); render(); }).observe(canvas);
+  new ResizeObserver(() => {
+    if (width() && height()) { fit(false); render(); }
+  }).observe(canvas);
   choose("1");
   $(".workbench").removeAttribute("inert");
 })();
