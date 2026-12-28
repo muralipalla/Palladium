@@ -302,8 +302,40 @@ async function check(browser, touch) {
   if (!await page.isChecked("#numbers")) await press("#numbers");
   assert.deepEqual(await page.locator("#drawing [data-atom]").allTextContents(), ["6", "5", "4", "3", "2", "", "", "", "1"]);
   await exportPNG(["2-propylhex-1-ene", "C₉H₁₈"]);
+  // Draw CH3–CH=CH–CH2–CH2–C≡CH in both directions. The uneven sketch
+  // must give the same alternating bends and the same straight end.
+  let reference;
+  for (const reverse of [false, true]) {
+    await press("#clear");
+    if (touch) await press('[data-panel="bonds"]');
+    const sketch = [[-108,-37], [-75,-10], [-43,-41], [-5,-15], [33,-39], [66,-12], [102,15]];
+    const bonds = [1,2,1,1,1,3];
+    if (reverse) { sketch.reverse(); bonds.reverse(); }
+    for (const [i, [x, y]] of sketch.entries()) {
+      if (i && (i === 1 || bonds[i-1] !== bonds[i-2])) await press('[data-tool="' + bonds[i-1] + '"]');
+      await draw(x, y);
+    }
+    const original = await positions();
+    await press("#finish");
+    const clean = await positions();
+    const chain = reverse ? clean.slice().reverse() : clean;
+    const slopes = chain.slice(1).map((p, i) => Math.round(
+      Math.atan2(p.y - chain[i].y, p.x - chain[i].x) * 180 / Math.PI));
+    assert.deepEqual(slopes, [30, -30, 30, -30, 30, 30]);
+    const rounded = chain.map(p => [Math.round(p.x), Math.round(p.y)]);
+    if (reference) assert.deepEqual(rounded, reference);
+    reference = rounded;
+    await press("#layout");
+    assert.deepEqual(await positions(), original);
+    await press("#layout");
+    assert.deepEqual(await positions(), clean);
+    await press("#reveal");
+    await checkName("(5E)-hept-5-en-1-yne");
+    assert.deepEqual(await ez(), ["E"]);
+    await exportPNG(["(5E)-hept-5-en-1-yne", "C₇H₁₀"]);
+  }
   assert.deepEqual(errors, []);
-  console.log((touch ? "Touch" : "Desktop") + " passed E/Z, R/S, parent numbering, layout, restore, resume, branch, history, names, plain and captioned PNGs.");
+  console.log((touch ? "Touch" : "Desktop") + " passed zigzags from either end, E/Z, R/S, parent numbering, restore, resume, branch, history, names and PNGs.");
   await page.close();
 }
 
