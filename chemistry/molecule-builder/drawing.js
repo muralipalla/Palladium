@@ -53,7 +53,7 @@ const Drawing = (() => {
     return 0;
   }
 
-  function bondLines(m, edge, color = ink, weight = 3.4, labels = false) {
+  function bondLines(m, edge, color = ink, weight = 3.4, labels = false, crossed = false) {
     const { a, b, order } = edge;
     const p = m.atoms[a], q = m.atoms[b];
     let side = order === 2 ? ringSide(m, a, b) : 0;
@@ -71,11 +71,12 @@ const Drawing = (() => {
         if (Math.abs(cross) > .01) { side = Math.sign(cross); break; }
       }
     }
-    const offsets = order === 1 ? [0] : order === 3 ? [-8, 0, 8] : side ? [0, 9 * side] : [-4, 4];
+    const offsets = crossed ? [-6, 6] : order === 1 ? [0] : order === 3 ? [-8, 0, 8] : side ? [0, 9 * side] : [-4, 4];
     const size = M.distance(p, q);
     return '<g transform="translate(' + p.x + ' ' + p.y + ') rotate(' + M.angle(p, q) * 180 / Math.PI +
       ')" stroke="' + color + '" stroke-linecap="round" stroke-width="' + weight + '">' +
       offsets.map(y => {
+        if (crossed) return '<path d="M0 ' + y + 'L' + size + ' ' + -y + '"/>';
         const inset = side && y ? Math.min(10, size / 4) : 0;
         return '<path d="M' + (insetA ? inset : 0) + ' ' + y + 'H' + (insetB ? size - inset : size) + '"/>';
       }).join("") + '</g>';
@@ -119,16 +120,20 @@ const Drawing = (() => {
     return '<g data-wedge="' + site.direction + '" transform="' + transform + '">' + paths + '</g>';
   }
 
-  function molecule(m, { labels = false, locants = [], mini = false, selected = -1, paper = false, sites = [], focus = -1 } = {}) {
+  function molecule(m, { labels = false, locants = [], mini = false, selected = -1, paper = false,
+      sites = [], focus = -1, alkenes = [], focusBond = -1 } = {}) {
     const h = M.hydrogens(m);
     const line = paper ? paperColors.C : ink;
     const background = paper ? "#fff" : mini ? "#132f4f" : bg;
     const weight = mini ? 6 : 3.4;
+    const violet = paper ? "#63309a" : "#d2b9ff";
+    const occupied = [...m.atoms];
     const parts = m.bonds.map((edge, i) => {
       const site = sites.find(s => s.bond === i);
-      const color = site && site.center === focus ? mint : line;
+      const alkene = alkenes.find(s => s.bond === i);
+      const color = site && site.center === focus ? mint : i === focusBond ? violet : line;
       const paths = site?.rs ? stereoBond(m, edge, site, color, labels) :
-        bondLines(m, edge, color, color === mint ? 5 : weight, labels);
+        bondLines(m, edge, color, color === mint ? 5 : weight, labels, alkene && !alkene.ez);
       return '<g data-bond="' + i + '">' + paths + '</g>';
     });
     const font = mini ? 35 : 21;
@@ -160,6 +165,7 @@ const Drawing = (() => {
       const descriptor = site?.rs || (site && focus >= 0 ? "?" : "");
       if (locants[i] || descriptor) {
         const pos = numberPosition(m, i, adjacent, visible, visible && h[i] ? (flip ? -1 : 1) : 0);
+        occupied.push({ x: p.x + pos.x, y: p.y + pos.y });
         const mark = descriptor ? '<tspan data-rs="' + descriptor + '" font-style="italic" fill="' +
           (paper ? "#14685f" : mint) + '">' + descriptor + '</tspan>' : "";
         parts.push('<text x="' + pos.x + '" y="' + (pos.y + 5) +
@@ -169,6 +175,21 @@ const Drawing = (() => {
       }
       parts.push('</g>');
     });
+    // Put the descriptor on the clearer side of the double bond, avoiding
+    // existing atom numbers, R/S marks and the other E/Z labels.
+    for (const { bond, ez } of alkenes) {
+      if (!ez && focusBond < 0) continue;
+      const { a, b } = m.bonds[bond], p = m.atoms[a], q = m.atoms[b];
+      const mid = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 };
+      const normal = M.angle(p, q) - Math.PI / 2;
+      const options = [M.step(mid, normal, 23), M.step(mid, normal + Math.PI, 23)];
+      const clearance = point => Math.min(...occupied.map(other => M.distance(point, other)));
+      const pos = clearance(options[1]) > clearance(options[0]) + 1 ? options[1] : options[0];
+      occupied.push(pos);
+      parts.push('<text data-ez="' + (ez || "?") + '" x="' + pos.x + '" y="' + (pos.y + 6) +
+        '" text-anchor="middle" font-size="18" font-weight="700" font-style="italic" fill="' + violet +
+        '" paint-order="stroke" stroke="' + background + '" stroke-width="5">' + (ez || "?") + '</text>');
+    }
     return parts.join("");
   }
 
@@ -194,7 +215,7 @@ const Drawing = (() => {
 
   // Render the molecule itself, independent of the canvas zoom, pan and
   // selection. Leave room around the outer atoms for hydrogens and locants.
-  async function png(m, { labels, locants, name, sites }) {
+  async function png(m, { labels, locants, name, sites, alkenes }) {
     const box = bounds(m);
     const w = Math.max(box.width + 132, name ? 250 : 0), h = box.height + 120;
     const canvas = document.createElement("canvas");
@@ -212,7 +233,7 @@ const Drawing = (() => {
     const viewBox = [box.x - w / 2, box.y - h / 2, w, h].join(" ");
     const svg = '<svg xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif" width="' + canvas.width +
       '" height="' + Math.ceil(h * scale) + '" viewBox="' + viewBox + '">' +
-      molecule(m, { labels, locants, sites, paper: true }) + '</svg>';
+      molecule(m, { labels, locants, sites, alkenes, paper: true }) + '</svg>';
     const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
     try {
       const image = new Image();

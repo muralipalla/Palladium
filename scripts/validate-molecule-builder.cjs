@@ -41,7 +41,7 @@ function checkAngle(m, a, i, b, expected) {
 
 async function run() {
   const engine = await context.loadNazuchem();
-  const name = m => context.checkedName(engine, M.toIR(m));
+  const name = m => context.checkedName(engine, M.toIR(m), { sites: M.stereoSites(m), alkenes: M.alkeneSites(m) });
   const expect = (m, target, formula) => {
     assert.ok(M.connected(m), target);
     assert.ok(M.hydrogens(m).every(n => n >= 0), target);
@@ -115,6 +115,72 @@ async function run() {
   expect(rr, "(2R,3R)-2,3-dichlorobutane", "C₄H₈Cl₂");
   assert.equal(name(M.tidy(rr)).name, name(rr).name);
   expect(M.setStereo(rr, M.stereoSites(rr)[1], "away"), "(2R,3S)-2,3-dichlorobutane", "C₄H₈Cl₂");
+
+  // The two methyl groups are opposite. Replacing H at C2 with Cl changes
+  // the higher priority group there, reversing E/Z on the same skeleton.
+  const butene = M.example("butene");
+  const z = M.setAlkene(butene, 1, "Z");
+  expect(butene, "(2E)-but-2-ene", "C₄H₈");
+  expect(z, "(2Z)-but-2-ene", "C₄H₈");
+  const wrongAlkene = { ...engine, moleculeToName: () => engine.moleculeToName(M.toIR(z)) };
+  assert.throws(() => context.checkedName(wrongAlkene, M.toIR(butene)), /match/);
+  const chloro = M.example("chlorobutene");
+  expect(chloro, "(2Z)-2-chlorobut-2-ene", "C₄H₇Cl");
+  expect(M.setAlkene(chloro, 1, "E"), "(2E)-2-chlorobut-2-ene", "C₄H₇Cl");
+  const reversed = structuredClone(chloro);
+  reversed.atoms.forEach(p => { p.x *= -1; });
+  const edge = reversed.bonds[1];
+  [edge.a, edge.b] = [edge.b, edge.a];
+  assert.equal(name(reversed).name, name(chloro).name);
+  const diene = M.setAlkene(M.example("diene"), 1, "Z");
+  expect(diene, "(2Z,4E)-hexa-2,4-diene", "C₆H₁₀");
+  expect(M.setAlkene(diene, 3, "Z"), "(2Z,4Z)-hexa-2,4-diene", "C₆H₁₀");
+  const mixed = M.example("mixed");
+  const se = M.setAlkene(M.setStereo(mixed, M.stereoSites(mixed)[0], "away"), 4, "E");
+  expect(se, "(4S,5E)-4,6-dichlorohept-5-en-2-one", "C₇H₁₀Cl₂O");
+  expect(M.setAlkene(se, 4, "Z"), "(4S,5Z)-4,6-dichlorohept-5-en-2-one", "C₇H₁₀Cl₂O");
+  expect(M.setAlkene(se, 4, ""), "(4S)-4,6-dichlorohept-5-en-2-one", "C₇H₁₀Cl₂O");
+
+  const line = structuredClone(butene);
+  line.atoms.forEach((p, i) => { p.x = i * 76; p.y = 0; });
+  const unspecified = checkLayout(line, "collinear C=C");
+  assert.equal(M.alkeneSites(unspecified)[0].ez, "");
+  expect(unspecified, "but-2-ene", "C₄H₈");
+  expect(M.setAlkene(unspecified, 1, "Z"), "(2Z)-but-2-ene", "C₄H₈");
+  const equal = structuredClone(butene);
+  M.add(equal, M.step(equal.atoms[1], -Math.PI / 2), "C", 1);
+  const cycle = start("r6");
+  cycle.bonds[0].order = 2;
+  const allene = structuredClone(butene);
+  allene.bonds[2].order = 2;
+  for (const m of [equal, cycle, allene, ...["amine", "enyne", "aromatic", "ketone", "terminal"].map(M.example)]) {
+    assert.equal(M.alkeneSites(m).length, 0, "no E/Z for " + M.formula(m));
+  }
+  // NCERT Class XI. The path from the terminal =CH2 through the four-carbon
+  // arm has six carbons. The other arm is a propyl group, attached at C2.
+  const terminal = M.example("terminal");
+  expect(terminal, "2-propylhex-1-ene", "C₉H₁₈");
+  assert.equal(name(terminal).other, "2-propyl-1-hexene");
+  assert.deepEqual([...name(terminal).locants], ["6", "5", "4", "3", "2", "", "", "", "1"]);
+  expect(attach(terminal, "OH", 0), "5-propylhex-5-en-1-ol", "C₉H₁₈O");
+  expect(attach(terminal, "Cl", 6), "2-(2-chloropropyl)hex-1-ene", "C₉H₁₇Cl");
+  expect(attach(terminal, "COOMe", 0), "methyl 6-propylhept-6-enoate", "C₁₁H₂₀O₂");
+  expect(attach(attach(terminal, "OH", 0), "CHO", 0), "2-hydroxy-6-propylhept-6-enal", "C₁₀H₁₈O₂");
+  const branched = structuredClone(terminal);
+  M.erase(branched, 7, -1);
+  M.add(branched, M.step(branched.atoms[5], -Math.PI / 2), "C", 5);
+  expect(branched, "2-(1-methylethyl)hex-1-ene", "C₉H₁₈");
+  // A methyl on the terminal carbon makes E/Z possible. Butyl outranks
+  // propyl on the other end and lies opposite the added methyl here.
+  const extended = structuredClone(terminal);
+  M.add(extended, M.step(extended.atoms[8], Math.PI / 6), "C", 8);
+  expect(extended, "(2E)-3-propylhept-2-ene", "C₁₀H₂₀");
+  expect(M.setAlkene(extended, 7, "Z"), "(2Z)-3-propylhept-2-ene", "C₁₀H₂₀");
+  const shorter = structuredClone(terminal);
+  M.erase(shorter, 0, -1);
+  expect(shorter, "2-propylpent-1-ene", "C₈H₁₆");
+  M.erase(shorter, 0, -1);
+  expect(shorter, "2-ethylpent-1-ene", "C₇H₁₄");
   // Start with deliberately uneven lengths and nonstandard bends.
   for (const [orders, angles] of [
     [[1, 1, 1], [120, 120]], [[1, 2, 1], [120, 120]], [[1, 3, 1], [180, 180]],
@@ -190,7 +256,7 @@ async function run() {
     if (fs.existsSync(path.join(root, file))) vm.runInContext(read(file), context);
   }
   const { Hydrocarbons = [], FunctionalGroups = [] } = context.window;
-  let stereoChecks = 0;
+  let stereoChecks = 0, alkeneChecks = 0;
   for (const q of [...Hydrocarbons, ...FunctionalGroups].flatMap(b => b.choices)) {
     if (seen.has(q.name)) continue;
     seen.add(q.name);
@@ -211,9 +277,21 @@ async function run() {
       assert.equal(m.atoms.length, q.carbons);
       assert.equal(M.hydrogens(m).reduce((sum, n) => sum + n, 0), q.hydrogens);
     }
+    // The practice banks give connectivity only. Arbitrary test coordinates
+    // must not introduce an E/Z assignment into the bank's expected name.
+    m.bonds = m.bonds.map(b => b.order === 2 ? { ...b, unspecified: true } : b);
     m.atoms.forEach((p, i) => Object.assign(p, { x: 71 * i, y: 37 * (i % 3) }));
     const layout = checkLayout(m, q.name);
     assert.equal(name(layout).name, q.name);
+    for (const { bond } of M.alkeneSites(layout)) {
+      for (const choice of ["E", "Z"]) {
+        const assigned = M.setAlkene(layout, bond, choice);
+        const result = name(assigned);
+        assert.ok(result.name.includes(choice + ")"), q.name + " vs " + result.name);
+        assert.equal(M.alkeneSites(assigned).find(s => s.bond === bond).ez, choice);
+        alkeneChecks++;
+      }
+    }
     // Compare the independent CIP and naming engines one centre at a time.
     for (const site of M.stereoSites(layout)) {
       const pair = new Set();
@@ -230,6 +308,6 @@ async function run() {
     }
   }
   console.log("Passed layout, angles, groups, rings, valence, graph identity, " + seen.size +
-    " practice structures and " + stereoChecks + " practice R/S assignments.");
+    " practice structures, " + stereoChecks + " R/S and " + alkeneChecks + " E/Z assignments from the banks.");
 }
 run().catch(error => { console.error(error); process.exitCode = 1; });

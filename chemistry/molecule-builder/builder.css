@@ -122,18 +122,23 @@ button[aria-pressed="true"]:enabled, .tools button[aria-pressed="true"]:enabled 
 #hint::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--mint); flex: none; }
 #hint.warning { color: #ffce88; }
 #hint.warning::before { background: currentColor; }
-#stereo:not([hidden]), .stereo-title, .depth { display: flex; align-items: center; gap: 9px; }
-#stereo {
+.stereo-panel:not([hidden]), .stereo-title, .depth { display: flex; align-items: center; gap: 9px; }
+.stereo-panel {
   padding: 8px 16px; justify-content: space-between; background: #102942;
   border-bottom: 1px solid var(--line); font-size: .85rem;
 }
 #configuration { color: var(--mint); font-weight: 600; }
+#ez-value { color: #d2b9ff; font-weight: 600; }
+#ez .depth button[aria-pressed="true"] { color: #ecdeff; border-color: #b694fa; background: #3a2e5f; }
+#ez i { font-size: 1rem; font-weight: 750; }
 .depth { gap: 4px; }
 .depth button { font-weight: 550; min-height: 36px; background: #132f4f; border-color: #31506e; padding: 6px 10px; }
 .depth svg { width: 22px; }
-#next-center, #try-rs { color: #a5d6ff; white-space: nowrap; }
-#try-rs { margin-left: auto; border: 1px solid #31506e; background: #132f4f; padding-inline: 13px; font-weight: 600; }
-#try-rs:hover { background: #1d4266; }
+#next-center, #next-alkene, #try-rs, #try-ez { color: #a5d6ff; white-space: nowrap; }
+#try-rs { margin-left: auto; }
+#try-rs, #try-ez { border: 1px solid #31506e; background: #132f4f; padding-inline: 13px; font-weight: 600; }
+#try-ez { width: 102px; border-radius: 8px; font-size: inherit; min-height: 39px; cursor: pointer; }
+#try-rs:hover, #try-ez:hover { background: #1d4266; }
 .result { gap: 24px; padding: 16px 20px; min-height: 88px; }
 .result h2 { margin-bottom: 4px; }
 .formula { max-width: 35%; }
@@ -209,8 +214,8 @@ dialog button { float: right; font-size: 1.6rem; line-height: 1; }
   footer { flex-wrap: wrap; gap: 6px 16px; }
   footer p { width: 100%; }
   #try-rs { margin-left: 0; }
-  #stereo { flex-wrap: wrap; padding: 6px 12px; }
-  .depth button, #next-center, #try-rs { min-height: 44px; }
+  .stereo-panel { flex-wrap: wrap; padding: 6px 12px; }
+  .depth button, #next-center, #next-alkene, #try-rs, #try-ez { min-height: 44px; }
 }
 @media (max-width: 580px) {
   nav { gap: 6px; font-size: .74rem; }
@@ -231,10 +236,12 @@ dialog button { float: right; font-size: 1.6rem; line-height: 1; }
   .png-tools label { padding-inline: 6px; gap: 5px; font-size: .75rem; }
   #export { font-size: .78rem; padding-inline: 9px; }
   .drawing-status { gap: 9px; padding: 7px 9px; }
-  #stereo:not([hidden]) { font-size: .8rem; gap: 3px; padding: 6px 9px 8px; }
+  .stereo-panel:not([hidden]) { font-size: .8rem; gap: 3px; padding: 6px 9px 8px; }
   .stereo-title { justify-content: space-between; width: 100%; min-height: 28px; }
   .depth { width: 100%; }
   .depth button { flex: 1; padding-inline: 3px; gap: 4px; }
+  #ez .depth button { flex: 1.5; white-space: nowrap; }
+  #ez .depth button:last-child { flex: 1; }
   #hint { font-size: .78rem; gap: 6px; }
   #hint::before { display: none; }
   #finish, #layout { font-size: .8rem; gap: 5px; padding-inline: 9px; }

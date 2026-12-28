@@ -18,6 +18,7 @@
   let m = M.empty(), tool = "1", answer = null, pending = false, drag = null, cursor = null;
   let layouts = null, layoutFailed = false, saving = false;
   let sites = [], focus = -1;
+  let alkenes = [], focusBond = -1;
   let view = { x: 0, y: 0, scale: 1 };
   const width = () => canvas.clientWidth;
   const height = () => canvas.clientHeight;
@@ -58,6 +59,13 @@
       const numbered = answer?.locants.length && $("#numbers").checked;
       message = (numbered ? "Gold numbers mark the parent atoms. " : "Finished. ") + click + " an atom to resume drawing.";
       if (focus >= 0) message = "Set the highlighted bond’s direction below. " + click + " an atom to resume.";
+      if (focusBond >= 0) message = focus >= 0 ? "Violet marks the C=C for E/Z. Green marks the bond for R/S." :
+        "Compare the higher-priority group at each end of the violet C=C.";
+      else if (focus < 0 && m.bonds.some(({ a, b, order }) => order === 2 &&
+        m.atoms[a].el === "C" && m.atoms[b].el === "C" &&
+        (M.neighbours(m, a).length === 1 || M.neighbours(m, b).length === 1))) {
+        message = "No E/Z at =CH₂. Both groups at this end are hydrogen. " + click + " an atom to resume.";
+      }
     } else if (tool === "move") message = "Drag an atom to reposition it, or drag empty space to pan.";
     else if (tool === "erase") message = click + " an atom or bond to remove it. Undo restores the last edit.";
     else if (M.isRing(tool)) {
@@ -95,7 +103,7 @@
     view = { x: box.x, y: box.y + offset, scale };
   }
   const displayOptions = () => ({
-    labels: $("#labels").checked, locants: answer && $("#numbers").checked ? answer.locants : [], sites
+    labels: $("#labels").checked, locants: answer && $("#numbers").checked ? answer.locants : [], sites, alkenes
   });
   function render(scene = m) {
     const transform = "translate(" + width()/2 + " " + height()/2 + ") scale(" + view.scale + ") translate(" + -view.x + " " + -view.y + ")";
@@ -103,7 +111,8 @@
     preview.setAttribute("transform", transform);
     preview.replaceChildren();
     drawing.innerHTML = D.molecule(scene, {
-      ...displayOptions(), focus, selected: ["finished", "erase", "move"].includes(tool) ? -1 : scene.active
+      ...displayOptions(), focus, focusBond, alkenes: scene === m ? alkenes : [],
+      selected: ["finished", "erase", "move"].includes(tool) ? -1 : scene.active
     });
     $(".empty").hidden = !!scene.atoms.length;
     const title = M.isRing(tool) ? click + " to place a ring" : M.groups[tool] ? click + " to place a carbon with " + M.groups[tool][0] :
@@ -118,6 +127,19 @@
   }
   function updateStereo() {
     const finished = tool === "finished";
+    alkenes = M.alkeneSites(m);
+    $("#ez").hidden = !finished || !alkenes.length;
+    if ($("#ez").hidden) focusBond = -1;
+    else {
+      const active = alkenes.find(s => s.bond === focusBond) || alkenes[0];
+      focusBond = active.bond;
+      const title = alkenes.length > 1 ? "C=C " + (alkenes.indexOf(active) + 1) + " of " + alkenes.length : "Double bond";
+      $("#ez-value").textContent = title + " · " + (active.ez || "Unassigned");
+      $("#next-alkene").hidden = alkenes.length < 2;
+      document.querySelectorAll("[data-geometry]").forEach(button => {
+        button.setAttribute("aria-pressed", button.dataset.geometry === active.ez);
+      });
+    }
     sites = finished || m.atoms.some(a => a.parity) ? M.stereoSites(m) : [];
     const panel = $("#stereo");
     panel.hidden = !finished || !sites.length;
@@ -405,6 +427,49 @@
     } catch (error) { warn(error.message); }
   }
   document.querySelectorAll("[data-depth]").forEach(b => b.onclick = () => assignDepth(b.dataset.depth));
+  $("#next-alkene").onclick = () => {
+    const index = alkenes.findIndex(s => s.bond === focusBond);
+    focusBond = alkenes[(index + 1) % alkenes.length].bond;
+    update();
+  };
+  function assignGeometry(choice) {
+    const site = alkenes.find(s => s.bond === focusBond);
+    if (!site || site.ez === choice) return;
+    const refresh = answer || pending === "reveal";
+    try {
+      const next = M.setAlkene(m, focusBond, choice);
+      let alternate = null;
+      if (layouts) {
+        const original = m === layouts.original;
+        const other = original ? layouts.tidy : layouts.original;
+        const otherSite = M.alkeneSites(other).find(s => s.bond === focusBond);
+        if (otherSite && (!choice || otherSite.geometry === choice)) {
+          const synced = M.setAlkene(other, focusBond, choice);
+          alternate = original ? { original: next, tidy: synced } : { original: synced, tidy: next };
+        }
+      }
+      commit(next, true);
+      layouts = alternate;
+      if (refresh) checkName("reveal");
+      else update();
+    } catch (error) { warn(error.message); }
+  }
+  document.querySelectorAll("[data-geometry]").forEach(b => b.onclick = () => assignGeometry(b.dataset.geometry));
+  $("#try-ez").onchange = event => {
+    const key = event.target.value;
+    event.target.value = "";
+    try {
+      let sample = M.example(key);
+      if (key === "mixed") {
+        sample = M.setStereo(sample, M.stereoSites(sample)[0], "away");
+        sample = M.setAlkene(sample, 4, "E");
+      } else if (key === "diene") sample = M.setAlkene(sample, 1, "Z");
+      choose("1");
+      commit(sample, true);
+      finishDrawing();
+      canvas.scrollIntoView({ block: "center" });
+    } catch (error) { warn(error.message); }
+  };
   $("#try-rs").onclick = () => {
     const sample = M.example("butanol");
     const [site] = M.stereoSites(sample);
@@ -461,7 +526,7 @@
     if (!m.atoms.some(a => a.el === "C")) { report("An organic structure needs at least one carbon."); return; }
     pending = purpose;
     update();
-    Namer.reveal(M.toIR(m), (value, error) => {
+    Namer.reveal(M.toIR(m, alkenes), (value, error) => {
       pending = false;
       if (!forPNG) answer = value;
       update();
@@ -470,7 +535,7 @@
       if (answer && $("#answer").getBoundingClientRect().bottom > innerHeight) {
         $("#answer").scrollIntoView({ block: "nearest" });
       }
-    });
+    }, { sites, alkenes });
   }
   document.addEventListener("keydown", e => {
     if (guide.open || e.altKey) return;

@@ -54,7 +54,7 @@ const Molecule = (() => {
     return seen.size === m.atoms.length;
   }
 
-  function toIR(m) {
+  function toIR(m, alkenes = alkeneSites(m)) {
     const h = hydrogens(m);
     const ir = {
       nazuchem_ir: 1,
@@ -75,6 +75,11 @@ const Molecule = (() => {
       (ir.stereo ||= []).push({ kind: "tetrahedral", center, neighbors: refs,
         winding: parity === 1 ? "clockwise" : "anticlockwise" });
     });
+    // The naming engine needs the relationship between two named neighbours,
+    // which need not be the two higher-priority groups.
+    for (const { bond, refs, relation, ez } of alkenes) {
+      if (ez) (ir.stereo ||= []).push({ kind: "double_bond", bond, refs, relation });
+    }
     return ir;
   }
 
@@ -151,13 +156,76 @@ const Molecule = (() => {
     return validate(next, true);
   }
 
+  function alkeneSites(m) {
+    const isCC = ({ a, b, order }) => order === 2 && m.atoms[a].el === "C" && m.atoms[b].el === "C";
+    if (typeof OCL === "undefined" || !m.bonds.some(isCC) || !connected(m)) return [];
+    const G = OCL.Molecule;
+    const assigned = m.atoms.some(a => a.parity) ? stereoSites(m).filter(s => s.rs) : [];
+    const graph = graphFor(m, new Map(assigned.map(s => [s.bond, s])));
+    graph.ensureHelperArrays(G.cHelperCIP);
+    const sites = [];
+    m.bonds.forEach((edge, bond) => {
+      if (!isCC(edge) || graph.isAromaticBond(bond) || graph.isBondParityPseudo(bond)) return;
+      const ring = graph.getBondRingSize(bond);
+      if ((ring && ring < 8) || graph.getBondParity(bond) === G.cBondParityNone) return;
+      const { a, b } = edge;
+      const ends = [a, b].map(i => neighbours(m, i).filter(j => j !== a && j !== b));
+      if (ends.some(list => !list.length || list.length > 2)) return;
+      // Exclude cumulated double bonds. Their stereochemistry isn't local
+      // to one C=C. OpenChemLib also rejects symmetry-equivalent ligands.
+      if (m.bonds.some((e, i) => i !== bond && e.order !== 1 &&
+          [e.a, e.b].some(j => j === a || j === b))) return;
+      const axis = angle(m.atoms[a], m.atoms[b]);
+      const sides = ends.map((list, i) => list.map(j => {
+        const sine = Math.sin(angle(m.atoms[i ? b : a], m.atoms[j]) - axis);
+        return Math.abs(sine) < .15 ? 0 : Math.sign(sine);
+      }));
+      // A nearly collinear bond, or two substituents on the same side
+      // at one end, gives no reliable configuration in the original sketch.
+      const clear = sides.every(s => !s.includes(0) && s[0] !== s[1]);
+      const cip = graph.getBondCIPParity(bond);
+      const geometry = !clear ? "" : cip === G.cBondCIPParityEorP ? "E" : cip === G.cBondCIPParityZorM ? "Z" : "";
+      sites.push({
+        bond, refs: ends.map(list => list[0]), ring, geometry, ez: edge.unspecified ? "" : geometry,
+        relation: sides[0][0] === sides[1][0] ? "cis" : "trans"
+      });
+    });
+    return sites;
+  }
+
+  function setAlkene(m, bond, choice) {
+    const site = alkeneSites(m).find(s => s.bond === bond);
+    if (!site || !["E", "Z", ""].includes(choice)) throw Error("Choose a stereogenic double bond.");
+    const next = structuredClone(m);
+    if (!choice) {
+      next.bonds[bond].unspecified = true;
+      return next;
+    }
+    delete next.bonds[bond].unspecified;
+    if (site.geometry === choice) return next;
+    // First regularise an ambiguous projection. Only an explicit selection
+    // may resolve it. Recheck the final geometry instead of trusting a flag.
+    if (!site.geometry) {
+      const regular = tidy(next);
+      const resolved = alkeneSites(regular).find(s => s.bond === bond);
+      if (!resolved?.geometry) throw Error("Move the substituents clear of the double bond and try again.");
+      return setAlkene(regular, bond, choice);
+    }
+    return tidy(next, bond);
+  }
+
   // Only copy the new positions. Atom maps preserve indices through layout.
-  function tidy(m) {
+  function tidy(m, invertBond = -1) {
     if (!m.bonds.length || !connected(m)) return m;
+    const beforeEZ = alkeneSites(m);
     const graph = graphFor(m, new Map(), true);
-    // Respect which side of a double bond each substituent was drawn on
-    // when the sketch makes that clear. E/Z is not assigned.
     graph.ensureHelperArrays(OCL.Molecule.cHelperParities);
+    if (invertBond >= 0) {
+      const G = OCL.Molecule;
+      const parity = graph.getBondParity(invertBond);
+      graph.setBondParity(invertBond, parity === G.cBondParityEor1 ? G.cBondParityZor2 : G.cBondParityEor1, false);
+      graph.setParitiesValid(0);
+    }
     graph.inventCoordinates();
     const points = [];
     for (let j = 0; j < m.atoms.length; j++) {
@@ -194,6 +262,16 @@ const Molecule = (() => {
       }
     }
     if (!Number.isFinite(best)) throw Error("Invalid sketch coordinates.");
+    for (const site of beforeEZ) {
+      if (!site.ez) result.bonds[site.bond].unspecified = true;
+    }
+    const afterEZ = alkeneSites(result);
+    for (const { bond, ez } of beforeEZ) {
+      const expected = bond === invertBond ? (ez === "E" ? "Z" : "E") : ez;
+      if (afterEZ.find(s => s.bond === bond)?.ez !== expected) {
+        throw Error("Cannot show that double-bond geometry safely. Try adjusting the sketch.");
+      }
+    }
     return validate(result, true);
   }
 
@@ -212,7 +290,10 @@ const Molecule = (() => {
     if (edge?.order === order) return;
     delete m.atoms[a].parity;
     delete m.atoms[b].parity;
-    if (edge) edge.order = order;
+    if (edge) {
+      edge.order = order;
+      delete edge.unspecified;
+    }
     else m.bonds.push({ a, b, order });
   }
 
@@ -392,7 +473,21 @@ const Molecule = (() => {
     }
     const start = add(m, first);
     const up = -turn / 2, down = turn / 2;
-    if (key === "butanol") {
+    if (key === "terminal") {
+      // CH2=C(n-propyl)(n-butyl). Start numbering at CH2 and follow the butyl arm.
+      for (let i = 0; i < 7; i++) add(m, step(m.atoms[i], i % 2 ? down : up), "C", i);
+      add(m, step(m.atoms[4], Math.PI / 2), "C", 4, 2);
+    } else if (["butene", "chlorobutene", "diene", "mixed"].includes(key)) {
+      const orders = { butene: [1,2,1], chlorobutene: [1,2,1], diene: [1,2,1,2,1], mixed: [1,1,1,1,2,1] };
+      orders[key].forEach((order, i) => add(m, step(m.atoms[i], i % 2 ? down : up), "C", i, order));
+      const branch = (i, group) => attach(m, i, i % 2 ? -Math.PI / 2 : Math.PI / 2, group, 1);
+      if (key === "chlorobutene") branch(1, "Cl");
+      if (key === "mixed") {
+        branch(1, "O");
+        branch(3, "Cl");
+        branch(5, "Cl");
+      }
+    } else if (key === "butanol") {
       const fork = add(m, step(first, up), "C", start);
       const end = add(m, step(m.atoms[fork], down), "C", fork);
       add(m, step(m.atoms[end], up), "C", end);
@@ -419,5 +514,5 @@ const Molecule = (() => {
   }
 
   return { groups, length, empty, distance, angle, step, sub, neighbours, hydrogens, formula, connected,
-    toIR, stereoSites, setStereo, tidy, add, connect, erase, validate, directions, isRing, place, example };
+    toIR, stereoSites, setStereo, alkeneSites, setAlkene, tidy, add, connect, erase, validate, directions, isRing, place, example };
 })();
