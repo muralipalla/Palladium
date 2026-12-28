@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Palladium | Interactive Learning Lab">
   <meta name="twitter:description" content="Explore interactive science simulations, mathematics practice, and vocabulary challenges.">
-  <link rel="stylesheet" href="css/style.css?v=midnight-1">
+  <link rel="stylesheet" href="css/style.css?v=solar-auto-1">
   <link rel="stylesheet" href="css/subject-collections.css?v=midnight">
   <link rel="stylesheet" href="css/video-tour.css?v=flagships-1">
   <link rel="stylesheet" href="css/discovery.css">
@@ -80,27 +80,27 @@
         </div>
       </div>
 
-      <div class="hero-visual-card">
-        <div
-          id="solarSystemViewer"
-          class="solar-system-viewer"
-          role="img"
-          tabindex="0"
-          aria-label="Interactive animated solar system. Drag to rotate, scroll or pinch to zoom, and use arrow keys to move the view."
-        >
-          <p id="solarSystemLoading" class="solar-system-loading">Preparing the solar system&hellip;</p>
+      <div class="hero-visual-card" data-nosnippet>
+        <div id="solarSystemViewer" class="solar-system-viewer">
+          <noscript>
+            <img src="assets/images/solar-system.svg" width="960" height="720"
+                 alt="The Sun surrounded by eight planets on their orbits, with rings around Saturn.">
+          </noscript>
           <span id="solarSystemLabel" class="solar-system-label" aria-live="polite" hidden></span>
-          <p id="solarSystemError" class="solar-system-error" hidden>
-            The 3D solar system could not load. Please refresh the page or check your internet connection.
-          </p>
         </div>
 
         <div class="solar-system-caption">
           <div>
             <strong>Explore the solar system</strong>
-            <span>Drag to orbit &middot; Scroll or pinch to zoom &middot; Tap a planet &middot; Not to scale</span>
+            <span id="solarSystemHint">Sizes and distances are not to scale.</span>
           </div>
-          <div class="solar-system-actions" aria-label="Solar system controls">
+          <button id="solarLaunchButton" class="solar-launch" type="button" aria-controls="solarSystemViewer" hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/>
+            </svg>
+            <span aria-live="polite">Retry 3D</span>
+          </button>
+          <div id="solarSystemActions" class="solar-system-actions" role="group" aria-label="Solar system controls" hidden>
             <button id="solarMotionButton" class="solar-control-button" type="button" aria-pressed="false">Pause</button>
             <button id="solarResetButton" class="solar-control-button" type="button">Reset</button>
           </div>
@@ -268,7 +268,51 @@
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.2/dist/umd/supabase.min.js"></script>
   <script defer src="js/supabase-client.js"></script>
   <script defer src="js/home-auth.js"></script>
-  <script type="module" src="js/solar-system-hero.mjs"></script>
+  <script type="module" async>
+    const viewer = document.getElementById("solarSystemViewer");
+    const retry = document.getElementById("solarLaunchButton");
+    const actions = document.getElementById("solarSystemActions");
+    const hint = document.getElementById("solarSystemHint");
+    const fallbackHint = hint.textContent;
+
+    function showFallback() {
+      const restoreFocus = viewer.contains(document.activeElement) || actions.contains(document.activeElement);
+      viewer.querySelector("canvas")?.remove();
+      if (!viewer.querySelector("img")) {
+        const image = new Image(960, 720);
+        image.alt = "The Sun surrounded by eight planets on their orbits, with rings around Saturn.";
+        image.src = "assets/images/solar-system.svg";
+        viewer.prepend(image);
+      }
+      actions.hidden = true;
+      hint.textContent = fallbackHint;
+      retry.hidden = false;
+      if (restoreFocus) retry.focus({ preventScroll: true });
+    }
+
+    async function startSolarSystem() {
+      if (viewer.getAttribute("aria-busy") === "true") return;
+      viewer.setAttribute("aria-busy", "true");
+      try {
+        const { initializeSolarSystem } = await import("./js/solar-system-hero.mjs?v=auto-1");
+        const canvas = initializeSolarSystem(viewer, showFallback);
+        viewer.querySelector("img")?.remove();
+        viewer.prepend(canvas);
+        actions.hidden = false;
+        hint.textContent = "Drag to orbit · Scroll or pinch to zoom · Tap a planet · Not to scale";
+        if (document.activeElement === retry) canvas.focus({ preventScroll: true });
+        retry.hidden = true;
+      } catch (error) {
+        console.warn("Using the static solar system fallback.", error);
+        showFallback();
+      } finally {
+        viewer.removeAttribute("aria-busy");
+      }
+    }
+
+    retry.addEventListener("click", startSolarSystem);
+    startSolarSystem();
+  </script>
   <script>
     // Chapter bookmarks from the original homepage now open the same topic in the catalogue.
     function openChemistryChapter() {

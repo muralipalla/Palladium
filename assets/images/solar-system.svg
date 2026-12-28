@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720">
+  <title>The Sun and the eight planets</title>
+  <desc>Schematic view of circular orbits, tilted toward the viewer. Sizes, distances and positions are illustrative.</desc>
+  <defs>
+    <linearGradient id="space" x2=".9" y2="1">
+      <stop stop-color="#091a37"/>
+      <stop offset=".54" stop-color="#04091c"/>
+      <stop offset="1" stop-color="#0a1130"/>
+    </linearGradient>
+    <radialGradient id="haze">
+      <stop stop-color="#407edb" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#3451b9" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="stars" width="263" height="197" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke-linecap="round" stroke="#cee9ff">
+        <path opacity=".4" stroke-width="1.7" d="M8 51h.1 M39 13h.1 M57 108h.1 M32 154h.1 M132 186h.1 M33 181h.1 M84 33h.1 M21 97h.1 M105 91h.1 M78 159h.1 M172 32h.1 M193 108h.1 M237 125h.1 M153 147h.1 M130 118h.1 M241 80h.1 M112 45h.1 M185 156h.1 M249 166h.1 M201 6h.1 M164 90h.1 M105 149h.1 M221 51h.1 M172 123h.1 M45 82h.1 M24 139h.1"/>
+        <path opacity=".66" stroke-width="2.4" d="M74 66h.1 M19 173h.1 M147 29h.1 M212 128h.1 M97 125h.1 M222 183h.1 M188 90h.1"/>
+      </g>
+    </pattern>
+    <path id="star" fill="#deefff" d="M0-8Q.7-.7 7 0Q.7.7 0 8Q-.7.7-7 0Q-.7-.7 0-8"/>
+    <radialGradient id="corona">
+      <stop offset=".17" stop-color="#ffdd65"/>
+      <stop offset=".29" stop-color="#ff9226" stop-opacity=".65"/>
+      <stop offset=".5" stop-color="#ff6919" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#fc711d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sun" cx=".43" cy=".4" r=".63">
+      <stop stop-color="#fffce1"/>
+      <stop offset=".5" stop-color="#ffef92"/>
+      <stop offset=".82" stop-color="#ffbe38"/>
+      <stop offset="1" stop-color="#ff7616"/>
+    </radialGradient>
+    <radialGradient id="shade" cx=".85" cy=".42" r=".87">
+      <stop stop-color="#fffade" stop-opacity=".45"/>
+      <stop offset=".31" stop-color="#fffaf0" stop-opacity="0"/>
+      <stop offset=".65" stop-color="#09112e" stop-opacity=".38"/>
+      <stop offset=".89" stop-color="#03091f" stop-opacity=".89"/>
+      <stop offset="1" stop-color="#25325d" stop-opacity=".6"/>
+    </radialGradient>
+    <clipPath id="disc"><circle r="1"/></clipPath>
+    <linearGradient id="rings">
+      <stop stop-color="#fff1bf"/>
+      <stop offset=".5" stop-color="#debc89"/>
+      <stop offset="1" stop-color="#998271"/>
+    </linearGradient>
+  </defs>
+
+  <path fill="url(#space)" d="M0 0H960V720H0z"/>
+  <ellipse fill="url(#haze)" rx="600" ry="380" cx="800" cy="115"/>
+  <ellipse fill="url(#haze)" rx="490" ry="340" cx="85" cy="596"/>
+  <path fill="url(#stars)" d="M0 0H960V720H0z"/>
+  <path fill="url(#stars)" opacity=".65" transform="rotate(31) scale(.63)" d="M0-800h2000V1000H0z"/>
+  <g opacity=".85">
+    <use href="#star" x="105" y="113"/>
+    <use href="#star" x="432" y="41"/>
+    <use href="#star" x="141" y="497"/>
+    <use href="#star" x="870" y="184"/>
+    <use href="#star" x="594" y="620"/>
+    <use href="#star" x="891" y="571"/>
+  </g>
+
+  <!-- Each orbit has the same projection and is centred on the Sun. -->
+  <g transform="translate(480 360) rotate(-17)" fill="none" stroke="#98caff" stroke-width="1.65" opacity=".44">
+    <ellipse rx="115" ry="62"/>
+    <ellipse rx="148" ry="80"/>
+    <ellipse rx="194" ry="105"/>
+    <ellipse rx="235" ry="127"/>
+    <ellipse rx="303" ry="164"/>
+    <ellipse rx="373" ry="202"/>
+    <ellipse rx="438" ry="237"/>
+    <ellipse rx="502" ry="271"/>
+  </g>
+  <g transform="translate(480 360)">
+    <circle r="197" fill="url(#corona)"/>
+    <circle r="53" fill="url(#sun)" stroke="#ffdb52" stroke-width="2"/>
+    <path d="M-41-28q-12 1-8 13M22 45q11 16 14-7M-39 34q-2 8 8 7M36-34q11-7 11 12" fill="none" stroke="#ffbf42" stroke-width="3"/>
+  </g>
+
+  <!-- The illuminated side of each planet faces the Sun. -->
+  <g id="Mercury" transform="translate(568.6 302.5) rotate(147)">
+    <circle r="10" fill="#cabeb3"/>
+    <circle r="10" fill="url(#shade)"/>
+  </g>
+  <g id="Venus" transform="translate(384.7 441.8)">
+    <circle r="16" fill="#ffb85e"/>
+    <path d="M-15-4Q-6 1 13-8M-13 5Q1 9 15 0" stroke="#ffe7a4" stroke-width="4" fill="none"/>
+    <circle r="16" fill="url(#shade)" transform="rotate(-41)"/>
+  </g>
+  <g id="Earth" transform="translate(596.8 420.3)">
+    <circle r="19" fill="#168bfb"/>
+    <path fill="#62daac" d="M-17-8l6-7 9-2 3 5-7 4-2 5-6 1zM-9-2l8 1 6 5-9 11-2-8zM8-12l6 2 4 10-6 3-6-6z"/>
+    <path stroke="#f2fdff" stroke-width="2" opacity=".75" fill="none" d="M-14-9Q-5-4 2-8M-13 6Q-3 1 8 6"/>
+    <circle r="19" fill="url(#shade)" transform="rotate(-153)" stroke="#9eeeff"/>
+    <circle cx="34" cy="-11" r="5" fill="#c5d4e8"/>
+  </g>
+  <g id="Mars" transform="translate(386 260.5)">
+    <circle r="13" fill="#ff734b"/>
+    <path fill="#ad402c" d="M-9-6l9 3 7-2 4 6-12 2-9-3z"/>
+    <circle r="13" fill="url(#shade)" transform="rotate(47)"/>
+  </g>
+  <g id="Jupiter" transform="translate(229.9 324)">
+    <circle r="45" fill="#ffdda5"/>
+    <g transform="rotate(8) scale(45)" clip-path="url(#disc)">
+      <path fill="#c87644" d="M-1-.75H1v.1Q0-.52-1-.65zM-1-.44Q0-.26 1-.42v.26Q.3 0-1-.21zM-1 .1Q0 .24 1 .08v.19Q.2.43-1 .3zM-1 .52Q0 .65 1 .47V1H-1z"/>
+      <path fill="none" stroke="#fff6db" stroke-width=".06" d="M-1-.53Q0-.37 1-.53M-1-.03Q0 .12 1-.03M-1 .66Q0 .77 1 .62"/>
+      <ellipse cx=".37" cy=".33" rx=".21" ry=".11" fill="#c34b24" stroke="#fff0c0" stroke-width=".05"/>
+    </g>
+    <circle r="45" fill="url(#shade)" transform="rotate(8)"/>
+  </g>
+  <g id="Saturn" transform="translate(777.6 415.7) rotate(-23)">
+    <g fill="none" stroke="url(#rings)">
+      <ellipse rx="68" ry="17" stroke-width="10"/>
+      <ellipse rx="79" ry="21" stroke-width="3"/>
+    </g>
+    <circle r="38" fill="#f4c579"/>
+    <path d="M-34-16Q0-9 34-16M-37-5Q0 2 37-5M-31 19Q0 27 31 19" stroke="#ffe2a6" stroke-width="5" fill="none"/>
+    <circle r="38" fill="url(#shade)" transform="rotate(-146)"/>
+    <g fill="none" stroke="url(#rings)">
+      <path d="M-68 0a68 17 0 0 0 136 0" stroke-width="10"/>
+      <path d="M-79 0a79 21 0 0 0 158 0" stroke-width="3"/>
+    </g>
+  </g>
+  <g id="Uranus" transform="translate(727.2 109.2) rotate(135)">
+    <circle r="25" fill="#70e7f4"/>
+    <circle r="25" fill="url(#shade)"/>
+  </g>
+  <g id="Neptune" transform="translate(182.9 644.1)">
+    <circle r="24" fill="#397dff"/>
+    <path d="M-19-13Q2-2 23-5M-23 2Q-6 11 21 9" stroke="#66b6ff" stroke-width="3" fill="none"/>
+    <circle r="24" fill="url(#shade)" transform="rotate(-44)"/>
+  </g>
+</svg>
