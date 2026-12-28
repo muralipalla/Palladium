@@ -10,7 +10,10 @@
   const mint = "#66efce";
   const bondNames = ["", "Single", "Double", "Triple"];
   const ringNames = { r3: "Three-membered ring", r4: "Four-membered ring", r5: "Five-membered ring", r6: "Six-membered ring", benzene: "Benzene" };
-  const examples = { alcohol: "Branched alcohol", ketone: "Cyclic ketone", enyne: "Double & triple", aromatic: "Aromatic acid" };
+  const examples = {
+    alcohol: "Branched alcohol", ketone: "Cyclic ketone", enyne: "Double & triple",
+    aromatic: "Aromatic acid", ester: "Ester", amine: "Branched amine"
+  };
   const past = [], future = [];
   let m = M.empty(), tool = "1", answer = null, pending = false, drag = null, cursor = null;
   let view = { x: 0, y: 0, scale: 1 };

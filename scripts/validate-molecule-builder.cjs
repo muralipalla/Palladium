@@ -39,9 +39,14 @@ async function run() {
   for (const key of Object.keys(M.groups)) expect(start(key), ...substitutions[key]);
   const examples = {
     alcohol: ["2-methylpropan-1-ol", "C₄H₁₀O"], ketone: ["cyclohexanone", "C₆H₁₀O"],
-    enyne: ["pent-1-en-3-yne", "C₅H₆"], aromatic: ["benzoic acid", "C₇H₆O₂"]
+    enyne: ["pent-1-en-3-yne", "C₅H₆"], aromatic: ["benzoic acid", "C₇H₆O₂"],
+    ester: ["ethyl ethanoate", "C₄H₈O₂"], amine: ["2-methylprop-2-en-1-amine", "C₄H₉N"]
   };
   for (const [key, expected] of Object.entries(examples)) expect(M.example(key), ...expected);
+  assert.equal(name(M.example("ester")).other, "ethyl acetate");
+  // Carbonyl carbon is C1 in the ester. In the amine number from the NH2 end.
+  assert.deepEqual([...name(M.example("ester")).locants], ["2", "1", "", "", "", ""]);
+  assert.deepEqual([...name(M.example("amine")).locants], ["3", "2", "1", "", ""]);
   const rings = {
     r3: ["cyclopropane", "C₃H₆"], r4: ["cyclobutane", "C₄H₈"], r5: ["cyclopentane", "C₅H₁₀"],
     r6: ["cyclohexane", "C₆H₁₂"], benzene: ["benzene", "C₆H₆"]
