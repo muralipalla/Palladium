@@ -1,0 +1,693 @@
+[
+  {
+    "id": "PH-M2-C3-L1-Q01",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Relative motion",
+    "topicId": "PH-M2-C3",
+    "difficulty": "Level 1",
+    "difficultyLevel": 1,
+    "questionType": "mcq",
+    "promptLatex": "A boat heads due north at 4 m/s relative to the water. The river flows east at 3 m/s. What is the boat’s speed relative to the bank?",
+    "optionsLatex": [
+      "7 m/s",
+      "5 m/s",
+      "1 m/s",
+      "4 m/s"
+    ],
+    "answerLatex": "5 m/s",
+    "explanationLatex": "The bank sees components of 3 m/s east and 4 m/s north. The speed is √(3² + 4²) = 5 m/s.",
+    "hintsLatex": [
+      "The two velocities to be added are perpendicular."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/relative-01.svg",
+      "kind": "river",
+      "speed": 4,
+      "current": 3,
+      "width": null,
+      "goal": "north",
+      "alt": "Plan view. The river flows east at 3 m/s. The boat heads north at 4 m/s through the water."
+    }
+  },
+  {
+    "id": "PH-M2-C3-L1-Q02",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Relative motion",
+    "topicId": "PH-M2-C3",
+    "difficulty": "Level 1",
+    "difficultyLevel": 1,
+    "questionType": "mcq",
+    "promptLatex": "A river is 120 m wide and flows east at 2 m/s. A motorboat heads due north at 6 m/s relative to the water. How long does it take to reach the north bank?",
+    "optionsLatex": [
+      "15 s",
+      "30 s",
+      "60 s",
+      "20 s"
+    ],
+    "answerLatex": "20 s",
+    "explanationLatex": "The current contributes no northward velocity. The boat covers 120 m at 6 m/s across the river, so the crossing takes 120/6 = 20 s.",
+    "hintsLatex": [
+      "Which velocity component changes the distance to the north bank?"
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/relative-02.svg",
+      "kind": "river",
+      "speed": 6,
+      "current": 2,
+      "width": 120,
+      "goal": "north",
+      "alt": "Plan view. The river flows east at 2 m/s and is 120 m wide. The boat heads north at 6 m/s through the water."
+    }
+  },
+  {
+    "id": "PH-M2-C3-L1-Q03",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Relative motion",
+    "topicId": "PH-M2-C3",
+    "difficulty": "Level 1",
+    "difficultyLevel": 1,
+    "questionType": "mcq",
+    "promptLatex": "A boat heads due north at 3 m/s relative to the water across a 90 m wide river. The current is 2 m/s east. How far downstream of the point directly opposite its start does it land?",
+    "optionsLatex": [
+      "30 m",
+      "90 m",
+      "60 m",
+      "135 m"
+    ],
+    "answerLatex": "60 m",
+    "explanationLatex": "The crossing takes 90/3 = 30 s. In that time the current carries the boat 2 × 30 = 60 m east.",
+    "hintsLatex": [
+      "First find the time spent in the current."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/relative-03.svg",
+      "kind": "river",
+      "speed": 3,
+      "current": 2,
+      "width": 90,
+      "goal": "north",
+      "alt": "Plan view. The river flows east at 2 m/s and is 90 m wide. The boat heads north at 3 m/s through the water."
+    }
+  },
+  {
+    "id": "PH-M2-C3-L1-Q04",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Relative motion",
+    "topicId": "PH-M2-C3",
+    "difficulty": "Level 1",
+    "difficultyLevel": 1,
+    "questionType": "mcq",
+    "promptLatex": "A ferry can travel at 5 m/s relative to the water. The river flows east at 3 m/s. Which constant heading gives the shortest time to reach any point on the north bank from the south bank?",
+    "optionsLatex": [
+      "Due north",
+      "30° west of north",
+      "30° east of north",
+      "Due east"
+    ],
+    "answerLatex": "Due north",
+    "explanationLatex": "For a heading at angle θ from north, the northward speed is (5 cos θ) m/s. It reaches its maximum of 5 m/s at θ = 0°. The quickest crossing is due north relative to the water, with some eastward drift.",
+    "hintsLatex": [
+      "The landing point is unrestricted. Maximise the velocity component across the river."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/relative-04.svg",
+      "kind": "river",
+      "speed": 5,
+      "current": 3,
+      "width": null,
+      "goal": "any",
+      "alt": "Plan view. The river flows east at 3 m/s. The ferry travels at 5 m/s through the water and may land anywhere on the north bank."
+    }
+  },
+  {
+    "id": "PH-M2-C3-L1-Q05",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Relative motion",
+    "topicId": "PH-M2-C3",
+    "difficulty": "Level 1",
+    "difficultyLevel": 1,
+    "questionType": "mcq",
+    "promptLatex": "Rain falls vertically at 12 m/s relative to the ground. A cyclist rides east at 5 m/s. What is the speed of the raindrops relative to the cyclist?",
+    "optionsLatex": [
+      "17 m/s",
+      "7 m/s",
+      "13 m/s",
+      "12 m/s"
+    ],
+    "answerLatex": "13 m/s",
+    "explanationLatex": "In the cyclist’s frame the drops move at 5 m/s west and 12 m/s down. Their speed is √(5² + 12²) = 13 m/s.",
+    "hintsLatex": [
+      "Subtract the cyclist’s velocity from the rain’s velocity before taking the magnitude."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/relative-05.svg",
+      "kind": "rain",
+      "east": 0,
+      "down": 12,
+      "travel": 5,
+      "observer": "cyclist",
+      "view": "ground",
+      "umbrella": false,
+      "alt": "Side view with east to the right. The cyclist moves east at 5 m/s. Rain moves vertically 12 m/s down relative to the ground."
+    }
+  },
+  {
+    "id": "PH-M2-C3-L1-Q06",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Relative motion",
+    "topicId": "PH-M2-C3",
+    "difficulty": "Level 1",
+    "difficultyLevel": 1,
+    "questionType": "mcq",
+    "promptLatex": "Rain falls vertically at 8 m/s relative to the ground. A person walks east at 2 m/s. In which direction should the top of the umbrella tilt to face the incoming rain?",
+    "optionsLatex": [
+      "East, ahead of the walker",
+      "West, behind the walker",
+      "Straight up",
+      "North"
+    ],
+    "answerLatex": "East, ahead of the walker",
+    "explanationLatex": "The walker sees drops moving west at 2 m/s as they fall. They approach from above and to the east. The top of the umbrella should tilt east.",
+    "hintsLatex": [
+      "Distinguish the direction the drops travel from the direction they come from."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/relative-06.svg",
+      "kind": "rain",
+      "east": 0,
+      "down": 8,
+      "travel": 2,
+      "observer": "walker",
+      "view": "ground",
+      "umbrella": true,
+      "alt": "Side view with east to the right. The walker moves east at 2 m/s. Rain moves vertically 8 m/s down relative to the ground. The umbrella tilt is unknown."
+    }
+  },
+  {
+    "id": "PH-M2-C3-L1-Q07",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Relative motion",
+    "topicId": "PH-M2-C3",
+    "difficulty": "Level 1",
+    "difficultyLevel": 1,
+    "questionType": "mcq",
+    "promptLatex": "Raindrops move at 6 m/s east and 8 m/s down relative to the ground. A runner moves east at 6 m/s. How does the rain move relative to the runner?",
+    "optionsLatex": [
+      "10 m/s vertically down",
+      "8 m/s vertically down",
+      "8 m/s horizontally east",
+      "6 m/s horizontally west"
+    ],
+    "answerLatex": "8 m/s vertically down",
+    "explanationLatex": "The horizontal component relative to the runner is 6 − 6 = 0 m/s. The runner has no vertical velocity, so the rain falls straight down at 8 m/s in this frame.",
+    "hintsLatex": [
+      "Compare the two horizontal speeds."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/relative-07.svg",
+      "kind": "rain",
+      "east": 6,
+      "down": 8,
+      "travel": 6,
+      "observer": "runner",
+      "view": "ground",
+      "umbrella": false,
+      "alt": "Side view with east to the right. The runner moves east at 6 m/s. Rain moves 6 m/s east and 8 m/s down relative to the ground."
+    }
+  },
+  {
+    "id": "PH-M2-C3-L1-Q08",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Relative motion",
+    "topicId": "PH-M2-C3",
+    "difficulty": "Level 1",
+    "difficultyLevel": 1,
+    "questionType": "mcq",
+    "promptLatex": "On a field, A runs east at 3 m/s and B runs north at 4 m/s. What is the velocity of B relative to A, written as (east, north) components?",
+    "optionsLatex": [
+      "(3, −4) m/s",
+      "(3, 4) m/s",
+      "(−3, −4) m/s",
+      "(−3, 4) m/s"
+    ],
+    "answerLatex": "(−3, 4) m/s",
+    "explanationLatex": "Use B’s velocity minus A’s. The difference (0, 4) − (3, 0) = (−3, 4) m/s points west and north.",
+    "hintsLatex": [
+      "Which runner is the observer? Subtract that runner’s velocity."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/relative-08.svg",
+      "kind": "vectors",
+      "a": [
+        3,
+        0
+      ],
+      "b": [
+        0,
+        4
+      ],
+      "alt": "East is right and north is up. Velocity arrows show A at (3, 0) m/s and B at (0, 4) m/s."
+    }
+  },
+  {
+    "id": "PH-M2-C3-L1-Q09",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Relative motion",
+    "topicId": "PH-M2-C3",
+    "difficulty": "Level 1",
+    "difficultyLevel": 1,
+    "questionType": "mcq",
+    "promptLatex": "Two drones fly at the same altitude. A flies west at 8 m/s and B flies south at 15 m/s, both relative to the ground. What is their relative speed?",
+    "optionsLatex": [
+      "17 m/s",
+      "23 m/s",
+      "7 m/s",
+      "15 m/s"
+    ],
+    "answerLatex": "17 m/s",
+    "explanationLatex": "Relative to B, A has velocity (−8, 0) − (0, −15) = (−8, 15) m/s. The magnitude is √(8² + 15²) = 17 m/s.",
+    "hintsLatex": [
+      "Find the magnitude of the difference of the two velocity vectors."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/relative-09.svg",
+      "kind": "vectors",
+      "a": [
+        -8,
+        0
+      ],
+      "b": [
+        0,
+        -15
+      ],
+      "alt": "East is right and north is up. Velocity arrows show A at (−8, 0) m/s and B at (0, −15) m/s."
+    }
+  },
+  {
+    "id": "PH-M2-C3-L1-Q10",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Relative motion",
+    "topicId": "PH-M2-C3",
+    "difficulty": "Level 1",
+    "difficultyLevel": 1,
+    "questionType": "mcq",
+    "promptLatex": "Two boats A and B are 50 m apart. Each has ground velocity (3, 4) m/s in (east, north) components. How far apart are they 10 s later?",
+    "optionsLatex": [
+      "0 m",
+      "50 m",
+      "100 m",
+      "150 m"
+    ],
+    "answerLatex": "50 m",
+    "explanationLatex": "Their relative velocity is (3, 4) − (3, 4) = (0, 0) m/s. They undergo identical displacements, so the separation stays 50 m.",
+    "hintsLatex": [
+      "Look at how the separation vector changes."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/relative-10.svg",
+      "kind": "vectors",
+      "a": [
+        3,
+        4
+      ],
+      "b": [
+        3,
+        4
+      ],
+      "note": "50 m apart",
+      "alt": "East is right and north is up. Velocity arrows show A at (3, 4) m/s and B at (3, 4) m/s. 50 m apart."
+    }
+  },
+  {
+    "id": "PH-M2-C3-L2-Q11",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Relative motion",
+    "topicId": "PH-M2-C3",
+    "difficulty": "Level 2",
+    "difficultyLevel": 2,
+    "questionType": "mcq",
+    "promptLatex": "A boat travels at 6 m/s relative to the water. The river flows east at 3 m/s. To land directly opposite its start on the north bank, the boat holds a constant heading. How many degrees west of north should it point?",
+    "optionsLatex": [
+      "45°",
+      "60°",
+      "90°",
+      "30°"
+    ],
+    "answerLatex": "30°",
+    "explanationLatex": "For an angle θ west of north, 6 sin θ = 3 in m/s. Hence sin θ = 1/2, so θ = 30°. The northward component 6 cos 30° is positive.",
+    "hintsLatex": [
+      "The westward component of the boat’s velocity through the water must cancel the current."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/relative-11.svg",
+      "kind": "river",
+      "speed": 6,
+      "current": 3,
+      "width": null,
+      "goal": "opposite",
+      "alt": "Plan view. The river flows east at 3 m/s. The target is directly north of the start. The boat’s speed through the water is 6 m/s."
+    }
+  },
+  {
+    "id": "PH-M2-C3-L2-Q12",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Relative motion",
+    "topicId": "PH-M2-C3",
+    "difficulty": "Level 2",
+    "difficultyLevel": 2,
+    "questionType": "mcq",
+    "promptLatex": "A boat crosses a 100 m wide river at 5 m/s relative to the water. The current is 3 m/s east. If the boat holds a constant heading and lands directly opposite its start, how long does the crossing take?",
+    "optionsLatex": [
+      "25 s",
+      "20 s",
+      "50 s",
+      "12.5 s"
+    ],
+    "answerLatex": "25 s",
+    "explanationLatex": "The boat needs a westward component of 3 m/s. Its northward component is √(5² − 3²) = 4 m/s, so the time is 100/4 = 25 s.",
+    "hintsLatex": [
+      "Reserve enough of the boat’s velocity to cancel the current."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/relative-12.svg",
+      "kind": "river",
+      "speed": 5,
+      "current": 3,
+      "width": 100,
+      "goal": "opposite",
+      "alt": "Plan view. The river flows east at 3 m/s and is 100 m wide. The target is directly north of the start. The boat’s speed through the water is 5 m/s."
+    }
+  },
+  {
+    "id": "PH-M2-C3-L2-Q13",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Relative motion",
+    "topicId": "PH-M2-C3",
+    "difficulty": "Level 2",
+    "difficultyLevel": 2,
+    "questionType": "mcq",
+    "promptLatex": "A boat’s maximum speed relative to the water is 4 m/s. The current is 4 m/s east throughout the river. Even if it can change heading, can the boat reach the point directly opposite on the north bank in finite time?",
+    "optionsLatex": [
+      "Yes, by heading due west.",
+      "Yes, by heading 45° west of north.",
+      "No, cancelling the current leaves no speed across the river.",
+      "Yes, by changing heading during the crossing."
+    ],
+    "answerLatex": "No, cancelling the current leaves no speed across the river.",
+    "explanationLatex": "The greatest westward component through the water is 4 m/s. It can only cancel the current if the boat heads due west at full speed, leaving zero northward velocity. Any northward progress causes eastward drift that can never be reversed.",
+    "hintsLatex": [
+      "Can the boat ever move west relative to the bank to undo an eastward drift?"
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/relative-13.svg",
+      "kind": "river",
+      "speed": 4,
+      "current": 4,
+      "width": null,
+      "goal": "limit",
+      "alt": "Plan view. The river flows east at 4 m/s. The target is directly north of the start. The boat’s maximum speed through the water is 4 m/s."
+    }
+  },
+  {
+    "id": "PH-M2-C3-L2-Q14",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Relative motion",
+    "topicId": "PH-M2-C3",
+    "difficulty": "Level 2",
+    "difficultyLevel": 2,
+    "questionType": "mcq",
+    "promptLatex": "Rain falls vertically at 5 m/s relative to the ground. A runner moves east at 5 m/s. At what angle from the upward vertical should the umbrella’s shaft point towards the incoming drops?",
+    "optionsLatex": [
+      "45° towards the west",
+      "45° towards the east",
+      "0° (vertical)",
+      "90° towards the east"
+    ],
+    "answerLatex": "45° towards the east",
+    "explanationLatex": "The drops move at 5 m/s west and 5 m/s down relative to the runner. They come from the east. The tilt from vertical satisfies tan θ = 5/5 = 1, so θ = 45° towards the east.",
+    "hintsLatex": [
+      "Use the ratio of horizontal speed to downward speed in the runner’s frame."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/relative-14.svg",
+      "kind": "rain",
+      "east": 0,
+      "down": 5,
+      "travel": 5,
+      "observer": "runner",
+      "view": "ground",
+      "umbrella": true,
+      "alt": "Side view with east to the right. The runner moves east at 5 m/s. Rain moves vertically 5 m/s down relative to the ground. The umbrella tilt is unknown."
+    }
+  },
+  {
+    "id": "PH-M2-C3-L2-Q15",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Relative motion",
+    "topicId": "PH-M2-C3",
+    "difficulty": "Level 2",
+    "difficultyLevel": 2,
+    "questionType": "mcq",
+    "promptLatex": "A walker moves west at 3 m/s. Relative to the walker, raindrops travel at 5 m/s east and 12 m/s down. What is the horizontal velocity of the rain relative to the ground?",
+    "optionsLatex": [
+      "8 m/s east",
+      "2 m/s west",
+      "8 m/s west",
+      "2 m/s east"
+    ],
+    "answerLatex": "2 m/s east",
+    "explanationLatex": "Take east as positive. The rain’s ground component equals its component relative to the walker plus the walker’s ground component, 5 + (−3) = 2 m/s east.",
+    "hintsLatex": [
+      "To recover a ground velocity, add the observer’s ground velocity to the observed velocity."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/relative-15.svg",
+      "kind": "rain",
+      "east": 5,
+      "down": 12,
+      "travel": -3,
+      "observer": "walker",
+      "view": "observer",
+      "umbrella": false,
+      "alt": "Side view with east to the right. The walker moves west at 3 m/s. Rain moves 5 m/s east and 12 m/s down relative to the walker."
+    }
+  },
+  {
+    "id": "PH-M2-C3-L2-Q16",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Relative motion",
+    "topicId": "PH-M2-C3",
+    "difficulty": "Level 2",
+    "difficultyLevel": 2,
+    "questionType": "mcq",
+    "promptLatex": "Wind drives rain at 7 m/s east and 12 m/s down relative to the ground. A person walks east at 2 m/s. To face the incoming rain, which way should the umbrella tilt, and what is tan θ for its angle θ from vertical?",
+    "optionsLatex": [
+      "East, tan θ = 5/12",
+      "West, tan θ = 7/12",
+      "West, tan θ = 5/12",
+      "West, tan θ = 12/5"
+    ],
+    "answerLatex": "West, tan θ = 5/12",
+    "explanationLatex": "Relative to the walker the drops move east at 7 − 2 = 5 m/s and down at 12 m/s. They approach from the west. The umbrella tilts west with tan θ = 5/12.",
+    "hintsLatex": [
+      "Can the rain overtake the walker? Work out where the drops come from."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/relative-16.svg",
+      "kind": "rain",
+      "east": 7,
+      "down": 12,
+      "travel": 2,
+      "observer": "walker",
+      "view": "ground",
+      "umbrella": true,
+      "alt": "Side view with east to the right. The walker moves east at 2 m/s. Rain moves 7 m/s east and 12 m/s down relative to the ground. The umbrella tilt is unknown."
+    }
+  },
+  {
+    "id": "PH-M2-C3-L2-Q17",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Relative motion",
+    "topicId": "PH-M2-C3",
+    "difficulty": "Level 2",
+    "difficultyLevel": 2,
+    "questionType": "mcq",
+    "promptLatex": "Two skaters start together. Their ground velocities in (east, north) components are (4, 1) m/s for A and (1, 5) m/s for B. How far apart are they after 8 s?",
+    "optionsLatex": [
+      "56 m",
+      "40 m",
+      "24 m",
+      "32 m"
+    ],
+    "answerLatex": "40 m",
+    "explanationLatex": "B’s velocity relative to A is (−3, 4) m/s. In 8 s the relative displacement is (−24, 32) m. Its magnitude is √(24² + 32²) = 40 m.",
+    "hintsLatex": [
+      "Find their relative displacement from the common starting point."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/relative-17.svg",
+      "kind": "vectors",
+      "a": [
+        4,
+        1
+      ],
+      "b": [
+        1,
+        5
+      ],
+      "note": "After 8 s",
+      "alt": "East is right and north is up. Velocity arrows show A at (4, 1) m/s and B at (1, 5) m/s. After 8 s."
+    }
+  },
+  {
+    "id": "PH-M2-C3-L2-Q18",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Relative motion",
+    "topicId": "PH-M2-C3",
+    "difficulty": "Level 2",
+    "difficultyLevel": 2,
+    "questionType": "mcq",
+    "promptLatex": "At the same instant, A starts running east at 4 m/s and B starts running south at 3 m/s. B starts 80 m east and 60 m north of A. When do the two runners meet?",
+    "optionsLatex": [
+      "20 s",
+      "15 s",
+      "25 s",
+      "They never meet"
+    ],
+    "answerLatex": "20 s",
+    "explanationLatex": "Relative to A, B starts at (80, 60) m and moves at (−4, −3) m/s. The east gap closes in 80/4 = 20 s and the north gap closes in 60/3 = 20 s. Both reach the same point after 20 s.",
+    "hintsLatex": [
+      "For a meeting, both components of the separation must vanish at the same time."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/relative-18.svg",
+      "kind": "positions",
+      "a": [
+        4,
+        0
+      ],
+      "b": [
+        0,
+        -3
+      ],
+      "offset": [
+        80,
+        60
+      ],
+      "alt": "East is right and north is up. B starts 80 m east and 60 m north of A. Velocity arrows show A at (4, 0) m/s and B at (0, −3) m/s."
+    }
+  },
+  {
+    "id": "PH-M2-C3-L2-Q19",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Relative motion",
+    "topicId": "PH-M2-C3",
+    "difficulty": "Level 2",
+    "difficultyLevel": 2,
+    "questionType": "mcq",
+    "promptLatex": "B starts 100 m due east of A. At that instant A begins moving east at 6 m/s and B begins moving north at 8 m/s. What is the smallest distance between them at or after the start?",
+    "optionsLatex": [
+      "60 m",
+      "100 m",
+      "80 m",
+      "0 m"
+    ],
+    "answerLatex": "80 m",
+    "explanationLatex": "At time t seconds the separation vector in metres is (100 − 6t, 8t). Its squared length is (100 − 6t)² + (8t)² = 100(t − 6)² + 6400. At t = 6 s the square term vanishes, so the minimum is √6400 = 80 m.",
+    "hintsLatex": [
+      "Minimise the square of the separation. Check that the time of closest approach is nonnegative."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/relative-19.svg",
+      "kind": "positions",
+      "a": [
+        6,
+        0
+      ],
+      "b": [
+        0,
+        8
+      ],
+      "offset": [
+        100,
+        0
+      ],
+      "alt": "East is right and north is up. B starts 100 m east of A. Velocity arrows show A at (6, 0) m/s and B at (0, 8) m/s."
+    }
+  },
+  {
+    "id": "PH-M2-C3-L2-Q20",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Relative motion",
+    "topicId": "PH-M2-C3",
+    "difficulty": "Level 2",
+    "difficultyLevel": 2,
+    "questionType": "mcq",
+    "promptLatex": "Three aircraft A, B and C fly in a horizontal plane. A’s velocity relative to B is (6, −2) m/s and B’s velocity relative to C is (−4, 5) m/s in (east, north) components. What is C’s velocity relative to A?",
+    "optionsLatex": [
+      "(2, 3) m/s",
+      "(10, −7) m/s",
+      "(−10, 7) m/s",
+      "(−2, −3) m/s"
+    ],
+    "answerLatex": "(−2, −3) m/s",
+    "explanationLatex": "Adding A relative to B and B relative to C cancels B. This gives A relative to C as (6, −2) + (−4, 5) = (2, 3) m/s. Reversing the observer and object gives (−2, −3) m/s.",
+    "hintsLatex": [
+      "Chain the two given relative velocities. Then check the requested order of the aircraft."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/relative-20.svg",
+      "kind": "vectors",
+      "a": [
+        6,
+        -2
+      ],
+      "b": [
+        -4,
+        5
+      ],
+      "chain": true,
+      "alt": "East is right and north is up. A relative to B is (6, −2) m/s and B relative to C is (−4, 5) m/s."
+    }
+  }
+]

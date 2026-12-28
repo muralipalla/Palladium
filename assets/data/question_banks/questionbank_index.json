@@ -69,6 +69,20 @@
       },
       "instructions": "The circle has a fixed centre O. The arrow shows the direction of travel. Diagrams are schematic. Use radians for angular quantities unless stated otherwise.",
       "description": "20 illustrated questions on angular motion, period, frequency, arcs, velocity and acceleration."
+    },
+    {
+      "id": "physics-relative-motion",
+      "title": "Relative motion",
+      "subject": "Physics",
+      "format": "latex",
+      "file": "../assets/data/question_banks/physics_relative_motion.json",
+      "selectionGroup": {
+        "id": "PH-M2-C3",
+        "title": "Relative motion",
+        "difficulty": "Levels 1–2"
+      },
+      "instructions": "East is to the right in each schematic. Use constant velocities unless stated otherwise. River currents are uniform.",
+      "description": "20 illustrated questions on river crossings, rain and umbrellas, and relative velocity in two dimensions."
     }
   ]
 }

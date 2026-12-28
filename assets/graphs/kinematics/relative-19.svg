@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="280" viewBox="0 0 560 280" role="img" aria-labelledby="title desc">
+<title id="title">Relative motion · schematic</title>
+<desc id="desc">East is right and north is up. B starts 100 m east of A. Velocity arrows show A at (6, 0) m/s and B at (0, 8) m/s.</desc>
+<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M24 0 H0 V24" fill="none" stroke="#173454" stroke-width="1"/></pattern></defs>
+<rect width="560" height="280" rx="12" fill="#081b33"/>
+<rect width="560" height="280" rx="12" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle" stroke-linecap="round">
+<path d="M316 26 L316 254" fill="none" stroke="#355476" stroke-width="2" />
+<text x="155" y="28" fill="#dceaff" font-size="19">Starting positions</text>
+<path d="M53 204 L245 204" fill="none" stroke="#7d9cc6" stroke-width="2" stroke-dasharray="6 6" />
+<text x="149" y="235" fill="#dceaff" font-size="18">100 m east</text>
+<g data-vector="A" transform="translate(53 204) rotate(0)">
+<path d="M0 0 H81" stroke="#ffd180" stroke-width="4"/>
+<path d="M0 0 L-15 -7 L-12 0 L-15 7 Z" fill="#ffd180" transform="translate(90 0) scale(1 1)"/>
+</g>
+<circle cx="53" cy="204" r="4" fill="#dceaff" stroke="#071a34" stroke-width="2"/>
+<text x="53" y="188" fill="#ffd180" font-size="18">A</text>
+<text x="438" y="55" fill="#ffd180" font-size="18">Velocity of A</text>
+<text x="438" y="85" fill="#ffd180" font-size="22">(6, 0) m/s</text>
+<g data-vector="B" transform="translate(245 204) rotate(-90)">
+<path d="M0 0 H111" stroke="#85d9ff" stroke-width="4"/>
+<path d="M0 0 L-15 -7 L-12 0 L-15 7 Z" fill="#85d9ff" transform="translate(120 0) scale(1 1)"/>
+</g>
+<circle cx="245" cy="204" r="4" fill="#dceaff" stroke="#071a34" stroke-width="2"/>
+<text x="268" y="210" fill="#85d9ff" font-size="18">B</text>
+<text x="438" y="141" fill="#85d9ff" font-size="18">Velocity of B</text>
+<text x="438" y="171" fill="#85d9ff" font-size="22">(0, 8) m/s</text>
+<text x="438" y="233" fill="#dceaff" font-size="19">(East, North)</text>
+</g>
+</svg>

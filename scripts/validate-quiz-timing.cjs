@@ -290,7 +290,9 @@ function testPagesAndQuestionIntegrity() {
   if (changedData.includes(indexFile)) {
     const before = JSON.parse(cp.execFileSync('git', ['show', 'HEAD:' + indexFile], { cwd: root, encoding: 'utf8' }));
     const after = JSON.parse(read(indexFile));
-    assert.deepEqual(after.banks.splice(before.banks.length).map(bank => bank.id), ['physics-projectile-motion', 'physics-circular-motion']);
+    const motionBanks = ['physics-projectile-motion', 'physics-circular-motion', 'physics-relative-motion'];
+    const additions = motionBanks.filter(id => !before.banks.some(bank => bank.id === id));
+    assert.deepEqual(after.banks.splice(before.banks.length).map(bank => bank.id), additions);
     assert.deepEqual(after, before, 'Existing bank registrations must be preserved');
   }
   if (changedData.includes('assets/data/question_banks/maths_calculus.json')) {

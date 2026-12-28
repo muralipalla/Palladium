@@ -51,7 +51,8 @@ its displayed axis ticks. New banks retain the existing Kinematics grading.
 
 ## Motion in a plane
 
-The Kinematics selector includes **Projectile motion** and **Circular motion**.
+The Kinematics selector includes **Projectile motion**, **Circular motion**
+and **Relative motion**.
 Each row has 20 questions, ten per level. **Only this topic** sets that row to
 its maximum and clears the other counts. Students can still adjust any count.
 
@@ -62,12 +63,19 @@ launch in seconds. Circular angles start on the positive horizontal axis and
 increase anticlockwise. A sweep of zero marks a position and uses `sense` for
 the direction of travel. The quiz and review both offer full-size figures.
 
+`physics_relative_motion.json` includes seven river crossings, six rain and
+umbrella problems and seven two-dimensional velocity problems. In plan views
+east is right and north is up. Rain schematics use a side view and label the
+frame of the drops separately from the observer's ground motion. Unknown
+headings and umbrella tilts are left for the learner to determine.
+
 After changing a diagram, regenerate and check it with these commands.
 
 ```text
 node scripts/generate-kinematics-figures.cjs
 node scripts/generate-kinematics-figures.cjs --check
 node scripts/validate-kinematics-figures.cjs
+node scripts/validate-relative-motion.cjs
 ```
 
 ## Newton’s Laws of Motion

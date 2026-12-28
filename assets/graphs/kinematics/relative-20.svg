@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="280" viewBox="0 0 560 280" role="img" aria-labelledby="title desc">
+<title id="title">Relative motion · schematic</title>
+<desc id="desc">East is right and north is up. A relative to B is (6, −2) m/s and B relative to C is (−4, 5) m/s.</desc>
+<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M24 0 H0 V24" fill="none" stroke="#173454" stroke-width="1"/></pattern></defs>
+<rect width="560" height="280" rx="12" fill="#081b33"/>
+<rect width="560" height="280" rx="12" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle" stroke-linecap="round">
+<path d="M316 26 L316 254" fill="none" stroke="#355476" stroke-width="2" />
+<text x="155" y="28" fill="#dceaff" font-size="19">Velocity vectors</text>
+<path d="M25 150 L284 150" fill="none" stroke="#7d9cc6" stroke-width="1.5" stroke-dasharray="6 6" />
+<path d="M152 64 L152 234" fill="none" stroke="#7d9cc6" stroke-width="1.5" stroke-dasharray="6 6" />
+<g data-vector="A" transform="translate(152 150) rotate(18.4349)">
+<path d="M0 0 H77.4356" stroke="#ffd180" stroke-width="4"/>
+<path d="M0 0 L-15 -7 L-12 0 L-15 7 Z" fill="#ffd180" transform="translate(86.4356 0) scale(1 1)"/>
+</g>
+<circle cx="152" cy="150" r="4" fill="#dceaff" stroke="#071a34" stroke-width="2"/>
+<text x="252.025" y="188.7092" fill="#ffd180" font-size="18">A/B</text>
+<text x="438" y="55" fill="#ffd180" font-size="18">A relative to B</text>
+<text x="438" y="85" fill="#ffd180" font-size="22">(6, −2) m/s</text>
+<g data-vector="B" transform="translate(152 150) rotate(-128.6598)">
+<path d="M0 0 H78.5094" stroke="#85d9ff" stroke-width="4"/>
+<path d="M0 0 L-15 -7 L-12 0 L-15 7 Z" fill="#85d9ff" transform="translate(87.5094 0) scale(1 1)"/>
+</g>
+<circle cx="152" cy="150" r="4" fill="#dceaff" stroke="#071a34" stroke-width="2"/>
+<text x="85.4641" y="74.3919" fill="#85d9ff" font-size="18">B/C</text>
+<text x="438" y="141" fill="#85d9ff" font-size="18">B relative to C</text>
+<text x="438" y="171" fill="#85d9ff" font-size="22">(−4, 5) m/s</text>
+<text x="438" y="233" fill="#dceaff" font-size="19">(East, North)</text>
+</g>
+</svg>
