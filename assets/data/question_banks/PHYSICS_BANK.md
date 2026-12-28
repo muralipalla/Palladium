@@ -81,9 +81,15 @@ node scripts/validate-relative-motion.cjs
 ## Newton’s Laws of Motion
 
 The illustrated question bank is embedded in `quizzes/newtons-laws.html`.
-The three concept keys are `contact`, `systems` and `planes`. Each includes
-20 questions. The initial counts are 7, 7 and 6. Students can change each
-count or choose all 20 questions in one concept.
+The four concept keys are `contact`, `systems`, `planes` and `friction`. Each
+includes 20 questions. **Mixed 20** selects five from each. Students can
+change each count, select just one concept or practise all 80.
+
+Friction includes seven questions on level surfaces, six on slopes and seven
+on stacked blocks. The model allows static friction up to and including its
+limiting value. Each coefficient refers to the stated contact. The dashed
+velocity arrow on a sliding block can describe motion relative to the block
+below it, as indicated in the diagram.
 
 Run `node scripts/generate-newton-figures.cjs` after editing drawings or
 alternative text. Verify with `node scripts/generate-newton-figures.cjs --check`

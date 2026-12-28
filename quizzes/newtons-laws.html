@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#06162f">
-  <meta name="description" content="Build a Newton’s laws quiz from 60 illustrated questions. Choose horizontal forces on bodies in contact, accelerating systems, or inclined planes and pulleys.">
+  <meta name="description" content="Build a Newton’s laws quiz from 80 illustrated questions on contact forces, accelerating systems, inclined planes, pulleys, and static and kinetic friction.">
   <title>Newton’s Laws of Motion Quiz | Palladium</title>
   <link rel="canonical" href="https://muralipalla.github.io/Palladium/quizzes/newtons-laws.html">
   <link rel="stylesheet" href="../css/midnight.css">
   <link rel="stylesheet" href="../styles/maths_vector_quiz.css?v=midnight-1">
   <link rel="stylesheet" href="../styles/quiz-timer.css?v=midnight-1">
   <link rel="stylesheet" href="../css/practice-rewards.css?v=midnight-1">
-  <link rel="stylesheet" href="../styles/newtons-laws-quiz.css?v=concepts-1">
+  <link rel="stylesheet" href="../styles/newtons-laws-quiz.css?v=concepts-2">
   <script defer src="../js/site-analytics.js"></script>
 </head>
 <body class="midnight-theme" data-quiz-topic="newtons-laws" data-quiz-id="newtons-laws-v1">
@@ -34,8 +34,9 @@
       <details>
         <summary>Model and symbols</summary>
         <p>Use the ground as an inertial frame. Each block moves along a straight line without rotating. Inclines are fixed, with angles measured from the horizontal. Use <i>g</i> = 10&nbsp;m/s². Ignore air resistance and any friction not stated.</p>
-        <p>Ropes are massless and inextensible. An ideal fixed pulley is massless and frictionless. A taut rope over it has the same tension on both sides, and its ends have equal acceleration magnitudes. Consider motion before a block reaches a stop or a pulley.</p>
-        <p>Each schematic shows selected quantities. Solid gold arrows indicate forces. Dashed green arrows show velocity <i>v</i> or acceleration <i>a</i>. Block sizes and arrow lengths are drawn for clarity.</p>
+        <p>Ropes are massless and inextensible. An ideal fixed pulley is massless and frictionless. A taut rope over it has the same tension on both sides, and its ends have equal acceleration magnitudes. Consider motion before a block hits a barrier or a pulley.</p>
+        <p>At a rough contact, <i>N</i> is the normal force and μ<sub>s</sub> and μ<sub>k</sub> are the static and kinetic friction coefficients. Static friction adjusts as needed up to a maximum of μ<sub>s</sub><i>N</i>. During sliding, friction has magnitude μ<sub>k</sub><i>N</i> and opposes the relative motion of the surfaces.</p>
+        <p>Solid gold arrows indicate forces. Dashed green arrows show velocity <i>v</i> or acceleration <i>a</i>. In the friction questions, an orange zigzag marks a rough contact. Each schematic shows selected quantities. Block sizes and arrow lengths are drawn for clarity.</p>
       </details>
       <details>
         <summary>Stopwatch</summary>
@@ -50,7 +51,7 @@
           <h2 id="chooseTitle" tabindex="-1">Choose concepts</h2>
           <div class="presets">
             <button type="button" data-preset="mixed">Mixed 20</button>
-            <button type="button" data-preset="all">All 60</button>
+            <button type="button" data-preset="all">All 80</button>
             <button type="button" data-preset="clear">Clear</button>
           </div>
         </div>
@@ -134,20 +135,26 @@
       "contact": {
         "title": "Horizontal forces on bodies in contact",
         "description": "Pushes, contact forces, friction and chains of blocks.",
-        "initial": 7,
+        "initial": 5,
         "preview": "nl-three-in-contact"
       },
       "systems": {
         "title": "Accelerating systems",
         "description": "Bodies in contact, ropes, lifts, free fall and zero acceleration.",
-        "initial": 7,
+        "initial": 5,
         "preview": "nl-lift-stack"
       },
       "planes": {
         "title": "Inclined planes and pulleys",
         "description": "Forces along slopes, hanging masses and connected blocks.",
-        "initial": 6,
+        "initial": 5,
         "preview": "nl-pulley-incline"
+      },
+      "friction": {
+        "title": "Friction",
+        "description": "Static and kinetic friction on level surfaces, inclines and stacked blocks.",
+        "initial": 5,
+        "preview": "nl-friction-stack-slip"
       }
     },
     "questions": [
@@ -1290,6 +1297,386 @@
         "answer": "0.5",
         "hint": "Since both accelerations vanish, the friction force equals the weight of B. Which block determines the normal force?",
         "explanation": "The tension and friction are each 3 kg × 10 m/s² = 30 N. The normal force on A is 6 kg × 10 m/s² = 60 N. The coefficient is the ratio 30 N ÷ 60 N = 0.5."
+      },
+      {
+        "id": "nl-friction-idle",
+        "concept": "friction",
+        "level": 1,
+        "prompt": "A 6 kg block rests on a rough, level floor. No horizontal push or pull acts on it. The coefficient of static friction is 0.40. What friction force does the floor exert on the block? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/friction-idle.svg",
+          "alt": "A 6 kg block rests on a horizontal floor with no applied horizontal force. The coefficient of static friction is 0.40."
+        },
+        "options": [
+          "24 N left",
+          "0 N",
+          "24 N right",
+          "60 N right"
+        ],
+        "answer": "0 N",
+        "hint": "Is there any tendency for the two surfaces to slide past each other?",
+        "explanation": "Static friction supplies only the force needed to keep the surfaces from slipping. With no other horizontal force to balance, the required friction is 0 N. The value 0.40 × 60 N = 24 N is the upper limit."
+      },
+      {
+        "id": "nl-friction-balance",
+        "concept": "friction",
+        "level": 1,
+        "prompt": "A 5 kg crate is initially at rest on a level floor. A horizontal force of 9 N pushes it to the right. The coefficient of static friction is 0.40. What friction force acts on the crate? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/friction-balance.svg",
+          "alt": "A 9 N force pushes a stationary 5 kg crate right on a level floor. The coefficient of static friction is 0.40."
+        },
+        "options": [
+          "20 N left",
+          "9 N right",
+          "9 N left",
+          "0 N"
+        ],
+        "answer": "9 N left",
+        "hint": "Compare the force needed for balance with the largest available static friction.",
+        "explanation": "The normal force is 50 N, so static friction can reach 0.40 × 50 N = 20 N. A force of 9 N to the left balances the push and is within this limit. The crate stays at rest."
+      },
+      {
+        "id": "nl-friction-threshold",
+        "concept": "friction",
+        "level": 1,
+        "prompt": "An 8 kg box rests on a level floor with a coefficient of static friction of 0.35. A horizontal pull F increases gradually. What is the greatest pull for which the box can remain at rest? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/friction-threshold.svg",
+          "alt": "An increasing horizontal pull F acts to the right on an 8 kg box. The coefficient of static friction is 0.35."
+        },
+        "options": [
+          "8 N",
+          "52 N",
+          "80 N",
+          "28 N"
+        ],
+        "answer": "28 N",
+        "hint": "Find the normal force first. At the limiting pull, static friction reaches its maximum.",
+        "explanation": "The pull is horizontal, so the normal force is 8 × 10 = 80 N. The greatest static friction is 0.35 × 80 N = 28 N. At 28 N balance is still possible. A larger pull makes the box slip."
+      },
+      {
+        "id": "nl-friction-sliding",
+        "concept": "friction",
+        "level": 1,
+        "prompt": "A 6 kg block slides left on a level floor. The coefficients of static and kinetic friction are 0.45 and 0.25 respectively. What is the friction force on the block while it slides? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/friction-sliding.svg",
+          "alt": "A 6 kg block slides left across a fixed floor. The static coefficient is 0.45 and the kinetic coefficient is 0.25."
+        },
+        "options": [
+          "15 N right",
+          "15 N left",
+          "27 N right",
+          "27 N left"
+        ],
+        "answer": "15 N right",
+        "hint": "Which coefficient applies while the surfaces are sliding? Identify the direction of slip.",
+        "explanation": "The block slides left relative to the floor, so kinetic friction acts right. Its magnitude is 0.25 × (6 × 10) = 15 N. The static coefficient does not enter this calculation."
+      },
+      {
+        "id": "nl-friction-breakaway",
+        "concept": "friction",
+        "level": 1,
+        "prompt": "A 4 kg block is initially at rest on a level floor. A constant horizontal push of 20 N acts to the right. The static friction coefficient is 0.40 and the kinetic coefficient is 0.25. What is the block’s acceleration? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/friction-breakaway.svg",
+          "alt": "A 20 N force pushes a 4 kg block right from rest. The static coefficient is 0.40 and the kinetic coefficient is 0.25."
+        },
+        "options": [
+          "1 m/s² right",
+          "5 m/s² right",
+          "2.5 m/s² right",
+          "0 m/s²"
+        ],
+        "answer": "2.5 m/s² right",
+        "hint": "First decide whether the block starts moving. Then choose the friction that applies during its motion.",
+        "explanation": "Static friction can reach only 0.40 × 40 N = 16 N. The push exceeds this, so the block slides. Kinetic friction is 0.25 × 40 N = 10 N left. The net force is 10 N right, giving 10/4 = 2.5 m/s² right."
+      },
+      {
+        "id": "nl-friction-ramp-rest",
+        "concept": "friction",
+        "level": 1,
+        "prompt": "A 5 kg block rests on an incline with sin θ = 0.28 and cos θ = 0.96. The static friction coefficient is 0.50. No other force is applied. What friction force acts on it? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/friction-ramp-rest.svg",
+          "alt": "A 5 kg block rests on a gentle slope rising to the right. Sine and cosine of the slope angle are 0.28 and 0.96. The static coefficient is 0.50."
+        },
+        "options": [
+          "24 N uphill",
+          "14 N downhill",
+          "0 N",
+          "14 N uphill"
+        ],
+        "answer": "14 N uphill",
+        "hint": "Resolve the weight along the slope. Can static friction balance that component?",
+        "explanation": "The component of weight downhill is 50 × 0.28 = 14 N. The normal force is 50 × 0.96 = 48 N, so static friction can reach 24 N. Only 14 N uphill is needed for equilibrium."
+      },
+      {
+        "id": "nl-friction-ramp-slide",
+        "concept": "friction",
+        "level": 1,
+        "prompt": "A 5 kg block slides down a slope with sin θ = 0.6 and cos θ = 0.8. The kinetic friction coefficient is 0.25. What is the friction force on the block? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/friction-ramp-slide.svg",
+          "alt": "A 5 kg block slides downhill to the left. The incline has sine 0.6 and cosine 0.8. The kinetic coefficient is 0.25."
+        },
+        "options": [
+          "10 N uphill",
+          "12.5 N uphill",
+          "10 N downhill",
+          "7.5 N uphill"
+        ],
+        "answer": "10 N uphill",
+        "hint": "Only the component of the weight perpendicular to the slope determines the normal force here.",
+        "explanation": "The normal force is 5 × 10 × 0.8 = 40 N. The block slides downhill, so friction acts uphill with magnitude 0.25 × 40 N = 10 N."
+      },
+      {
+        "id": "nl-friction-ramp-ascent",
+        "concept": "friction",
+        "level": 1,
+        "prompt": "A 2 kg block is sliding uphill after a brief push has ended. The slope has sin θ = 0.6 and cos θ = 0.8. The kinetic friction coefficient is 0.25. What is the acceleration while the block moves up? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/friction-ramp-ascent.svg",
+          "alt": "A 2 kg block moves uphill to the right after the push ends. The slope has sine 0.6 and cosine 0.8. The kinetic coefficient is 0.25."
+        },
+        "options": [
+          "4 m/s² downhill",
+          "8 m/s² downhill",
+          "2 m/s² downhill",
+          "8 m/s² uphill"
+        ],
+        "answer": "8 m/s² downhill",
+        "hint": "During the ascent, do gravity and friction act in the same direction along the slope?",
+        "explanation": "Gravity contributes 20 × 0.6 = 12 N downhill. Friction opposes uphill sliding and contributes another 0.25 × 20 × 0.8 = 4 N downhill. The acceleration is (12 + 4)/2 = 8 m/s² downhill."
+      },
+      {
+        "id": "nl-friction-stack-ride",
+        "concept": "friction",
+        "level": 1,
+        "prompt": "Block A (2 kg) sits on block B (4 kg). B rests on a smooth, level floor. A 12 N horizontal force pushes B right. The blocks move together without slipping. What friction force does B exert on A?",
+        "figure": {
+          "src": "newton/friction-stack-ride.svg",
+          "alt": "A 2 kg block A sits on a 4 kg block B on a smooth floor. A 12 N force pushes B right. There is no relative slip."
+        },
+        "options": [
+          "4 N left",
+          "4 N right",
+          "8 N right",
+          "12 N right"
+        ],
+        "answer": "4 N right",
+        "hint": "Find their common acceleration. Which horizontal force accelerates the top block?",
+        "explanation": "The two blocks accelerate together at 12/(2 + 4) = 2 m/s² right. Static friction is the only horizontal force on A. It must supply 2 × 2 = 4 N to the right."
+      },
+      {
+        "id": "nl-friction-stack-reaction",
+        "concept": "friction",
+        "level": 1,
+        "prompt": "Block A (3 kg) slides to the right relative to the lower block B (6 kg). B is on a smooth, level floor. The kinetic friction coefficient between the blocks is 0.20. What friction force does A exert on B? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/friction-stack-reaction.svg",
+          "alt": "Block A, 3 kg, slides right relative to block B, 6 kg, on a smooth floor. The kinetic coefficient between them is 0.20."
+        },
+        "options": [
+          "6 N left",
+          "12 N right",
+          "18 N left",
+          "6 N right"
+        ],
+        "answer": "6 N right",
+        "hint": "Find the friction on A from its contact with B. Then use Newton’s third law.",
+        "explanation": "The normal force between A and B equals A’s weight, 30 N. Friction on A opposes its slip and is 0.20 × 30 N = 6 N left. A therefore exerts 6 N right on B."
+      },
+      {
+        "id": "nl-friction-stopping",
+        "concept": "friction",
+        "level": 2,
+        "prompt": "A 4 kg block slides right at 6 m/s on a level floor. Friction is the only horizontal force. The kinetic friction coefficient is 0.30. How far does the block slide before it first stops? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/friction-stopping.svg",
+          "alt": "A 4 kg block is sliding right at 6 m/s on a level floor. The kinetic coefficient is 0.30. No horizontal pull acts."
+        },
+        "options": [
+          "6 m",
+          "2 m",
+          "12 m",
+          "18 m"
+        ],
+        "answer": "6 m",
+        "hint": "Find the constant deceleration. Use the relation between speed squared and distance, or use the average speed until rest.",
+        "explanation": "Kinetic friction is 0.30 × 40 N = 12 N left. The deceleration is 12/4 = 3 m/s². The block stops in 6/3 = 2 s. Its average speed is (6 + 0)/2 = 3 m/s, so it slides 3 × 2 = 6 m."
+      },
+      {
+        "id": "nl-friction-press",
+        "concept": "friction",
+        "level": 2,
+        "prompt": "A 5 kg crate slides right at constant speed on a level floor. A hand presses straight down on it with 30 N while a horizontal pull of 24 N acts right. What is the coefficient of kinetic friction? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/friction-press.svg",
+          "alt": "A 5 kg crate slides steadily right. An extra 30 N presses down from above and a 24 N pull acts horizontally right."
+        },
+        "options": [
+          "0.48",
+          "0.80",
+          "0.30",
+          "0.60"
+        ],
+        "answer": "0.30",
+        "hint": "Use the vertical force balance to find how strongly the floor presses on the crate.",
+        "explanation": "The floor supports both the 50 N weight and the extra 30 N downward force. The normal force is 80 N. Constant speed requires 24 N of friction to the left, so the kinetic coefficient is 24/80 = 0.30."
+      },
+      {
+        "id": "nl-friction-ramp-range",
+        "concept": "friction",
+        "level": 2,
+        "prompt": "A 5 kg block rests on a slope with sin θ = 0.6 and cos θ = 0.8. The static friction coefficient is 0.25. A force F pulls parallel to the slope, uphill. What is the complete range of F that allows the block to remain at rest? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/friction-ramp-range.svg",
+          "alt": "A 5 kg block is pulled uphill by F, parallel to a slope with sine 0.6 and cosine 0.8. The static coefficient is 0.25."
+        },
+        "options": [
+          "20 N < F < 40 N",
+          "0 N ≤ F ≤ 10 N",
+          "30 N ≤ F ≤ 40 N",
+          "20 N ≤ F ≤ 40 N"
+        ],
+        "answer": "20 N ≤ F ≤ 40 N",
+        "hint": "Friction can act either way. Limit the magnitude of the difference between the pull and the downhill component of weight.",
+        "explanation": "Gravity pulls downhill with 30 N. The normal force is 40 N, so static friction can supply up to 10 N either way. Balance requires |F − 30 N| ≤ 10 N. Thus 20 N ≤ F ≤ 40 N. Both endpoints are possible at limiting friction."
+      },
+      {
+        "id": "nl-friction-ramp-direction",
+        "concept": "friction",
+        "level": 2,
+        "prompt": "A 4 kg block rests on an incline with sin θ = 0.6 and cos θ = 0.8. A rope pulls it uphill parallel to the surface with 32 N. The static friction coefficient is 0.40. What friction force acts on the block? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/friction-ramp-direction.svg",
+          "alt": "A 4 kg block is at rest with a 32 N uphill pull. The incline has sine 0.6 and cosine 0.8. The static coefficient is 0.40."
+        },
+        "options": [
+          "8 N uphill",
+          "8 N downhill",
+          "12.8 N downhill",
+          "24 N downhill"
+        ],
+        "answer": "8 N downhill",
+        "hint": "Temporarily leave out friction. Which way would the block tend to move?",
+        "explanation": "Gravity pulls downhill with 40 × 0.6 = 24 N. The rope pulls uphill with 32 N, leaving an 8 N uphill tendency. Static friction can reach 0.40 × 40 × 0.8 = 12.8 N, so 8 N downhill keeps the block at rest."
+      },
+      {
+        "id": "nl-friction-ramp-reversal",
+        "concept": "friction",
+        "level": 2,
+        "prompt": "A 3 kg block slides up an incline and comes momentarily to rest. No push acts. The slope has sin θ = 0.8 and cos θ = 0.6. The static and kinetic friction coefficients are 0.75 and 0.50 respectively. What happens just after it stops? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/friction-ramp-reversal.svg",
+          "alt": "A 3 kg block has just reached zero speed after sliding uphill. The slope has sine 0.8 and cosine 0.6. The static and kinetic coefficients are 0.75 and 0.50."
+        },
+        "options": [
+          "At rest",
+          "11 m/s² downhill",
+          "5 m/s² downhill",
+          "3.5 m/s² downhill"
+        ],
+        "answer": "5 m/s² downhill",
+        "hint": "Can static friction hold the block at the turning point? If it slides back, reconsider the direction of kinetic friction.",
+        "explanation": "The downhill weight component is 24 N and the normal force is 18 N. Static friction can reach only 0.75 × 18 N = 13.5 N, so the block slides back. Kinetic friction now acts uphill with 9 N. The acceleration is (24 − 9)/3 = 5 m/s² downhill."
+      },
+      {
+        "id": "nl-friction-stack-lower",
+        "concept": "friction",
+        "level": 2,
+        "prompt": "Block A (2 kg) sits on block B (6 kg). B rests on a smooth, level floor. The static friction coefficient between them is 0.30. A horizontal force F pushes the lower block B right from rest. What is the greatest F that allows them to move together without slipping? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/friction-stack-lower.svg",
+          "alt": "A 2 kg block A is on a 6 kg block B. A force F pushes the lower block right. The floor is smooth and the static coefficient between the blocks is 0.30."
+        },
+        "options": [
+          "24 N",
+          "6 N",
+          "8 N",
+          "18 N"
+        ],
+        "answer": "24 N",
+        "hint": "Friction must accelerate A. What is the greatest acceleration it can give A? Apply that acceleration to the whole system.",
+        "explanation": "The interface supports A’s weight, 20 N. Static friction can reach 0.30 × 20 N = 6 N, giving A at most 6/2 = 3 m/s². Both blocks can just share this acceleration at F = (2 + 6) × 3 = 24 N."
+      },
+      {
+        "id": "nl-friction-stack-upper",
+        "concept": "friction",
+        "level": 2,
+        "prompt": "Block A (2 kg) sits on block B (6 kg). B rests on a smooth, level floor. The static friction coefficient between them is 0.30. A horizontal force F pushes the upper block A right from rest. What is the greatest F that allows them to move together without slipping? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/friction-stack-upper.svg",
+          "alt": "A 2 kg block A is on a 6 kg block B. A force F pushes the upper block right. The floor is smooth and the static coefficient between the blocks is 0.30."
+        },
+        "options": [
+          "24 N",
+          "8 N",
+          "6 N",
+          "18 N"
+        ],
+        "answer": "8 N",
+        "hint": "Here the lower block has to be accelerated by friction alone. The normal force between the blocks still depends on A’s mass.",
+        "explanation": "The maximum static friction is 0.30 × 20 N = 6 N. The greatest acceleration this can give the 6 kg lower block is 6/6 = 1 m/s². The limiting push on the whole system is (2 + 6) × 1 = 8 N. At this push the blocks can still move together."
+      },
+      {
+        "id": "nl-friction-stack-slip",
+        "concept": "friction",
+        "level": 2,
+        "prompt": "Block A (2 kg) sits on block B (4 kg). B rests on a smooth, level floor. A 28 N horizontal push to the right acts on B from rest. Between the blocks, the static friction coefficient is 0.30 and the kinetic coefficient is 0.20. What are the rightward accelerations of A and B, in that order? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/friction-stack-slip.svg",
+          "alt": "A 28 N push acts right on the lower 4 kg block B. A 2 kg block A sits on it. The floor is smooth. The static and kinetic coefficients at their contact are 0.30 and 0.20."
+        },
+        "options": [
+          "6 m/s² and 2 m/s²",
+          "3 m/s² and 5.5 m/s²",
+          "0 m/s² and 7 m/s²",
+          "2 m/s² and 6 m/s²"
+        ],
+        "answer": "2 m/s² and 6 m/s²",
+        "hint": "Test whether static friction can give A the common acceleration. If it cannot, apply kinetic friction to the blocks in opposite directions.",
+        "explanation": "Moving together would require a = 28/6 m/s², more than the 3 m/s² that static friction can give A. B slips right under A. Kinetic friction is 0.20 × 20 N = 4 N. A accelerates at 4/2 = 2 m/s² and B at (28 − 4)/4 = 6 m/s², both right."
+      },
+      {
+        "id": "nl-friction-stack-match",
+        "concept": "friction",
+        "level": 2,
+        "prompt": "Block A (2 kg) is sliding right at 6 m/s on a 4 kg plank B. At this instant B is at rest on a smooth, level floor. The kinetic friction coefficient between them is 0.20. The plank is long enough and no external horizontal force acts. How long until their speeds first become equal? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/friction-stack-match.svg",
+          "alt": "A 2 kg block A slides right at 6 m/s on a long 4 kg plank B initially at rest. The kinetic coefficient at their contact is 0.20 and the floor is smooth."
+        },
+        "options": [
+          "3 s",
+          "6 s",
+          "2 s",
+          "1 s"
+        ],
+        "answer": "2 s",
+        "hint": "Friction slows A and speeds up B. Find how fast the difference in their velocities decreases.",
+        "explanation": "Friction has magnitude 0.20 × 20 N = 4 N. It slows A at 4/2 = 2 m/s² and speeds up B at 4/4 = 1 m/s². Their speed gap closes at 3 m/s², so they match after 6/3 = 2 s. Each then moves right at 2 m/s."
+      },
+      {
+        "id": "nl-friction-stack-floor",
+        "concept": "friction",
+        "level": 2,
+        "prompt": "Block A (3 kg) rides on block B (5 kg). Both slide right together on a level floor. A constant 8 N horizontal force pushes B right. The kinetic friction coefficient between B and the floor is 0.30. What is the least static friction coefficient between A and B that prevents relative slip until they first stop? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/friction-stack-floor.svg",
+          "alt": "A 3 kg block A and a 5 kg block B slide right together. An 8 N push acts right on B. The floor’s kinetic friction coefficient is 0.30. The static coefficient between the blocks is unknown."
+        },
+        "options": [
+          "0.20",
+          "0.30",
+          "0.10",
+          "0.40"
+        ],
+        "answer": "0.20",
+        "hint": "The floor supports both blocks. Use their combined mass to find the common acceleration, then isolate A.",
+        "explanation": "Floor friction is 0.30 × 80 N = 24 N left. The net force is 16 N left, so both slow at 16/8 = 2 m/s². A needs 3 × 2 = 6 N of static friction left. The interface normal force is 30 N. At a coefficient of 6/30 = 0.20 the full required friction is available."
       }
     ]
   }
