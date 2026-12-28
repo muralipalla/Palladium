@@ -299,7 +299,7 @@ async function run() {
 
   // Cross-check any installed practice banks, including answer choices.
   const seen = new Set();
-  for (const file of ["js/hydrocarbon-bank.js", "js/functional-group-bank.js"]) {
+  for (const file of ["js/hydrocarbon-bank.js", "js/molecular-formula.js", "js/functional-group-bank.js"]) {
     if (fs.existsSync(path.join(root, file))) vm.runInContext(read(file), context);
   }
   const { Hydrocarbons = [], FunctionalGroups = [] } = context.window;

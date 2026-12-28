@@ -4,7 +4,9 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 const window = {};
-vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../js/functional-group-bank.js"), "utf8"), { window });
+for (const src of ["molecular-formula.js", "functional-group-bank.js"]) {
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../js", src), "utf8"), { window });
+}
 const questions = JSON.parse(JSON.stringify(window.FunctionalGroups));
 
 // Independently numbered structures in permanent ID order. Only the unbracketed
