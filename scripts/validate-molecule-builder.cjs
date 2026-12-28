@@ -65,6 +65,56 @@ async function run() {
     ester: ["ethyl ethanoate", "C₄H₈O₂"], amine: ["2-methylprop-2-en-1-amine", "C₄H₉N"]
   };
   for (const [key, expected] of Object.entries(examples)) expect(M.example(key), ...expected);
+  // In this projection OH is above C2, ethyl below right and methyl below
+  // left. With the implicit H behind, OH > ethyl > methyl runs clockwise.
+  const flat = M.example("butanol");
+  const [site] = M.stereoSites(flat);
+  assert.equal(site.center, 1);
+  assert.equal(site.direction, "flat");
+  assert.equal(M.toIR(flat).stereo, undefined);
+  expect(flat, "butan-2-ol", "C₄H₁₀O");
+  const r = M.setStereo(flat, site, "toward"), s = M.setStereo(flat, site, "away");
+  for (const [m, rs] of [[r, "R"], [s, "S"]]) {
+    expect(m, "(2" + rs + ")-butan-2-ol", "C₄H₁₀O");
+    assert.equal(M.stereoSites(m)[0].rs, rs);
+    const flipped = structuredClone(m);
+    flipped.atoms.forEach(p => { p.x *= -1; });
+    assert.notEqual(M.stereoSites(flipped)[0].direction, M.stereoSites(m)[0].direction);
+    assert.equal(M.stereoSites(flipped)[0].rs, rs);
+    assert.equal(name(flipped).name, name(m).name);
+  }
+  const wrongStereo = { ...engine, moleculeToName: () => engine.moleculeToName(M.toIR(s)) };
+  assert.throws(() => context.checkedName(wrongStereo, M.toIR(r)), /match/);
+  const erased = structuredClone(r);
+  M.erase(erased, 3, -1);
+  assert.equal(M.stereoSites(M.validate(erased)).length, 0, "two equivalent methyl groups");
+  assert.equal(M.toIR(erased).stereo, undefined);
+  assert.equal(M.stereoSites(M.example("alcohol")).length, 0);
+  assert.equal(M.stereoSites(M.example("amine")).length, 0);
+
+  // Four explicit ligands with priorities I > Br > Cl > F, no implicit H.
+  const four = M.empty();
+  M.add(four, origin);
+  ["I", "Br", "Cl", "F"].forEach((el, i) => M.add(four, M.step(origin, (i - 1) * Math.PI / 2), el, 0));
+  const [halogen] = M.stereoSites(four);
+  assert.equal(four.bonds[halogen.bond].b, 1);
+  for (const [direction, rs] of [["toward", "R"], ["away", "S"]]) {
+    const chosen = M.setStereo(four, halogen, direction);
+    assert.equal(M.toIR(chosen).atoms.length, 5);
+    assert.equal(M.stereoSites(chosen)[0].rs, rs);
+    assert.ok(name(chosen).name.startsWith("(" + rs + ")-"));
+  }
+
+  const dichloro = structuredClone(flat);
+  dichloro.atoms[4].el = "Cl";
+  M.add(dichloro, M.step(dichloro.atoms[2], Math.PI / 2), "Cl", 2);
+  assert.equal(M.stereoSites(dichloro).length, 2);
+  const partial = M.setStereo(dichloro, M.stereoSites(dichloro)[0], "toward");
+  expect(partial, "(2R)-2,3-dichlorobutane", "C₄H₈Cl₂");
+  const rr = M.setStereo(partial, M.stereoSites(partial)[1], "toward");
+  expect(rr, "(2R,3R)-2,3-dichlorobutane", "C₄H₈Cl₂");
+  assert.equal(name(M.tidy(rr)).name, name(rr).name);
+  expect(M.setStereo(rr, M.stereoSites(rr)[1], "away"), "(2R,3S)-2,3-dichlorobutane", "C₄H₈Cl₂");
   // Start with deliberately uneven lengths and nonstandard bends.
   for (const [orders, angles] of [
     [[1, 1, 1], [120, 120]], [[1, 2, 1], [120, 120]], [[1, 3, 1], [180, 180]],
@@ -140,6 +190,7 @@ async function run() {
     if (fs.existsSync(path.join(root, file))) vm.runInContext(read(file), context);
   }
   const { Hydrocarbons = [], FunctionalGroups = [] } = context.window;
+  let stereoChecks = 0;
   for (const q of [...Hydrocarbons, ...FunctionalGroups].flatMap(b => b.choices)) {
     if (seen.has(q.name)) continue;
     seen.add(q.name);
@@ -161,8 +212,24 @@ async function run() {
       assert.equal(M.hydrogens(m).reduce((sum, n) => sum + n, 0), q.hydrogens);
     }
     m.atoms.forEach((p, i) => Object.assign(p, { x: 71 * i, y: 37 * (i % 3) }));
-    assert.equal(name(checkLayout(m, q.name)).name, q.name);
+    const layout = checkLayout(m, q.name);
+    assert.equal(name(layout).name, q.name);
+    // Compare the independent CIP and naming engines one centre at a time.
+    for (const site of M.stereoSites(layout)) {
+      const pair = new Set();
+      for (const direction of ["toward", "away"]) {
+        const assigned = M.setStereo(layout, site, direction);
+        const { rs } = M.stereoSites(assigned).find(s => s.center === site.center);
+        const result = name(assigned);
+        const label = result.locants[site.center] || "";
+        assert.ok(result.name.includes("(" + label + rs + ")"), result.name + " vs " + label + rs);
+        pair.add(rs);
+        stereoChecks++;
+      }
+      assert.equal(pair.size, 2, q.name);
+    }
   }
-  console.log("Passed layout, angles, groups, examples, rings, valence, graph identity and " + seen.size + " practice structures.");
+  console.log("Passed layout, angles, groups, rings, valence, graph identity, " + seen.size +
+    " practice structures and " + stereoChecks + " practice R/S assignments.");
 }
 run().catch(error => { console.error(error); process.exitCode = 1; });

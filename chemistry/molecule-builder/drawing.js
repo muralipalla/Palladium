@@ -99,13 +99,38 @@ const Drawing = (() => {
     return best;
   }
 
-  function molecule(m, { labels = false, locants = [], mini = false, selected = -1, paper = false } = {}) {
+  function stereoBond(m, edge, site, color, labels) {
+    const a = site.center, b = edge.a === a ? edge.b : edge.a;
+    const p = m.atoms[a], q = m.atoms[b];
+    const length = M.distance(p, q);
+    const start = labels ? Math.min(13, length / 4) : 0;
+    const end = length - (labels || q.el !== "C" ? Math.min(14, length / 4) : 0);
+    const transform = "translate(" + p.x + " " + p.y + ") rotate(" + M.angle(p, q) * 180 / Math.PI + ")";
+    let paths = "";
+    if (site.direction === "toward") {
+      paths = '<path fill="' + color + '" d="M' + start + ' -1L' + end + ' -8v16L' + start + ' 1Z"/>';
+    } else {
+      const n = Math.max(4, Math.round((end - start) / 7));
+      for (let i = 0; i <= n; i++) {
+        const x = start + (end - start) * i / n, r = 1 + 7 * i / n;
+        paths += '<path stroke="' + color + '" stroke-width="2.6" d="M' + x + ' ' + -r + 'V' + r + '"/>';
+      }
+    }
+    return '<g data-wedge="' + site.direction + '" transform="' + transform + '">' + paths + '</g>';
+  }
+
+  function molecule(m, { labels = false, locants = [], mini = false, selected = -1, paper = false, sites = [], focus = -1 } = {}) {
     const h = M.hydrogens(m);
     const line = paper ? paperColors.C : ink;
     const background = paper ? "#fff" : mini ? "#132f4f" : bg;
     const weight = mini ? 6 : 3.4;
-    const parts = m.bonds.map((edge, i) =>
-      '<g data-bond="' + i + '">' + bondLines(m, edge, line, weight, labels) + '</g>');
+    const parts = m.bonds.map((edge, i) => {
+      const site = sites.find(s => s.bond === i);
+      const color = site && site.center === focus ? mint : line;
+      const paths = site?.rs ? stereoBond(m, edge, site, color, labels) :
+        bondLines(m, edge, color, color === mint ? 5 : weight, labels);
+      return '<g data-bond="' + i + '">' + paths + '</g>';
+    });
     const font = mini ? 35 : 21;
     m.atoms.forEach((p, i) => {
       const adjacent = M.neighbours(m, i);
@@ -131,12 +156,16 @@ const Drawing = (() => {
       } else if (i === selected || straight) {
         parts.push('<circle r="' + (i === selected ? 4 : 3.1) + '" fill="' + (i === selected ? mint : line) + '"/>');
       }
-      if (locants[i]) {
+      const site = sites.find(s => s.center === i);
+      const descriptor = site?.rs || (site && focus >= 0 ? "?" : "");
+      if (locants[i] || descriptor) {
         const pos = numberPosition(m, i, adjacent, visible, visible && h[i] ? (flip ? -1 : 1) : 0);
+        const mark = descriptor ? '<tspan data-rs="' + descriptor + '" font-style="italic" fill="' +
+          (paper ? "#14685f" : mint) + '">' + descriptor + '</tspan>' : "";
         parts.push('<text x="' + pos.x + '" y="' + (pos.y + 5) +
           '" text-anchor="middle" fill="' + (paper ? "#955400" : "#ffda84") +
           '" font-size="16" font-weight="700" paint-order="stroke" stroke="' +
-          background + '" stroke-width="5">' + locants[i] + '</text>');
+          background + '" stroke-width="5">' + (locants[i] || "") + mark + '</text>');
       }
       parts.push('</g>');
     });
@@ -165,7 +194,7 @@ const Drawing = (() => {
 
   // Render the molecule itself, independent of the canvas zoom, pan and
   // selection. Leave room around the outer atoms for hydrogens and locants.
-  async function png(m, { labels, locants, name }) {
+  async function png(m, { labels, locants, name, sites }) {
     const box = bounds(m);
     const w = Math.max(box.width + 132, name ? 250 : 0), h = box.height + 120;
     const canvas = document.createElement("canvas");
@@ -183,7 +212,7 @@ const Drawing = (() => {
     const viewBox = [box.x - w / 2, box.y - h / 2, w, h].join(" ");
     const svg = '<svg xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif" width="' + canvas.width +
       '" height="' + Math.ceil(h * scale) + '" viewBox="' + viewBox + '">' +
-      molecule(m, { labels, locants, paper: true }) + '</svg>';
+      molecule(m, { labels, locants, sites, paper: true }) + '</svg>';
     const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
     try {
       const image = new Image();
