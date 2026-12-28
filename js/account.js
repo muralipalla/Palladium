@@ -51,6 +51,8 @@
     "hydrocarbon-names-v1": "Hydrocarbon Names",
     "functional-group-formulas-v1": "Functional Groups · Formulas",
     "functional-group-names-v1": "Functional Groups · IUPAC Names",
+    "ring-formulas-v1": "Cyclic & Aromatic Compounds · Formulas",
+    "ring-names-v1": "Cyclic & Aromatic Compounds · IUPAC Names",
     "multiplication-practice-v1": "Multiplication Practice",
     "oxidation-numbers-v1": "Oxidation Numbers",
     "trig-angles-v1": "Trigonometric Angles",

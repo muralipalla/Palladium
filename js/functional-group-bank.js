@@ -4,37 +4,6 @@
   "use strict";
 
   const valence = { C: 4, O: 2, N: 3, Br: 1, Cl: 1 };
-  const elements = ["C", "H", "Br", "Cl", "N", "O"];
-  const digits = "₀₁₂₃₄₅₆₇₈₉";
-  function molecular(counts) {
-    return elements.filter(symbol => counts[symbol]).map(symbol => {
-      const n = counts[symbol];
-      return symbol + (n === 1 ? "" : String(n).replace(/\d/g, d => digits[d]));
-    }).join("");
-  }
-
-  // Compare totals, allowing different element orders and ordinary digits.
-  // Require each symbol once so a condensed formula cannot pass as a molecular one.
-  window.readMolecularFormula = function (input, report = () => {}) {
-    function invalid(message) {
-      report(message);
-      return "";
-    }
-    const text = input.replace(/\s/g, "").replace(/[₀-₉]/g, d => digits.indexOf(d));
-    if (!text) return invalid("Enter your molecular formula before showing the choices.");
-    const parts = text.match(/(?:Br|Cl|C|H|N|O)(?:[1-9]\d?)?/g);
-    if (!parts || parts.join("") !== text) {
-      return invalid("Check the symbols and counts. Use C, H, O, N, Cl or Br with a count from 1 to 99. Omit the number for a single atom.");
-    }
-    const counts = {};
-    for (const part of parts) {
-      const symbol = part.match(/^[A-Za-z]+/)[0];
-      if (counts[symbol]) return invalid(symbol + " appears more than once. Add its counts and write one total for each element.");
-      counts[symbol] = Number(part.slice(symbol.length)) || 1;
-    }
-    if (!counts.C || !counts.H) return invalid("Every drawing in this quiz contains both C and H. Include both in your formula.");
-    return molecular(counts);
-  };
 
   // Decode just the acyclic SMILES subset in this bank. Every bond consumes
   // valence at both ends. Remaining valence counts the H on that atom.
@@ -65,7 +34,7 @@
       counts[atom.element] = (counts[atom.element] || 0) + 1;
       counts.H += atom.h;
     }
-    return { name, smiles, condensed, atoms, bonds, counts, molecular: molecular(counts) };
+    return { name, smiles, condensed, atoms, bonds, counts, molecular: window.formatMolecularFormula(counts) };
   }
 
   const molecules = {
@@ -180,7 +149,8 @@
     const hydroxyls = atoms.filter(atom => atom.element === "O" && atom.h === 1).length;
     if (atoms.some(atom => atom.element === "N" && atom.h === 2)) additions.push("2 H from NH₂");
     if (hydroxyls) additions.push(hydroxyls === 1 ? "1 H from OH" : "1 H from each of the two OH groups");
-    const others = elements.slice(2).filter(symbol => counts[symbol]).map(symbol => counts[symbol] + " " + symbol);
+    const others = Object.keys(counts).sort().filter(symbol => symbol !== "C" && symbol !== "H")
+      .map(symbol => counts[symbol] + " " + symbol);
     const extra = additions.length ? " Add " + additions.join(" and ") + " for " + counts.H + " H in all." : "";
     return "The " + counts.C + " carbons carry " + carbonH.join(" + ") + " = " + subtotal + " H." +
       extra + " Also count " + others.join(" and ") + ".";

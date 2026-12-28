@@ -2,11 +2,13 @@
   "use strict";
 
   const byId = id => document.getElementById(id);
-  // Both paired quizzes use the same two-step grading and review flow.
+  // Each pair uses the same grading and review flow.
   const { mode, quizId, family } = document.body.dataset;
+  const rings = family === "rings";
   const functional = family === "functional-groups";
-  const bank = functional ? window.FunctionalGroups : window.Hydrocarbons;
-  const draw = functional ? window.drawFunctionalGroup : window.drawHydrocarbon;
+  const fullFormula = rings || functional;
+  const bank = rings ? window.RingCompounds : functional ? window.FunctionalGroups : window.Hydrocarbons;
+  const draw = rings ? window.drawRingCompound : functional ? window.drawFunctionalGroup : window.drawHydrocarbon;
   const formulas = mode === "formulas";
   const points = formulas ? 2 : 1;
   const field = formulas ? "condensed" : "name";
@@ -63,13 +65,18 @@
     byId("quizStatus").textContent = questions.filter(complete).length + " of " + questions.length + " answered";
   }
 
-  // Keep each chain carbon, its hydrogens and any attached branches together.
-  function condensedText(formula) {
-    const text = element("span", "", "condensed");
-    const groups = functional
+  // Break long answers at bonds or between whole groups, never inside a
+  // subscript or the locant sequence of a substituted benzene.
+  function formulaParts(formula) {
+    if (rings) return formula.split(/(?<=\[)|(?=–)|(?<=[)₄₃])(?=\()/u);
+    return functional
       ? formula.split(/(COOH|CONH₂|C≡N|HC≡C|CHO|=?(?:HC|CH[₂₃]?|C)(?:\([A-Za-z₂₃=]+\)₂?)*(?:OH|NH₂|Br|Cl)?|H₂N|HO|Br|O)/u).filter(Boolean)
       : formula.split(/([=≡]?(?:HC|CH[₂₃]?|C)(?:\([CH₂₃]+\)₂?)*)/u).filter(Boolean);
-    for (const group of groups) {
+  }
+
+  function condensedText(formula) {
+    const text = element("span", "", "condensed");
+    for (const group of formulaParts(formula)) {
       if (text.childNodes.length) text.append(document.createElement("wbr"));
       text.append(element("span", group));
     }
@@ -109,7 +116,7 @@
     byId("level").textContent = levels[q.level];
     byId("structure").replaceChildren(draw(q));
     hint.open = false;
-    byId("hint").textContent = q.hint;
+    byId("hint").textContent = formulas && !counting && q.structureHint ? q.structureHint : q.hint;
     if (formulas) {
       byId("step").textContent = counting ? "Step 1 of 2" : "Step 2 of 2";
       byId("question").textContent = counting ? firstPrompt : "Which condensed structural formula matches this drawing?";
@@ -138,7 +145,7 @@
   function lockCounts() {
     const { response } = questions[index];
     if (response.locked) return;
-    if (functional) {
+    if (fullFormula) {
       response.molecular = window.readMolecularFormula(response.formulaInput || "", message => {
         byId("feedback").textContent = message;
       });
@@ -172,12 +179,12 @@
   }
 
   function molecular(answer) {
-    if (functional) return answer.molecular;
+    if (fullFormula) return answer.molecular;
     return "C" + subscript(answer.carbons) + "H" + subscript(answer.hydrogens);
   }
 
   function countExplanation(q) {
-    if (functional) return q.countExplanation;
+    if (fullFormula) return q.countExplanation;
     const parts = q.counts.map((n, h) => n ? n + " × " + ["C", "CH", "CH₂", "CH₃"][h] : "");
     const terms = q.counts.map((n, h) => n && h ? n + " × " + h : "");
     const order = Math.max(...q.bonds);
@@ -211,12 +218,22 @@
 
   function review(q, i) {
     const item = element("article", "", "review-item " + (q.earned === points ? "is-correct" : "is-wrong"));
-    item.append(element("h4", "Question " + (i + 1) + " · " + levels[q.level] + " · " + q.earned + "/" + points));
+    const title = "Question " + (i + 1) + " · " + levels[q.level] + " · " + q.earned + "/" + points;
+    item.append(element("h4", title + (rings && formulas ? " · " + q.name : "")));
     const drawing = element("div", "", "drawing");
     drawing.append(draw(q, mode));
     item.append(drawing);
     if (formulas) item.append(answerLine("Molecular formula", molecular(q.response), molecular(q), countExplanation(q)));
-    item.append(answerLine(formulas ? "Condensed formula" : "IUPAC name", q.response.choice, q[field], q.explanation, formulas));
+    let explanation = q.explanation;
+    if (rings && !q.correctChoice) {
+      const chosen = q.choices.find(choice => choice[field] === q.response.choice);
+      const match = chosen.molecular === q.molecular;
+      const comparison = match
+        ? "Both structures have the molecular formula " + q.molecular + ". "
+        : "Your choice has the molecular formula " + chosen.molecular + ". ";
+      explanation = (formulas ? "You selected " + chosen.name + ". " : "") + comparison + explanation;
+    }
+    item.append(answerLine(formulas ? "Condensed formula" : "IUPAC name", q.response.choice, q[field], explanation, formulas));
     return item;
   }
 

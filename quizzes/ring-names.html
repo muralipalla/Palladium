@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06162f">
+  <meta name="description" content="Practise IUPAC nomenclature with 30 illustrated cyclic and aromatic compounds. Learn to number rings and recognise substitution patterns.">
+  <title>Cyclic &amp; Aromatic Compounds · IUPAC Names Quiz | Chemistry Quizzes | Palladium</title>
+  <link rel="canonical" href="https://muralipalla.github.io/Palladium/quizzes/ring-names.html">
+  <link rel="stylesheet" href="../css/midnight.css">
+  <link rel="stylesheet" href="../styles/maths_vector_quiz.css?v=midnight-1">
+  <link rel="stylesheet" href="../styles/quiz-timer.css?v=midnight-1">
+  <link rel="stylesheet" href="../css/practice-rewards.css?v=midnight-1">
+  <link rel="stylesheet" href="../styles/hydrocarbon-quiz.css?v=rings-1">
+  <script defer src="../js/site-analytics.js"></script>
+</head>
+<body class="midnight-theme" data-quiz-id="ring-names-v1" data-family="rings" data-mode="names">
+  <header>
+    <nav class="quiz-topbar" aria-label="Quiz navigation">
+      <a class="palladium-brand" href="../index.html" aria-label="Palladium learning lab — Home">
+        <span class="palladium-mark" aria-hidden="true"><span class="palladium-number">46</span><span class="palladium-symbol">Pd</span></span>
+        <span class="palladium-name">Palla<span class="palladium-dium">dium</span></span>
+      </a>
+      <a class="back-link" href="../chemistry/quizzes.html">Chemistry Quizzes</a>
+    </nav>
+  </header>
+  <main class="quiz-shell">
+    <header class="quiz-heading">
+      <p class="eyebrow">Organic chemistry · 30 questions</p>
+      <h1>Cyclic &amp; Aromatic · IUPAC Names</h1>
+      <p class="intro">Choose the IUPAC name for each ring structure. Ignore stereochemistry, including cis and trans. Each name earns one mark.</p>
+      <div class="study-links">
+        <a href="ring-formulas.html" target="_blank" rel="noopener" aria-label="Try the formulas quiz (opens in a new tab)">Try the formulas quiz ↗</a>
+        <a href="../chemistry/concepts/organic-nomenclature.html#reading-a-ring" target="_blank" rel="noopener" aria-label="Ring naming guide (opens in a new tab)">Ring naming guide ↗</a>
+      </div>
+    </header>
+    <div class="tools">
+      <details>
+        <summary>How to number a ring</summary>
+        <p>These skeletal drawings show which atoms are connected. Each unlabelled corner, junction or line end is a carbon. Follow the ring back to your starting point and count that carbon just once.</p>
+        <p>A short line inside a ring belongs to the parallel edge and makes it a double bond. Three alternating double bonds in a six-carbon ring represent benzene’s delocalised bonding. In a straight C–C≡N segment, the two extra lines start at the nitrile carbon.</p>
+        <p><strong>Choose the parent.</strong> Count just the carbons around the ring. For a simple non-aromatic ring here, use cyclo- and the stem for the ring size. OH and HO show the same group. Check whether the O bonds directly to benzene or through another atom.</p>
+        <p><strong>Find carbon 1.</strong> In these examples, the principal group takes priority over a C=C bond and other branches. In a cyclic ketone, the C=O carbon is part of the ring. In benzoic acid, the acid carbon lies outside the ring and the ring carbon it attaches to is 1.</p>
+        <p><strong>Compare both directions.</strong> Give the double bond the lowest possible number after the principal group. For branches, compare the sorted lists of positions at the first difference. If the lists tie here, give the earlier alphabetical prefix the lower number.</p>
+        <p><strong>Check the positions.</strong> For two groups on benzene, start at carbon 1 and take the shorter path to the other group. Adjacent groups give 1,2, one carbon between them gives 1,3 and opposite groups give 1,4. List simple prefixes alphabetically, ignoring di- and tri-.</p>
+        <p>IUPAC accepts both systematic and retained names for some compounds. Only one of the choices matches each drawing. See the <a href="https://iupac.qmul.ac.uk/BriefGuide/organic.html" target="_blank" rel="noopener" aria-label="IUPAC Brief Guide (opens in a new tab)">IUPAC Brief Guide ↗</a> for examples.</p>
+      </details>
+      <details>
+        <summary>Stopwatch</summary>
+        <div data-quiz-timer></div>
+      </details>
+    </div>
+    <section class="quiz-card" aria-label="Cyclic &amp; Aromatic Compounds · IUPAC Names quiz">
+      <p id="loadStatus" class="screen" role="status">Loading the quiz…</p>
+      <section id="quizScreen" class="screen" hidden>
+        <div class="quiz-meta"><span id="progress" aria-live="polite"></span><span id="level"></span></div>
+        <div class="progress-track" aria-hidden="true"><div id="progressBar" class="progress-bar"></div></div>
+        <h2 id="question" tabindex="-1">Which of these IUPAC names matches the drawing?</h2>
+        <div id="structure" class="drawing"></div>
+        <details class="quiz-hint">
+          <summary>Hint · Mark the carbons</summary>
+          <p id="hint"></p>
+        </details>
+        <div class="options" id="options" role="group" aria-labelledby="question"></div>
+
+        <div class="quiz-navigation">
+          <button id="prevBtn" type="button" class="action-button secondary">Previous</button>
+          <span id="quizStatus" role="status"></span>
+          <button id="nextBtn" type="button" class="action-button">Next</button>
+          <button id="submitBtn" type="button" class="action-button" hidden>Submit</button>
+        </div>
+        <p id="feedback" role="alert"></p>
+      </section>
+      <section id="resultScreen" class="screen result-screen" hidden>
+        <h2 id="resultTitle" tabindex="-1">Result</h2>
+        <div data-practice-result hidden></div>
+        <div class="result-grid">
+          <div class="result-box"><strong id="finalScore"></strong><span>marks</span></div>
+          <div class="result-box"><strong id="finalPercent"></strong><span>score</span></div>
+          <div class="result-box"><strong id="finalTime"></strong><span>time</span></div>
+        </div>
+        <p id="breakdown"></p>
+        <div class="result-actions">
+          <button id="againBtn" type="button" class="action-button">New quiz</button>
+          <a class="all-quizzes-link" href="ring-formulas.html">Try the formulas quiz</a>
+        </div>
+        <h3>Answers and explanations</h3>
+        <p class="review-key">Red numbers show one valid way to number the ring. Symmetric rings may allow several equivalent starting points. Yellow labels identify other atoms and groups.</p>
+        <label id="filter"><input type="checkbox" id="missed"> Only show questions to revisit</label>
+        <div id="reviewList" class="review-list"></div>
+        <a class="all-quizzes-link" href="#resultTitle">Back to result</a>
+      </section>
+    </section>
+  </main>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.2/dist/umd/supabase.min.js"></script>
+  <script defer src="../js/supabase-client.js"></script>
+  <script defer src="../js/quiz-timer.js?v=stopwatch-1"></script>
+  <script defer src="../js/progress-store.js?v=focus-rewards-1"></script>
+  <script defer src="../js/practice-rewards.js?v=mugambo-comic-1"></script>
+  <script defer src="../js/molecular-formula.js?v=1"></script>
+  <script defer src="../js/ring-bank.js?v=1"></script>
+  <script defer src="../js/ring-drawing.js?v=1"></script>
+  <script defer src="../js/hydrocarbon-quiz.js?v=rings-1"></script>
+</body>
+</html>

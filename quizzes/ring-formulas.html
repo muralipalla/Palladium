@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06162f">
+  <meta name="description" content="Read 30 skeletal drawings of cyclic and aromatic compounds. Write each molecular formula and choose the matching condensed structural formula.">
+  <title>Cyclic &amp; Aromatic Compounds · Formulas Quiz | Chemistry Quizzes | Palladium</title>
+  <link rel="canonical" href="https://muralipalla.github.io/Palladium/quizzes/ring-formulas.html">
+  <link rel="stylesheet" href="../css/midnight.css">
+  <link rel="stylesheet" href="../styles/maths_vector_quiz.css?v=midnight-1">
+  <link rel="stylesheet" href="../styles/quiz-timer.css?v=midnight-1">
+  <link rel="stylesheet" href="../css/practice-rewards.css?v=midnight-1">
+  <link rel="stylesheet" href="../styles/hydrocarbon-quiz.css?v=rings-1">
+  <script defer src="../js/site-analytics.js"></script>
+</head>
+<body class="midnight-theme" data-quiz-id="ring-formulas-v1" data-family="rings" data-mode="formulas">
+  <header>
+    <nav class="quiz-topbar" aria-label="Quiz navigation">
+      <a class="palladium-brand" href="../index.html" aria-label="Palladium learning lab — Home">
+        <span class="palladium-mark" aria-hidden="true"><span class="palladium-number">46</span><span class="palladium-symbol">Pd</span></span>
+        <span class="palladium-name">Palla<span class="palladium-dium">dium</span></span>
+      </a>
+      <a class="back-link" href="../chemistry/quizzes.html">Chemistry Quizzes</a>
+    </nav>
+  </header>
+  <main class="quiz-shell">
+    <header class="quiz-heading">
+      <p class="eyebrow">Organic chemistry · 30 questions</p>
+      <h1>Cyclic &amp; Aromatic · Formulas</h1>
+      <p class="intro">Write the molecular formula, then choose the condensed structural formula. Each part earns one mark. Only connectivity matters here, so ignore stereochemistry.</p>
+      <div class="study-links">
+        <a href="ring-names.html" target="_blank" rel="noopener" aria-label="Try the naming quiz (opens in a new tab)">Try the naming quiz ↗</a>
+        <a href="../chemistry/concepts/organic-nomenclature.html#reading-a-ring" target="_blank" rel="noopener" aria-label="Ring naming guide (opens in a new tab)">Ring naming guide ↗</a>
+      </div>
+    </header>
+    <div class="tools">
+      <details>
+        <summary>How to read ring formulas</summary>
+        <p>These skeletal drawings show which atoms are connected. Each unlabelled corner, junction or line end is a carbon. Follow the ring back to your starting point and count that carbon just once.</p>
+        <p>A short line inside a ring belongs to the parallel edge and makes it a double bond. Three alternating double bonds in a six-carbon ring represent benzene’s delocalised bonding. In a straight C–C≡N segment, the two extra lines start at the nitrile carbon.</p>
+        <p><strong>Count H atoms.</strong> For each carbon, add the orders of its bonds (single = 1, double = 2, triple = 3) and subtract from four to find the hidden hydrogens. Count any H shown explicitly once, including H on oxygen.</p>
+        <p><strong>Write one total per element.</strong> For example, type C3H6O or C₃H₆O. Use capitals for C, H, O and N, and type Br or Cl for the halogens. Omit a count of one. Any element order works.</p>
+        <p><strong>Read the condensed ring.</strong> In this quiz, cyclo-[…] joins the last ring carbon to the first by a single bond. In cyclo-[CH(OH)–(CH₂)₃], one ring carbon carries OH and the other three are CH₂ groups. C(=O) marks a carbon double-bonded to oxygen.</p>
+        <p><strong>Read a benzene derivative.</strong> C₆H₅– shows a benzene ring with one attachment. With several attachments, match the positions to the groups in order. In 1,3-C₆H₄(OH)(Br), OH is at 1 and Br at 3. A subscript after a group, as in (Br)₂, repeats it.</p>
+        <p><strong>Try either direction.</strong> You can rotate a drawing or trace a ring in reverse without changing the connections. OH and HO show the same group, with the O next to its bond.</p>
+      </details>
+      <details>
+        <summary>Stopwatch</summary>
+        <div data-quiz-timer></div>
+      </details>
+    </div>
+    <section class="quiz-card" aria-label="Cyclic &amp; Aromatic Compounds · Formulas quiz">
+      <p id="loadStatus" class="screen" role="status">Loading the quiz…</p>
+      <section id="quizScreen" class="screen" hidden>
+        <div class="quiz-meta"><span id="progress" aria-live="polite"></span><span id="step"></span><span id="level"></span></div>
+        <div class="progress-track" aria-hidden="true"><div id="progressBar" class="progress-bar"></div></div>
+        <h2 id="question" tabindex="-1">What is the molecular formula of this compound?</h2>
+        <div id="structure" class="drawing"></div>
+        <details class="quiz-hint">
+          <summary>Hint for this step · Mark the carbons</summary>
+          <p id="hint"></p>
+        </details>
+        <div class="molecular" id="molecular">
+          <div>
+            <h3><label for="formulaInput">Molecular formula</label></h3>
+            <p id="entryTip">Type one total per element, as in C3H6O. Check your formula before showing the choices. It will then be locked.</p>
+          </div>
+          <input type="text" id="formulaInput" aria-describedby="entryTip" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" maxlength="40" placeholder="Type your formula">
+        </div>
+        <p id="savedFormula" hidden>Your formula <strong id="enteredFormula"></strong> · Locked</p>
+        <p class="ring-key">In cyclo-[…], join the last ring carbon to the first. Match benzene positions to groups in order.</p>
+        <div class="options" id="options" role="group" aria-labelledby="question" hidden></div>
+        <div class="quiz-navigation">
+          <button id="prevBtn" type="button" class="action-button secondary">Previous</button>
+          <span id="quizStatus" role="status"></span>
+          <button id="showChoicesBtn" type="button" class="action-button" aria-controls="options" aria-describedby="entryTip">Show choices</button>
+          <button id="nextBtn" type="button" class="action-button" hidden>Next</button>
+          <button id="submitBtn" type="button" class="action-button" hidden>Submit</button>
+        </div>
+        <p id="feedback" role="alert"></p>
+      </section>
+      <section id="resultScreen" class="screen result-screen" hidden>
+        <h2 id="resultTitle" tabindex="-1">Result</h2>
+        <div data-practice-result hidden></div>
+        <div class="result-grid">
+          <div class="result-box"><strong id="finalScore"></strong><span>marks</span></div>
+          <div class="result-box"><strong id="finalPercent"></strong><span>score</span></div>
+          <div class="result-box"><strong id="finalTime"></strong><span>time</span></div>
+        </div>
+        <p id="breakdown"></p>
+        <div class="result-actions">
+          <button id="againBtn" type="button" class="action-button">New quiz</button>
+          <a class="all-quizzes-link" href="ring-names.html">Try the naming quiz</a>
+        </div>
+        <h3>Answers and explanations</h3>
+        <p class="review-key">Yellow labels show the carbons with their hydrogens. CH₂ and H₂C mean the same thing. Red labels show the other atoms with their hydrogens. Follow the bonds to check which groups are attached.</p>
+        <label id="filter"><input type="checkbox" id="missed"> Only show questions to revisit</label>
+        <div id="reviewList" class="review-list"></div>
+        <a class="all-quizzes-link" href="#resultTitle">Back to result</a>
+      </section>
+    </section>
+  </main>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.2/dist/umd/supabase.min.js"></script>
+  <script defer src="../js/supabase-client.js"></script>
+  <script defer src="../js/quiz-timer.js?v=stopwatch-1"></script>
+  <script defer src="../js/progress-store.js?v=focus-rewards-1"></script>
+  <script defer src="../js/practice-rewards.js?v=mugambo-comic-1"></script>
+  <script defer src="../js/molecular-formula.js?v=1"></script>
+  <script defer src="../js/ring-bank.js?v=1"></script>
+  <script defer src="../js/ring-drawing.js?v=1"></script>
+  <script defer src="../js/hydrocarbon-quiz.js?v=rings-1"></script>
+</body>
+</html>
