@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="190" viewBox="0 0 420 190" role="img" aria-labelledby="title desc">
+<title id="title">One-dimensional motion · schematic</title>
+<desc id="desc">Two snapshots of the same 3 kg block. At 0 s it moves left at 2 m/s. At 4 s it moves right at 6 m/s.</desc>
+<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M24 0 H0 V24" fill="none" stroke="#173454" stroke-width="1"/></pattern></defs>
+<rect width="100%" height="100%" fill="#081b33"/>
+<rect width="100%" height="100%" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif" font-weight="bold">
+<path d="M23 146 l-9 9 M35 146 l-9 9 M47 146 l-9 9 M59 146 l-9 9 M71 146 l-9 9 M83 146 l-9 9 M95 146 l-9 9 M107 146 l-9 9 M119 146 l-9 9 M131 146 l-9 9 M143 146 l-9 9 M155 146 l-9 9 M167 146 l-9 9 M179 146 l-9 9 M191 146 l-9 9" fill="none" stroke="#4e7199" stroke-width="2"/>
+<path d="M12 144 h186" fill="none" stroke="#9dbbe0" stroke-width="3"/>
+<path d="M233 146 l-9 9 M245 146 l-9 9 M257 146 l-9 9 M269 146 l-9 9 M281 146 l-9 9 M293 146 l-9 9 M305 146 l-9 9 M317 146 l-9 9 M329 146 l-9 9 M341 146 l-9 9 M353 146 l-9 9 M365 146 l-9 9 M377 146 l-9 9 M389 146 l-9 9 M401 146 l-9 9" fill="none" stroke="#4e7199" stroke-width="2"/>
+<path d="M222 144 h186" fill="none" stroke="#9dbbe0" stroke-width="3"/>
+<path d="M210 12 V175" fill="none" stroke="#45658b" stroke-width="2" stroke-dasharray="5 5"/>
+<rect x="62" y="72" width="86" height="72" rx="5" fill="#8ad9ff" stroke="#09223b" stroke-width="2"/>
+<path d="M67 77 h76" fill="none" stroke="#ffffff77" stroke-width="3"/>
+<path d="M65 139 h80" fill="none" stroke="#09223b33" stroke-width="6"/>
+<text x="105" y="115" font-size="21" fill="#09223b" text-anchor="middle">3 kg</text>
+<rect x="272" y="72" width="86" height="72" rx="5" fill="#8ad9ff" stroke="#09223b" stroke-width="2"/>
+<path d="M277 77 h76" fill="none" stroke="#ffffff77" stroke-width="3"/>
+<path d="M275 139 h80" fill="none" stroke="#09223b33" stroke-width="6"/>
+<text x="315" y="115" font-size="21" fill="#09223b" text-anchor="middle">3 kg</text>
+<g transform="translate(108 48) rotate(180)">
+<path d="M0 0 H63" fill="none" stroke="#66f1be" stroke-width="5" stroke-dasharray="10 5"/>
+<path d="M76 0 l-17 -10 v20 Z" fill="#66f1be"/>
+</g>
+<text x="70" y="33" font-size="20" fill="#66f1be" text-anchor="middle">2 m/s</text>
+<g transform="translate(251 48) rotate(0)">
+<path d="M0 0 H119" fill="none" stroke="#66f1be" stroke-width="5" stroke-dasharray="10 5"/>
+<path d="M132 0 l-17 -10 v20 Z" fill="#66f1be"/>
+</g>
+<text x="317" y="33" font-size="20" fill="#66f1be" text-anchor="middle">6 m/s</text>
+<text x="105" y="178" font-size="20" fill="#d4e6ff" text-anchor="middle">t = 0 s</text>
+<text x="315" y="178" font-size="20" fill="#d4e6ff" text-anchor="middle">t = 4 s</text>
+</g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="200" viewBox="0 0 420 200" role="img" aria-labelledby="title desc">
+<title id="title">One-dimensional motion · schematic</title>
+<desc id="desc">A 2 kg block at the top of a vertical flight path has instantaneous velocity zero.</desc>
+<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M24 0 H0 V24" fill="none" stroke="#173454" stroke-width="1"/></pattern></defs>
+<rect width="100%" height="100%" fill="#081b33"/>
+<rect width="100%" height="100%" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif" font-weight="bold">
+<path d="M157 104 V185" fill="none" stroke="#86a8cc" stroke-width="3" stroke-dasharray="6 7"/>
+<rect x="110" y="41" width="94" height="63" rx="5" fill="#8ad9ff" stroke="#09223b" stroke-width="2"/>
+<path d="M115 46 h84" fill="none" stroke="#ffffff77" stroke-width="3"/>
+<path d="M113 99 h88" fill="none" stroke="#09223b33" stroke-width="6"/>
+<text x="157" y="79.5" font-size="21" fill="#09223b" text-anchor="middle">2 kg</text>
+<text x="226" y="64" font-size="22" fill="#66f1be" text-anchor="start">v = 0</text>
+<text x="226" y="93" font-size="20" fill="#d4e6ff" text-anchor="start">Highest point</text>
+</g>
+</svg>

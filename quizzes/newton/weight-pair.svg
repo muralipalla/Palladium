@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="206" viewBox="0 0 420 206" role="img" aria-labelledby="title desc">
+<title id="title">One-dimensional motion · schematic</title>
+<desc id="desc">A stationary block hangs from a rope. Its weight points down towards Earth.</desc>
+<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M24 0 H0 V24" fill="none" stroke="#173454" stroke-width="1"/></pattern></defs>
+<rect width="100%" height="100%" fill="#081b33"/>
+<rect width="100%" height="100%" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif" font-weight="bold">
+<path d="M95 15 H213" fill="none" stroke="#9dbbe0" stroke-width="6"/>
+<path d="M154 18 V83" fill="none" stroke="#bed0e7" stroke-width="6"/>
+<path d="M154 18 V83" fill="none" stroke="#536d90" stroke-width="3" stroke-dasharray="4 4"/>
+<rect x="107" y="83" width="94" height="57" rx="5" fill="#8ad9ff" stroke="#09223b" stroke-width="2"/>
+<path d="M112 88 h84" fill="none" stroke="#ffffff77" stroke-width="3"/>
+<path d="M110 135 h88" fill="none" stroke="#09223b33" stroke-width="6"/>
+<g transform="translate(154 111) rotate(90)">
+<path d="M0 0 H70" fill="none" stroke="#ffcf70" stroke-width="5"/>
+<path d="M83 0 l-17 -10 v20 Z" fill="#ffcf70"/>
+</g>
+<text x="178" y="175" font-size="20" fill="#ffcf70" text-anchor="start">Weight</text>
+<text x="227" y="65" font-size="20" fill="#66f1be" text-anchor="start">At rest</text>
+</g>
+</svg>

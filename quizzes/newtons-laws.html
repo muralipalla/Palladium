@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06162f">
+  <meta name="description" content="Practise Newton’s three laws in one dimension with 20 illustrated questions on pushing blocks, pulling ropes, contact forces, tension and gravity. Includes hints and worked solutions.">
+  <title>Newton’s Laws of Motion Quiz | Palladium</title>
+  <link rel="canonical" href="https://muralipalla.github.io/Palladium/quizzes/newtons-laws.html">
+  <link rel="stylesheet" href="../css/midnight.css">
+  <link rel="stylesheet" href="../styles/maths_vector_quiz.css?v=midnight-1">
+  <link rel="stylesheet" href="../styles/quiz-timer.css?v=midnight-1">
+  <link rel="stylesheet" href="../css/practice-rewards.css?v=midnight-1">
+  <link rel="stylesheet" href="../styles/newtons-laws-quiz.css">
+  <script defer src="../js/site-analytics.js"></script>
+</head>
+<body class="midnight-theme" data-quiz-topic="newtons-laws" data-quiz-id="newtons-laws-v1">
+  <header>
+    <nav class="quiz-topbar" aria-label="Quiz navigation">
+      <a class="palladium-brand" href="../index.html" aria-label="Palladium learning lab — Home">
+        <span class="palladium-mark" aria-hidden="true"><span class="palladium-number">46</span><span class="palladium-symbol">Pd</span></span>
+        <span class="palladium-name">Palla<span class="palladium-dium">dium</span></span>
+      </a>
+      <a class="back-link" href="../physics/quizzes.html">Physics Quizzes</a>
+    </nav>
+  </header>
+  <main class="quiz-shell">
+    <header class="quiz-heading">
+      <p class="eyebrow">Physics · Motion in 1D</p>
+      <h1>Newton’s Laws of Motion</h1>
+      <p>Answer 20 questions with optional hints. Ropes are massless and inextensible. Use <i>g</i> = 10&nbsp;m/s² and ignore air resistance.</p>
+    </header>
+    <div class="quiz-settings">
+      <details>
+        <summary>Model and symbols</summary>
+        <p>Use the ground as an inertial frame. Blocks move along a single horizontal or vertical line without rotating. Ignore friction unless stated.</p>
+        <p>Each schematic shows selected quantities. Solid gold arrows indicate forces. Dashed green arrows show velocity <i>v</i> or acceleration <i>a</i>. Block sizes and arrow lengths are drawn for clarity.</p>
+      </details>
+      <details>
+        <summary>Stopwatch</summary>
+        <div data-quiz-timer></div>
+      </details>
+    </div>
+    <section class="quiz-card" aria-label="Newton’s laws quiz">
+      <p id="loadStatus" class="screen" role="status">Loading quiz…</p>
+      <p id="loadError" class="bank-error" role="alert" hidden></p>
+      <section id="quizScreen" class="screen" hidden>
+        <div class="quiz-meta"><span id="progress" aria-live="polite">Question 1 of 20</span><span id="timer"></span><span data-question-level></span></div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="quiz-prompt">
+          <h2 id="question" tabindex="-1">Loading question…</h2>
+          <div data-question-figure></div>
+        </div>
+        <div id="options" class="options" role="group" aria-labelledby="question"></div>
+        <details class="quiz-hint" data-question-hint hidden>
+          <summary>Hint</summary>
+          <p></p>
+        </details>
+        <div class="quiz-navigation">
+          <button id="prevBtn" class="action-button secondary" type="button">Previous</button>
+          <p id="quizStatus" class="quiz-status" aria-live="polite"></p>
+          <button id="nextBtn" class="action-button" type="button">Next</button>
+          <button id="submitBtn" class="action-button" type="button" hidden>Submit</button>
+        </div>
+      </section>
+      <section id="resultScreen" class="screen result-screen" hidden>
+        <h2 id="resultTitle" tabindex="-1">Your result</h2>
+        <div data-practice-result hidden></div>
+        <div class="result-grid">
+          <div class="result-box"><strong id="finalScore">0/20</strong><span>marks</span></div>
+          <div class="result-box"><strong id="finalPercent">0%</strong><span>score</span></div>
+          <div class="result-box"><strong id="finalTime">00:00</strong><span>time</span></div>
+        </div>
+        <div class="result-actions">
+          <button id="againBtn" class="action-button" type="button">Try again</button>
+          <a class="all-quizzes-link" href="../physics/quizzes.html">All physics quizzes</a>
+        </div>
+        <h3>Answers and worked solutions</h3>
+        <div id="reviewList" class="review-list"></div>
+      </section>
+    </section>
+  </main>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.2/dist/umd/supabase.min.js"></script>
+  <script defer src="../js/supabase-client.js"></script>
+  <script defer src="../js/quiz-timer.js?v=stopwatch-1"></script>
+  <script defer src="../js/progress-store.js?v=focus-rewards-1"></script>
+  <script defer src="../js/practice-rewards.js?v=mugambo-comic-1"></script>
+  <script id="quiz-bank" type="application/json">
+[
+  {
+    "id": "newtons-laws",
+    "quizId": "newtons-laws-v1",
+    "title": "Newton’s Laws of Motion",
+    "questionCount": 20,
+    "marksPerQuestion": 1,
+    "orderByLevel": true,
+    "showExplanations": true,
+    "questions": [
+      {
+        "id": "nl-coasting",
+        "level": 1,
+        "prompt": "A push ends when a block is moving at 4 m/s to the right on a smooth horizontal track. No further horizontal force acts. What is its velocity 3 s later?",
+        "figure": {
+          "src": "newton/coasting.svg",
+          "alt": "A block moves to the right at 4 m/s just as the push ends on a smooth track."
+        },
+        "options": [
+          "At rest",
+          "4 m/s right",
+          "4 m/s left",
+          "12 m/s right"
+        ],
+        "answer": "4 m/s right",
+        "hint": "Once the push ends, what could change the block’s velocity?",
+        "explanation": "Newton’s first law says that velocity stays constant when the net force is zero. The track supports the block against gravity, and no horizontal force acts. The block keeps moving at 4 m/s to the right."
+      },
+      {
+        "id": "nl-steady-pull",
+        "level": 1,
+        "prompt": "A block slides to the left at constant speed on a rough horizontal floor. A pull of 18 N to the left and friction are the only horizontal forces. What is the friction force on the block?",
+        "figure": {
+          "src": "newton/steady-pull.svg",
+          "alt": "A block slides left at constant speed. An 18 N pull points left and friction acts along the rough floor."
+        },
+        "options": [
+          "0 N",
+          "9 N right",
+          "18 N left",
+          "18 N right"
+        ],
+        "answer": "18 N right",
+        "hint": "What does constant velocity tell you about the sum of the horizontal forces?",
+        "explanation": "Constant velocity gives a = 0. With right positive, friction f must satisfy f − 18 N = 0. The floor exerts 18 N to the right, opposite to the sliding motion."
+      },
+      {
+        "id": "nl-opposing-forces",
+        "level": 1,
+        "prompt": "A 4 kg block is sliding to the right on a smooth horizontal track. Two forces act horizontally, 21 N to the left and 9 N to the right. What is the block’s acceleration?",
+        "figure": {
+          "src": "newton/opposing-forces.svg",
+          "alt": "The velocity points right. A 21 N force pulls the 4 kg block left and a 9 N force pulls it right."
+        },
+        "options": [
+          "3 m/s² left",
+          "3 m/s² right",
+          "7.5 m/s² left",
+          "7.5 m/s² right"
+        ],
+        "answer": "3 m/s² left",
+        "hint": "Choose a positive direction and add the forces with their signs. Which way does the net force point?",
+        "explanation": "Take right as positive. Newton’s second law gives a = (9 − 21) N ÷ 4 kg = −3 m/s². The block accelerates to the left even while it is moving to the right."
+      },
+      {
+        "id": "nl-reversal",
+        "level": 1,
+        "prompt": "A 3 kg block moves along a straight track. Its velocity changes from 2 m/s left to 6 m/s right in 4 s. What is the average net force on it during this interval?",
+        "figure": {
+          "src": "newton/reversal.svg",
+          "alt": "Two snapshots of the same 3 kg block. At 0 s it moves left at 2 m/s. At 4 s it moves right at 6 m/s."
+        },
+        "options": [
+          "3 N right",
+          "6 N left",
+          "6 N right",
+          "12 N right"
+        ],
+        "answer": "6 N right",
+        "hint": "Write the initial and final velocities with opposite signs before subtracting them.",
+        "explanation": "Take right as positive. The change in velocity is 6 − (−2) = 8 m/s. The average acceleration is 8 m/s ÷ 4 s = 2 m/s². The average net force is 3 kg × 2 m/s² = 6 N right."
+      },
+      {
+        "id": "nl-contact-pair",
+        "level": 1,
+        "prompt": "A push makes two touching blocks accelerate together. Block A (2 kg) pushes B (5 kg) with 14 N to the right. What force does B exert on A?",
+        "figure": {
+          "src": "newton/contact-pair.svg",
+          "alt": "A is on the left of B on a level track. A rightward push on A keeps the blocks together. A pushes B to the right with 14 N."
+        },
+        "options": [
+          "5.6 N left",
+          "14 N left",
+          "14 N right",
+          "35 N left"
+        ],
+        "answer": "14 N left",
+        "hint": "Which two bodies exchange the contact force? Does their mass ratio change the third-law pair?",
+        "explanation": "By Newton’s third law, the two contact forces have the same magnitude and opposite directions. A pushes B with 14 N right, so B pushes A with 14 N left. They act on different blocks."
+      },
+      {
+        "id": "nl-weight-pair",
+        "level": 1,
+        "prompt": "A block hangs at rest from a vertical rope. Earth pulls the block downward by gravity. According to Newton’s third law, which force pairs with this pull?",
+        "figure": {
+          "src": "newton/weight-pair.svg",
+          "alt": "A stationary block hangs from a rope. Its weight points down towards Earth."
+        },
+        "options": [
+          "The rope pulling the block up",
+          "The block pulling the rope down",
+          "Earth pulling the block down",
+          "The block pulling Earth up"
+        ],
+        "answer": "The block pulling Earth up",
+        "hint": "Keep the same interaction but exchange the body exerting the force and the body receiving it.",
+        "explanation": "Gravity acts between Earth and the block. Earth pulls the block down, and the block pulls Earth up with equal force. Tension balances the weight on the block, but it belongs to a separate interaction with the rope."
+      },
+      {
+        "id": "nl-highest-point",
+        "level": 1,
+        "prompt": "A 2 kg block is thrown vertically up. At the highest point of its flight, what is the net force on it? Ignore air resistance and use g = 10 m/s².",
+        "figure": {
+          "src": "newton/highest-point.svg",
+          "alt": "A 2 kg block at the top of a vertical flight path has instantaneous velocity zero."
+        },
+        "options": [
+          "20 N down",
+          "0 N",
+          "10 N down",
+          "20 N up"
+        ],
+        "answer": "20 N down",
+        "hint": "At the turning point, has any force stopped acting just because the block’s speed is zero?",
+        "explanation": "After release, only gravity acts. The net force is the weight, mg = 2 kg × 10 m/s² = 20 N down. The velocity is momentarily zero, but the acceleration is still 10 m/s² down."
+      },
+      {
+        "id": "nl-lowering",
+        "level": 1,
+        "prompt": "A vertical rope lowers a 3 kg block at a constant speed of 2 m/s. What is the rope tension? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/lowering.svg",
+          "alt": "A 3 kg block suspended from a vertical rope moves downward at a steady 2 m/s."
+        },
+        "options": [
+          "6 N",
+          "24 N",
+          "30 N",
+          "36 N"
+        ],
+        "answer": "30 N",
+        "hint": "Does moving down at a steady speed require a downward net force?",
+        "explanation": "The velocity is constant, so the acceleration is zero. With up positive, T − mg = 0. The tension equals the weight, 3 kg × 10 m/s² = 30 N."
+      },
+      {
+        "id": "nl-push-right",
+        "level": 2,
+        "prompt": "A (2 kg) touches B (3 kg) on a smooth horizontal track, with A on the left. A force of 20 N pushes A to the right. What contact force does A exert on B?",
+        "figure": {
+          "src": "newton/push-right.svg",
+          "alt": "An external 20 N push acts to the right on A. The right face of A touches B. Their masses are 2 kg and 3 kg."
+        },
+        "options": [
+          "8 N right",
+          "12 N left",
+          "12 N right",
+          "20 N right"
+        ],
+        "answer": "12 N right",
+        "hint": "Find the common acceleration using the combined mass. Then draw the horizontal forces on B alone.",
+        "explanation": "For the pair, a = 20 N ÷ (2 + 3) kg = 4 m/s² right. The only horizontal force on B is from A, so A pushes B with 3 kg × 4 m/s² = 12 N right."
+      },
+      {
+        "id": "nl-push-left",
+        "level": 2,
+        "prompt": "A (2 kg) is just to the left of B (3 kg), touching it on a smooth horizontal track. A force of 20 N pushes B to the left. What contact force does A exert on B?",
+        "figure": {
+          "src": "newton/push-left.svg",
+          "alt": "The blocks touch. A 20 N push on the right face of B drives B and A left. A has mass 2 kg and B has mass 3 kg."
+        },
+        "options": [
+          "8 N right",
+          "8 N left",
+          "12 N right",
+          "20 N left"
+        ],
+        "answer": "8 N right",
+        "hint": "Find the force on A first, then check which block the question asks about.",
+        "explanation": "Both accelerate left at 20 N ÷ 5 kg = 4 m/s². B pushes A left with 2 kg × 4 m/s² = 8 N. By the third law, A pushes B right with 8 N. This opposes the external push on B."
+      },
+      {
+        "id": "nl-three-in-contact",
+        "level": 2,
+        "prompt": "Three touching blocks sit in the order A (2 kg), B (3 kg), C (1 kg) from left to right on a smooth horizontal track. A 24 N push on A drives them right. How hard does A push B?",
+        "figure": {
+          "src": "newton/three-in-contact.svg",
+          "alt": "From left to right, a 24 N push acts on A, which touches B, which touches C. The masses are 2 kg, 3 kg and 1 kg."
+        },
+        "options": [
+          "4 N",
+          "8 N",
+          "12 N",
+          "16 N"
+        ],
+        "answer": "16 N",
+        "hint": "Imagine drawing a box around B and C together. Which external horizontal force accelerates everything inside it?",
+        "explanation": "The total mass is 6 kg, so a = 24 N ÷ 6 kg = 4 m/s² right. A must accelerate B and C together. Its push on B is (3 + 1) kg × 4 m/s² = 16 N. The contact between B and C is internal to that pair."
+      },
+      {
+        "id": "nl-two-pushes",
+        "level": 2,
+        "prompt": "On a smooth horizontal track, A (3 kg) touches B (2 kg) on its right. An external push of 26 N acts right on A and another of 6 N acts left on B. What is the magnitude of the contact force between them?",
+        "figure": {
+          "src": "newton/two-pushes.svg",
+          "alt": "Two inward pushes act on the touching pair. A 26 N push acts right on the 3 kg block A and a 6 N push acts left on the 2 kg block B."
+        },
+        "options": [
+          "8 N",
+          "14 N",
+          "20 N",
+          "26 N"
+        ],
+        "answer": "14 N",
+        "hint": "After finding the acceleration of the pair, include both horizontal forces when you write the equation for B.",
+        "explanation": "With right positive, a = (26 − 6) N ÷ 5 kg = 4 m/s². On B the contact force C acts right and 6 N acts left. Hence C − 6 N = 2 kg × 4 m/s² = 8 N, giving C = 14 N."
+      },
+      {
+        "id": "nl-one-rope",
+        "level": 2,
+        "prompt": "A (3 kg) trails B (5 kg) on a smooth horizontal track. A taut horizontal rope joins them. A 32 N force pulls B to the right. What is the tension in the rope between the blocks?",
+        "figure": {
+          "src": "newton/one-rope.svg",
+          "alt": "A 3 kg block A on the left is connected by a straight rope to a 5 kg block B. An external force of 32 N pulls B right."
+        },
+        "options": [
+          "12 N",
+          "16 N",
+          "20 N",
+          "32 N"
+        ],
+        "answer": "12 N",
+        "hint": "Which block is pulled horizontally by the connecting rope alone?",
+        "explanation": "The pair accelerates at 32 N ÷ 8 kg = 4 m/s² right. Only tension pulls A horizontally, so T = 3 kg × 4 m/s² = 12 N. The remaining 20 N is the net force on B."
+      },
+      {
+        "id": "nl-two-ropes",
+        "level": 2,
+        "prompt": "From left to right, A (2 kg), B (4 kg) and C (3 kg) are joined by two taut ropes on a smooth horizontal track. A 27 N force pulls A left. What are the tensions in AB and BC, respectively?",
+        "figure": {
+          "src": "newton/two-ropes.svg",
+          "alt": "A 27 N pull acts left on A. Rope AB links the 2 kg and 4 kg blocks. Rope BC links the 4 kg and 3 kg blocks."
+        },
+        "options": [
+          "9 N and 21 N",
+          "12 N and 9 N",
+          "21 N and 9 N",
+          "27 N and 27 N"
+        ],
+        "answer": "21 N and 9 N",
+        "hint": "Which masses follow behind each rope? Consider B and C together, then C alone.",
+        "explanation": "The common acceleration is 27 N ÷ 9 kg = 3 m/s² left. AB pulls B and C, so its tension is 7 kg × 3 m/s² = 21 N. BC pulls only C, so its tension is 3 kg × 3 m/s² = 9 N."
+      },
+      {
+        "id": "nl-opposed-pulls",
+        "level": 2,
+        "prompt": "A (3 kg) and B (2 kg) are joined by a taut horizontal rope on a smooth track, with A on the left. External forces pull A left with 5 N and B right with 20 N. What is the rope tension?",
+        "figure": {
+          "src": "newton/opposed-pulls.svg",
+          "alt": "The forces pull away from each other. A 5 N pull acts left on A, a rope connects A to B and a 20 N pull acts right on B."
+        },
+        "options": [
+          "9 N",
+          "15 N",
+          "20 N",
+          "14 N"
+        ],
+        "answer": "14 N",
+        "hint": "The tension must overcome the 5 N pull on A as well as accelerate A.",
+        "explanation": "Take right as positive. The pair has a = (20 − 5) N ÷ 5 kg = 3 m/s². For A, T − 5 N = 3 kg × 3 m/s². Thus T = 14 N. On B, 20 N − 14 N gives the required 6 N right."
+      },
+      {
+        "id": "nl-rope-cut",
+        "level": 2,
+        "prompt": "A (2 kg) trails B (3 kg) on a smooth horizontal track. Both move right at 5 m/s when their rope is cut without an impulse. A constant 12 N pull on B continues. What are the speeds of A and B, respectively, 2 s later?",
+        "figure": {
+          "src": "newton/rope-cut.svg",
+          "alt": "At the cut, A and B both move right at 5 m/s. There is a break in the rope between them. A 12 N force pulls B right."
+        },
+        "options": [
+          "0 m/s and 13 m/s",
+          "5 m/s and 13 m/s",
+          "5 m/s and 8 m/s",
+          "13 m/s and 13 m/s"
+        ],
+        "answer": "5 m/s and 13 m/s",
+        "hint": "Immediately after the cut, which block has zero horizontal force? Which still accelerates?",
+        "explanation": "The cut leaves both velocities unchanged at that instant. A then coasts at 5 m/s by the first law. B accelerates at 12 N ÷ 3 kg = 4 m/s², so its speed after 2 s is 5 m/s + 4 m/s² × 2 s = 13 m/s."
+      },
+      {
+        "id": "nl-rope-limit",
+        "level": 2,
+        "prompt": "A (4 kg) trails B (6 kg) on a smooth horizontal track. Their taut rope can safely sustain a tension of at most 16 N. What is the largest constant horizontal pull on B that keeps the rope safe?",
+        "figure": {
+          "src": "newton/rope-limit.svg",
+          "alt": "The 4 kg block A is towed by the 6 kg block B. Their rope is rated for up to 16 N. An unknown force pulls B to the right."
+        },
+        "options": [
+          "16 N",
+          "24 N",
+          "40 N",
+          "64 N"
+        ],
+        "answer": "40 N",
+        "hint": "Use the safe tension to find the largest acceleration of A. What pull gives the whole pair that acceleration?",
+        "explanation": "Only tension accelerates A, so a ≤ 16 N ÷ 4 kg = 4 m/s². The pull accelerates both blocks, giving F ≤ 10 kg × 4 m/s² = 40 N. At 40 N the tension is exactly 16 N, which is allowed."
+      },
+      {
+        "id": "nl-lift",
+        "level": 2,
+        "prompt": "A 4 kg block rests on the floor of a lift that is moving up but slowing down at 2 m/s². What upward normal force does the floor exert on the block? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/lift.svg",
+          "alt": "A 4 kg block rides on the lift floor. The lift’s velocity points up and its acceleration of 2 m/s² points down."
+        },
+        "options": [
+          "32 N",
+          "40 N",
+          "48 N",
+          "8 N"
+        ],
+        "answer": "32 N",
+        "hint": "Take up as positive. What sign should the acceleration have when the upward speed is decreasing?",
+        "explanation": "With up positive, a = −2 m/s². The forces on the block give N − mg = ma, so N = 4 kg × (10 − 2) m/s² = 32 N. The positive normal force is consistent with contact."
+      },
+      {
+        "id": "nl-vertical-pair",
+        "level": 2,
+        "prompt": "A vertical rope connects an upper block A (2 kg) to a lower block B (3 kg). A force of 65 N pulls A upwards, keeping the rope taut. What is the tension between the blocks? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/vertical-pair.svg",
+          "alt": "A 65 N force pulls upward on the 2 kg block A. A vertical rope links it to the 3 kg block B below."
+        },
+        "options": [
+          "15 N",
+          "30 N",
+          "39 N",
+          "65 N"
+        ],
+        "answer": "39 N",
+        "hint": "Subtract the weight of both blocks from the external pull. Then consider the forces on the lower block.",
+        "explanation": "The pair weighs 5 kg × 10 m/s² = 50 N. Its acceleration is (65 − 50) N ÷ 5 kg = 3 m/s² up. For B, T − 30 N = 3 kg × 3 m/s². Thus T = 39 N."
+      },
+      {
+        "id": "nl-free-fall",
+        "level": 2,
+        "prompt": "A 2 kg block A rests on a 6 kg block B. Their support is suddenly removed without an impulse. During free fall, before either block hits the ground, how hard does A press on B? Ignore air resistance and use g = 10 m/s².",
+        "figure": {
+          "src": "newton/free-fall.svg",
+          "alt": "The two blocks fall together after the support is removed. A is directly above B and their faces just touch."
+        },
+        "options": [
+          "20 N",
+          "0 N",
+          "60 N",
+          "80 N"
+        ],
+        "answer": "0 N",
+        "hint": "How much downward acceleration does gravity alone give each block? Would a push between them be needed?",
+        "explanation": "Both blocks accelerate down at g. Taking down as positive for A gives mg − N = mg, so N = 0. A can stay just in contact with B without pressing on it. By the third law the force of A on B is also zero."
+      }
+    ]
+  }
+]
+  </script>
+  <script defer src="../js/maths-vector-quiz.js?v=quiz-figures-1"></script>
+</body>
+</html>
