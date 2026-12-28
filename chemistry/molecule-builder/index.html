@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06162f">
+  <meta name="description" content="Draw organic molecules on a skeletal canvas. Add rings, multiple bonds and functional groups, then reveal the IUPAC name and parent numbering.">
+  <title>Organic Molecule Builder | Palladium</title>
+  <link rel="canonical" href="https://muralipalla.github.io/Palladium/chemistry/molecule-builder/">
+  <link rel="stylesheet" href="../../css/style.css?v=midnight-1">
+  <link rel="stylesheet" href="builder.css">
+  <script defer src="molecule.js"></script>
+  <script defer src="drawing.js"></script>
+  <script defer src="naming.js"></script>
+  <script defer src="builder.js"></script>
+  <script defer src="../../js/site-analytics.js"></script>
+</head>
+<body class="midnight-theme">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="undo" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2"/></symbol>
+    <symbol id="redo" viewBox="0 0 24 24"><path d="m15 5 6 6-6 6m6-6H10a6 6 0 0 0-6 6v2"/></symbol>
+    <symbol id="move" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></symbol>
+    <symbol id="erase" viewBox="0 0 24 24"><path d="m3 13 10-10a2 2 0 0 1 3 0l5 5a2 2 0 0 1 0 3L11 21H8l-5-5a2 2 0 0 1 0-3ZM7 9l8 8m-4 4h10"/></symbol>
+    <symbol id="bin" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 4v7m4-7v7"/></symbol>
+    <symbol id="fit" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12 12 28 2 12Z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.6 2.5c-1 .6-1.6 1-1.6 2.5m0 3v.1"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+  </svg>
+  <main>
+    <nav aria-label="Breadcrumb">
+      <a href="../../index.html">Palladium</a><span>/</span>
+      <a href="../../index.html#chemistry">Chemistry</a><span>/</span>
+      <a href="../modules.html#chemistry-organic">Interactive modules</a>
+    </nav>
+    <header>
+      <h1>Organic Molecule Builder</h1>
+      <div class="links">
+        <a href="../concepts/organic-nomenclature.html"><svg><use href="#book"/></svg>Nomenclature notes</a>
+        <button id="guide"><svg><use href="#help"/></svg>How to draw</button>
+      </div>
+    </header>
+
+    <section class="workbench" aria-label="Molecule editor">
+      <aside aria-label="Drawing tools">
+        <div class="tabs" aria-label="Tool categories">
+          <button data-panel="bonds" aria-pressed="true">Bonds</button>
+          <button data-panel="rings" aria-pressed="false">Rings</button>
+          <button data-panel="groups" aria-pressed="false">Groups</button>
+          <button data-panel="halogens" aria-pressed="false">Halogens</button>
+        </div>
+        <section id="bonds" class="open">
+          <h2>Bonds</h2>
+          <div class="tools">
+            <button data-tool="1" title="Single bond (1)"><svg viewBox="0 0 32 22"><path d="M4 17 28 5"/></svg>Single</button>
+            <button data-tool="2" title="Double bond (2)"><svg viewBox="0 0 32 22"><path d="M3 15 27 3M5 19 29 7"/></svg>Double</button>
+            <button data-tool="3" title="Triple bond (3)"><svg viewBox="0 0 32 22"><path d="M2 13 26 1M4 17 28 5M6 21 30 9"/></svg>Triple</button>
+          </div>
+        </section>
+        <section id="rings"><h2>Rings</h2><div class="tools"></div></section>
+        <section id="groups"><h2>Functional groups</h2><div class="tools"></div></section>
+        <section id="halogens"><h2>Halogens</h2><div class="tools"></div></section>
+      </aside>
+      <div class="editor">
+        <div class="bar">
+          <button id="back" aria-label="Undo" title="Undo (Ctrl+Z)" disabled><svg><use href="#undo"/></svg></button>
+          <button id="forward" aria-label="Redo" title="Redo (Ctrl+Y)" disabled><svg><use href="#redo"/></svg></button>
+          <span class="divider"></span>
+          <button data-tool="move" title="Move an atom or pan the canvas (M)" aria-label="Move"><svg><use href="#move"/></svg><span>Move</span></button>
+          <button data-tool="erase" title="Erase an atom or bond (E)" aria-label="Erase"><svg><use href="#erase"/></svg><span>Erase</span></button>
+          <label><input type="checkbox" id="labels"><span class="switch"></span>Show C &amp; H</label>
+          <span class="divider"></span>
+          <button id="clear" title="Clear canvas" aria-label="Clear canvas" disabled><svg><use href="#bin"/></svg><span>Clear</span></button>
+        </div>
+        <div class="stage">
+          <svg id="canvas" role="application" tabindex="0" aria-label="Skeletal drawing canvas" aria-describedby="hint keys">
+            <g id="drawing"></g>
+            <g id="preview" pointer-events="none"></g>
+          </svg>
+          <div class="empty" aria-hidden="true">
+            <svg viewBox="0 0 200 91">
+              <path d="M20 70 70 41 120 70 170 41M66 42V6M74 42V6" fill="none" stroke="currentColor" stroke-width="3"/>
+              <g fill="currentColor"><circle cx="20" cy="70" r="4"/><circle cx="120" cy="70" r="4"/></g>
+              <circle cx="170" cy="41" r="14" stroke="var(--mint)" fill="#143f49" stroke-dasharray="4 4"/>
+              <circle cx="170" cy="41" r="4" fill="var(--mint)"/>
+              <path d="m173 45 6 27 5-9 9 13 5-4-9-12 10-2Z" stroke="#081b31" stroke-width="2" fill="var(--mint)"/>
+            </svg>
+            <strong>Click to place your first carbon</strong>
+            <span>Keep clicking to build a chain, or choose a ring.</span>
+          </div>
+          <div class="zoom">
+            <button id="minus" title="Zoom out" aria-label="Zoom out">−</button>
+            <button id="center" title="Fit drawing" aria-label="Fit drawing"><svg><use href="#fit"/></svg></button>
+            <button id="plus" title="Zoom in" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+        <div id="hint" role="status"></div>
+        <div class="result">
+          <div class="formula"><h2>Formula</h2><output id="formula">—</output></div>
+          <div id="answer" aria-live="polite" hidden>
+            <h2>IUPAC name</h2><strong id="name"></strong>
+            <small id="other"></small>
+            <label id="numbering"><input type="checkbox" id="numbers" checked> Number parent atoms</label>
+          </div>
+          <button id="reveal" disabled><svg><use href="#eye"/></svg><span>Reveal IUPAC name</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="examples" aria-label="Examples">
+      <h2>Try an example</h2>
+      <div id="examples"></div>
+    </section>
+    <footer>
+      <p>Each unlabelled end or corner is a carbon. The drawing is schematic. Names describe connectivity only, without R/S or E/Z stereochemistry.</p>
+      <a href="../../quizzes/organic-nomenclature.html">Practise naming →</a>
+    </footer>
+  </main>
+  <dialog aria-labelledby="guide-title">
+    <form method="dialog"><button aria-label="Close guide">×</button></form>
+    <h2 id="guide-title">How to draw</h2>
+    <p><b>Build a chain.</b> Click once for a carbon. Each new click on empty space extends the chain from the highlighted atom. Click an earlier carbon to branch. You can also drag from an atom to empty space or to another atom to close a ring.</p>
+    <p><b>Change a bond.</b> Choose Single, Double or Triple, then click a bond or draw a new one. The editor fills unused valences with hydrogen. Turn on Show C &amp; H to check them.</p>
+    <p><b>Add a ring.</b> Choose a polygon and click the blank canvas. On a molecule, click an atom to attach a ring by a single bond, or click a bond to share that edge.</p>
+    <p><b>Add a group.</b> Click a carbon to attach the selected group automatically. Click empty space to aim it from the highlighted carbon. The group adds every atom shown, so –COOH adds a carbon, while =O adds only oxygen.</p>
+    <p><b>Edit.</b> Move drags an atom or pans the canvas. Erase removes an atom or a bond. Undo also restores a cleared drawing or one replaced by an example.</p>
+    <p id="keys"><b>Keyboard.</b> Use 1, 2 or 3 for bonds, M to move, E to erase, Esc for a single bond and Ctrl/⌘ Z to undo. On the canvas, use the arrow keys to position the cursor and Enter to click.</p>
+    <p><b>Naming.</b> Draw one connected, neutral molecule. The local <a href="https://github.com/Ameyanagi/nazuchem">Nazuchem</a> engine generates a name. We parse it back and check the atoms and bonds before displaying it. Some structures are unsupported. A name does not establish stability or guarantee the preferred IUPAC form.</p>
+  </dialog>
+</body>
+</html>

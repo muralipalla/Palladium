@@ -1,0 +1,253 @@
+// Heavy atoms and explicit bond orders are the sole source of chemical state.
+// Coordinates are schematic and carry no stereochemical information.
+const Molecule = (() => {
+  "use strict";
+  const length = 76;
+  const valence = { C: 4, O: 2, N: 3, S: 2, F: 1, Cl: 1, Br: 1, I: 1 };
+  const atomicNumber = { C: 6, O: 8, N: 7, S: 16, F: 9, Cl: 17, Br: 35, I: 53 };
+  const groups = {
+    OH: ["–OH", "Hydroxyl", "O"],
+    NH2: ["–NH₂", "Amino", "N"],
+    O: ["=O", "Carbonyl", "O"],
+    CHO: ["–CHO", "Formyl", "C"],
+    COOH: ["–COOH", "Carboxyl", "C"],
+    CN: ["–C≡N", "Cyano", "C"],
+    OMe: ["–OCH₃", "Methoxy", "O"],
+    CONH2: ["–CONH₂", "Amide", "C"],
+    SH: ["–SH", "Thiol", "S"],
+    COOMe: ["–COOCH₃", "Ester", "C"]
+  };
+  for (const atom of ["F", "Cl", "Br", "I"]) groups[atom] = [atom, atom, atom];
+
+  const empty = () => ({ atoms: [], bonds: [], active: -1 });
+  const distance = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
+  const angle = (p, q) => Math.atan2(q.y - p.y, q.x - p.x);
+  const step = (p, a, r = length) => ({ x: p.x + r * Math.cos(a), y: p.y + r * Math.sin(a) });
+  const turn = Math.PI / 3;
+  const sub = n => n > 1 ? String(n).replace(/\d/g, d => "₀₁₂₃₄₅₆₇₈₉"[d]) : "";
+
+  function neighbours(m, i) {
+    return m.bonds.filter(e => e.a === i || e.b === i).map(e => e.a === i ? e.b : e.a);
+  }
+
+  function hydrogens(m) {
+    const h = m.atoms.map(atom => valence[atom.el]);
+    for (const { a, b, order } of m.bonds) {
+      h[a] -= order;
+      h[b] -= order;
+    }
+    return h;
+  }
+
+  function formula(m) {
+    const count = { H: hydrogens(m).reduce((sum, n) => sum + n, 0) };
+    for (const { el } of m.atoms) count[el] = (count[el] || 0) + 1;
+    const symbols = Object.keys(count).sort();
+    const order = count.C ? ["C", "H", ...symbols.filter(s => s !== "C" && s !== "H")] : symbols;
+    return order.filter(s => count[s]).map(s => s + sub(count[s])).join("");
+  }
+
+  function connected(m) {
+    if (!m.atoms.length) return false;
+    const seen = new Set([0]);
+    for (const i of seen) for (const j of neighbours(m, i)) seen.add(j);
+    return seen.size === m.atoms.length;
+  }
+
+  function toIR(m) {
+    const h = hydrogens(m);
+    return {
+      nazuchem_ir: 1,
+      atoms: m.atoms.map(({ el }, i) => ({ element: atomicNumber[el], hydrogens: h[i] })),
+      bonds: m.bonds.map(({ a, b, order }) => ({ atoms: [a, b], order: ["", "single", "double", "triple"][order] }))
+    };
+  }
+
+  function add(m, point, el = "C", from = -1, order = 1) {
+    const i = m.atoms.push({ ...point, el }) - 1;
+    if (from >= 0) m.bonds.push({ a: from, b: i, order });
+    return i;
+  }
+
+  function connect(m, a, b, order) {
+    if (a === b) throw Error("Choose two different atoms.");
+    const edge = m.bonds.find(e => (e.a === a && e.b === b) || (e.a === b && e.b === a));
+    if (edge) edge.order = order;
+    else m.bonds.push({ a, b, order });
+  }
+
+  function erase(m, atom, bond) {
+    if (atom >= 0) {
+      m.atoms.splice(atom, 1);
+      m.bonds = m.bonds.filter(e => e.a !== atom && e.b !== atom);
+      for (const e of m.bonds) {
+        if (e.a > atom) e.a--;
+        if (e.b > atom) e.b--;
+      }
+      if (m.active === atom) m.active = m.atoms.length - 1;
+      else if (m.active > atom) m.active--;
+    } else if (bond >= 0) m.bonds.splice(bond, 1);
+  }
+
+  function validate(m) {
+    const over = hydrogens(m).findIndex(n => n < 0);
+    if (over >= 0) {
+      const { el } = m.atoms[over];
+      throw Error(el + " has a valence of " + valence[el] + " here. Choose another atom or lower the bond order.");
+    }
+    for (let i = 0; i < m.atoms.length; i++) {
+      for (let j = 0; j < i; j++) {
+        if (distance(m.atoms[i], m.atoms[j]) < 36) throw Error("Those atoms are too close. Leave more space or move an atom.");
+      }
+      // A bond passing through an unrelated atom would show a false connection.
+      for (const { a, b } of m.bonds) {
+        if (i === a || i === b) continue;
+        const p = m.atoms[i], u = m.atoms[a], v = m.atoms[b];
+        const dx = v.x - u.x, dy = v.y - u.y;
+        const t = ((p.x - u.x) * dx + (p.y - u.y) * dy) / (dx * dx + dy * dy);
+        if (t > 0 && t < 1 && distance(p, { x: u.x + t * dx, y: u.y + t * dy }) < 14) {
+          throw Error("That bond would pass through another atom. Try a different direction.");
+        }
+      }
+    }
+    return m;
+  }
+
+  // Prefer a continuation at 120°, a straight line at a triple bond, and
+  // the largest open sector at a branch or ring junction.
+  function directions(m, i) {
+    const origin = m.atoms[i];
+    const angles = neighbours(m, i).map(j => angle(origin, m.atoms[j])).sort((a,b) => a - b);
+    if (!angles.length) return [-turn / 2];
+    if (angles.length === 1) {
+      const a = angles[0];
+      const triple = m.bonds.some(e => e.order === 3 && (e.a === i || e.b === i));
+      return triple ? [a + Math.PI] : [a + 2 * turn, a - 2 * turn, a + Math.PI];
+    }
+    return angles.map((a, k) => {
+      const gap = (angles[k + 1] ?? angles[0] + 2 * Math.PI) - a;
+      return { gap, mid: a + gap / 2 };
+    }).sort((a,b) => b.gap - a.gap).map(sector => sector.mid);
+  }
+
+  function attach(m, anchor, direction, key, side) {
+    const root = add(m, step(m.atoms[anchor], direction), groups[key][2], anchor, key === "O" ? 2 : 1);
+    const branch = (i, offset, el, order) => add(m, step(m.atoms[i], direction + side * offset * turn), el, i, order);
+    if (key === "CN") branch(root, 0, "N", 3);
+    if (key === "OMe") branch(root, 1, "C", 1);
+    if (["CHO", "COOH", "CONH2", "COOMe"].includes(key)) {
+      branch(root, -1, "O", 2);
+      if (key !== "CHO") {
+        const end = branch(root, 1, key === "CONH2" ? "N" : "O", 1);
+        if (key === "COOMe") branch(end, 0, "C", 1);
+      }
+    }
+    m.active = anchor;
+  }
+
+  // A fused benzene may meet an existing benzene along either Kekulé edge.
+  // If it is a single edge, flip the alternating ring so both junctions
+  // keep a bond-order sum of four after the two new single bonds are added.
+  function alignBenzene(m, edge) {
+    if (edge.order !== 1) return;
+    function find(i, path, seen) {
+      if (path.length === 6) return i === edge.a ? path : null;
+      if (seen.includes(i)) return null;
+      for (const next of m.bonds) {
+        if (next.order !== (path.length % 2 ? 2 : 1) || (next.a !== i && next.b !== i)) continue;
+        const j = next.a === i ? next.b : next.a;
+        if (m.atoms[j].el !== "C") continue;
+        const cycle = find(j, [...path, next], [...seen, i]);
+        if (cycle) return cycle;
+      }
+    }
+    const ring = find(edge.b, [edge], [edge.a]);
+    if (ring) for (const e of ring) e.order = 3 - e.order;
+  }
+
+  // With a shared edge, construct the other n−2 vertices on one side of it.
+  // For benzene, match the alternating pattern to the shared bond order.
+  function ring(m, key, center, direction, edge, side) {
+    const benzene = key === "benzene";
+    const n = benzene ? 6 : Number(key.slice(1));
+    const rotation = side * 2 * Math.PI / n;
+    let start, last, firstOrder = benzene ? 2 : 1, radius = length, a;
+    if (edge) {
+      start = edge.a;
+      last = edge.b;
+      radius = distance(m.atoms[start], m.atoms[last]);
+      a = angle(m.atoms[start], m.atoms[last]);
+      if (benzene) {
+        if (edge.order === 3) throw Error("Benzene needs a single or double edge.");
+        alignBenzene(m, edge);
+        firstOrder = edge.order;
+      }
+    } else {
+      const r = length / (2 * Math.sin(Math.PI / n));
+      const firstPoint = step(center, direction, r);
+      start = add(m, firstPoint, "C", m.active);
+      const secondPoint = step(center, direction + rotation, r);
+      last = add(m, secondPoint, "C", start, firstOrder);
+      a = angle(firstPoint, secondPoint);
+    }
+    for (let i = 1; i < n; i++) {
+      const order = benzene && (i % 2 ? firstOrder === 1 : firstOrder === 2) ? 2 : 1;
+      if (i === n - 1) connect(m, last, start, order);
+      else last = add(m, step(m.atoms[last], a + rotation * i, radius), "C", last, order);
+    }
+    m.active = last;
+  }
+
+  function isRing(key) { return key === "benzene" || /^r[3-6]$/.test(key); }
+
+  function place(m, key, point, atom, bond) {
+    const cyclic = isRing(key);
+    const edge = cyclic && atom < 0 ? m.bonds[bond] : null;
+    const fresh = !m.atoms.length;
+    if (fresh && cyclic) {
+      ring(m, key, point, 0, null, 1);
+      return validate(m);
+    }
+    if (fresh) m.active = add(m, point);
+    const anchor = atom >= 0 ? atom : m.active;
+    if (edge ? [edge.a, edge.b].some(i => m.atoms[i].el !== "C") : m.atoms[anchor].el !== "C") {
+      throw Error("Select a carbon or a carbon–carbon ring edge.");
+    }
+    const options = atom >= 0 || fresh || edge ? directions(m, anchor) : [angle(m.atoms[anchor], point)];
+    let lastError;
+    for (const dir of options) {
+      for (const side of [1, -1]) {
+        const trial = structuredClone(m);
+        trial.active = anchor;
+        if (cyclic) {
+          const n = key === "benzene" ? 6 : +key.slice(1);
+          const center = step(m.atoms[anchor], dir, length + length / (2 * Math.sin(Math.PI / n)));
+          ring(trial, key, center, dir + Math.PI, edge && trial.bonds[bond], side);
+        } else attach(trial, anchor, dir, key, side);
+        try { return validate(trial); } catch (error) { lastError = error; }
+      }
+    }
+    throw lastError;
+  }
+
+  function example(key) {
+    let m = empty();
+    const first = { x: 0, y: 0 };
+    if (key === "aromatic" || key === "ketone") {
+      m = place(m, key === "aromatic" ? "benzene" : "r6", first, -1, -1);
+      return place(m, key === "aromatic" ? "COOH" : "O", null, 0, -1);
+    }
+    let i = add(m, first);
+    for (const [dir, order] of (key === "alcohol"
+      ? [[-.5, 1], [.5, 1], [-.5, 1]]
+      : [[-.5, 2], [.5, 1], [.5, 3], [.5, 1]])) {
+      i = add(m, step(m.atoms[i], dir * turn), key === "alcohol" && i === 2 ? "O" : "C", i, order);
+    }
+    if (key === "alcohol") add(m, step(m.atoms[1], -Math.PI / 2), "C", 1);
+    m.active = 0;
+    return validate(m);
+  }
+
+  return { groups, length, empty, distance, angle, step, sub, neighbours, hydrogens, formula, connected,
+    toIR, add, connect, erase, validate, directions, isRing, place, example };
+})();

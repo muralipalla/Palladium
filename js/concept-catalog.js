@@ -10,6 +10,7 @@ const sectionPages = new Map([
 
 // Terms used by students that do not always appear in a catalogue heading.
 const aliases = {
+  "chemistry/molecule-builder/index.html": "organic nomenclature draw bond line skeleton canvas IUPAC alkane alkene alkyne double triple bond benzene cycloalkane",
   "simulations/Atom/bohr_model.html": "Balmer Rydberg H-alpha absorption emission spectrum energy levels photon spectral lines red line",
   "simulations/Waves/particle_wave.html#double-slit": "double slit Young interference fringes electron wave particle duality path detector diffraction",
   "simulations/Waves/particle_wave.html#uncertainty": "Heisenberg uncertainty principle position momentum bandwidth",
