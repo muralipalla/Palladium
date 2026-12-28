@@ -1,6 +1,6 @@
 // The 3D view reads the sketch but never edits it. Only load the larger
 // chemistry bundle and Three.js when a learner asks to see a model.
-function createMoleculeViewer(readState) {
+function createMoleculeViewer(readState, updateExport) {
   "use strict";
   const $ = id => document.getElementById(id);
   const bench = document.querySelector(".workbench");
@@ -58,6 +58,7 @@ function createMoleculeViewer(readState) {
     bench.classList.toggle("model-mode", value);
     $("show-2d").setAttribute("aria-pressed", !value);
     $("show-3d").setAttribute("aria-pressed", value);
+    updateExport();
     pointers.clear();
     if (active) {
       refresh();
@@ -112,6 +113,7 @@ function createMoleculeViewer(readState) {
   }
   function controls(enabled) {
     for (const el of panel.querySelectorAll("button, input")) el.disabled = !enabled;
+    updateExport();
   }
   async function refresh() {
     if (!active) return;
@@ -123,12 +125,13 @@ function createMoleculeViewer(readState) {
     }
     cancel();
     setSpin(false);
-    controls(false);
     source = m;
     model = null;
+    controls(false);
     labels.replaceChildren();
     $("elements").replaceChildren();
     $("model-note").textContent = "";
+    $("model-export-error").textContent = "";
     if (!Molecule.connected(m)) {
       status.textContent = "Join the fragments in the 2D drawing to see a model.";
       return;
@@ -261,15 +264,21 @@ function createMoleculeViewer(readState) {
     turn(0, 2, yaw);
     turn(1, 2, tilt);
   }
+  function cameraScale(w, h) {
+    // Yaw leaves the vertical extent and zoom fixed during automatic spin.
+    const vertical = Math.max(1.5, ...coordinates.map((p,i) => Math.abs(dot(axes[1], p)) + radii[model.atoms[i].el]));
+    return zoom * .43 * Math.min(w / radius, h / vertical, h * 1.65 / radius);
+  }
+  function renderFrame(w, h, scale, ratio) {
+    const project = p => [w / 2 + dot(axes[0], p) * scale, h / 2 - dot(axes[1], p) * scale, dot(axes[2], p)];
+    renderer.paint(w, h, scale, project, ratio);
+    return project;
+  }
   function paint() {
     if (!active || !model || !parts || !renderer) return;
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
-    // Yaw leaves the vertical extent and zoom fixed during automatic spin.
-    const vertical = Math.max(1.5, ...coordinates.map((p,i) => Math.abs(dot(axes[1], p)) + radii[model.atoms[i].el]));
-    const scale = zoom * .43 * Math.min(w / radius, h / vertical, h * 1.65 / radius);
-    const project = p => [w / 2 + dot(axes[0], p) * scale, h / 2 - dot(axes[1], p) * scale, dot(axes[2], p)];
-    renderer.paint(w, h, scale, project);
+    const project = renderFrame(w, h, cameraScale(w, h), Math.min(2, devicePixelRatio));
     for (const part of parts) if (part.label) {
       const [x,y,z] = project(part.point);
       part.label.style.left = x + "px";
@@ -278,9 +287,57 @@ function createMoleculeViewer(readState) {
     }
   }
 
+  // Capture synchronously before a name lookup or the next spin frame.
+  // Render at print resolution and copy the WebGL buffer in the same task.
+  // Temporarily back the camera out only if an atom would be cropped.
+  function snapshot() {
+    if (!active || !model || !renderer) throw Error("The 3D view is not ready.");
+    const image = document.createElement("canvas");
+    const w = image.width = 1920;
+    const height = Math.round(w * Math.max(.52, Math.min(1, canvas.clientHeight / canvas.clientWidth)));
+    const ctx = image.getContext("2d");
+    const atoms = parts.filter(p => p.point);
+    const extent = axis => Math.max(...atoms.map(p => Math.abs(dot(axes[axis], p.point)) + p.radius));
+    const vertical = extent(1);
+    const scale = Math.min(cameraScale(w, height), .45 * w / extent(0), .45 * height / vertical);
+    // Trim excess paper above and below wide molecules on portrait screens.
+    const h = image.height = Math.min(height, Math.ceil(2 * vertical * scale + 192));
+    try {
+      const project = renderFrame(w, h, scale, 1);
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, w, h);
+      // A fine edge separates light hydrogen spheres from the white paper.
+      ctx.save();
+      ctx.shadowColor = "#21345199";
+      ctx.shadowBlur = 7;
+      ctx.drawImage(canvas, 0, 0, w, h);
+      ctx.restore();
+      // Parent numbers are HTML overlays on screen. Project their anchors
+      // again at export scale, drawing the closest labels last.
+      const marks = atoms.filter(p => p.label).map(p => ({
+        position: project(p.point), text: p.label.textContent
+      })).sort((a,b) => a.position[2] - b.position[2]);
+      const size = Math.min(42, Math.max(23, scale * .24));
+      ctx.font = "bold " + size + "px Arial,sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      for (const { position: [x,y], text } of marks) {
+        const width = ctx.measureText(text).width + size * .54;
+        ctx.fillStyle = "#04101ce0";
+        ctx.beginPath();
+        ctx.roundRect(x - width / 2, y - size * .62, width, size * 1.24, size * .34);
+        ctx.fill();
+        ctx.fillStyle = "#ffe096";
+        ctx.fillText(text, x, y + size * .05);
+      }
+      return image;
+    } finally {
+      paint();
+    }
+  }
+
   function webGL(T, gl) {
     const display = new T.WebGLRenderer({ canvas, context: gl, alpha: true, antialias: true });
-    display.setPixelRatio(Math.min(2, devicePixelRatio));
     canvas.dataset.renderer = "three";
     const scene = new T.Scene(), group = new T.Group();
     const camera = new T.OrthographicCamera(-1, 1, 1, -1, .1, 500);
@@ -293,7 +350,7 @@ function createMoleculeViewer(readState) {
     const sphere = new T.SphereGeometry(1, 36, 24);
     const stick = new T.CylinderGeometry(1, 1, 1, 16);
     const materials = new Map(), up = new T.Vector3(0, 1, 0);
-    let width, height;
+    let width, height, pixelRatio;
     return {
       build(items) {
         group.clear();
@@ -314,10 +371,10 @@ function createMoleculeViewer(readState) {
           group.add(mesh);
         }
       },
-      paint(w, h, scale) {
-        if (w !== width || h !== height) {
-          display.setSize(w, h, false);
-          width = w; height = h;
+      paint(w, h, scale, project, ratio) {
+        if (w !== width || h !== height || ratio !== pixelRatio) {
+          display.setDrawingBufferSize(w, h, ratio);
+          width = w; height = h; pixelRatio = ratio;
         }
         camera.right = w / (2 * scale);
         camera.left = -camera.right;
@@ -347,8 +404,7 @@ function createMoleculeViewer(readState) {
           return [{ ...part, to: mid }, { ...part, from: mid }];
         });
       },
-      paint(w, h, scale, project) {
-        const ratio = Math.min(2, devicePixelRatio);
+      paint(w, h, scale, project, ratio) {
         if (canvas.width !== Math.round(w * ratio) || canvas.height !== Math.round(h * ratio)) {
           canvas.width = Math.round(w * ratio); canvas.height = Math.round(h * ratio);
         }
@@ -437,5 +493,5 @@ function createMoleculeViewer(readState) {
     e.preventDefault();
   };
   new ResizeObserver(paint).observe(canvas);
-  return { get active() { return active; }, refresh };
+  return { get active() { return active; }, get ready() { return active && !!model; }, refresh, snapshot };
 }

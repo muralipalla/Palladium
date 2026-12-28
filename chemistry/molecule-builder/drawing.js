@@ -227,6 +227,47 @@ const Drawing = (() => {
     return lines;
   }
 
+  // Use the same wrapping, type and formula subscripts for both exports.
+  function captionBlock(ctx, name, formula, w, size, margin) {
+    const font = "bold " + size + "px Arial,sans-serif";
+    const lineHeight = size * 1.3, textWidth = w - 2 * margin;
+    ctx.font = font;
+    const lines = name ? nameLines(ctx, name, textWidth) : [];
+    return {
+      height: name ? (lines.length + 2) * lineHeight : 0,
+      draw(top) {
+        if (!name) return;
+        ctx.textAlign = "center";
+        ctx.font = font;
+        ctx.fillStyle = paperColors.C;
+        const first = top + size * .75;
+        lines.forEach((line, i) => ctx.fillText(line, w / 2, first + i * lineHeight, textWidth));
+        ctx.fillStyle = "#14685f";
+        ctx.font = "bold " + size * .95 + 'px "Segoe UI","DejaVu Sans",sans-serif';
+        ctx.fillText(formula, w / 2, first + lines.length * lineHeight + size * .15, textWidth);
+      }
+    };
+  }
+
+  function encodePNG(canvas) {
+    return new Promise((resolve, reject) =>
+      canvas.toBlob(blob => blob ? resolve(blob) : reject(Error("PNG encoding failed.")), "image/png"));
+  }
+
+  function modelPNG(frame, name, formula) {
+    if (!name) return encodePNG(frame);
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+    const block = captionBlock(ctx, name, formula, frame.width, 68, 88);
+    canvas.width = frame.width;
+    canvas.height = frame.height + Math.ceil(block.height);
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(frame, 0, 0);
+    block.draw(frame.height);
+    return encodePNG(canvas);
+  }
+
   // Render the molecule itself, independent of the canvas zoom, pan and
   // selection. Leave room around the outer atoms for hydrogens and locants.
   async function png(m, { labels, locants, highlight, name, sites, alkenes }) {
@@ -235,11 +276,8 @@ const Drawing = (() => {
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d");
     const size = Math.min(26, Math.max(16, w / 21));
-    const font = "bold " + size + "px Arial,sans-serif";
-    const lineHeight = size * 1.3, textWidth = w - 48;
-    ctx.font = font;
-    const lines = name ? nameLines(ctx, name, textWidth) : [];
-    const total = name ? h + (lines.length + 2) * lineHeight : h;
+    const block = captionBlock(ctx, name, M.formula(m), w, size, 24);
+    const total = h + block.height;
     const extent = Math.max(w, total);
     const scale = Math.min(3200 / extent, Math.max(5, 1500 / extent));
     canvas.width = Math.ceil(w * scale);
@@ -256,19 +294,9 @@ const Drawing = (() => {
       ctx.fillStyle = "#fff";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(image, 0, 0);
-      if (name) {
-        ctx.scale(scale, scale);
-        ctx.textAlign = "center";
-        ctx.font = font;
-        ctx.fillStyle = paperColors.C;
-        const first = h + size * .75;
-        lines.forEach((line, i) => ctx.fillText(line, w / 2, first + i * lineHeight, textWidth));
-        ctx.fillStyle = "#14685f";
-        ctx.font = "bold " + size * .95 + 'px "Segoe UI","DejaVu Sans",sans-serif';
-        ctx.fillText(M.formula(m), w / 2, first + lines.length * lineHeight + size * .15, textWidth);
-      }
-      return await new Promise((resolve, reject) =>
-        canvas.toBlob(blob => blob ? resolve(blob) : reject(Error("PNG encoding failed.")), "image/png"));
+      ctx.scale(scale, scale);
+      block.draw(h);
+      return await encodePNG(canvas);
     } finally {
       URL.revokeObjectURL(url);
     }
@@ -290,5 +318,5 @@ const Drawing = (() => {
     return '<svg aria-hidden="true" viewBox="0 0 30 30"><polygon points="' + points.join(" ") + '"/>' +
       (key === "benzene" ? '<circle cx="15" cy="15" r="6.7"/>' : "") + '</svg>';
   }
-  return { dot, bounds, hit, bondLines, molecule, png, thumbnail, polygon };
+  return { dot, bounds, hit, bondLines, molecule, png, modelPNG, thumbnail, polygon };
 })();

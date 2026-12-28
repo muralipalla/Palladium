@@ -99,7 +99,7 @@ button[aria-pressed="true"]:enabled, .tools button[aria-pressed="true"]:enabled 
 .png-tools label { padding: 4px 12px; font-size: .81rem; line-height: 1.25; text-wrap: balance; border-left: 1px solid var(--line); }
 .png-tools label:has(:disabled) { opacity: .55; cursor: default; }
 .png-tools label:has(:checked) { color: var(--mint); }
-#caption, #numbering input { accent-color: var(--mint); margin: 0; width: 15px; height: 15px; flex: none; cursor: inherit; }
+#caption, #model-caption, #numbering input { accent-color: var(--mint); margin: 0; width: 15px; height: 15px; flex: none; cursor: inherit; }
 #export { flex: none; min-height: 36px; padding: 8px 12px; font-size: .85rem; font-weight: 600; }
 #export:enabled:hover { background: #1d4266; border-color: #6287ac; }
 .zoom button { border-radius: 7px; width: 37px; height: 36px; font-size: 1.24rem; }
@@ -285,8 +285,13 @@ dialog button { float: right; font-size: 1.6rem; line-height: 1; }
 .model-mode .editor { grid-column: 1 / -1; grid-template-rows: 1fr auto; }
 #model-view:not([hidden]) { display: grid; grid-template-rows: auto 1fr auto; min-width: 0; }
 .model-tools { gap: 14px; padding: 8px 16px; border-bottom: 1px solid var(--line); }
-.model-tools > div { margin-left: auto; border-radius: 9px; border: 1px solid #385571; }
-.model-tools > div button { width: 40px; font-size: 1.18rem; padding: 0; }
+.model-tools > div { border-radius: 9px; border: 1px solid #385571; }
+.model-tools .camera-tools button { width: 40px; font-size: 1.18rem; padding: 0; }
+.model-png { margin-left: auto; background: #10263e; }
+.model-png label { padding: 5px 12px; font-size: .81rem; border-left: 1px solid var(--line); }
+.model-png label:has(:checked) { color: var(--mint); }
+.model-png :is(button:disabled, label:has(:disabled)) { opacity: .55; cursor: default; }
+#model-export { white-space: nowrap; }
 #hydrogens { accent-color: var(--mint); margin: 0; width: 16px; height: 16px; }
 .model-stage {
   min-height: clamp(330px, 49svh, 620px); position: relative; overflow: hidden; isolation: isolate;
@@ -312,7 +317,8 @@ dialog button { float: right; font-size: 1.6rem; line-height: 1; }
 #elements span::before { content: ""; border-radius: 50%; width: 12px; height: 12px;
   background: var(--atom); box-shadow: inset 0 0 0 1px #ffffff56, inset 2px 2px 4px #ffffff4a; }
 #model-hint { margin-left: auto; }
-#model-note:not(:empty) { flex-basis: 100%; color: #ffda84; }
+#model-note:not(:empty), #model-export-error:not(:empty) { flex-basis: 100%; color: #ffda84; }
+#model-export-error:empty { display: none; }
 body:has(.workbench.expanded) { overflow: hidden; }
 .workbench.expanded {
   position: fixed; inset: 0; z-index: 1000; width: 100%; max-width: none; height: 100dvh;
@@ -332,12 +338,20 @@ body:has(.workbench.expanded) { overflow: hidden; }
   #model-hint { margin-left: 0; }
   .expanded .view-bar, .expanded aside { flex: none; }
 }
+@media (max-width: 740px) {
+  .model-tools { flex-wrap: wrap; }
+  .camera-tools { margin-left: auto; }
+  .model-png { order: 3; width: 100%; justify-content: center; }
+  .model-png label { padding-inline: 8px; text-wrap: balance; }
+}
 @media (max-width: 580px) {
   .view-bar button, .model-tools button { padding: 5px 9px; font-size: .82rem; }
   .view-bar button { gap: 5px; }
   #fullscreen span { display: none; }
-  .model-tools > div button { width: 34px; }
+  .model-tools .camera-tools button { width: 34px; }
   .model-tools label { font-size: .8rem; }
+  #model-export { padding-inline: 7px; font-size: .78rem; }
+  .model-tools .model-png label { font-size: .75rem; }
 }
 @media (max-height: 520px) {
   .expanded.model-mode .model-stage { min-height: 190px; }

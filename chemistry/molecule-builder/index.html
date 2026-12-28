@@ -8,13 +8,13 @@
   <title>Organic Molecule Builder | Palladium</title>
   <link rel="canonical" href="https://muralipalla.github.io/Palladium/chemistry/molecule-builder/">
   <link rel="stylesheet" href="../../css/style.css?v=midnight-1">
-  <link rel="stylesheet" href="builder.css?v=3d-1">
+  <link rel="stylesheet" href="builder.css?v=3d-png-1">
   <script defer src="../../vendor/openchemlib/openchemlib-minimal.js"></script>
   <script defer src="molecule.js?v=3d-1"></script>
-  <script defer src="drawing.js?v=parent-1"></script>
+  <script defer src="drawing.js?v=3d-png-1"></script>
   <script defer src="naming.js?v=ez-1"></script>
-  <script defer src="model-view.js?v=3d-1"></script>
-  <script defer src="builder.js?v=3d-1"></script>
+  <script defer src="model-view.js?v=3d-png-1"></script>
+  <script defer src="builder.js?v=3d-png-1"></script>
   <script defer src="../../js/site-analytics.js"></script>
 </head>
 <body class="midnight-theme">
@@ -123,7 +123,11 @@
           <div class="model-tools">
             <label><input id="hydrogens" type="checkbox" checked> Show H</label>
             <button id="spin" aria-pressed="false"><svg><use href="#orbit"/></svg>Spin</button>
-            <div role="group" aria-label="3D camera">
+            <div class="model-png" role="group" aria-label="3D PNG export">
+              <button id="model-export" title="Save the model at this angle on white" disabled><svg aria-hidden="true"><use href="#download"/></svg><span>Export 3D PNG</span></button>
+              <label><input type="checkbox" id="model-caption" checked disabled> IUPAC name &amp; formula</label>
+            </div>
+            <div class="camera-tools" role="group" aria-label="3D camera">
               <button id="model-minus" title="Zoom out" aria-label="Zoom out in 3D">−</button>
               <button id="model-reset" title="Reset view" aria-label="Reset 3D view"><svg><use href="#fit"/></svg></button>
               <button id="model-plus" title="Zoom in" aria-label="Zoom in in 3D">+</button>
@@ -138,6 +142,7 @@
             <div id="elements" aria-label="Atom colours"></div>
             <div id="model-hint">Drag to rotate · Pinch or scroll to zoom</div>
             <div id="model-note"></div>
+            <div id="model-export-error" role="alert"></div>
           </div>
         </section>
         <div class="drawing-status">
@@ -217,7 +222,8 @@
     <p><b>Set R/S.</b> Finish drawing a carbon with four different substituents. A question mark means its configuration is unspecified. For the highlighted bond choose <strong>Toward</strong> (solid wedge) or <strong>Away</strong> (hashed wedge). Its narrow end is at the stereocentre. Use <strong>Next centre</strong> for another carbon or <strong>Flat</strong> to remove a designation.</p>
     <p><b>Read the configuration.</b> With the lowest-priority group pointing away, trace priorities 1 → 2 → 3. Clockwise is R and anticlockwise is S. The result depends on all four groups. Use <strong>Try R/S</strong> below the examples to compare the two forms of butan-2-ol. The builder covers ordinary tetrahedral carbon centres. See the <a href="https://iupac.qmul.ac.uk/BlueBook/P9.html">IUPAC stereochemistry rules</a>.</p>
     <p><b>Trace the parent.</b> Reveal the name, then select <strong>Highlight parent chain</strong> to trace the parent in gold. For a ring, select <strong>Highlight parent ring</strong>. Turn <strong>Number parent atoms</strong> on or off independently. The selected E/Z or R/S bond keeps its violet or green colour. Hiding the name also hides the numbers and highlight.</p>
-    <p><b>Export PNG.</b> Save the whole structure on white at any zoom level. The PNG includes the C and H labels, parent numbers and highlight visible on the canvas. Check <strong>IUPAC name &amp; formula</strong> to print both below the structure. You can keep the answer hidden on screen. If the name cannot be verified, uncheck the box to export the drawing alone.</p>
+    <p><b>Export 3D PNG.</b> Rotate the model to the angle you want and select <strong>Export 3D PNG</strong>. The image uses the current orientation, including during Spin. The whole model fits on white, with the hydrogens, numbering and highlights you have turned on. The IUPAC name and formula appear below by default. Uncheck the box to save just the model.</p>
+    <p><b>Export 2D PNG.</b> Save the whole structure on white at any zoom level. The PNG includes the C and H labels, parent numbers and highlight visible on the canvas. Check <strong>IUPAC name &amp; formula</strong> to print both below the structure. In either view, you can keep the answer hidden on screen. If the name cannot be verified, uncheck the box to export the structure alone.</p>
     <p><b>Resume.</b> Click or tap an atom to start a single bond from it. You can also choose a tool to edit the drawing.</p>
     <p><b>On a phone or tablet,</b> use the tabs above the canvas to choose bonds, rings, groups or halogens. A single tap works like a click. Use the curved arrow pointing left to undo.</p>
     <p><b>Change a bond.</b> Choose Single, Double or Triple, then click a bond or draw a new one. The editor fills unused valences with hydrogen. Turn on Show C &amp; H to check them.</p>
