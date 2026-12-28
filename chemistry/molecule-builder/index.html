@@ -8,12 +8,12 @@
   <title>Organic Molecule Builder | Palladium</title>
   <link rel="canonical" href="https://muralipalla.github.io/Palladium/chemistry/molecule-builder/">
   <link rel="stylesheet" href="../../css/style.css?v=midnight-1">
-  <link rel="stylesheet" href="builder.css?v=rs-1">
+  <link rel="stylesheet" href="builder.css?v=ez-1">
   <script defer src="../../vendor/openchemlib/openchemlib-minimal.js"></script>
-  <script defer src="molecule.js?v=rs-1"></script>
-  <script defer src="drawing.js?v=rs-1"></script>
-  <script defer src="naming.js?v=rs-1"></script>
-  <script defer src="builder.js?v=rs-1"></script>
+  <script defer src="molecule.js?v=ez-1"></script>
+  <script defer src="drawing.js?v=ez-1"></script>
+  <script defer src="naming.js?v=ez-1"></script>
+  <script defer src="builder.js?v=ez-1"></script>
   <script defer src="../../js/site-analytics.js"></script>
 </head>
 <body class="midnight-theme">
@@ -113,7 +113,18 @@
           </button>
           <button id="layout" hidden><svg aria-hidden="true"><use href="#swap"/></svg><span>Original sketch</span></button>
         </div>
-        <div id="stereo" role="group" aria-label="R/S configuration" hidden>
+        <div id="ez" class="stereo-panel" role="group" aria-label="E/Z configuration" hidden>
+          <div class="stereo-title">
+            <strong id="ez-value" aria-live="polite"></strong>
+            <button id="next-alkene" hidden>Next C=C →</button>
+          </div>
+          <div class="depth">
+            <button data-geometry="E" title="Higher-priority groups on opposite sides"><i>E</i> Opposite</button>
+            <button data-geometry="Z" title="Higher-priority groups on the same side"><i>Z</i> Same side</button>
+            <button data-geometry="" title="Leave this double bond unspecified">Unset</button>
+          </div>
+        </div>
+        <div id="stereo" class="stereo-panel" role="group" aria-label="R/S configuration" hidden>
           <div class="stereo-title">
             <strong id="configuration" aria-live="polite"></strong>
             <button id="next-center" hidden>Next centre →</button>
@@ -141,8 +152,16 @@
       <div id="examples"></div>
     </section>
     <footer>
-      <p>Each unlabelled end or corner is a carbon. Finish drawing to set R/S at supported tetrahedral carbons. E/Z is not assigned.</p>
+      <p>Each unlabelled end or corner is a carbon. Finish drawing to check E/Z and set R/S.</p>
       <button id="try-rs" title="Load butan-2-ol to explore the two configurations">Try R/S</button>
+      <select id="try-ez" aria-label="Try an E/Z example">
+        <option value="" disabled selected>Try E/Z</option>
+        <option value="butene">But-2-ene</option>
+        <option value="chlorobutene">Chlorine vs methyl</option>
+        <option value="diene">Two double bonds</option>
+        <option value="mixed">R/S and E/Z together</option>
+        <option value="terminal">Terminal =CH₂ and chain choice</option>
+      </select>
       <a href="../../quizzes/organic-nomenclature.html">Practise naming →</a>
     </footer>
   </main>
@@ -152,6 +171,9 @@
     <p><b>Build a chain.</b> Click or tap once to place a carbon. Tap empty space to extend the chain from the green highlight. To branch, select an earlier carbon, then tap where the branch should end. Drag from one atom to another to close a ring.</p>
     <p><b>Finish drawing.</b> Tap <strong>Finish Drawing</strong> below the canvas, right-click the canvas or press <kbd>Esc</kbd>. Revealing the name also finishes the drawing. Tapping empty space leaves your molecule unchanged.</p>
     <p><b>Check the layout.</b> Finishing uses <a href="https://github.com/cheminfo/openchemlib-js">OpenChemLib</a> to even out bond lengths and tidy rings. Open chains typically zigzag at 120°, including at ordinary double bonds. Triple-bond segments are straight. These angles are drawing conventions. Use <strong>Original sketch</strong> and <strong>Tidy layout</strong> to compare the two views before editing again.</p>
+    <p><b>Read E/Z.</b> Each carbon of a C=C needs two different groups. Compare the higher-priority group at each end. Start with the attached atoms. Higher atomic number wins. If they tie, compare the next atoms out. Opposite sides give <i>E</i> and the same side gives <i>Z</i>. Chlorine outranks methyl in 2-chlorobut-2-ene. A terminal =CH₂ has two identical hydrogens and has no E/Z designation.</p>
+    <p><b>Change E/Z.</b> Finish drawing to see the configuration of a clear sketch. Choose <strong>E</strong> or <strong>Z</strong> for the violet bond. A crossed double bond indicates unspecified geometry, including after <strong>Unset</strong>. Use <strong>Next C=C</strong> to select another double bond. The builder skips aromatic bonds, small ring double bonds and cumulated systems.</p>
+    <p><b>Choose the parent chain.</b> For a simple alkene, use the CBSE rule in NCERT Class XI, Hydrocarbons §9.3.2. Take the longest chain containing the C=C and number from the end nearer the double bond. In the terminal =CH₂ example, start with CH₂ as C1, then C2 and the four-carbon arm. The other three carbons form a propyl group at C2. This gives <strong>2-propylhex-1-ene</strong>, also written <strong>2-propyl-1-hexene</strong>.</p>
     <p><b>Set R/S.</b> Finish drawing a carbon with four different substituents. A question mark means its configuration is unspecified. For the highlighted bond choose <strong>Toward</strong> (solid wedge) or <strong>Away</strong> (hashed wedge). Its narrow end is at the stereocentre. Use <strong>Next centre</strong> for another carbon or <strong>Flat</strong> to remove a designation.</p>
     <p><b>Read the configuration.</b> With the lowest-priority group pointing away, trace priorities 1 → 2 → 3. Clockwise is R and anticlockwise is S. The result depends on all four groups. Use <strong>Try R/S</strong> below the examples to compare the two forms of butan-2-ol. The builder covers ordinary tetrahedral carbon centres. See the <a href="https://iupac.qmul.ac.uk/BlueBook/P9.html">IUPAC stereochemistry rules</a>.</p>
     <p><b>Export PNG.</b> Save the whole structure on white at any zoom level, including the C and H labels and parent numbers you have turned on. Check <strong>IUPAC name &amp; formula</strong> to print both below the structure. You can keep the answer hidden on screen. If the name cannot be verified, uncheck the box to export the drawing alone.</p>
