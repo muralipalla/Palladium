@@ -19,56 +19,57 @@
 <path id='g1-108' d='M1.933-.478V-6.436C1.933-6.755 1.863-6.914 1.455-6.914H1.086C.727-6.914 .608-6.804 .608-6.436V-.478C.608-.12 .717 0 1.086 0H1.455C1.833 0 1.933-.13 1.933-.478Z'/>
 <path id='g0-51' d='M3.873-1.363C3.873-2.024 3.347-2.63 2.534-2.805C3.164-3.029 3.634-3.571 3.634-4.208S2.917-5.3 2.088-5.3C1.235-5.3 .59-4.838 .59-4.232C.59-3.937 .789-3.81 .996-3.81C1.243-3.81 1.403-3.985 1.403-4.216C1.403-4.511 1.148-4.623 .972-4.631C1.307-5.069 1.921-5.093 2.064-5.093C2.271-5.093 2.877-5.029 2.877-4.208C2.877-3.65 2.646-3.316 2.534-3.188C2.295-2.941 2.112-2.925 1.626-2.893C1.474-2.885 1.411-2.877 1.411-2.774C1.411-2.662 1.482-2.662 1.618-2.662H2.016C2.646-2.662 3.045-2.2 3.045-1.363C3.045-.367 2.479-.072 2.056-.072C1.618-.072 1.02-.231 .741-.654C1.028-.654 1.227-.837 1.227-1.1C1.227-1.355 1.044-1.538 .789-1.538C.574-1.538 .351-1.403 .351-1.084C.351-.327 1.164 .167 2.072 .167C3.132 .167 3.873-.566 3.873-1.363Z'/>
 </defs>
+<rect x='-72.997' y='-109.493' width='242.438' height='85.822' fill='#000'/>
 <g id='page31'>
-<path d='M-28.434-98.719V-63.852L6.715-43.441L41.863-63.852L77.016-43.441L112.164-63.852L147.316-43.441' stroke='#b22e36' fill='none' stroke-width='.996' stroke-linecap='round' stroke-linejoin='round'/>
-<path d='M-24.184-66.688L7-48.828M-28.434-63.852L-63.586-43.441' stroke='#b22e36' fill='none' stroke-width='.996' stroke-miterlimit='10' stroke-linecap='round' stroke-linejoin='round'/>
-<path d='M-35.184-94.902H-11.727V-106.504H-35.184Z' fill='#fff'/>
-<g fill='#b22e36' transform='matrix(1 0 0 1 -5.552 -54.291)'>
+<path d='M-28.434-98.719V-63.852L6.715-43.441L41.863-63.852L77.016-43.441L112.164-63.852L147.316-43.441' stroke='#fff' fill='none' stroke-width='1.68' stroke-linecap='round' stroke-linejoin='round'/>
+<path d='M-24.184-66.688L7-48.828M-28.434-63.852L-63.586-43.441' stroke='#fff' fill='none' stroke-width='1.68' stroke-miterlimit='10' stroke-linecap='round' stroke-linejoin='round'/>
+<path d='M-35.184-94.902H-11.727V-106.504H-35.184Z' fill='#000'/>
+<g fill='#ffe047' stroke='#ffe047' stroke-width='.30' stroke-linejoin='round' transform='matrix(1 0 0 1 -5.552 -54.291)'>
 <use x='-28.435' y='-43.442' xlink:href='#g2-67'/>
 <use x='-20.768' y='-43.442' xlink:href='#g2-72'/>
 <use x='-12.101' y='-41.805' xlink:href='#g0-51'/>
 </g>
-<path d='M142.996-37.641H166.453V-49.242H142.996Z' fill='#fff'/>
-<g fill='#b22e36' transform='matrix(1 0 0 1 172.625 2.97)'>
+<path d='M142.996-37.641H166.453V-49.242H142.996Z' fill='#000'/>
+<g fill='#ffe047' stroke='#ffe047' stroke-width='.30' stroke-linejoin='round' transform='matrix(1 0 0 1 172.625 2.97)'>
 <use x='-28.435' y='-43.442' xlink:href='#g2-67'/>
 <use x='-20.768' y='-43.442' xlink:href='#g2-72'/>
 <use x='-12.101' y='-41.805' xlink:href='#g0-51'/>
 </g>
-<path d='M-70.008-38.457H-57.164V-48.426H-70.008Z' fill='#fff'/>
-<g fill='#164cb0' transform='matrix(1 0 0 1 -40.378 3.788)'>
+<path d='M-70.008-38.457H-57.164V-48.426H-70.008Z' fill='#000'/>
+<g fill='#ffe047' stroke='#ffe047' stroke-width='.30' stroke-linejoin='round' transform='matrix(1 0 0 1 -40.378 3.788)'>
 <use x='-28.435' y='-43.442' xlink:href='#g2-67'/>
 <use x='-20.768' y='-43.442' xlink:href='#g2-108'/>
 </g>
-<path d='M41.863-63.852L38.465-92.766H45.266Z' fill='#164cb0'/>
-<path d='M35.441-95.719H48.289V-105.688H35.441Z' fill='#fff'/>
-<g fill='#164cb0' transform='matrix(1 0 0 1 65.073 -53.473)'>
+<path d='M41.863-63.852L38.465-92.766H45.266Z' fill='#fff'/>
+<path d='M35.441-95.719H48.289V-105.688H35.441Z' fill='#000'/>
+<g fill='#ffe047' stroke='#ffe047' stroke-width='.30' stroke-linejoin='round' transform='matrix(1 0 0 1 65.073 -53.473)'>
 <use x='-28.435' y='-43.442' xlink:href='#g2-67'/>
 <use x='-20.768' y='-43.442' xlink:href='#g2-108'/>
 </g>
-<path d='M110.18-63V-97.301M114.148-63V-97.301' stroke='#b22e36' fill='none' stroke-width='.996' stroke-miterlimit='10' stroke-linecap='round' stroke-linejoin='round'/>
-<path d='M106.637-95.719H117.695V-105.688H106.637Z' fill='#fff'/>
-<g fill='#164cb0' transform='matrix(1 0 0 1 136.267 -53.473)'>
+<path d='M110.18-63V-97.301M114.148-63V-97.301' stroke='#fff' fill='none' stroke-width='1.68' stroke-miterlimit='10' stroke-linecap='round' stroke-linejoin='round'/>
+<path d='M106.637-95.719H117.695V-105.688H106.637Z' fill='#000'/>
+<g fill='#ffe047' stroke='#ffe047' stroke-width='.30' stroke-linejoin='round' transform='matrix(1 0 0 1 136.267 -53.473)'>
 <use x='-28.435' y='-43.442' xlink:href='#g2-79'/>
 </g>
-<g fill='#036956' transform='matrix(1 0 0 1 176.412 16.782)'>
+<g fill='#ff5959' stroke='#ff5959' stroke-width='.30' stroke-linejoin='round' transform='matrix(1 0 0 1 176.412 16.782)'>
 <use x='-28.435' y='-43.442' xlink:href='#g1-49'/>
 </g>
-<g fill='#036956' transform='matrix(1 0 0 1 137.861 -3.911)'>
+<g fill='#ff5959' stroke='#ff5959' stroke-width='.30' stroke-linejoin='round' transform='matrix(1 0 0 1 137.861 -3.911)'>
 <use x='-28.435' y='-43.442' xlink:href='#g1-50'/>
 </g>
-<g fill='#036956' transform='matrix(1 0 0 1 102.71 14.798)'>
+<g fill='#ff5959' stroke='#ff5959' stroke-width='.30' stroke-linejoin='round' transform='matrix(1 0 0 1 102.71 14.798)'>
 <use x='-28.435' y='-43.442' xlink:href='#g1-51'/>
 </g>
-<g fill='#036956' transform='matrix(1 0 0 1 67.56 -3.911)'>
+<g fill='#ff5959' stroke='#ff5959' stroke-width='.30' stroke-linejoin='round' transform='matrix(1 0 0 1 67.56 -3.911)'>
 <use x='-28.435' y='-43.442' xlink:href='#g1-52'/>
 </g>
-<g fill='#036956' transform='matrix(1 0 0 1 32.41 14.798)'>
+<g fill='#ff5959' stroke='#ff5959' stroke-width='.30' stroke-linejoin='round' transform='matrix(1 0 0 1 32.41 14.798)'>
 <use x='-28.435' y='-43.442' xlink:href='#g1-53'/>
 </g>
-<g fill='#036956' transform='matrix(1 0 0 1 -2.74 -3.911)'>
+<g fill='#ff5959' stroke='#ff5959' stroke-width='.30' stroke-linejoin='round' transform='matrix(1 0 0 1 -2.74 -3.911)'>
 <use x='-28.435' y='-43.442' xlink:href='#g1-54'/>
 </g>
-<g fill='#036956' transform='matrix(1 0 0 1 -18.614 -53.801)'>
+<g fill='#ff5959' stroke='#ff5959' stroke-width='.30' stroke-linejoin='round' transform='matrix(1 0 0 1 -18.614 -53.801)'>
 <use x='-28.435' y='-43.442' xlink:href='#g1-55'/>
 </g>
 </g>
