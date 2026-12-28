@@ -8,12 +8,12 @@
   <title>Organic Molecule Builder | Palladium</title>
   <link rel="canonical" href="https://muralipalla.github.io/Palladium/chemistry/molecule-builder/">
   <link rel="stylesheet" href="../../css/style.css?v=midnight-1">
-  <link rel="stylesheet" href="builder.css?v=layout-1">
+  <link rel="stylesheet" href="builder.css?v=caption-1">
   <script defer src="../../vendor/openchemlib/openchemlib-minimal.js"></script>
   <script defer src="molecule.js?v=layout-1"></script>
-  <script defer src="drawing.js?v=layout-1"></script>
+  <script defer src="drawing.js?v=caption-1"></script>
   <script defer src="naming.js"></script>
-  <script defer src="builder.js?v=layout-1"></script>
+  <script defer src="builder.js?v=caption-1"></script>
   <script defer src="../../js/site-analytics.js"></script>
 </head>
 <body class="midnight-theme">
@@ -93,7 +93,13 @@
             <strong>Loading drawing tools…</strong>
             <span></span>
           </div>
-          <button id="export" title="Save the whole structure on white" disabled><svg aria-hidden="true"><use href="#download"/></svg>Export PNG</button>
+          <div class="png-tools" role="group" aria-label="PNG export">
+            <button id="export" title="Save the whole structure on white" disabled><svg aria-hidden="true"><use href="#download"/></svg><span>Export PNG</span></button>
+            <label title="Include the IUPAC name and molecular formula below the structure">
+              <input type="checkbox" id="caption" aria-label="Include IUPAC name and molecular formula in PNG" disabled>
+              <span>IUPAC name &amp; formula</span>
+            </label>
+          </div>
           <div class="zoom">
             <button id="minus" title="Zoom out" aria-label="Zoom out">−</button>
             <button id="center" title="Fit drawing" aria-label="Fit drawing"><svg><use href="#fit"/></svg></button>
@@ -134,7 +140,7 @@
     <p><b>Build a chain.</b> Click or tap once to place a carbon. Tap empty space to extend the chain from the green highlight. To branch, select an earlier carbon, then tap where the branch should end. Drag from one atom to another to close a ring.</p>
     <p><b>Finish drawing.</b> Tap <strong>Finish Drawing</strong> below the canvas, right-click the canvas or press <kbd>Esc</kbd>. Revealing the name also finishes the drawing. Tapping empty space leaves your molecule unchanged.</p>
     <p><b>Check the layout.</b> Finishing uses <a href="https://github.com/cheminfo/openchemlib-js">OpenChemLib</a> to even out bond lengths and tidy rings. Open chains typically zigzag at 120°, including at ordinary double bonds. Triple-bond segments are straight. These angles are drawing conventions. Use <strong>Original sketch</strong> and <strong>Tidy layout</strong> to compare the two views before editing again.</p>
-    <p><b>Export PNG.</b> Save the whole structure on a white background at any zoom level. The image includes the C and H labels and parent numbers you have turned on. It leaves out the grid, controls and name.</p>
+    <p><b>Export PNG.</b> Save the whole structure on white at any zoom level, including the C and H labels and parent numbers you have turned on. Check <strong>IUPAC name &amp; formula</strong> to print both below the structure. You can keep the answer hidden on screen. If the name cannot be verified, uncheck the box to export the drawing alone.</p>
     <p><b>Resume.</b> Click or tap an atom to start a single bond from it. You can also choose a tool to edit the drawing.</p>
     <p><b>On a phone or tablet,</b> use the tabs above the canvas to choose bonds, rings, groups or halogens. A single tap works like a click. Use the curved arrow pointing left to undo.</p>
     <p><b>Change a bond.</b> Choose Single, Double or Triple, then click a bond or draw a new one. The editor fills unused valences with hydrogen. Turn on Show C &amp; H to check them.</p>

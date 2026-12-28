@@ -26,13 +26,23 @@ async function check(browser, touch) {
     const { e, f } = node.transform.baseVal.getItem(0).matrix;
     return { x: e, y: f };
   }));
-  const exportPNG = async () => {
+  // Record the exact text painted into the real downloads, including subscripts.
+  await page.evaluate(() => {
+    const paint = CanvasRenderingContext2D.prototype.fillText;
+    window.pngText = [];
+    CanvasRenderingContext2D.prototype.fillText = function (text, ...args) {
+      window.pngText.push(text);
+      return paint.call(this, text, ...args);
+    };
+  });
+  const exportPNG = async (expectedText = []) => {
     const [download] = await Promise.all([page.waitForEvent("download"), press("#export")]);
     assert.match(download.suggestedFilename(), /\.png$/);
     const data = fs.readFileSync(await download.path());
     assert.equal(data.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
     const longest = Math.max(data.readUInt32BE(16), data.readUInt32BE(20));
     assert.ok(longest >= 1500 && longest <= 3200);
+    assert.deepEqual(await page.evaluate(() => window.pngText.splice(0)), expectedText);
     return data;
   };
   const atom = async i => {
@@ -60,6 +70,8 @@ async function check(browser, touch) {
 
   assert.ok(await page.isDisabled("#finish"));
   assert.ok(await page.isDisabled("#export"));
+  assert.ok(await page.isDisabled("#caption"));
+  assert.ok(!await page.isChecked("#caption"));
   await draw(-80, 20);
   await draw(-23, -37);
   await draw(80, 20);
@@ -136,6 +148,13 @@ async function check(browser, touch) {
     else await button.click();
     assert.ok(await page.isHidden("#answer"));
     assert.equal(await formula(), expected);
+    const original = await positions();
+    await press(".png-tools label");
+    await exportPNG([name, expected]);
+    assert.ok(await page.isHidden("#answer"), "saving a caption should keep the answer hidden");
+    assert.equal(await mode(), "1");
+    assert.deepEqual(await positions(), original);
+    await press(".png-tools label");
     await press("#reveal");
     await page.waitForSelector("#answer:visible");
     assert.equal(await page.textContent("#name"), name);
@@ -149,8 +168,13 @@ async function check(browser, touch) {
   await page.waitForSelector("#answer:visible");
   await press(".bar label");
   const numbered = await exportPNG();
+  await press("#caption");
+  const captioned = await exportPNG(["2-methylprop-2-en-1-amine", "C₄H₉N"]);
+  assert.ok(captioned.readUInt32BE(20) > numbered.readUInt32BE(20), "allow space below the drawing for the caption");
   await press("#plus");
   await press("#plus");
+  assert.ok(captioned.equals(await exportPNG(["2-methylprop-2-en-1-amine", "C₄H₉N"])));
+  await press("#caption");
   assert.ok(numbered.equals(await exportPNG()), "zoom must not change the PNG");
   await press("#numbers");
   const labelled = await exportPNG();
@@ -159,8 +183,18 @@ async function check(browser, touch) {
   assert.ok(!labelled.equals(await exportPNG()), "the label switch should affect the PNG");
   assert.equal(await page.textContent("#name"), "2-methylprop-2-en-1-amine");
   assert.equal(await mode(), "finished");
+  await press("#clear");
+  await draw(-60, 0);
+  await draw(60, 0);
+  await press('[data-tool="erase"]');
+  await draw(0, 0);
+  await press("#caption");
+  await press("#export");
+  assert.match(await page.textContent("#hint"), /Join the fragments/);
+  await press("#caption");
+  await exportPNG();
   assert.deepEqual(errors, []);
-  console.log((touch ? "Touch" : "Desktop") + " passed layout, restore, resume, branch, history, clear, names and PNG downloads.");
+  console.log((touch ? "Touch" : "Desktop") + " passed layout, restore, resume, branch, history, names, plain and captioned PNGs.");
   await page.close();
 }
 

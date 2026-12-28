@@ -93,9 +93,14 @@ button[aria-pressed="true"]:enabled, .tools button[aria-pressed="true"]:enabled 
 .empty svg { width: 160px; margin-bottom: 13px; color: #739ac1; }
 .empty strong { font-size: clamp(1.05rem, 2vw, 1.32rem); letter-spacing: -.02em; font-weight: 630; }
 .empty span { color: var(--muted); font-size: .92rem; }
-.zoom, #export { position: absolute; bottom: 13px; border: 1px solid var(--line); border-radius: 9px; background: #10263e; }
+.zoom, .png-tools { position: absolute; bottom: 13px; border: 1px solid var(--line); border-radius: 9px; background: #10263e; }
 .zoom { right: 14px; }
-#export { left: 14px; min-height: 38px; padding: 8px 12px; font-size: .85rem; font-weight: 600; }
+.png-tools { display: flex; left: 14px; max-width: calc(100% - 150px); }
+.png-tools label { padding: 4px 12px; font-size: .81rem; line-height: 1.25; text-wrap: balance; border-left: 1px solid var(--line); }
+.png-tools label:has(:disabled) { opacity: .55; cursor: default; }
+.png-tools label:has(:checked) { color: var(--mint); }
+#caption, #numbers { accent-color: var(--mint); margin: 0; width: 15px; height: 15px; flex: none; cursor: inherit; }
+#export { flex: none; min-height: 36px; padding: 8px 12px; font-size: .85rem; font-weight: 600; }
 #export:enabled:hover { background: #1d4266; border-color: #6287ac; }
 .zoom button { border-radius: 7px; width: 37px; height: 36px; font-size: 1.24rem; }
 .drawing-status {
@@ -125,7 +130,6 @@ output, #name { font-size: 1.35rem; line-height: 1.22; font-weight: 650; overflo
 #name { color: var(--mint); }
 #other { display: block; color: var(--muted); margin-top: 2px; }
 #numbering { font-size: .8rem; width: fit-content; margin-top: 6px; }
-#numbers { accent-color: var(--mint); margin: 0; width: 15px; height: 15px; }
 #reveal {
   margin-left: auto; min-height: 48px; padding: 11px 21px; font-weight: 700; flex-shrink: 0;
   background: var(--mint); color: #06272d; border-radius: 10px; letter-spacing: -.015em;
@@ -184,7 +188,7 @@ dialog button { float: right; font-size: 1.6rem; line-height: 1; }
   .editor { grid-template-rows: auto clamp(265px, 42svh, 430px) auto auto; }
   .bar { padding: 5px 9px; }
   #finish, #layout, #export { min-height: 44px; }
-  .zoom button { height: 42px; }
+  .zoom button { height: 44px; }
   .bar button span { display: inline; }
   .result { min-height: 75px; flex-wrap: wrap; }
   #answer { order: 3; width: 100%; padding: 11px 0 0; border: none; border-top: 1px solid var(--line); }
@@ -207,7 +211,9 @@ dialog button { float: right; font-size: 1.6rem; line-height: 1; }
   .empty svg { width: 115px; margin-bottom: 5px; }
   .empty span { font-size: .8rem; }
   .zoom { bottom: 7px; right: 7px; }
-  #export { bottom: 7px; left: 7px; font-size: .78rem; padding-inline: 9px; }
+  .png-tools { bottom: 7px; left: 7px; max-width: calc(100% - 134px); }
+  .png-tools label { padding-inline: 6px; gap: 5px; font-size: .75rem; }
+  #export { font-size: .78rem; padding-inline: 9px; }
   .drawing-status { gap: 9px; padding: 7px 9px; }
   #hint { font-size: .78rem; gap: 6px; }
   #hint::before { display: none; }
@@ -218,6 +224,13 @@ dialog button { float: right; font-size: 1.6rem; line-height: 1; }
   #examples { grid-template-columns: repeat(2,minmax(0,1fr)); }
   #examples button { font-size: .8rem; }
   .examples { margin: 15px 0; }
+}
+@media (max-width: 374px) {
+  #export svg { display: none; }
+  #export { padding-inline: 4px; }
+  .png-tools label { padding-inline: 4px; font-size: .72rem; gap: 4px; }
+  .png-tools { max-width: calc(100% - 125px); }
+  .zoom button { width: 34px; }
 }
 @media (max-width: 365px) {
   .bar button { padding: 7px; }
