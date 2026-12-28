@@ -26,6 +26,7 @@ button {
   border: 1px solid transparent; border-radius: 8px; padding: 8px; touch-action: manipulation;
 }
 button:disabled { opacity: .42; cursor: default; }
+button[hidden] { display: none; }
 button svg, a svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 #guide, .tools button, #examples button { background: #132f4f; border-color: #31506e; }
 #guide { padding: 9px 14px; }
@@ -92,7 +93,10 @@ button[aria-pressed="true"]:enabled, .tools button[aria-pressed="true"]:enabled 
 .empty svg { width: 160px; margin-bottom: 13px; color: #739ac1; }
 .empty strong { font-size: clamp(1.05rem, 2vw, 1.32rem); letter-spacing: -.02em; font-weight: 630; }
 .empty span { color: var(--muted); font-size: .92rem; }
-.zoom { position: absolute; right: 14px; bottom: 13px; border: 1px solid var(--line); border-radius: 9px; background: #10263e; }
+.zoom, #export { position: absolute; bottom: 13px; border: 1px solid var(--line); border-radius: 9px; background: #10263e; }
+.zoom { right: 14px; }
+#export { left: 14px; min-height: 38px; padding: 8px 12px; font-size: .85rem; font-weight: 600; }
+#export:enabled:hover { background: #1d4266; border-color: #6287ac; }
 .zoom button { border-radius: 7px; width: 37px; height: 36px; font-size: 1.24rem; }
 .drawing-status {
   display: flex; align-items: center; justify-content: space-between; gap: 14px;
@@ -102,11 +106,13 @@ button[aria-pressed="true"]:enabled, .tools button[aria-pressed="true"]:enabled 
   font-size: .87rem; color: #bdd3e7; line-height: 1.4;
   display: flex; align-items: center; gap: 11px;
 }
-#finish {
+#finish, #layout {
   flex: none; min-height: 42px; padding: 8px 15px; font-size: .91rem; font-weight: 650;
   color: var(--mint); border-color: #4ebba8; background: #103f45;
 }
 #finish:enabled:hover { background: #155555; border-color: var(--mint); }
+#layout { background: #132f4f; border-color: #386084; color: #cde3fa; }
+#layout:hover { background: #1d4266; border-color: #6287ac; }
 #finish.finished { opacity: 1; border-color: transparent; background: transparent; }
 #hint::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--mint); flex: none; }
 #hint.warning { color: #ffce88; }
@@ -177,7 +183,8 @@ dialog button { float: right; font-size: 1.6rem; line-height: 1; }
   #groups b { font-size: .85rem; }
   .editor { grid-template-rows: auto clamp(265px, 42svh, 430px) auto auto; }
   .bar { padding: 5px 9px; }
-  #finish { min-height: 44px; }
+  #finish, #layout, #export { min-height: 44px; }
+  .zoom button { height: 42px; }
   .bar button span { display: inline; }
   .result { min-height: 75px; flex-wrap: wrap; }
   #answer { order: 3; width: 100%; padding: 11px 0 0; border: none; border-top: 1px solid var(--line); }
@@ -200,11 +207,12 @@ dialog button { float: right; font-size: 1.6rem; line-height: 1; }
   .empty svg { width: 115px; margin-bottom: 5px; }
   .empty span { font-size: .8rem; }
   .zoom { bottom: 7px; right: 7px; }
+  #export { bottom: 7px; left: 7px; font-size: .78rem; padding-inline: 9px; }
   .drawing-status { gap: 9px; padding: 7px 9px; }
   #hint { font-size: .78rem; gap: 6px; }
   #hint::before { display: none; }
-  #finish { font-size: .8rem; gap: 5px; padding-inline: 9px; }
-  #finish svg { width: 17px; }
+  #finish, #layout { font-size: .8rem; gap: 5px; padding-inline: 9px; }
+  #finish svg, #layout svg { width: 17px; }
   .result { padding: 12px; gap: 8px; }
   #reveal { font-size: .84rem; min-height: 44px; padding-inline: 10px; }
   #examples { grid-template-columns: repeat(2,minmax(0,1fr)); }

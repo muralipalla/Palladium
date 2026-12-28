@@ -6,6 +6,7 @@ const vm = require("node:vm");
 const root = path.join(__dirname, "..");
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
 const context = vm.createContext({
+  OCL: require("../vendor/openchemlib/openchemlib-minimal.js"),
   self: { location: { href: "file:///" } }, window: {}, TextDecoder, TextEncoder, atob,
   Blob, Response, Request, URL, WebAssembly, DecompressionStream, structuredClone, console
 });
@@ -18,6 +19,26 @@ const start = key => M.place(M.empty(), key, origin, -1, -1);
 const attach = (m, group, i) => M.place(m, group, null, i, -1);
 const fuse = (m, key, edge) => M.place(m, key, null, -1, edge);
 
+function checkLayout(m, label) {
+  const before = JSON.stringify(m);
+  const tidy = M.tidy(m);
+  assert.equal(JSON.stringify(m), before, label + " must preserve the sketch");
+  assert.equal(JSON.stringify(M.toIR(tidy)), JSON.stringify(M.toIR(m)), label + " atom order, hydrogens and connectivity");
+  assert.equal(tidy.active, m.active);
+  for (const { a, b } of tidy.bonds) {
+    const size = M.distance(tidy.atoms[a], tidy.atoms[b]);
+    assert.ok(Math.abs(size - M.length) < .1, label + " bond length " + size);
+  }
+  return tidy;
+}
+
+function checkAngle(m, a, i, b, expected) {
+  const [u, p, v] = [a, i, b].map(j => m.atoms[j]);
+  const dot = (u.x - p.x) * (v.x - p.x) + (u.y - p.y) * (v.y - p.y);
+  const cosine = dot / (M.distance(u, p) * M.distance(v, p));
+  assert.ok(Math.abs(cosine - Math.cos(expected * Math.PI / 180)) < 1e-5, "expected angle " + expected);
+}
+
 async function run() {
   const engine = await context.loadNazuchem();
   const name = m => context.checkedName(engine, M.toIR(m));
@@ -25,6 +46,7 @@ async function run() {
     assert.ok(M.connected(m), target);
     assert.ok(M.hydrogens(m).every(n => n >= 0), target);
     assert.equal(M.formula(m), formula, target);
+    checkLayout(m, target);
     assert.equal(name(m).name, target);
   };
   // Attach each group to a single carbon. Its implicit H count falls by
@@ -43,6 +65,30 @@ async function run() {
     ester: ["ethyl ethanoate", "C₄H₈O₂"], amine: ["2-methylprop-2-en-1-amine", "C₄H₉N"]
   };
   for (const [key, expected] of Object.entries(examples)) expect(M.example(key), ...expected);
+  // Start with deliberately uneven lengths and nonstandard bends.
+  for (const [orders, angles] of [
+    [[1, 1, 1], [120, 120]], [[1, 2, 1], [120, 120]], [[1, 3, 1], [180, 180]],
+    [[1, 2, 2, 1], [120, 180, 120]]
+  ]) {
+    const rough = M.empty();
+    M.add(rough, origin);
+    orders.forEach((order, i) => M.add(rough, { x: 45 * (i + 1) ** 1.5, y: i % 2 ? 14 : 60 }, "C", i, order));
+    const tidy = checkLayout(rough, orders.join("-"));
+    angles.forEach((degrees, i) => checkAngle(tidy, i, i + 1, i + 2, degrees));
+  }
+  const alkene = M.tidy(M.example("amine"));
+  for (const [a, b] of [[0, 2], [2, 4], [4, 0]]) checkAngle(alkene, a, 1, b, 120);
+  for (const sign of [1, -1]) {
+    const rough = M.empty();
+    M.add(rough, { x: -52, y: 46 });
+    M.add(rough, origin, "C", 0);
+    M.add(rough, { x: 120, y: 0 }, "C", 1, 2);
+    M.add(rough, { x: 185, y: 90 * sign }, "C", 2);
+    const [a, b, c, d] = checkLayout(rough, "but-2-ene").atoms;
+    const side = p => Math.sign((c.x - b.x) * (p.y - b.y) - (c.y - b.y) * (p.x - b.x));
+    assert.equal(side(a) * side(d), sign, "preserve the relative sides of a drawn double bond");
+  }
+  checkAngle(M.tidy(start("CN")), 0, 1, 2, 180);
   assert.equal(name(M.example("ester")).other, "ethyl acetate");
   // Carbonyl carbon is C1 in the ester. In the amine number from the NH2 end.
   assert.deepEqual([...name(M.example("ester")).locants], ["2", "1", "", "", "", ""]);
@@ -51,7 +97,14 @@ async function run() {
     r3: ["cyclopropane", "C₃H₆"], r4: ["cyclobutane", "C₄H₈"], r5: ["cyclopentane", "C₅H₁₀"],
     r6: ["cyclohexane", "C₆H₁₂"], benzene: ["benzene", "C₆H₆"]
   };
-  for (const [key, expected] of Object.entries(rings)) expect(start(key), ...expected);
+  for (const [key, expected] of Object.entries(rings)) {
+    const ring = start(key);
+    ring.atoms[0].x += 55;
+    const clean = checkLayout(ring, key);
+    const n = clean.atoms.length;
+    for (let i = 0; i < n; i++) checkAngle(clean, (i + n - 1) % n, i, (i + 1) % n, (n - 2) * 180 / n);
+    expect(clean, ...expected);
+  }
   const benzene = start("benzene");
   for (let i = 0; i < 6; i++) expect(fuse(benzene, "benzene", i), "naphthalene", "C₁₀H₈");
   expect(attach(benzene, "OH", 3), "phenol", "C₆H₆O");
@@ -72,6 +125,7 @@ async function run() {
   assert.throws(() => attach(pair, "O", 0), /valence/);
   M.erase(pair, -1, 0);
   assert.ok(!M.connected(pair));
+  assert.equal(M.tidy(pair), pair, "do not join separate fragments");
   M.erase(pair, 0, -1);
   expect(pair, "methane", "CH₄");
 
@@ -106,8 +160,9 @@ async function run() {
       assert.equal(m.atoms.length, q.carbons);
       assert.equal(M.hydrogens(m).reduce((sum, n) => sum + n, 0), q.hydrogens);
     }
-    assert.equal(name(m).name, q.name);
+    m.atoms.forEach((p, i) => Object.assign(p, { x: 71 * i, y: 37 * (i % 3) }));
+    assert.equal(name(checkLayout(m, q.name)).name, q.name);
   }
-  console.log("Passed groups, examples, rings, valence, graph identity and " + seen.size + " practice structures.");
+  console.log("Passed layout, angles, groups, examples, rings, valence, graph identity and " + seen.size + " practice structures.");
 }
 run().catch(error => { console.error(error); process.exitCode = 1; });
