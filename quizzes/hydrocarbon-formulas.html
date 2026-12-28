@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#06162f">
-  <meta name="description" content="Read 30 skeletal drawings of alkanes, alkenes and alkynes. Choose each condensed structural formula and enter its molecular formula.">
+  <meta name="description" content="Read 30 skeletal drawings of alkanes, alkenes and alkynes. Enter each molecular formula, then choose the condensed structural formula.">
   <title>Hydrocarbon Formulas Quiz | Chemistry Quizzes | Palladium</title>
   <link rel="canonical" href="https://muralipalla.github.io/Palladium/quizzes/hydrocarbon-formulas.html">
   <link rel="stylesheet" href="../css/midnight.css">
   <link rel="stylesheet" href="../styles/maths_vector_quiz.css?v=midnight-1">
   <link rel="stylesheet" href="../styles/quiz-timer.css?v=midnight-1">
   <link rel="stylesheet" href="../css/practice-rewards.css?v=midnight-1">
-  <link rel="stylesheet" href="../styles/hydrocarbon-quiz.css?v=contrast-1">
+  <link rel="stylesheet" href="../styles/hydrocarbon-quiz.css?v=skills-2">
   <script defer src="../js/site-analytics.js"></script>
 </head>
 <body class="midnight-theme" data-quiz-id="hydrocarbon-formulas-v1" data-mode="formulas">
@@ -28,7 +28,7 @@
     <header class="quiz-heading">
       <p class="eyebrow">Organic chemistry · 30 questions</p>
       <h1>Hydrocarbon Formulas</h1>
-      <p class="intro">Choose the condensed structural formula and enter the molecular formula. Each part earns one mark.</p>
+      <p class="intro">Enter the molecular formula from the drawing, then choose the condensed structural formula. Each part earns one mark.</p>
       <div class="study-links">
         <a href="hydrocarbon-names.html">Hydrocarbon Names Quiz</a>
         <a href="../chemistry/concepts/organic-nomenclature.html">Nomenclature notes</a>
@@ -37,8 +37,9 @@
     <div class="tools">
       <details>
         <summary>How to read a drawing</summary>
-        <p>Each line end, corner and junction represents a carbon atom. Parallel lines show a double or triple bond between the same two atoms. Count both ends of a triple bond even when the chain runs straight through it.</p>
-        <p>For each carbon, subtract the total bond order to neighbouring carbons from four. The remainder is its hydrogen count. Parentheses show branches in a condensed formula. Count every atom, including those inside parentheses, for the molecular formula.</p>
+        <p>Each line end, corner and junction represents one carbon atom, even where four bonds meet. Parallel lines show a double or triple bond between the same two atoms. Count both ends of a triple bond even when the chain runs straight through it.</p>
+        <p><strong>Count the atoms.</strong> At each carbon, count a single bond as 1, a double bond as 2 and a triple bond as 3. Subtract the total from 4 to find that carbon’s hydrogen count. Add the counts across the whole drawing.</p>
+        <p><strong>Trace the connections.</strong> Follow the chain from either end. Groups in consecutive parentheses all branch from the same preceding chain carbon. A subscript after a closing parenthesis repeats the whole group. Isomers have the same molecular formula, so check where each branch and multiple bond sits.</p>
         <p>Both quizzes use the same 10 alkanes, 10 alkenes and 10 alkynes. The order changes within each level.</p>
       </details>
       <details>
@@ -49,26 +50,28 @@
     <section class="quiz-card" aria-label="Hydrocarbon Formulas quiz">
       <p id="loadStatus" class="screen" role="status">Loading the quiz…</p>
       <section id="quizScreen" class="screen" hidden>
-        <div class="quiz-meta"><span id="progress" aria-live="polite"></span><span id="level"></span></div>
+        <div class="quiz-meta"><span id="progress" aria-live="polite"></span><span id="step"></span><span id="level"></span></div>
         <div class="progress-track" aria-hidden="true"><div id="progressBar" class="progress-bar"></div></div>
-        <h2 id="question" tabindex="-1">Which condensed structural formula matches this drawing?</h2>
+        <h2 id="question" tabindex="-1">What is the molecular formula of this hydrocarbon?</h2>
         <div id="structure" class="drawing"></div>
         <details class="quiz-hint">
-          <summary>Hint · Show carbon positions</summary>
+          <summary>Hint · Mark the carbons</summary>
           <p id="hint"></p>
         </details>
-        <div class="options" id="options" role="group" aria-labelledby="question"></div>
-        <div class="molecular">
-          <div><h3 id="formulaTitle">Molecular formula</h3><p id="entryTip">Enter the numbers of carbon and hydrogen atoms.</p></div>
+        <div class="molecular" id="molecular">
+          <div><h3 id="formulaTitle">Enter the carbon and hydrogen counts</h3><p id="entryTip">Check both numbers. You can’t change them after you show the choices.</p></div>
           <div class="atom-counts" role="group" aria-labelledby="formulaTitle" aria-describedby="entryTip">
-            <label>C<input type="text" inputmode="numeric" autocomplete="off" id="carbons" aria-label="Carbon atoms" pattern="[0-9]{1,2}" maxlength="2" placeholder="?"></label>
-            <label>H<input type="text" inputmode="numeric" autocomplete="off" id="hydrogens" aria-label="Hydrogen atoms" pattern="[0-9]{1,2}" maxlength="2" placeholder="?"></label>
+            <label>C<input type="text" inputmode="numeric" enterkeyhint="next" autocomplete="off" id="carbons" aria-label="Carbon atoms" pattern="[0-9]{1,2}" maxlength="2" placeholder="?"></label>
+            <label>H<input type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" id="hydrogens" aria-label="Hydrogen atoms" pattern="[0-9]{1,2}" maxlength="2" placeholder="?"></label>
           </div>
         </div>
+        <p id="savedFormula" hidden>Your formula <strong id="enteredFormula"></strong> · Locked</p>
+        <div class="options" id="options" role="group" aria-labelledby="question" hidden></div>
         <div class="quiz-navigation">
           <button id="prevBtn" type="button" class="action-button secondary">Previous</button>
           <span id="quizStatus" role="status"></span>
-          <button id="nextBtn" type="button" class="action-button">Next</button>
+          <button id="showChoicesBtn" type="button" class="action-button" aria-controls="options" aria-describedby="entryTip">Show choices</button>
+          <button id="nextBtn" type="button" class="action-button" hidden>Next</button>
           <button id="submitBtn" type="button" class="action-button" hidden>Submit</button>
         </div>
         <p id="feedback" role="alert"></p>
@@ -99,8 +102,8 @@
   <script defer src="../js/quiz-timer.js?v=stopwatch-1"></script>
   <script defer src="../js/progress-store.js?v=focus-rewards-1"></script>
   <script defer src="../js/practice-rewards.js?v=mugambo-comic-1"></script>
-  <script defer src="../js/hydrocarbon-bank.js"></script>
-  <script defer src="../js/hydrocarbon-drawing.js"></script>
-  <script defer src="../js/hydrocarbon-quiz.js"></script>
+  <script defer src="../js/hydrocarbon-bank.js?v=skills-2"></script>
+  <script defer src="../js/hydrocarbon-drawing.js?v=skills-2"></script>
+  <script defer src="../js/hydrocarbon-quiz.js?v=skills-2"></script>
 </body>
 </html>

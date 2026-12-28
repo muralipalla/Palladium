@@ -30,13 +30,14 @@
 
   function start() {
     // Shuffle within a level, preserving an easy start on every attempt.
-    questions = shuffled(window.Hydrocarbons)
-      .sort((a, b) => a.level - b.level)
-      .map(item => ({
-        ...item,
-        options: shuffled(item.choices.map(choice => choice[field])),
-        response: { choice: "", carbons: "", hydrogens: "" }
-      }));
+    questions = shuffled(window.Hydrocarbons).map(item => ({
+      ...item,
+      level: formulas ? item.formulaLevel : item.level,
+      hint: formulas ? item.formulaHint : item.hint,
+      explanation: formulas ? item.formulaExplanation : item.explanation,
+      options: shuffled(item.choices.map(choice => choice[field])),
+      response: { choice: "", carbons: "", hydrogens: "", locked: false }
+    })).sort((a, b) => a.level - b.level);
     index = 0;
     attemptId = window.ProgressStore?.createAttemptId();
     if (window.ProgressStore) window.ProgressStore.startTabTracking(questions.length);
@@ -49,7 +50,7 @@
   }
 
   function complete({ response }) {
-    return response.choice && inputs.every(input => validCount.test(response[input.id]));
+    return response.choice && (!formulas || response.locked);
   }
 
   function updateStatus() {
@@ -57,20 +58,22 @@
     byId("quizStatus").textContent = questions.filter(complete).length + " of " + questions.length + " answered";
   }
 
-  function showQuestion() {
-    const q = questions[index];
-    const last = index === questions.length - 1;
-    byId("quizScreen").dataset.molecule = q.id;
-    byId("progress").textContent = "Question " + (index + 1) + " of " + questions.length;
-    byId("progressBar").style.width = ((index + 1) / questions.length * 100) + "%";
-    byId("level").textContent = levels[q.level];
-    byId("structure").replaceChildren(window.drawHydrocarbon(q));
-    hint.open = false;
-    byId("hint").textContent = q.hint;
+  // Keep each chain carbon, its hydrogens and any attached branches together.
+  function condensedText(formula) {
+    const text = element("span", "", "condensed");
+    const groups = formula.split(/([=≡]?(?:HC|CH[₂₃]?|C)(?:\([CH₂₃]+\)₂?)*)/u).filter(Boolean);
+    for (const group of groups) {
+      if (text.childNodes.length) text.append(document.createElement("wbr"));
+      text.append(element("span", group));
+    }
+    return text;
+  }
+
+  function showOptions(q) {
     const buttons = q.options.map((option, i) => {
       const button = element("button", "", "option");
       button.type = "button";
-      button.append(element("span", "ABCD"[i], "option-letter"), element("span", option));
+      button.append(element("span", "ABCD"[i], "option-letter"), formulas ? condensedText(option) : element("span", option));
       button.addEventListener("click", () => {
         q.response.choice = option;
         reflectSelection();
@@ -87,10 +90,39 @@
     }
     reflectSelection();
     byId("options").replaceChildren(...buttons);
-    for (const input of inputs) input.value = q.response[input.id];
+  }
+
+  function showQuestion() {
+    const q = questions[index];
+    const last = index === questions.length - 1;
+    const counting = formulas && !q.response.locked;
+    byId("quizScreen").dataset.molecule = q.id;
+    byId("progress").textContent = "Question " + (index + 1) + " of " + questions.length;
+    byId("progressBar").style.width = ((index + 1) / questions.length * 100) + "%";
+    byId("level").textContent = levels[q.level];
+    byId("structure").replaceChildren(window.drawHydrocarbon(q));
+    hint.open = false;
+    byId("hint").textContent = q.hint;
+    if (formulas) {
+      byId("step").textContent = counting ? "Step 1 of 2" : "Step 2 of 2";
+      byId("question").textContent = counting
+        ? "What is the molecular formula of this hydrocarbon?"
+        : "Which condensed structural formula matches this drawing?";
+      byId("molecular").hidden = !counting;
+      byId("savedFormula").hidden = counting;
+      byId("enteredFormula").textContent = counting ? "" : molecular(q.response);
+      byId("showChoicesBtn").hidden = !counting;
+      for (const input of inputs) {
+        input.disabled = !counting;
+        input.value = q.response[input.id];
+      }
+    }
+    byId("options").hidden = counting;
+    if (counting) byId("options").replaceChildren();
+    else showOptions(q);
     byId("prevBtn").disabled = index === 0;
-    byId("nextBtn").hidden = last;
-    byId("submitBtn").hidden = !last;
+    byId("nextBtn").hidden = counting || last;
+    byId("submitBtn").hidden = counting || !last;
     updateStatus();
     byId("question").focus({ preventScroll: true });
     if (byId("quizScreen").getBoundingClientRect().top < 0) {
@@ -98,16 +130,25 @@
     }
   }
 
-  function requireAnswer() {
-    const q = questions[index];
-    if (complete(q)) return true;
-    if (!q.response.choice) {
-      byId("feedback").textContent = "Choose " + (formulas ? "a condensed structural formula." : "a name.");
-      byId("options").firstElementChild.focus();
-    } else {
-      byId("feedback").textContent = "Enter a positive whole number from 1 to 99 for each atom count.";
-      inputs.find(input => !validCount.test(input.value)).focus();
+  function lockCounts() {
+    const { response } = questions[index];
+    if (response.locked) return;
+    const invalid = inputs.find(input => !validCount.test(response[input.id]));
+    if (invalid) {
+      byId("feedback").textContent = "Enter a whole number from 1 to 99 for each atom count.";
+      invalid.focus();
+      return;
     }
+    // Seeing the choices can reveal the atom totals. Keep the first answer
+    // locked for the entire attempt, including visits via Previous.
+    response.locked = true;
+    showQuestion();
+  }
+
+  function requireAnswer() {
+    if (complete(questions[index])) return true;
+    byId("feedback").textContent = "Choose " + (formulas ? "a condensed structural formula." : "a name.");
+    byId("options").firstElementChild.focus();
     return false;
   }
 
@@ -137,22 +178,28 @@
     return { ...q, correctChoice, correctCounts, earned: Number(correctChoice) + Number(correctCounts) };
   }
 
-  function answerLine(label, actual, expected) {
+  function answerLine(label, actual, expected, explanation, condensed = false) {
     const line = element("div", "", "answer-line");
     line.append(element("strong", label + " · " + (actual === expected ? "Correct" : "Incorrect")));
-    if (actual !== expected) line.append(element("p", "Your answer · " + actual, "incorrect"));
-    line.append(element("p", actual === expected ? expected : "Correct answer · " + expected, "correct"));
+    function answer(value, prefix, className) {
+      const p = element("p", prefix, className);
+      p.append(condensed ? condensedText(value) : value);
+      line.append(p);
+    }
+    if (actual !== expected) answer(actual, "Your answer · ", "incorrect");
+    answer(expected, actual === expected ? "" : "Correct answer · ", "correct");
+    line.append(element("p", explanation, "review-explanation"));
     return line;
   }
 
   function review(q, i) {
     const item = element("article", "", "review-item " + (q.earned === points ? "is-correct" : "is-wrong"));
-    item.append(element("h4", "Question " + (i + 1) + " · " + q.earned + "/" + points));
+    item.append(element("h4", "Question " + (i + 1) + " · " + levels[q.level] + " · " + q.earned + "/" + points));
     const drawing = element("div", "", "drawing");
     drawing.append(window.drawHydrocarbon(q, mode));
-    item.append(drawing, answerLine(formulas ? "Condensed formula" : "IUPAC name", q.response.choice, q[field]));
-    if (formulas) item.append(answerLine("Molecular formula", molecular(q.response), molecular(q)));
-    item.append(element("p", formulas ? countExplanation(q) : q.explanation, "review-explanation"));
+    item.append(drawing);
+    if (formulas) item.append(answerLine("Molecular formula", molecular(q.response), molecular(q), countExplanation(q)));
+    item.append(answerLine(formulas ? "Condensed formula" : "IUPAC name", q.response.choice, q[field], q.explanation, formulas));
     return item;
   }
 
@@ -169,8 +216,8 @@
     byId("finalPercent").textContent = percent + "%";
     byId("finalTime").textContent = window.QuizTimer?.formatDuration(durationSeconds) || "Not timed";
     byId("breakdown").textContent = formulas
-      ? "Condensed formulas " + results.filter(q => q.correctChoice).length + "/30 · Molecular formulas " +
-        results.filter(q => q.correctCounts).length + "/30"
+      ? "Molecular formulas " + results.filter(q => q.correctCounts).length + "/30 · Condensed formulas " +
+        results.filter(q => q.correctChoice).length + "/30"
       : levels.slice(1).map((name, i) => {
           const group = results.filter(q => q.level === i + 1);
           return name + " " + group.filter(q => q.correctChoice).length + "/" + group.length;
@@ -197,16 +244,18 @@
     }
   }
 
+  if (formulas) byId("showChoicesBtn").addEventListener("click", lockCounts);
   for (const input of inputs) {
     input.addEventListener("input", () => {
+      if (questions[index].response.locked) return;
       questions[index].response[input.id] = input.value;
       updateStatus();
     });
     input.addEventListener("keydown", event => {
       if (event.key !== "Enter") return;
+      event.preventDefault();
       if (input === inputs[0]) inputs[1].focus();
-      else if (index < questions.length - 1) byId("nextBtn").click();
-      else byId("submitBtn").focus();
+      else byId("showChoicesBtn").focus();
     });
   }
   byId("prevBtn").addEventListener("click", () => {

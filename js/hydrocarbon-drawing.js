@@ -3,11 +3,25 @@
 (() => {
   "use strict";
 
+  // In these drawings a horizontal path can run through a substituent.
+  // Trace the actual parent through the junction. Angles in degrees follow
+  // the parent bonds first, then each branch outwards in locant order.
+  const challengeAngles = {
+    "09": [-30, -90, -30, 30, -30, 30, -150, 150], // The upper six-carbon path leaves only one substituent.
+    "10": [-90, 0, -60, 0, 180, -90, -120],
+    "19": [-30, 30, -30, -120, -30, 60],
+    "20": [30, 90, 30, -30, -30, 150, -150], // A competing five-carbon path omits C=C.
+    "29": [0, 0, -90, -30, 0, 90],
+    "30": [0, 0, 0, 90, 30, -90, -30, 0]
+  };
+
   function geometry(molecule) {
     const nodes = [{ x: 0, y: 0, h: 4 }];
     const edges = [];
     const { bonds, branches } = molecule;
-    function extend(from, angle, order) {
+    const angles = challengeAngles[molecule.id];
+    function extend(from, defaultAngle, order) {
+      const angle = angles?.[edges.length] ?? defaultAngle;
       const radians = angle * Math.PI / 180;
       const a = nodes[from];
       const b = {
