@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="280" viewBox="0 0 560 280" role="img" aria-labelledby="title desc">
+<title id="title">Relative motion · schematic</title>
+<desc id="desc">Plan view. The river flows east at 3 m/s. The boat heads north at 4 m/s through the water.</desc>
+<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M24 0 H0 V24" fill="none" stroke="#173454" stroke-width="1"/></pattern></defs>
+<rect width="560" height="280" rx="12" fill="#081b33"/>
+<rect width="560" height="280" rx="12" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle" stroke-linecap="round">
+<rect x="14" y="44" width="288" height="180" rx="3" fill="#113c5b"/>
+<path d="M14 44 L302 44" fill="none" stroke="#71edbf" stroke-width="3" />
+<path d="M14 224 L302 224" fill="none" stroke="#71edbf" stroke-width="3" />
+<text x="158" y="30" fill="#dceaff" font-size="18">North bank</text>
+<text x="158" y="260" fill="#dceaff" font-size="18">South bank</text>
+<g data-vector="current" transform="translate(202 92) rotate(0)">
+<path d="M0 0 H45" stroke="#85d9ff" stroke-width="4"/>
+<path d="M0 0 L-15 -7 L-12 0 L-15 7 Z" fill="#85d9ff" transform="translate(54 0) scale(1 1)"/>
+</g>
+<text x="236" y="76" fill="#85d9ff" font-size="16">Flow</text>
+<path d="M316 26 L316 254" fill="none" stroke="#355476" stroke-width="2" />
+<text x="438" y="44" fill="#ffd180" font-size="18">Boat in water</text>
+<text x="438" y="74" fill="#ffd180" font-size="22">4 m/s north</text>
+<text x="438" y="129" fill="#85d9ff" font-size="18">Current</text>
+<text x="438" y="159" fill="#85d9ff" font-size="22">3 m/s east</text>
+<text x="438" y="212" fill="#dceaff" font-size="18">Find</text>
+<text x="438" y="242" fill="#dceaff" font-size="20">Ground speed</text>
+<g data-vector="boat" transform="translate(129 204) rotate(-90)">
+<path d="M0 0 H63" stroke="#ffd180" stroke-width="4"/>
+<path d="M0 0 L-15 -7 L-12 0 L-15 7 Z" fill="#ffd180" transform="translate(72 0) scale(1 1)"/>
+</g>
+<path d="M129 187 Q145 198 140 222 H118 Q113 198 129 187Z" fill="#ffd180"/>
+<rect x="122" y="201" width="14" height="14" rx="3" fill="#113c5b"/>
+</g>
+</svg>

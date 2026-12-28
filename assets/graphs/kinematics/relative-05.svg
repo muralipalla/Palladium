@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="280" viewBox="0 0 560 280" role="img" aria-labelledby="title desc">
+<title id="title">Relative motion · schematic</title>
+<desc id="desc">Side view with east to the right. The cyclist moves east at 5 m/s. Rain moves vertically 12 m/s down relative to the ground.</desc>
+<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M24 0 H0 V24" fill="none" stroke="#173454" stroke-width="1"/></pattern></defs>
+<rect width="560" height="280" rx="12" fill="#081b33"/>
+<rect width="560" height="280" rx="12" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle" stroke-linecap="round">
+<path d="M316 26 L316 254" fill="none" stroke="#355476" stroke-width="2" />
+<text x="157" y="30" fill="#dceaff" font-size="19">Ground view</text>
+<text x="438" y="40" fill="#85d9ff" font-size="18">Rain over ground</text>
+<text x="438" y="70" fill="#85d9ff" font-size="21">Vertical</text>
+<text x="438" y="99" fill="#85d9ff" font-size="21">12 m/s down</text>
+<text x="438" y="155" fill="#ffd180" font-size="18">Cyclist on ground</text>
+<text x="438" y="185" fill="#ffd180" font-size="21">5 m/s east</text>
+<path d="M27 230 L292 230" fill="none" stroke="#7d9cc6" stroke-width="3" />
+<g data-vector="drop" transform="translate(33 44) rotate(90)">
+<path d="M0 0 H63" stroke="#85d9ff" stroke-width="4"/>
+<path d="M0 0 L-15 -7 L-12 0 L-15 7 Z" fill="#85d9ff" transform="translate(72 0) scale(1 1)"/>
+</g>
+<g data-vector="drop" transform="translate(85 44) rotate(90)">
+<path d="M0 0 H63" stroke="#85d9ff" stroke-width="4"/>
+<path d="M0 0 L-15 -7 L-12 0 L-15 7 Z" fill="#85d9ff" transform="translate(72 0) scale(1 1)"/>
+</g>
+<g data-vector="drop" transform="translate(137 44) rotate(90)">
+<path d="M0 0 H63" stroke="#85d9ff" stroke-width="4"/>
+<path d="M0 0 L-15 -7 L-12 0 L-15 7 Z" fill="#85d9ff" transform="translate(72 0) scale(1 1)"/>
+</g>
+<g data-vector="drop" transform="translate(189 44) rotate(90)">
+<path d="M0 0 H63" stroke="#85d9ff" stroke-width="4"/>
+<path d="M0 0 L-15 -7 L-12 0 L-15 7 Z" fill="#85d9ff" transform="translate(72 0) scale(1 1)"/>
+</g>
+<g data-vector="drop" transform="translate(241 44) rotate(90)">
+<path d="M0 0 H63" stroke="#85d9ff" stroke-width="4"/>
+<path d="M0 0 L-15 -7 L-12 0 L-15 7 Z" fill="#85d9ff" transform="translate(72 0) scale(1 1)"/>
+</g>
+<g data-vector="observer" transform="translate(150 253) rotate(0)">
+<path d="M0 0 H21" stroke="#ffd180" stroke-width="4"/>
+<path d="M0 0 L-15 -7 L-12 0 L-15 7 Z" fill="#ffd180" transform="translate(30 0) scale(1 1)"/>
+</g>
+<circle cx="109" cy="205" r="24" fill="none" stroke="#dceaff" stroke-width="3"/>
+<circle cx="201" cy="205" r="24" fill="none" stroke="#dceaff" stroke-width="3"/>
+<path d="M109 205 L132 174 L155 205 L109 205 M155 205 L184 175 H132 M201 205 L180 162 H193" fill="none" stroke="#ffd180" stroke-width="4" />
+<path d="M132 174 L158 147 L181 163 M132 174 L166 177 L155 205" fill="none" stroke="#dceaff" stroke-width="6" />
+<circle cx="163" cy="133" r="10" fill="#ffd180" stroke="#071a34" stroke-width="2"/>
+<text x="438" y="245" fill="#71edbf" font-size="20">Apparent rain?</text>
+</g>
+</svg>

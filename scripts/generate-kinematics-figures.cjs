@@ -103,18 +103,142 @@ function circular({ startDegrees, sweepDegrees, sense, labels, innerFraction }) 
   return parts;
 }
 
+// The arrow tip is exactly at (x2, y2). All relative-motion velocities
+// within one drawing use a common scale unless the frames differ.
+function vector([x,y], [x2,y2], color, name) {
+  const angle = Math.atan2(y2-y, x2-x);
+  const length = Math.hypot(x2-x, y2-y);
+  const tip = Math.min(1, length / 24);
+  return `<g data-vector="${name}" transform="translate(${pair([x,y])}) rotate(${num(angle/rad)})">
+<path d="M0 0 H${num(length-9*tip)}" stroke="${color}" stroke-width="4"/>
+<path d="M0 0 L-15 -7 L-12 0 L-15 7 Z" fill="${color}" transform="translate(${num(length)} 0) scale(${num(tip)} 1)"/>
+</g>`;
+}
+const divider = () => line([316,26], [316,254], "#355476");
+function river({speed, current, width, goal}) {
+  const direct = goal === "north", target = goal === "opposite" || goal === "limit";
+  const parts = [
+    '<rect x="14" y="44" width="288" height="180" rx="3" fill="#113c5b"/>',
+    line([14,44],[302,44],green,3), line([14,224],[302,224],green,3),
+    label(158,30,"North bank",pale,18), label(158,260,"South bank",pale,18),
+    vector([202,92],[202+18*current,92],cyan,"current"),
+    label(236,76,"Flow",cyan,16), divider(),
+    label(438,44,goal === "limit" ? "Max. boat speed" : "Boat in water",gold,18),
+    label(438,74,speed+" m/s"+(direct ? " north" : ""),gold,22),
+    label(438,129,"Current",cyan,18), label(438,159,current+" m/s east",cyan,22),
+    label(438,212,width ? "River width" : target ? "Destination" : direct ? "Find" : "Landing point",pale,18),
+    label(438,242,width ? width+" m" : target ? "Directly opposite" : direct ? "Ground speed" : "Any point",pale,20)
+  ];
+  if (width) {
+    parts.push(line([32,49],[32,219],pale,2), line([25,49],[39,49],pale), line([25,219],[39,219],pale));
+  }
+  if (target) {
+    parts.push(line([129,82],[129,118],blue,2,true), line([129,153],[129,224],blue,2,true), dot([129,44],green,7),
+      label(129,73,"Target",green,17));
+  }
+  if (direct) {
+    parts.push(vector([129,204],[129,204-18*speed],gold,"boat"),
+      '<path d="M129 187 Q145 198 140 222 H118 Q113 198 129 187Z" fill="#ffd180"/>',
+      '<rect x="122" y="201" width="14" height="14" rx="3" fill="#113c5b"/>');
+  } else {
+    parts.push(pathD("M68 224 A61 61 0 0 1 190 224",gold,2,true),
+      dot([129,224],gold,7),label(129,140,"Heading?",gold,18));
+  }
+  return parts;
+}
+
+function rain({east, down, travel, observer, view, umbrella}) {
+  const observed = view === "observer";
+  const who = observer[0].toUpperCase()+observer.slice(1);
+  const parts = [
+    divider(), label(157,30,observed ? "As seen by walker" : "Ground view",pale,19),
+    label(438,40,observed ? "Rain seen by walker" : "Rain over ground",cyan,18),
+    label(438,70,east ? east+" m/s east" : "Vertical",cyan),
+    label(438,99,down+" m/s down",cyan),
+    label(438,155,who+" on ground",gold,18),
+    label(438,185,Math.abs(travel)+" m/s "+(travel>0?"east":"west"),gold),
+    line([27,230],[292,230],blue,3)
+  ];
+  // Parallel streaks have the slope of the given rain velocity. Keep
+  // the observer arrow out of this panel when the rain is in their frame.
+  const k = 72 / down;
+  for (const x of [33,85,137,189,241]) {
+    parts.push(vector([x,44],[x+k*east,116],cyan,"drop"));
+  }
+  if (observed) {
+    parts.push(vector([493,216],[383,216],gold,"observer"));
+  } else {
+    parts.push(vector([150,253],[150+k*travel,253],gold,"observer"));
+  }
+  if (observer === "cyclist") {
+    for (const x of [109,201]) parts.push(`<circle cx="${x}" cy="205" r="24" fill="none" stroke="${pale}" stroke-width="3"/>`);
+    parts.push(pathD("M109 205 L132 174 L155 205 L109 205 M155 205 L184 175 H132 M201 205 L180 162 H193",gold,4),
+      pathD("M132 174 L158 147 L181 163 M132 174 L166 177 L155 205",pale,6),dot([163,133],gold,10));
+  } else {
+    parts.push(`<g transform="translate(152 0) scale(${Math.sign(travel)} 1)">`,
+      dot([2,155],gold,11),pathD("M0 169 L-3 197 L-27 227 M-3 197 L18 207 L23 227 M-17 190 L0 174 L17 186 L28 175",gold,6),"</g>");
+  }
+  if (umbrella) {
+    // A neutral icon with a question mark, separate from the walker.
+    parts.push(pathD("M365 233 Q395 201 425 233 Q415 227 405 233 Q395 227 385 233 Q375 227 365 233Z",green,2.5),
+      pathD("M395 233 V253 Q395 264 385 255",green,3),label(470,245,"Tilt?",green,22));
+  } else if (!observed) {
+    parts.push(label(438,245,"Apparent rain?",green,20));
+  }
+  return parts;
+}
+
+function relativeVectors({a,b,offset,chain,note}) {
+  const parts = [divider()];
+  const fmt = v => "("+v.join(", ").replaceAll("-", "−")+") m/s";
+  const same = a[0]===b[0] && a[1]===b[1];
+  const scale = offset ? (offset[1] ? 24 : 15) : 82/Math.max(...a.map(Math.abs),...b.map(Math.abs));
+  const p = offset ? [53,204] : same ? [55,199] : [152,150];
+  const q = offset ? [245,204 - 192*offset[1]/offset[0]] : same ? [170,199] : p;
+  parts.push(label(155,28, offset ? "Starting positions" : "Velocity vectors",pale,19));
+  if (offset) {
+    parts.push(line(p,[245,p[1]],blue,2,true),label(149,235,offset[0]+" m east",pale,18));
+    if (offset[1]) parts.push(line(q,[245,p[1]],blue,2,true),
+      label(155,127,offset[1]+" m north",pale,17),line([218,121],[238,121],blue));
+  } else if (!same) {
+    parts.push(line([25,150],[284,150],blue,1.5,true),line([152,64],[152,234],blue,1.5,true));
+  }
+  for (const [name,origin,v,color] of [["A",p,a,gold],["B",q,b,cyan]]) {
+    const end = [origin[0]+scale*v[0],origin[1]-scale*v[1]];
+    parts.push(vector(origin,end,color,name),dot(origin,pale,4));
+    if (offset && v[1]>0) parts.push(label(origin[0]+23,origin[1]+6,name,color,18));
+    else if (offset || same) parts.push(label(origin[0],origin[1]-16,name,color,18));
+    else {
+      const length = Math.hypot(...v);
+      parts.push(label(end[0]+19*v[0]/length,end[1]+6-17*v[1]/length,chain ? name==="A"?"A/B":"B/C" : name,color,18));
+    }
+    const top = name === "A" ? 55 : 141;
+    parts.push(label(438,top,chain ? name==="A"?"A relative to B":"B relative to C":"Velocity of "+name,color,18),
+      label(438,top+30,fmt(v),color,22));
+  }
+  if (note) parts.push(label(155,254,note,pale,18));
+  parts.push(label(438,233,"(East, North)",pale,19));
+  return parts;
+}
+function relative(f) {
+  if (f.kind === "river") return river(f);
+  if (f.kind === "rain") return rain(f);
+  assert.ok(f.kind === "vectors" || f.kind === "positions");
+  return relativeVectors(f);
+}
+
 if (!check) fs.mkdirSync(folder, {recursive:true});
 const images = new Set();
-for (const type of ["projectile", "circular"]) {
+for (const [type, draw] of Object.entries({projectile, circular, relative})) {
   const questions = JSON.parse(fs.readFileSync(path.join(root, "assets/data/question_banks/physics_" + type + "_motion.json"), "utf8"));
   for (const { figure } of questions) {
     const file = path.resolve(root, "quizzes", figure.image);
     assert.equal(path.dirname(file), folder);
     assert.ok(!images.has(file));
     images.add(file);
-    const parts = type === "projectile" ? projectile(figure) : circular(figure);
+    const parts = draw(figure);
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="560" height="280" viewBox="0 0 560 280" role="img" aria-labelledby="title desc">
-<title id="title">${type === "projectile" ? "Projectile motion" : "Circular motion"} · schematic</title>
+<title id="title">${type[0].toUpperCase()+type.slice(1)} motion · schematic</title>
 <desc id="desc">${xml(figure.alt)}</desc>
 <defs><pattern id="grid" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M24 0 H0 V24" fill="none" stroke="#173454" stroke-width="1"/></pattern></defs>
 <rect width="560" height="280" rx="12" fill="#081b33"/>

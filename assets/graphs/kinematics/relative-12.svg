@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="280" viewBox="0 0 560 280" role="img" aria-labelledby="title desc">
+<title id="title">Relative motion · schematic</title>
+<desc id="desc">Plan view. The river flows east at 3 m/s and is 100 m wide. The target is directly north of the start. The boat’s speed through the water is 5 m/s.</desc>
+<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M24 0 H0 V24" fill="none" stroke="#173454" stroke-width="1"/></pattern></defs>
+<rect width="560" height="280" rx="12" fill="#081b33"/>
+<rect width="560" height="280" rx="12" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle" stroke-linecap="round">
+<rect x="14" y="44" width="288" height="180" rx="3" fill="#113c5b"/>
+<path d="M14 44 L302 44" fill="none" stroke="#71edbf" stroke-width="3" />
+<path d="M14 224 L302 224" fill="none" stroke="#71edbf" stroke-width="3" />
+<text x="158" y="30" fill="#dceaff" font-size="18">North bank</text>
+<text x="158" y="260" fill="#dceaff" font-size="18">South bank</text>
+<g data-vector="current" transform="translate(202 92) rotate(0)">
+<path d="M0 0 H45" stroke="#85d9ff" stroke-width="4"/>
+<path d="M0 0 L-15 -7 L-12 0 L-15 7 Z" fill="#85d9ff" transform="translate(54 0) scale(1 1)"/>
+</g>
+<text x="236" y="76" fill="#85d9ff" font-size="16">Flow</text>
+<path d="M316 26 L316 254" fill="none" stroke="#355476" stroke-width="2" />
+<text x="438" y="44" fill="#ffd180" font-size="18">Boat in water</text>
+<text x="438" y="74" fill="#ffd180" font-size="22">5 m/s</text>
+<text x="438" y="129" fill="#85d9ff" font-size="18">Current</text>
+<text x="438" y="159" fill="#85d9ff" font-size="22">3 m/s east</text>
+<text x="438" y="212" fill="#dceaff" font-size="18">River width</text>
+<text x="438" y="242" fill="#dceaff" font-size="20">100 m</text>
+<path d="M32 49 L32 219" fill="none" stroke="#dceaff" stroke-width="2" />
+<path d="M25 49 L39 49" fill="none" stroke="#dceaff" stroke-width="2" />
+<path d="M25 219 L39 219" fill="none" stroke="#dceaff" stroke-width="2" />
+<path d="M129 82 L129 118" fill="none" stroke="#7d9cc6" stroke-width="2" stroke-dasharray="6 6" />
+<path d="M129 153 L129 224" fill="none" stroke="#7d9cc6" stroke-width="2" stroke-dasharray="6 6" />
+<circle cx="129" cy="44" r="7" fill="#71edbf" stroke="#071a34" stroke-width="2"/>
+<text x="129" y="73" fill="#71edbf" font-size="17">Target</text>
+<path d="M68 224 A61 61 0 0 1 190 224" fill="none" stroke="#ffd180" stroke-width="2" stroke-dasharray="6 6" />
+<circle cx="129" cy="224" r="7" fill="#ffd180" stroke="#071a34" stroke-width="2"/>
+<text x="129" y="140" fill="#ffd180" font-size="18">Heading?</text>
+</g>
+</svg>
