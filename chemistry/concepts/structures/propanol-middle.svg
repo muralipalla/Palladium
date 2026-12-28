@@ -10,20 +10,21 @@
 <path id='g1-72' d='M6.994-.478V-6.436C6.994-6.755 6.924-6.914 6.516-6.914H6.007C5.629-6.914 5.529-6.785 5.529-6.436V-4.065H2.371V-6.436C2.371-6.755 2.301-6.914 1.893-6.914H1.385C1.026-6.914 .907-6.804 .907-6.436V-.478C.907-.12 1.016 0 1.385 0H1.893C2.271 0 2.371-.13 2.371-.478V-3.128H5.529V-.478C5.529-.159 5.599 0 6.007 0H6.516C6.894 0 6.994-.13 6.994-.478Z'/>
 <path id='g1-79' d='M7.293-3.407C7.293-5.41 6.565-7.133 3.955-7.133C1.196-7.133 .608-5.23 .608-3.407C.608-1.544 1.255 .219 3.945 .219C6.516 .219 7.293-1.365 7.293-3.407ZM5.828-3.567C5.828-2.68 5.828-.578 3.955-.578C2.072-.578 2.072-2.66 2.072-3.567C2.072-4.443 2.072-6.356 3.945-6.356C5.828-6.356 5.828-4.463 5.828-3.567Z'/>
 </defs>
+<rect x='-71.243' y='-89.114' width='66.925' height='65.662' fill='#000'/>
 <g id='page2'>
-<path d='M-66.273-39.473L-37.926-55.914L-9.578-39.473M-37.926-55.914V-81.145' stroke='#b22e36' fill='none' stroke-width='.996' stroke-linecap='round' stroke-linejoin='round'/>
-<path d='M-43.801-76.16H-24.078V-86.125H-43.801Z' fill='#fff'/>
-<g fill='#164cb0' transform='matrix(1 0 0 1 23.665 -37.882)'>
+<path d='M-66.273-39.473L-37.926-55.914L-9.578-39.473M-37.926-55.914V-81.145' stroke='#fff' fill='none' stroke-width='1.68' stroke-linecap='round' stroke-linejoin='round'/>
+<path d='M-43.801-76.16H-24.078V-86.125H-43.801Z' fill='#000'/>
+<g fill='#ffe047' stroke='#ffe047' stroke-width='.30' stroke-linejoin='round' transform='matrix(1 0 0 1 23.665 -37.882)'>
 <use x='-66.271' y='-39.473' xlink:href='#g2-79'/>
 <use x='-57.605' y='-39.473' xlink:href='#g2-72'/>
 </g>
-<g fill='#036956' transform='matrix(1 0 0 1 -2.74 12.814)'>
+<g fill='#ff5959' stroke='#ff5959' stroke-width='.30' stroke-linejoin='round' transform='matrix(1 0 0 1 -2.74 12.814)'>
 <use x='-66.271' y='-39.473' xlink:href='#g1-49'/>
 </g>
-<g fill='#036956' transform='matrix(1 0 0 1 25.607 -2.21)'>
+<g fill='#ff5959' stroke='#ff5959' stroke-width='.30' stroke-linejoin='round' transform='matrix(1 0 0 1 25.607 -2.21)'>
 <use x='-66.271' y='-39.473' xlink:href='#g1-50'/>
 </g>
-<g fill='#036956' transform='matrix(1 0 0 1 53.954 12.814)'>
+<g fill='#ff5959' stroke='#ff5959' stroke-width='.30' stroke-linejoin='round' transform='matrix(1 0 0 1 53.954 12.814)'>
 <use x='-66.271' y='-39.473' xlink:href='#g1-51'/>
 </g>
 </g>

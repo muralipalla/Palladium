@@ -13,32 +13,33 @@
 <path id='g1-108' d='M1.933-.478V-6.436C1.933-6.755 1.863-6.914 1.455-6.914H1.086C.727-6.914 .608-6.804 .608-6.436V-.478C.608-.12 .717 0 1.086 0H1.455C1.833 0 1.933-.13 1.933-.478Z'/>
 <path id='g1-114' d='M3.547-3.935V-4.403C3.547-4.603 3.547-4.672 3.367-4.672C3.088-4.672 2.361-4.573 1.893-3.497H1.883V-4.144C1.883-4.463 1.813-4.623 1.405-4.623H1.086C.727-4.623 .608-4.513 .608-4.144V-.478C.608-.12 .717 0 1.086 0H1.455C1.833 0 1.933-.13 1.933-.478V-2.291C1.933-3.238 2.72-3.626 3.347-3.666C3.527-3.676 3.547-3.676 3.547-3.935Z'/>
 </defs>
+<rect x='-72.997' y='-72.637' width='105.235' height='49.962' fill='#000'/>
 <g id='page29'>
-<path d='M-62.781-64.664L-38.402-47.656L-62.781-30.648M22.824-64.664L-1.555-47.656L22.824-30.648M-38.402-49.355H-1.555M-38.402-45.953H-1.555' stroke='#b22e36' fill='none' stroke-width='.996' stroke-linecap='round' stroke-linejoin='round'/>
-<path d='M-43.434-42.672H-33.375V-52.637H-43.434Z' fill='#fff'/>
-<g fill='#b22e36' transform='matrix(1 0 0 1 -3.834 3.788)'>
+<path d='M-62.781-64.664L-38.402-47.656L-62.781-30.648M22.824-64.664L-1.555-47.656L22.824-30.648M-38.402-49.355H-1.555M-38.402-45.953H-1.555' stroke='#fff' fill='none' stroke-width='1.68' stroke-linecap='round' stroke-linejoin='round'/>
+<path d='M-43.434-42.672H-33.375V-52.637H-43.434Z' fill='#000'/>
+<g fill='#ffe047' stroke='#ffe047' stroke-width='.30' stroke-linejoin='round' transform='matrix(1 0 0 1 -3.834 3.788)'>
 <use x='-38.404' y='-47.655' xlink:href='#g2-67'/>
 </g>
-<path d='M-6.582-42.672H3.477V-52.637H-6.582Z' fill='#fff'/>
-<g fill='#b22e36' transform='matrix(1 0 0 1 33.017 3.788)'>
+<path d='M-6.582-42.672H3.477V-52.637H-6.582Z' fill='#000'/>
+<g fill='#ffe047' stroke='#ffe047' stroke-width='.30' stroke-linejoin='round' transform='matrix(1 0 0 1 33.017 3.788)'>
 <use x='-38.404' y='-47.655' xlink:href='#g2-67'/>
 </g>
-<path d='M-70.008-59.68H-55.555V-69.648H-70.008Z' fill='#fff'/>
-<g fill='#164cb0' transform='matrix(1 0 0 1 -30.409 -13.22)'>
+<path d='M-70.008-59.68H-55.555V-69.648H-70.008Z' fill='#000'/>
+<g fill='#ffe047' stroke='#ffe047' stroke-width='.30' stroke-linejoin='round' transform='matrix(1 0 0 1 -30.409 -13.22)'>
 <use x='-38.404' y='-47.655' xlink:href='#g2-66'/>
 <use x='-30.404' y='-47.655' xlink:href='#g2-114'/>
 </g>
-<path d='M16.402-25.664H29.25V-35.629H16.402Z' fill='#fff'/>
-<g fill='#164cb0' transform='matrix(1 0 0 1 56.002 20.796)'>
+<path d='M16.402-25.664H29.25V-35.629H16.402Z' fill='#000'/>
+<g fill='#ffe047' stroke='#ffe047' stroke-width='.30' stroke-linejoin='round' transform='matrix(1 0 0 1 56.002 20.796)'>
 <use x='-38.404' y='-47.655' xlink:href='#g2-67'/>
 <use x='-30.737' y='-47.655' xlink:href='#g2-108'/>
 </g>
-<path d='M-68.313-25.664H-57.254V-35.629H-68.313Z' fill='#fff'/>
-<g fill='#b22e36' transform='matrix(1 0 0 1 -28.712 20.796)'>
+<path d='M-68.313-25.664H-57.254V-35.629H-68.313Z' fill='#000'/>
+<g fill='#ffe047' stroke='#ffe047' stroke-width='.30' stroke-linejoin='round' transform='matrix(1 0 0 1 -28.712 20.796)'>
 <use x='-38.404' y='-47.655' xlink:href='#g2-72'/>
 </g>
-<path d='M17.297-59.68H28.356V-69.648H17.297Z' fill='#fff'/>
-<g fill='#b22e36' transform='matrix(1 0 0 1 56.896 -13.22)'>
+<path d='M17.297-59.68H28.356V-69.648H17.297Z' fill='#000'/>
+<g fill='#ffe047' stroke='#ffe047' stroke-width='.30' stroke-linejoin='round' transform='matrix(1 0 0 1 56.896 -13.22)'>
 <use x='-38.404' y='-47.655' xlink:href='#g2-72'/>
 </g>
 </g>
