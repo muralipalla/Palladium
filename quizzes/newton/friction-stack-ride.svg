@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="234" viewBox="0 0 420 234" role="img" aria-labelledby="title desc">
+<title id="title">One-dimensional motion · schematic</title>
+<desc id="desc">A 2 kg block A sits on a 4 kg block B on a smooth floor. A 12 N force pushes B right. There is no relative slip.</desc>
+<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M24 0 H0 V24" fill="none" stroke="#173454" stroke-width="1"/></pattern></defs>
+<rect width="100%" height="100%" fill="#081b33"/>
+<rect width="100%" height="100%" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif" font-weight="bold">
+<rect x="112" y="120" width="188" height="64" rx="5" fill="#c5b4ff" stroke="#09223b" stroke-width="2"/>
+<path d="M117 125 h178" fill="none" stroke="#ffffff77" stroke-width="3"/>
+<path d="M115 179 h182" fill="none" stroke="#09223b33" stroke-width="6"/>
+<text x="206" y="149" font-size="22" fill="#09223b" text-anchor="middle">B</text>
+<text x="206" y="171" font-size="19" fill="#09223b" text-anchor="middle">4 kg</text>
+<rect x="161" y="56" width="90" height="64" rx="5" fill="#8ad9ff" stroke="#09223b" stroke-width="2"/>
+<path d="M166 61 h80" fill="none" stroke="#ffffff77" stroke-width="3"/>
+<path d="M164 115 h84" fill="none" stroke="#09223b33" stroke-width="6"/>
+<text x="206" y="85" font-size="22" fill="#09223b" text-anchor="middle">A</text>
+<text x="206" y="107" font-size="19" fill="#09223b" text-anchor="middle">2 kg</text>
+<path d="M161 120 l5 -3 l5 3 l5 -3 l5 3 l5 -3 l5 3 l5 -3 l5 3 l5 -3 l5 3 l5 -3 l5 3 l5 -3 l5 3 l5 -3 l5 3 l5 -3 l5 3" fill="none" stroke="#09223b" stroke-width="5"/>
+<path d="M161 120 l5 -3 l5 3 l5 -3 l5 3 l5 -3 l5 3 l5 -3 l5 3 l5 -3 l5 3 l5 -3 l5 3 l5 -3 l5 3 l5 -3 l5 3 l5 -3 l5 3" fill="none" stroke="#ffbf80" stroke-width="2.5"/>
+<path d="M251 120 L286 85 H298" fill="none" stroke="#9dbbe0" stroke-width="2"/>
+<text x="354" y="91" font-size="18" fill="#d4e6ff" text-anchor="middle">No slip</text>
+<path d="M26 186 l-9 9 M38 186 l-9 9 M50 186 l-9 9 M62 186 l-9 9 M74 186 l-9 9 M86 186 l-9 9 M98 186 l-9 9 M110 186 l-9 9 M122 186 l-9 9 M134 186 l-9 9 M146 186 l-9 9 M158 186 l-9 9 M170 186 l-9 9 M182 186 l-9 9 M194 186 l-9 9 M206 186 l-9 9 M218 186 l-9 9 M230 186 l-9 9 M242 186 l-9 9 M254 186 l-9 9 M266 186 l-9 9 M278 186 l-9 9 M290 186 l-9 9 M302 186 l-9 9 M314 186 l-9 9 M326 186 l-9 9 M338 186 l-9 9 M350 186 l-9 9 M362 186 l-9 9 M374 186 l-9 9 M386 186 l-9 9 M398 186 l-9 9" fill="none" stroke="#4e7199" stroke-width="2"/>
+<path d="M15 184 h390" fill="none" stroke="#9dbbe0" stroke-width="3"/>
+<text x="210" y="220" font-size="18" fill="#d4e6ff" text-anchor="middle">Smooth floor</text>
+<g transform="translate(23 152) rotate(0)">
+<path d="M0 0 H76" fill="none" stroke="#ffcf70" stroke-width="5"/>
+<path d="M89 0 l-17 -10 v20 Z" fill="#ffcf70"/>
+</g>
+<text x="67.5" y="137" font-size="20" fill="#ffcf70" text-anchor="middle">12 N</text>
+</g>
+</svg>

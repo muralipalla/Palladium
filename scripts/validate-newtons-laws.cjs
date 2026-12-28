@@ -6,8 +6,13 @@ const page = read("quizzes/newtons-laws.html");
 const [topic] = JSON.parse(page.match(/<script id="quiz-bank" type="application\/json">([\s\S]*?)<\/script>/)[1]);
 const { questions } = topic;
 assert.equal(topic.questionCount, 20);
-assert.equal(questions.length, 60);
-assert.deepEqual(Object.keys(topic.concepts), ["contact", "systems", "planes"]);
+assert.equal(questions.length, 80);
+assert.deepEqual(Object.keys(topic.concepts), ["contact", "systems", "planes", "friction"]);
+assert.ok(page.includes('data-preset="all">All 80</button>'));
+const friction = questions.filter(q => q.concept === "friction");
+assert.equal(friction.filter(q => q.id.startsWith("nl-friction-ramp-")).length,6);
+assert.equal(friction.filter(q => q.id.startsWith("nl-friction-stack-")).length,7);
+assert.equal(friction.filter(q => q.level === 1).length,10);
 for (const id of ["lift-stack", "lift-floor", "lift-inverse", "platform-friction", "braking-platform"]) {
   assert.equal(questions.find(q => q.id === "nl-" + id)?.concept, "systems", id);
 }
@@ -19,7 +24,7 @@ for (const [name, concept] of Object.entries(topic.concepts)) {
   const group = questions.filter(q => q.concept === name);
   assert.equal(group.length, 20, concept.title);
   assert.ok(group.some(q => q.id === concept.preview));
-  assert.ok(concept.initial > 0 && concept.initial <= group.length);
+  assert.equal(concept.initial,5);
   initial += concept.initial;
 }
 assert.equal(initial, topic.questionCount);
@@ -50,9 +55,10 @@ function check(name, unit, accepts) {
   assert.equal(q.options.length, 4);
   assert.equal(new Set(q.options).size, 4);
   assert.ok(read("quizzes/" + q.figure.src).includes("<desc id=\"desc\">" + q.figure.alt + "</desc>"), name);
-  const givens = Array.from(q.prompt.matchAll(/(\d+(?:\.\d+)?)\s(?:kg|N|m\/s²?|s)(?![a-z])/gu), m => Number(m[1]));
+  const givens = q.concept === "friction" ? q.prompt.match(/\d+(?:\.\d+)?/g).map(Number) :
+    Array.from(q.prompt.matchAll(/(\d+(?:\.\d+)?)\s(?:kg|N|m\/s²?|s)(?![a-z])/gu), m => Number(m[1]));
   const valid = q.options.filter(option => {
-    if (!unit) return accepts(option);
+    if (!unit) return accepts(option, givens);
     const values = option.split(" and ").map(value => {
       if (value === "At rest") return 0;
       if (unit === "ratio") {
@@ -134,5 +140,79 @@ check("pulley-rough", "N", ([a, b, f, g], x) => (x - f) * b === (b * g - x) * a)
 check("pulley-threshold", "kg", ([a, f, g], x) => x * g === f);
 check("pulley-incline", "m/s²", ([a, b, g], x) => Math.round(100 * (b * g - a * g / 2) / (a + b)) === Math.round(100 * x));
 check("pulley-steady", "ratio", ([a, b, g], x) => x * a * g === b * g);
+// Test the friction choices against the force balances. Each tuple follows
+// the order of the givens in the prompt, including coefficients and sin/cos.
+const eq = (a,b) => Math.abs(a-b) < 1e-9;
+check("friction-idle", "N", ([m,s,g], f) => f === 0 && Math.abs(f) <= s*m*g);
+check("friction-balance", "N", ([m,p,s,g], f) => f+p === 0 && Math.abs(f) <= s*m*g);
+check("friction-threshold", "N", ([m,s,g], p) => eq(p, s*m*g));
+check("friction-sliding", "N", ([m,s,k,g], f) => k <= s && eq(f, k*m*g));
+check("friction-breakaway", "m/s²", ([m,p,s,k,g], a) => p > s*m*g && eq(m*a, p-k*m*g));
+check("friction-stopping", "m", ([m,v,k,g], d) => eq(k*m*g*d, m*v*v/2));
+check("friction-press", "ratio", ([m,down,p,g], k) => eq(k*(m*g+down), p));
+
+// Uphill is positive. Moving uphill and moving downhill require opposite
+// signs of kinetic friction. At rest the friction must meet both bounds.
+check("friction-ramp-rest", "N", ([m,sin,cos,s,g], f) =>
+  eq(f, m*g*sin) && Math.abs(f) <= s*m*g*cos);
+check("friction-ramp-slide", "N", ([m,sin,cos,k,g], f) => eq(f, k*m*g*cos));
+check("friction-ramp-ascent", "m/s²", ([m,sin,cos,k,g], a) => eq(m*a, -m*g*(sin+k*cos)));
+check("friction-ramp-range", null, (choice, [m,sin,cos,s,g]) => {
+  const [,lo,left,right,hi] = choice.match(/^(\d+)\sN ([<≤]) F ([<≤]) (\d+)\sN$/u);
+  const limit = s*m*g*cos;
+  return left === "≤" && right === "≤" && eq(m*g*sin-lo,limit) && eq(hi-m*g*sin,limit);
+});
+check("friction-ramp-direction", "N", ([m,sin,cos,p,s,g], f) =>
+  eq(p+f,m*g*sin) && Math.abs(f) <= s*m*g*cos);
+check("friction-ramp-reversal", "m/s²", ([m,sin,cos,s,k,g], a) =>
+  sin <= s*cos ? a === 0 : eq(m*a, m*g*(k*cos-sin)));
+
+// A is on B. At the largest non-slipping push, the passive block needs
+// the full limiting friction. The interface normal is always A's weight.
+check("friction-stack-ride", "N", ([a,b,p], f) => eq(f/a, (p-f)/b));
+check("friction-stack-reaction", "N", ([a,b,k,g], f) => eq(f, k*a*g));
+check("friction-stack-lower", "N", ([a,b,s,g], p) => eq(a*p/(a+b), s*a*g));
+check("friction-stack-upper", "N", ([a,b,s,g], p) => eq(b*p/(a+b), s*a*g));
+check("friction-stack-slip", "m/s²", ([a,b,p,s,k,g], x,y) =>
+  p/(a+b) > s*g && y > x && eq(a*x, k*a*g) && eq(a*x+b*y, p));
+check("friction-stack-match", "s", ([a,v,b,k,g], t) =>
+  t>0 && eq(v-k*g*t, k*a*g*t/b));
+check("friction-stack-floor", "ratio", ([a,b,p,k,g], s) => {
+  const acceleration = p/(a+b)-k*g;
+  return acceleration < 0 && eq(s*a*g, Math.abs(a*acceleration));
+});
+
+// Verify the contact geometry and given labels independently of rendering.
+for (const q of questions.filter(q => q.concept === "friction")) {
+  const svg = read("quizzes/" + q.figure.src);
+  const mass = [...q.prompt.matchAll(/(\d+)\skg/g)].map(m => +m[1]);
+  const blocks = [...svg.matchAll(/<rect x="(\d+)" y="(-?\d+)" width="(\d+)" height="(\d+)" rx="5"/g)]
+    .map(m => m.slice(1).map(Number));
+  const labels = [...svg.matchAll(/>(\d+) kg<\/text>/g)].map(m => +m[1]);
+  assert.equal(blocks.length, mass.length, q.id);
+  assert.deepEqual(labels.reverse(), mass, q.id);
+  for (const [,force] of q.prompt.matchAll(/(\d+)\sN\b/g)) assert.ok(svg.includes(">"+force+" N</text>"),q.id);
+  for (const [,coefficient] of svg.matchAll(/= (0\.\d+)<\/tspan>/g)) assert.ok(q.prompt.includes(coefficient),q.id);
+  const [x,y,w,h] = blocks[0];
+  if (q.id.includes("-ramp-")) {
+    const [,sine,cosine] = q.prompt.match(/sin θ = ([\d.]+) and cos θ = (\d+\.\d+)/);
+    const theta = -Number(svg.match(/translate\(30 217\) rotate\(([-\d.]+)\)/)[1])*Math.PI/180;
+    assert.ok(eq(Math.sin(theta),+sine) && eq(Math.cos(theta),+cosine), q.id);
+    assert.equal(y+h,0,q.id);
+  } else if (q.id.includes("-stack-")) {
+    const [u,v,width,height] = blocks[1];
+    assert.equal(y+h,184,q.id);
+    assert.equal(v+height,y,q.id);
+    assert.ok(u>=x && u+width<=x+w,q.id);
+    if (q.prompt.includes("push")) {
+      const [,left,top,distance] = svg.match(/translate\((\d+) (\d+)\) rotate\(0\)">\s*<path [^>]+stroke="#ffcf70"[^>]+>\s*<path d="M(\d+) 0/);
+      const [bx,by,,bh] = blocks[q.prompt.includes("upper block A") ? 1 : 0];
+      assert.equal(+left + +distance,bx,q.id);
+      assert.equal(+top,by+bh/2,q.id);
+    }
+  } else {
+    assert.equal(y+h,144,q.id);
+  }
+}
 assert.equal(checked.size, questions.length);
-console.log("PASS: three concepts with 20 unique questions each, 60 figures, one valid choice per question, hints, solutions and site links.");
+console.log("PASS: four concepts with 20 unique questions each, 80 figures, one valid choice per question, hints, solutions and site links.");

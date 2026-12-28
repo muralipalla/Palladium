@@ -143,7 +143,94 @@ function rampPulley(a, b) {
     + block(cx - 38, 151, 76, 64, "B", b);
 }
 
+// Friction problems show given forces and motion. Leave the unknown friction
+// off the sketch. A short zigzag identifies the rough contact.
+function rough(x, y, length) {
+  let d = `M${x} ${y}`;
+  const teeth = Math.round(length / 10);
+  const step = Number((length / (2 * teeth)).toFixed(4));
+  for (let n = 0; n < teeth; n++) d += ` l${step} -3 l${step} 3`;
+  return line(d, ink, 5) + line(d, "#ffbf80", 2.5);
+}
+
+function mu(x, y, kind, value, anchor = "middle") {
+  const sub = `<tspan dy="4" font-size="15">${kind}</tspan><tspan dy="-4"> = ${value}</tspan>`;
+  return text(x, y, "μ", light, 20, anchor).replace("μ", "μ" + sub);
+}
+
+function levelFloor(mass, { s, k, push, pull, left, speed, state, press }) {
+  const floorContact = track + block(160, 72, 100, 72, "", mass) + rough(160, 144, 100);
+  const applied = (push ? horizontal(32, 108, 128, push + " N") : "")
+    + (pull ? horizontal(260, 108, 128, pull) : "")
+    + (press ? arrow(210, 12, 0, 60) + text(150, 48, press + " N", gold) : "");
+  const motion = state ? text(210, 40, state) : press ? horizontal(275, 47, 116, "Steady v", true)
+    : horizontal(left ? 271 : 149, 46, left ? -122 : 122, speed ? speed + " m/s" : "v", true);
+  return floorContact + applied + motion
+    + (s ? mu(k ? 137 : 210, 180, "s", s) : "")
+    + (k ? mu(s ? 283 : 210, 180, "k", k) : "")
+    + (press ? mu(210, 180, "k", "?") : "");
+}
+
+function roughSlope(mass, sine, { s, k, pull, velocity, stopped }) {
+  const theta = Math.asin(sine), degrees = theta * 180 / Math.PI;
+  const cosine = Math.sqrt(1 - sine*sine);
+  const length = Math.min(360, 192/sine);
+  const x = sine === 0.8 ? 70 : 108;
+  const radius = sine < 0.4 ? 122 : 79;
+  const angle = line(`M30 217 h${length*cosine} v-${length*sine}`, "#6283ac")
+    + line(`M88 217 A58 58 0 0 0 ${30+58*cosine} ${217-58*sine}`, light)
+    + text(30+radius*Math.cos(theta/2), 224-radius*Math.sin(theta/2), "θ", light, 19);
+  const onSlope = floor(0, 0, length) + block(x, -60, 86, 60, "", mass) + rough(x, 0, 86)
+    + (pull ? horizontal(x+86, -30, 82, pull) : "")
+    + (velocity ? horizontal(velocity > 0 ? x+92 : x-6, -30, velocity*78, "v", true) : "");
+  return angle + `<g transform="translate(30 217) rotate(${-degrees})">` + onSlope + "</g>"
+    + text(210, 253, `sin θ = ${sine}     ·     cos θ = ${Number(cosine.toFixed(2))}`, light, 19)
+    + (s ? mu(19, 30, "s", s, "start") : "")
+    + (k ? mu(s ? 344 : 69, 30, "k", k) : "")
+    + (stopped ? text(307, 123, "v = 0", mint) : "");
+}
+
+function roughStack(top, bottom, { s, k, push, onTop, motion, plank, floorK }) {
+  const x = plank ? 82 : 161;
+  const blocks = block(plank ? 34 : 112, 120, plank ? 352 : 188, 64, "B", bottom)
+    + block(x, 56, 90, 64, "A", top) + rough(x, 120, 90);
+  const contact = line(`M${x+90} 120 L286 85 H298`, "#9dbbe0", 2)
+    + (s ? mu(354, k ? 74 : 91, "s", s) : "")
+    + (k ? mu(354, s ? 103 : 91, "k", k) : "")
+    + (!s && !k ? text(354, 91, "No slip", light, 18) : "");
+  const base = floor(15, 184, 390) + (floorK ? rough(112, 184, 188)
+    + text(150, 220, "Floor", light, 19) + mu(248, 220, "k", floorK) : text(210, 220, "Smooth floor", light, 18));
+  return blocks + contact + base
+    + (push ? horizontal(23, onTop ? 88 : 152, onTop ? x-23 : 89, push) : "")
+    + (motion ? horizontal(x-14, 42, 118, motion, true) : "")
+    + (plank ? text(306, 159, "At rest", ink, 18) : "");
+}
+
+const frictionDiagrams = {
+  "friction-idle": levelFloor(6, { s:"0.40", state:"At rest · no push or pull" }),
+  "friction-balance": levelFloor(5, { s:"0.40", push:9, state:"Initially at rest" }),
+  "friction-threshold": levelFloor(8, { s:"0.35", pull:"F", state:"Increasing pull" }),
+  "friction-sliding": levelFloor(6, { s:"0.45", k:"0.25", left:true }),
+  "friction-breakaway": levelFloor(4, { s:"0.40", k:"0.25", push:20, state:"From rest" }),
+  "friction-stopping": levelFloor(4, { k:"0.30", speed:6 }),
+  "friction-press": levelFloor(5, { press:30, pull:"24 N" }),
+  "friction-ramp-rest": roughSlope(5, 0.28, { s:"0.50" }),
+  "friction-ramp-slide": roughSlope(5, 0.6, { k:"0.25", velocity:-1 }),
+  "friction-ramp-ascent": roughSlope(2, 0.6, { k:"0.25", velocity:1 }),
+  "friction-ramp-range": roughSlope(5, 0.6, { s:"0.25", pull:"F" }),
+  "friction-ramp-direction": roughSlope(4, 0.6, { s:"0.40", pull:"32 N" }),
+  "friction-ramp-reversal": roughSlope(3, 0.8, { s:"0.75", k:"0.50", stopped:true }),
+  "friction-stack-ride": roughStack(2, 4, { push:"12 N" }),
+  "friction-stack-reaction": roughStack(3, 6, { k:"0.20", motion:"v of A relative to B" }),
+  "friction-stack-lower": roughStack(2, 6, { s:"0.30", push:"F" }),
+  "friction-stack-upper": roughStack(2, 6, { s:"0.30", push:"F", onTop:true }),
+  "friction-stack-slip": roughStack(2, 4, { s:"0.30", k:"0.20", push:"28 N" }),
+  "friction-stack-match": roughStack(2, 4, { k:"0.20", motion:"6 m/s", plank:true }),
+  "friction-stack-floor": roughStack(3, 5, { s:"?", floorK:"0.30", push:"8 N", motion:"v of A and B" })
+};
+
 const diagrams = {
+  ...frictionDiagrams,
   "joint-acceleration": push([2, 4], 18),
   "drive-force": push([3, 5], "F", 0, "a = 2 m/s² right"),
   "rear-net": push([4, 2], 30),
@@ -239,7 +326,9 @@ for (const { id, figure } of topic.questions) {
   const key = id.slice(3);
   assert.ok(diagrams[key], id);
   assert.equal(figure.src, `newton/${key}.svg`);
-  const height = heights[key] || (key.startsWith("slope-") || key === "pulley-incline" ? 258 :
+  const height = heights[key] || (key.startsWith("friction-ramp-") ? 266 :
+    key.startsWith("friction-stack-") ? 234 :
+    key.startsWith("slope-") || key === "pulley-incline" ? 258 :
     key.startsWith("pulley-") ? 236 : 190);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="${height}" viewBox="0 0 420 ${height}" role="img" aria-labelledby="title desc">
 <title id="title">One-dimensional motion · schematic</title>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="234" viewBox="0 0 420 234" role="img" aria-labelledby="title desc">
+<title id="title">One-dimensional motion · schematic</title>
+<desc id="desc">A 2 kg block A slides right at 6 m/s on a long 4 kg plank B initially at rest. The kinetic coefficient at their contact is 0.20 and the floor is smooth.</desc>
+<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M24 0 H0 V24" fill="none" stroke="#173454" stroke-width="1"/></pattern></defs>
+<rect width="100%" height="100%" fill="#081b33"/>
+<rect width="100%" height="100%" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif" font-weight="bold">
+<rect x="34" y="120" width="352" height="64" rx="5" fill="#c5b4ff" stroke="#09223b" stroke-width="2"/>
+<path d="M39 125 h342" fill="none" stroke="#ffffff77" stroke-width="3"/>
+<path d="M37 179 h346" fill="none" stroke="#09223b33" stroke-width="6"/>
+<text x="210" y="149" font-size="22" fill="#09223b" text-anchor="middle">B</text>
+<text x="210" y="171" font-size="19" fill="#09223b" text-anchor="middle">4 kg</text>
+<rect x="82" y="56" width="90" height="64" rx="5" fill="#8ad9ff" stroke="#09223b" stroke-width="2"/>
+<path d="M87 61 h80" fill="none" stroke="#ffffff77" stroke-width="3"/>
+<path d="M85 115 h84" fill="none" stroke="#09223b33" stroke-width="6"/>
+<text x="127" y="85" font-size="22" fill="#09223b" text-anchor="middle">A</text>
+<text x="127" y="107" font-size="19" fill="#09223b" text-anchor="middle">2 kg</text>
+<path d="M82 120 l5 -3 l5 3 l5 -3 l5 3 l5 -3 l5 3 l5 -3 l5 3 l5 -3 l5 3 l5 -3 l5 3 l5 -3 l5 3 l5 -3 l5 3 l5 -3 l5 3" fill="none" stroke="#09223b" stroke-width="5"/>
+<path d="M82 120 l5 -3 l5 3 l5 -3 l5 3 l5 -3 l5 3 l5 -3 l5 3 l5 -3 l5 3 l5 -3 l5 3 l5 -3 l5 3 l5 -3 l5 3 l5 -3 l5 3" fill="none" stroke="#ffbf80" stroke-width="2.5"/>
+<path d="M172 120 L286 85 H298" fill="none" stroke="#9dbbe0" stroke-width="2"/>
+<text x="354" y="91" font-size="20" fill="#d4e6ff" text-anchor="middle">μ<tspan dy="4" font-size="15">k</tspan>
+<tspan dy="-4"> = 0.20</tspan>
+</text>
+<path d="M26 186 l-9 9 M38 186 l-9 9 M50 186 l-9 9 M62 186 l-9 9 M74 186 l-9 9 M86 186 l-9 9 M98 186 l-9 9 M110 186 l-9 9 M122 186 l-9 9 M134 186 l-9 9 M146 186 l-9 9 M158 186 l-9 9 M170 186 l-9 9 M182 186 l-9 9 M194 186 l-9 9 M206 186 l-9 9 M218 186 l-9 9 M230 186 l-9 9 M242 186 l-9 9 M254 186 l-9 9 M266 186 l-9 9 M278 186 l-9 9 M290 186 l-9 9 M302 186 l-9 9 M314 186 l-9 9 M326 186 l-9 9 M338 186 l-9 9 M350 186 l-9 9 M362 186 l-9 9 M374 186 l-9 9 M386 186 l-9 9 M398 186 l-9 9" fill="none" stroke="#4e7199" stroke-width="2"/>
+<path d="M15 184 h390" fill="none" stroke="#9dbbe0" stroke-width="3"/>
+<text x="210" y="220" font-size="18" fill="#d4e6ff" text-anchor="middle">Smooth floor</text>
+<g transform="translate(68 42) rotate(0)">
+<path d="M0 0 H105" fill="none" stroke="#66f1be" stroke-width="5" stroke-dasharray="10 5"/>
+<path d="M118 0 l-17 -10 v20 Z" fill="#66f1be"/>
+</g>
+<text x="127" y="27" font-size="20" fill="#66f1be" text-anchor="middle">6 m/s</text>
+<text x="306" y="159" font-size="18" fill="#09223b" text-anchor="middle">At rest</text>
+</g>
+</svg>

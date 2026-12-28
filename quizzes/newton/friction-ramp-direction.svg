@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="266" viewBox="0 0 420 266" role="img" aria-labelledby="title desc">
+<title id="title">One-dimensional motion · schematic</title>
+<desc id="desc">A 4 kg block is at rest with a 32 N uphill pull. The incline has sine 0.6 and cosine 0.8. The static coefficient is 0.40.</desc>
+<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M24 0 H0 V24" fill="none" stroke="#173454" stroke-width="1"/></pattern></defs>
+<rect width="100%" height="100%" fill="#081b33"/>
+<rect width="100%" height="100%" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif" font-weight="bold">
+<path d="M30 217 h256 v-192" fill="none" stroke="#6283ac" stroke-width="2"/>
+<path d="M88 217 A58 58 0 0 0 76.4 182.2" fill="none" stroke="#d4e6ff" stroke-width="2"/>
+<text x="104.9459805459906" y="199.0180064846698" font-size="19" fill="#d4e6ff" text-anchor="middle">θ</text>
+<g transform="translate(30 217) rotate(-36.86989764584402)">
+<path d="M11 2 l-9 9 M23 2 l-9 9 M35 2 l-9 9 M47 2 l-9 9 M59 2 l-9 9 M71 2 l-9 9 M83 2 l-9 9 M95 2 l-9 9 M107 2 l-9 9 M119 2 l-9 9 M131 2 l-9 9 M143 2 l-9 9 M155 2 l-9 9 M167 2 l-9 9 M179 2 l-9 9 M191 2 l-9 9 M203 2 l-9 9 M215 2 l-9 9 M227 2 l-9 9 M239 2 l-9 9 M251 2 l-9 9 M263 2 l-9 9 M275 2 l-9 9 M287 2 l-9 9 M299 2 l-9 9 M311 2 l-9 9" fill="none" stroke="#4e7199" stroke-width="2"/>
+<path d="M0 0 h320" fill="none" stroke="#9dbbe0" stroke-width="3"/>
+<rect x="108" y="-60" width="86" height="60" rx="5" fill="#8ad9ff" stroke="#09223b" stroke-width="2"/>
+<path d="M113 -55 h76" fill="none" stroke="#ffffff77" stroke-width="3"/>
+<path d="M111 -5 h80" fill="none" stroke="#09223b33" stroke-width="6"/>
+<text x="151" y="-23" font-size="21" fill="#09223b" text-anchor="middle">4 kg</text>
+<path d="M108 0 l4.7778 -3 l4.7778 3 l4.7778 -3 l4.7778 3 l4.7778 -3 l4.7778 3 l4.7778 -3 l4.7778 3 l4.7778 -3 l4.7778 3 l4.7778 -3 l4.7778 3 l4.7778 -3 l4.7778 3 l4.7778 -3 l4.7778 3 l4.7778 -3 l4.7778 3" fill="none" stroke="#09223b" stroke-width="5"/>
+<path d="M108 0 l4.7778 -3 l4.7778 3 l4.7778 -3 l4.7778 3 l4.7778 -3 l4.7778 3 l4.7778 -3 l4.7778 3 l4.7778 -3 l4.7778 3 l4.7778 -3 l4.7778 3 l4.7778 -3 l4.7778 3 l4.7778 -3 l4.7778 3 l4.7778 -3 l4.7778 3" fill="none" stroke="#ffbf80" stroke-width="2.5"/>
+<g transform="translate(194 -30) rotate(0)">
+<path d="M0 0 H69" fill="none" stroke="#ffcf70" stroke-width="5"/>
+<path d="M82 0 l-17 -10 v20 Z" fill="#ffcf70"/>
+</g>
+<text x="235" y="-45" font-size="20" fill="#ffcf70" text-anchor="middle">32 N</text>
+</g>
+<text x="210" y="253" font-size="19" fill="#d4e6ff" text-anchor="middle">sin θ = 0.6     ·     cos θ = 0.8</text>
+<text x="19" y="30" font-size="20" fill="#d4e6ff" text-anchor="start">μ<tspan dy="4" font-size="15">s</tspan>
+<tspan dy="-4"> = 0.40</tspan>
+</text>
+</g>
+</svg>
