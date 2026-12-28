@@ -49,6 +49,27 @@ The validator independently calculates gradients, signed areas and interval
 averages, checks each distractor, and calibrates the SVG coordinates against
 its displayed axis ticks. New banks retain the existing Kinematics grading.
 
+## Motion in a plane
+
+The Kinematics selector includes **Projectile motion** and **Circular motion**.
+Each row has 20 questions, ten per level. **Only this topic** sets that row to
+its maximum and clears the other counts. Students can still adjust any count.
+
+Each question in `physics_projectile_motion.json` and `physics_circular_motion.json`
+has a `figure` with alternative text, labels and geometry. Projectile paths use SI
+units, constant downward gravity of 10 m/s² and no drag. Marks are times after
+launch in seconds. Circular angles start on the positive horizontal axis and
+increase anticlockwise. A sweep of zero marks a position and uses `sense` for
+the direction of travel. The quiz and review both offer full-size figures.
+
+After changing a diagram, regenerate and check it with these commands.
+
+```text
+node scripts/generate-kinematics-figures.cjs
+node scripts/generate-kinematics-figures.cjs --check
+node scripts/validate-kinematics-figures.cjs
+```
+
 ## Newton’s Laws of Motion
 
 The illustrated question bank is embedded in `quizzes/newtons-laws.html`.

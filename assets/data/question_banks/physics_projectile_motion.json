@@ -1,0 +1,725 @@
+[
+  {
+    "id": "PH-M2-C1-L1-Q01",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Projectile motion",
+    "topicId": "PH-M2-C1",
+    "difficulty": "Level 1",
+    "difficultyLevel": 1,
+    "questionType": "mcq",
+    "promptLatex": "A ball leaves a bat with velocity components of 24 m/s to the right and 18 m/s upwards. What is its launch speed?",
+    "optionsLatex": [
+      "42 m/s",
+      "6 m/s",
+      "30 m/s",
+      "21 m/s"
+    ],
+    "answerLatex": "30 m/s",
+    "explanationLatex": "The launch speed is the hypotenuse. Its square is 24² + 18² = 900 in (m/s)², so the speed is 30 m/s.",
+    "hintsLatex": [
+      "The two components are perpendicular. Sketch them as the sides of a right triangle."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/projectile-01.svg",
+      "alt": "Parabolic path rising to a peak and falling to the launch level. 24 m/s right · 18 m/s up. Launch speed?",
+      "labels": [
+        "24 m/s right · 18 m/s up",
+        "Launch speed?"
+      ],
+      "vx": 24,
+      "vy": 18,
+      "height": 0,
+      "marks": []
+    }
+  },
+  {
+    "id": "PH-M2-C1-L1-Q02",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Projectile motion",
+    "topicId": "PH-M2-C1",
+    "difficulty": "Level 1",
+    "difficultyLevel": 1,
+    "questionType": "mcq",
+    "promptLatex": "A ball is launched at 20 m/s at 60° above the horizontal. What is its horizontal speed during flight? Use cos 60° = 0.5.",
+    "optionsLatex": [
+      "20 m/s",
+      "10 m/s",
+      "5 m/s",
+      "0 m/s"
+    ],
+    "answerLatex": "10 m/s",
+    "explanationLatex": "The horizontal component is 20 cos 60° = 10 m/s. With no horizontal acceleration it keeps this value throughout the flight.",
+    "hintsLatex": [
+      "Which component is adjacent to the given angle? What could change it during flight?"
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/projectile-02.svg",
+      "alt": "Parabolic path rising to a peak and falling to the launch level. 20 m/s at 60°. Horizontal component?",
+      "labels": [
+        "20 m/s at 60°",
+        "Horizontal component?"
+      ],
+      "vx": 10,
+      "vy": 17.32050807568877,
+      "height": 0,
+      "marks": []
+    }
+  },
+  {
+    "id": "PH-M2-C1-L1-Q03",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Projectile motion",
+    "topicId": "PH-M2-C1",
+    "difficulty": "Level 1",
+    "difficultyLevel": 1,
+    "questionType": "mcq",
+    "promptLatex": "A stone is thrown at 20 m/s at 30° above the horizontal. How long does it take to reach its highest point? Use sin 30° = 0.5.",
+    "optionsLatex": [
+      "1 s",
+      "2 s",
+      "0.5 s",
+      "1.5 s"
+    ],
+    "answerLatex": "1 s",
+    "explanationLatex": "The initial upward speed is 20 sin 30° = 10 m/s. Gravity reduces it to zero in (10 m/s) ÷ (10 m/s²) = 1 s.",
+    "hintsLatex": [
+      "At the top, which component of the velocity becomes zero?"
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/projectile-03.svg",
+      "alt": "Parabolic path rising to a peak and falling to the launch level. 20 m/s at 30°. Time to the top?",
+      "labels": [
+        "20 m/s at 30°",
+        "Time to the top?"
+      ],
+      "vx": 17.32050807568877,
+      "vy": 10,
+      "height": 0,
+      "marks": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "PH-M2-C1-L1-Q04",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Projectile motion",
+    "topicId": "PH-M2-C1",
+    "difficulty": "Level 1",
+    "difficultyLevel": 1,
+    "questionType": "mcq",
+    "promptLatex": "A stone is thrown with horizontal speed 12 m/s and upward speed 20 m/s. How far above the launch point does it rise?",
+    "optionsLatex": [
+      "40 m",
+      "7.2 m",
+      "27.2 m",
+      "20 m"
+    ],
+    "answerLatex": "20 m",
+    "explanationLatex": "Use 0 = 20² − 2 × 10 × H for the vertical motion in SI units. The rise is H = 400/20 = 20 m.",
+    "hintsLatex": [
+      "Consider the vertical motion alone. The vertical speed at the highest point is zero."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/projectile-04.svg",
+      "alt": "Parabolic path rising to a peak and falling to the launch level. 12 m/s right · 20 m/s up. Maximum rise?",
+      "labels": [
+        "12 m/s right · 20 m/s up",
+        "Maximum rise?"
+      ],
+      "vx": 12,
+      "vy": 20,
+      "height": 0,
+      "marks": [
+        2
+      ]
+    }
+  },
+  {
+    "id": "PH-M2-C1-L1-Q05",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Projectile motion",
+    "topicId": "PH-M2-C1",
+    "difficulty": "Level 1",
+    "difficultyLevel": 1,
+    "questionType": "mcq",
+    "promptLatex": "A ball leaves level ground with velocity components of 9 m/s horizontally and 15 m/s upwards. How long is it in the air before returning to the ground?",
+    "optionsLatex": [
+      "1.5 s",
+      "1.8 s",
+      "3 s",
+      "4.8 s"
+    ],
+    "answerLatex": "3 s",
+    "explanationLatex": "The vertical displacement is 15t − 5t² metres. Setting this to zero gives t = 0 at launch and t = 3 s on return.",
+    "hintsLatex": [
+      "The ball must return to its initial height. Exclude the instant of launch."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/projectile-05.svg",
+      "alt": "Parabolic path rising to a peak and falling to the launch level. 9 m/s right · 15 m/s up. Same landing level.",
+      "labels": [
+        "9 m/s right · 15 m/s up",
+        "Same landing level"
+      ],
+      "vx": 9,
+      "vy": 15,
+      "height": 0,
+      "marks": []
+    }
+  },
+  {
+    "id": "PH-M2-C1-L1-Q06",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Projectile motion",
+    "topicId": "PH-M2-C1",
+    "difficulty": "Level 1",
+    "difficultyLevel": 1,
+    "questionType": "mcq",
+    "promptLatex": "A ball rolls horizontally off a 20 m high cliff at 8 m/s. How far from the foot of the cliff does it hit level ground?",
+    "optionsLatex": [
+      "8 m",
+      "16 m",
+      "20 m",
+      "32 m"
+    ],
+    "answerLatex": "16 m",
+    "explanationLatex": "The ball starts with zero vertical speed. From 20 = 5t², the fall takes 2 s. It travels 8 m/s × 2 s = 16 m horizontally.",
+    "hintsLatex": [
+      "First use the vertical drop to find how long the horizontal motion lasts."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/projectile-06.svg",
+      "alt": "Horizontal launch curving downwards from an elevated start. 8 m/s horizontally. Launch height 20 m.",
+      "labels": [
+        "8 m/s horizontally",
+        "Launch height 20 m"
+      ],
+      "vx": 8,
+      "vy": 0,
+      "height": 20,
+      "marks": []
+    }
+  },
+  {
+    "id": "PH-M2-C1-L1-Q07",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Projectile motion",
+    "topicId": "PH-M2-C1",
+    "difficulty": "Level 1",
+    "difficultyLevel": 1,
+    "questionType": "mcq",
+    "promptLatex": "A projectile leaves level ground at 15 m/s rightwards and 20 m/s upwards. Taking up as positive, what is its vertical velocity 3 s after launch?",
+    "optionsLatex": [
+      "−10 m/s",
+      "+10 m/s",
+      "−30 m/s",
+      "+15 m/s"
+    ],
+    "answerLatex": "−10 m/s",
+    "explanationLatex": "The vertical velocity is 20 m/s − (10 m/s²)(3 s) = −10 m/s. The projectile is descending and is still 15 m above the ground.",
+    "hintsLatex": [
+      "Keep the sign of gravity when updating the vertical component."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/projectile-07.svg",
+      "alt": "A point is marked on the descending path at 3 s. Launch components are 15 m/s right and 20 m/s up.",
+      "labels": [
+        "15 m/s right · 20 m/s up",
+        "At t = 3 s"
+      ],
+      "vx": 15,
+      "vy": 20,
+      "height": 0,
+      "marks": [
+        3
+      ]
+    }
+  },
+  {
+    "id": "PH-M2-C1-L1-Q08",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Projectile motion",
+    "topicId": "PH-M2-C1",
+    "difficulty": "Level 1",
+    "difficultyLevel": 1,
+    "questionType": "mcq",
+    "promptLatex": "A ball is thrown with horizontal speed 7 m/s and upward speed 24 m/s. What is its speed at the top of its path?",
+    "optionsLatex": [
+      "0 m/s",
+      "24 m/s",
+      "25 m/s",
+      "7 m/s"
+    ],
+    "answerLatex": "7 m/s",
+    "explanationLatex": "The vertical component vanishes at the top. The horizontal component is still 7 m/s, so the speed is 7 m/s.",
+    "hintsLatex": [
+      "At the top, what happens to the horizontal component of velocity?"
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/projectile-08.svg",
+      "alt": "The projectile rises to a marked peak, then returns to its launch level. Its launch components are 7 m/s right and 24 m/s up.",
+      "labels": [
+        "7 m/s right · 24 m/s up",
+        "Speed at the top?"
+      ],
+      "vx": 7,
+      "vy": 24,
+      "height": 0,
+      "marks": [
+        2.4
+      ]
+    }
+  },
+  {
+    "id": "PH-M2-C1-L1-Q09",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Projectile motion",
+    "topicId": "PH-M2-C1",
+    "difficulty": "Level 1",
+    "difficultyLevel": 1,
+    "questionType": "mcq",
+    "promptLatex": "A ball is launched at 20 m/s horizontally and 15 m/s upwards. What is its acceleration at the highest point?",
+    "optionsLatex": [
+      "Zero",
+      "10 m/s² right",
+      "10 m/s² down",
+      "10 m/s² up"
+    ],
+    "answerLatex": "10 m/s² down",
+    "explanationLatex": "Gravity acts throughout the flight. Even when the vertical velocity is zero, the acceleration remains 10 m/s² vertically downwards.",
+    "hintsLatex": [
+      "Does reaching the top change the gravitational field?"
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/projectile-09.svg",
+      "alt": "The peak of a parabolic path is marked. Launch components are 20 m/s right and 15 m/s up.",
+      "labels": [
+        "20 m/s right · 15 m/s up",
+        "Acceleration at the top?"
+      ],
+      "vx": 20,
+      "vy": 15,
+      "height": 0,
+      "marks": [
+        1.5
+      ]
+    }
+  },
+  {
+    "id": "PH-M2-C1-L1-Q10",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Projectile motion",
+    "topicId": "PH-M2-C1",
+    "difficulty": "Level 1",
+    "difficultyLevel": 1,
+    "questionType": "mcq",
+    "promptLatex": "A stone is projected horizontally at 12 m/s from a ledge 45 m above the ground. How long does it take to hit the ground?",
+    "optionsLatex": [
+      "3.75 s",
+      "3 s",
+      "4.5 s",
+      "9 s"
+    ],
+    "answerLatex": "3 s",
+    "explanationLatex": "With down positive, the vertical distance after t seconds is 5t² metres. Setting 5t² = 45 gives t = 3 s. Only the positive root is after release.",
+    "hintsLatex": [
+      "The initial vertical velocity is zero. Use the vertical distance to find the time."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/projectile-10.svg",
+      "alt": "Horizontal launch curving downwards from an elevated start. 12 m/s horizontally. Launch height 45 m.",
+      "labels": [
+        "12 m/s horizontally",
+        "Launch height 45 m"
+      ],
+      "vx": 12,
+      "vy": 0,
+      "height": 45,
+      "marks": []
+    }
+  },
+  {
+    "id": "PH-M2-C1-L2-Q11",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Projectile motion",
+    "topicId": "PH-M2-C1",
+    "difficulty": "Level 2",
+    "difficultyLevel": 2,
+    "questionType": "mcq",
+    "promptLatex": "A projectile leaves level ground with horizontal velocity 12 m/s and upward velocity 19 m/s. What is its speed after 1 s?",
+    "optionsLatex": [
+      "15 m/s",
+      "9 m/s",
+      "12 m/s",
+      "21 m/s"
+    ],
+    "answerLatex": "15 m/s",
+    "explanationLatex": "After 1 s the upward speed is 19 − 10 = 9 m/s. The horizontal speed remains 12 m/s. The resultant speed is √(12² + 9²) = 15 m/s.",
+    "hintsLatex": [
+      "Update the vertical velocity before combining the two components."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/projectile-11.svg",
+      "alt": "A point is marked on the rising path at 1 s. Launch components are 12 m/s right and 19 m/s up.",
+      "labels": [
+        "12 m/s right · 19 m/s up",
+        "At t = 1 s"
+      ],
+      "vx": 12,
+      "vy": 19,
+      "height": 0,
+      "marks": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "PH-M2-C1-L2-Q12",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Projectile motion",
+    "topicId": "PH-M2-C1",
+    "difficulty": "Level 2",
+    "difficultyLevel": 2,
+    "questionType": "mcq",
+    "promptLatex": "A ball is launched from the ground at 10 m/s horizontally and 20 m/s upwards. At what height is it when its horizontal displacement is 10 m?",
+    "optionsLatex": [
+      "10 m",
+      "20 m",
+      "5 m",
+      "15 m"
+    ],
+    "answerLatex": "15 m",
+    "explanationLatex": "The time is 10 m ÷ 10 m/s = 1 s. The height is 20 × 1 − 5 × 1² = 15 m.",
+    "hintsLatex": [
+      "The horizontal component acts as a clock. How long does it take to travel 10 m?"
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/projectile-12.svg",
+      "alt": "A point is marked on the ascending path 10 m from the launch point horizontally. Launch components are 10 m/s right and 20 m/s up.",
+      "labels": [
+        "10 m/s right · 20 m/s up",
+        "At x = 10 m"
+      ],
+      "vx": 10,
+      "vy": 20,
+      "height": 0,
+      "marks": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "PH-M2-C1-L2-Q13",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Projectile motion",
+    "topicId": "PH-M2-C1",
+    "difficulty": "Level 2",
+    "difficultyLevel": 2,
+    "questionType": "mcq",
+    "promptLatex": "From a roof 40 m above level ground a ball is thrown at 6 m/s horizontally and 10 m/s upwards. How far horizontally does it travel before landing?",
+    "optionsLatex": [
+      "12 m",
+      "18 m",
+      "24 m",
+      "30 m"
+    ],
+    "answerLatex": "24 m",
+    "explanationLatex": "The height in metres is 40 + 10t − 5t². At impact, (t − 4)(t + 2) = 0. The positive time is 4 s, so the horizontal distance is 6 m/s × 4 s = 24 m.",
+    "hintsLatex": [
+      "Set the height above the ground to zero. Include the roof height in the equation."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/projectile-13.svg",
+      "alt": "Parabolic path rising to a peak and falling from an elevated start. 6 m/s right · 10 m/s up. Launch height 40 m.",
+      "labels": [
+        "6 m/s right · 10 m/s up",
+        "Launch height 40 m"
+      ],
+      "vx": 6,
+      "vy": 10,
+      "height": 40,
+      "marks": []
+    }
+  },
+  {
+    "id": "PH-M2-C1-L2-Q14",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Projectile motion",
+    "topicId": "PH-M2-C1",
+    "difficulty": "Level 2",
+    "difficultyLevel": 2,
+    "questionType": "mcq",
+    "promptLatex": "A pebble is thrown horizontally at 15 m/s from a height of 20 m. What is its speed just before it hits the ground?",
+    "optionsLatex": [
+      "20 m/s",
+      "25 m/s",
+      "15 m/s",
+      "35 m/s"
+    ],
+    "answerLatex": "25 m/s",
+    "explanationLatex": "The vertical impact speed is √(2 × 10 × 20) = 20 m/s. The components are perpendicular, so the total speed is √(15² + 20²) = 25 m/s.",
+    "hintsLatex": [
+      "The horizontal speed is unchanged. Find the vertical impact speed from the drop."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/projectile-14.svg",
+      "alt": "Horizontal launch curving downwards from an elevated start. 15 m/s horizontally. Impact speed · drop 20 m.",
+      "labels": [
+        "15 m/s horizontally",
+        "Impact speed · drop 20 m"
+      ],
+      "vx": 15,
+      "vy": 0,
+      "height": 20,
+      "marks": []
+    }
+  },
+  {
+    "id": "PH-M2-C1-L2-Q15",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Projectile motion",
+    "topicId": "PH-M2-C1",
+    "difficulty": "Level 2",
+    "difficultyLevel": 2,
+    "questionType": "mcq",
+    "promptLatex": "A ball is launched from the ground with horizontal speed 10 m/s and upward speed 20 m/s. At what time after launch does it pass through a height of 15 m on the way down?",
+    "optionsLatex": [
+      "3 s",
+      "1 s",
+      "2 s",
+      "4 s"
+    ],
+    "answerLatex": "3 s",
+    "explanationLatex": "From 20t − 5t² = 15 we get (t − 1)(t − 3) = 0. The peak occurs at 2 s, so the downward crossing is at 3 s.",
+    "hintsLatex": [
+      "The ball passes this height twice. Compare both times with the time of the peak."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/projectile-15.svg",
+      "alt": "Parabolic path rising to a peak and falling to the launch level. 10 m/s right · 20 m/s up. Two crossings at y = 15 m. Two points at equal height are marked on opposite sides of the peak.",
+      "labels": [
+        "10 m/s right · 20 m/s up",
+        "Two crossings at y = 15 m"
+      ],
+      "vx": 10,
+      "vy": 20,
+      "height": 0,
+      "marks": [
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "id": "PH-M2-C1-L2-Q16",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Projectile motion",
+    "topicId": "PH-M2-C1",
+    "difficulty": "Level 2",
+    "difficultyLevel": 2,
+    "questionType": "mcq",
+    "promptLatex": "A football lands at its launch height after 3 s, having travelled 60 m horizontally. What was its launch speed?",
+    "optionsLatex": [
+      "20 m/s",
+      "15 m/s",
+      "35 m/s",
+      "25 m/s"
+    ],
+    "answerLatex": "25 m/s",
+    "explanationLatex": "Horizontal speed is 60 m ÷ 3 s = 20 m/s. The ball rises for 1.5 s, so its initial upward speed is 15 m/s. The launch speed is √(20² + 15²) = 25 m/s.",
+    "hintsLatex": [
+      "Recover the horizontal speed from the range and the upward speed from half the flight time."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/projectile-16.svg",
+      "alt": "Parabolic path rising to a peak and falling to the launch level. Flight time 3 s. Range 60 m.",
+      "labels": [
+        "Flight time 3 s",
+        "Range 60 m"
+      ],
+      "vx": 20,
+      "vy": 15,
+      "height": 0,
+      "marks": []
+    }
+  },
+  {
+    "id": "PH-M2-C1-L2-Q17",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Projectile motion",
+    "topicId": "PH-M2-C1",
+    "difficulty": "Level 2",
+    "difficultyLevel": 2,
+    "questionType": "mcq",
+    "promptLatex": "A ball leaves the ground at 8 m/s horizontally and 15 m/s upwards. A net 8 m high stands 16 m ahead on level ground. By how much does the ball clear the net? Treat the ball as a point.",
+    "optionsLatex": [
+      "10 m",
+      "3.25 m",
+      "2 m",
+      "4 m"
+    ],
+    "answerLatex": "2 m",
+    "explanationLatex": "The ball reaches the net after 16 m ÷ 8 m/s = 2 s. Its height then is 15 × 2 − 5 × 2² = 10 m. It clears the 8 m net by 2 m.",
+    "hintsLatex": [
+      "Find the height at the net, then subtract the net height."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/projectile-17.svg",
+      "alt": "The projectile approaches a vertical 8 m net at a horizontal distance of 16 m. The launch components are 8 m/s right and 15 m/s up.",
+      "labels": [
+        "8 m/s right · 15 m/s up",
+        "Net 16 m away · 8 m high"
+      ],
+      "vx": 8,
+      "vy": 15,
+      "height": 0,
+      "marks": [
+        2
+      ],
+      "netHeight": 8
+    }
+  },
+  {
+    "id": "PH-M2-C1-L2-Q18",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Projectile motion",
+    "topicId": "PH-M2-C1",
+    "difficulty": "Level 2",
+    "difficultyLevel": 2,
+    "questionType": "mcq",
+    "promptLatex": "A ball launched at 30° above level ground lands back on that ground. With the same nonzero launch speed, which different angle between 0° and 90° gives the same horizontal range?",
+    "optionsLatex": [
+      "15°",
+      "60°",
+      "45°",
+      "75°"
+    ],
+    "answerLatex": "60°",
+    "explanationLatex": "For a level landing the range is u² sin(2θ)/g. Since sin 60° = sin 120°, doubling the second launch angle must give 120°. The other launch angle is 60°.",
+    "hintsLatex": [
+      "The range depends on the sine of twice the launch angle. Which other angle has the same sine?"
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/projectile-18.svg",
+      "alt": "A projectile leaves level ground at 30° and lands at the same height.",
+      "labels": [
+        "Same speed · level ground",
+        "First launch at 30°"
+      ],
+      "vx": 17.32050807568877,
+      "vy": 10,
+      "height": 0,
+      "marks": []
+    }
+  },
+  {
+    "id": "PH-M2-C1-L2-Q19",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Projectile motion",
+    "topicId": "PH-M2-C1",
+    "difficulty": "Level 2",
+    "difficultyLevel": 2,
+    "questionType": "mcq",
+    "promptLatex": "A target lies 40 m away at the same height as the launch point. The launch angle can be chosen freely. What is the least launch speed that can reach the target?",
+    "optionsLatex": [
+      "20 m/s",
+      "10 m/s",
+      "25 m/s",
+      "40 m/s"
+    ],
+    "answerLatex": "20 m/s",
+    "explanationLatex": "The range u² sin(2θ)/g is at most u²/g. Reaching 40 m needs u² ≥ 400 in SI units. At 45° the sine is 1, so 20 m/s actually reaches the target and is the minimum.",
+    "hintsLatex": [
+      "For a fixed speed, how large can sin(2θ) be? Is that value attainable?"
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/projectile-19.svg",
+      "alt": "A possible trajectory between two points on level ground 40 m apart.",
+      "labels": [
+        "Target on level ground",
+        "Horizontal range 40 m"
+      ],
+      "vx": 20,
+      "vy": 10,
+      "height": 0,
+      "marks": []
+    }
+  },
+  {
+    "id": "PH-M2-C1-L2-Q20",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Projectile motion",
+    "topicId": "PH-M2-C1",
+    "difficulty": "Level 2",
+    "difficultyLevel": 2,
+    "questionType": "mcq",
+    "promptLatex": "A ball leaves level ground at 15 m/s horizontally and 20 m/s upwards. What is the magnitude of its average velocity from t = 1 s to t = 3 s?",
+    "optionsLatex": [
+      "10 m/s",
+      "20 m/s",
+      "25 m/s",
+      "15 m/s"
+    ],
+    "answerLatex": "15 m/s",
+    "explanationLatex": "The ball is 15 m high at both instants, so its vertical displacement is zero. Its horizontal displacement is 15 m/s × 2 s = 30 m. Dividing by 2 s gives an average velocity of 15 m/s horizontally.",
+    "hintsLatex": [
+      "Compare the heights at the two instants. Average velocity uses displacement."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/projectile-20.svg",
+      "alt": "Parabolic path rising to a peak and falling to the launch level. 15 m/s right · 20 m/s up. Between t = 1 s and t = 3 s. Two points at equal height are marked on opposite sides of the peak.",
+      "labels": [
+        "15 m/s right · 20 m/s up",
+        "Between t = 1 s and t = 3 s"
+      ],
+      "vx": 15,
+      "vy": 20,
+      "height": 0,
+      "marks": [
+        1,
+        3
+      ]
+    }
+  }
+]

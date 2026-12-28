@@ -1,6 +1,21 @@
 @import url("../css/midnight.css");
 
 /* Enabled only by the Physics entry of the shared custom quiz. */
+.motion-diagram {
+  display: block;
+  width: min(100%, 560px);
+  height: auto;
+  margin: 14px auto 10px;
+}
+
+.topic-row { grid-template-columns: minmax(0, 1fr) auto 92px; }
+.topic-only { padding: 10px 12px; font-size: 0.94rem; }
+@media (max-width: 700px) {
+  .topic-row { grid-template-columns: 1fr 76px; gap: 10px; }
+  .topic-row > div { grid-column: 1 / -1; }
+  .topic-only { padding-inline: 5px; }
+}
+
 :root {
   color-scheme: dark;
   --ink: var(--pd-text);

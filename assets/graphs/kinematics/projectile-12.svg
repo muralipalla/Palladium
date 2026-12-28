@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="280" viewBox="0 0 560 280" role="img" aria-labelledby="title desc">
+<title id="title">Projectile motion · schematic</title>
+<desc id="desc">A point is marked on the ascending path 10 m from the launch point horizontally. Launch components are 10 m/s right and 20 m/s up.</desc>
+<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M24 0 H0 V24" fill="none" stroke="#173454" stroke-width="1"/></pattern></defs>
+<rect width="560" height="280" rx="12" fill="#081b33"/>
+<rect width="560" height="280" rx="12" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle" stroke-linecap="round">
+<text x="280" y="31" fill="#ffd180" font-size="22">10 m/s right · 20 m/s up</text>
+<path d="M20 213 L540 213" fill="none" stroke="#7d9cc6" stroke-width="2" />
+<text x="280" y="256" fill="#dceaff" font-size="21">At x = 10 m</text>
+<path d="M136 213 Q280 -75 424 213" fill="none" stroke="#85d9ff" stroke-width="3.5" class="flight"/>
+<path d="M12 0 L-8 -8 L-5 0 L-8 8 Z" fill="#71edbf" transform="translate(173.44 147.8544) rotate(-55.9541)"/>
+<circle cx="136" cy="213" r="7" fill="#ffd180" stroke="#071a34" stroke-width="2"/>
+<circle cx="424" cy="213" r="6" fill="#dceaff" stroke="#071a34" stroke-width="2"/>
+<path d="M208 105 L208 213" fill="none" stroke="#7d9cc6" stroke-width="2" stroke-dasharray="6 6" />
+<circle cx="208" cy="105" r="7" fill="#71edbf" stroke="#071a34" stroke-width="2"/>
+</g>
+</svg>

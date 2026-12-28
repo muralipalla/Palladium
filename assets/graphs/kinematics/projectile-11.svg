@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="280" viewBox="0 0 560 280" role="img" aria-labelledby="title desc">
+<title id="title">Projectile motion · schematic</title>
+<desc id="desc">A point is marked on the rising path at 1 s. Launch components are 12 m/s right and 19 m/s up.</desc>
+<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M24 0 H0 V24" fill="none" stroke="#173454" stroke-width="1"/></pattern></defs>
+<rect width="560" height="280" rx="12" fill="#081b33"/>
+<rect width="560" height="280" rx="12" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle" stroke-linecap="round">
+<text x="280" y="31" fill="#ffd180" font-size="22">12 m/s right · 19 m/s up</text>
+<path d="M20 213 L540 213" fill="none" stroke="#7d9cc6" stroke-width="2" />
+<text x="280" y="256" fill="#dceaff" font-size="21">At t = 1 s</text>
+<path d="M98.1053 213 Q280 -75 461.8947 213" fill="none" stroke="#85d9ff" stroke-width="3.5" class="flight"/>
+<path d="M12 0 L-8 -8 L-5 0 L-8 8 Z" fill="#71edbf" transform="translate(145.3979 147.8544) rotate(-49.5197)"/>
+<circle cx="98.1053" cy="213" r="7" fill="#ffd180" stroke="#071a34" stroke-width="2"/>
+<circle cx="461.8947" cy="213" r="6" fill="#dceaff" stroke="#071a34" stroke-width="2"/>
+<path d="M193.8393 101.3102 L193.8393 213" fill="none" stroke="#7d9cc6" stroke-width="2" stroke-dasharray="6 6" />
+<circle cx="193.8393" cy="101.3102" r="7" fill="#71edbf" stroke="#071a34" stroke-width="2"/>
+</g>
+</svg>

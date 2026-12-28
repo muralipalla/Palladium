@@ -1,0 +1,669 @@
+[
+  {
+    "id": "PH-M2-C2-L1-Q01",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Circular motion",
+    "topicId": "PH-M2-C2",
+    "difficulty": "Level 1",
+    "difficultyLevel": 1,
+    "questionType": "mcq",
+    "promptLatex": "A runner moves uniformly around a circular track of radius 3 m, completing one lap in 6 s. What is the runner’s speed?",
+    "optionsLatex": [
+      "2π m/s",
+      "3π m/s",
+      "6π m/s",
+      "π m/s"
+    ],
+    "answerLatex": "π m/s",
+    "explanationLatex": "One lap has length 2π × 3 m = 6π m. Dividing by 6 s gives a speed of π m/s.",
+    "hintsLatex": [
+      "Divide one circumference by the time for one lap."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/circular-01.svg",
+      "alt": "Path from the right of the circle. Anticlockwise motion. Radius 3 m. One lap in 6 s.",
+      "labels": [
+        "Radius 3 m",
+        "One lap in 6 s"
+      ],
+      "startDegrees": 0,
+      "sweepDegrees": 360
+    }
+  },
+  {
+    "id": "PH-M2-C2-L1-Q02",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Circular motion",
+    "topicId": "PH-M2-C2",
+    "difficulty": "Level 1",
+    "difficultyLevel": 1,
+    "questionType": "mcq",
+    "promptLatex": "A wheel rotates uniformly at 120 revolutions per minute. What is the period of a point on its rim?",
+    "optionsLatex": [
+      "2 s",
+      "0.25 s",
+      "0.5 s",
+      "60 s"
+    ],
+    "answerLatex": "0.5 s",
+    "explanationLatex": "The wheel makes 120 ÷ 60 = 2 turns every second. The time per turn is 1/2 s = 0.5 s.",
+    "hintsLatex": [
+      "Convert revolutions per minute to revolutions per second. Then invert the rate."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/circular-02.svg",
+      "alt": "Path from the top of the circle. Clockwise motion. 120 rev/min. Period T = ?",
+      "labels": [
+        "120 rev/min",
+        "Period T = ?"
+      ],
+      "startDegrees": 90,
+      "sweepDegrees": -360
+    }
+  },
+  {
+    "id": "PH-M2-C2-L1-Q03",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Circular motion",
+    "topicId": "PH-M2-C2",
+    "difficulty": "Level 1",
+    "difficultyLevel": 1,
+    "questionType": "mcq",
+    "promptLatex": "A marker on a rotating disc completes one revolution every 4 s at a steady rate. What is its angular speed?",
+    "optionsLatex": [
+      "π/4 rad/s",
+      "π/2 rad/s",
+      "2π rad/s",
+      "8π rad/s"
+    ],
+    "answerLatex": "π/2 rad/s",
+    "explanationLatex": "The angle swept is 2π radians every 4 s. Thus ω = 2π/4 = π/2 rad/s.",
+    "hintsLatex": [
+      "One complete turn corresponds to 2π radians."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/circular-03.svg",
+      "alt": "Path from the left of the circle. Anticlockwise motion. Period 4 s. Angular speed?",
+      "labels": [
+        "Period 4 s",
+        "Angular speed?"
+      ],
+      "startDegrees": 180,
+      "sweepDegrees": 360
+    }
+  },
+  {
+    "id": "PH-M2-C2-L1-Q04",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Circular motion",
+    "topicId": "PH-M2-C2",
+    "difficulty": "Level 1",
+    "difficultyLevel": 1,
+    "questionType": "mcq",
+    "promptLatex": "A cyclist follows a circular arc of radius 8 m through a quarter of a turn. What distance does the cyclist travel along the arc?",
+    "optionsLatex": [
+      "4π m",
+      "8π m",
+      "2π m",
+      "16π m"
+    ],
+    "answerLatex": "4π m",
+    "explanationLatex": "A quarter turn covers ¼ × 2π × 8 m = 4π m. This is a distance measured along the path.",
+    "hintsLatex": [
+      "What fraction of a full circumference does the cyclist cover?"
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/circular-04.svg",
+      "alt": "A quarter-circle arc from the right to the top. The radius is 8 m.",
+      "labels": [
+        "Radius 8 m",
+        "Quarter turn"
+      ],
+      "startDegrees": 0,
+      "sweepDegrees": 90
+    }
+  },
+  {
+    "id": "PH-M2-C2-L1-Q05",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Circular motion",
+    "topicId": "PH-M2-C2",
+    "difficulty": "Level 1",
+    "difficultyLevel": 1,
+    "questionType": "mcq",
+    "promptLatex": "A point moves halfway around a circle of radius 5 m. What is the magnitude of its displacement?",
+    "optionsLatex": [
+      "5 m",
+      "5π m",
+      "0 m",
+      "10 m"
+    ],
+    "answerLatex": "10 m",
+    "explanationLatex": "The endpoints of a semicircle are opposite ends of a diameter. The displacement magnitude is 2 × 5 m = 10 m. The arc length is 5π m.",
+    "hintsLatex": [
+      "Join the initial and final positions by a straight line."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/circular-05.svg",
+      "alt": "A semicircle from top to bottom via the right side. The radius is 5 m.",
+      "labels": [
+        "Radius 5 m",
+        "Half turn"
+      ],
+      "startDegrees": 90,
+      "sweepDegrees": -180
+    }
+  },
+  {
+    "id": "PH-M2-C2-L1-Q06",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Circular motion",
+    "topicId": "PH-M2-C2",
+    "difficulty": "Level 1",
+    "difficultyLevel": 1,
+    "questionType": "mcq",
+    "promptLatex": "A bead travels on a circle of radius 2 m with constant angular speed 3 rad/s. What is its linear speed?",
+    "optionsLatex": [
+      "1.5 m/s",
+      "3 m/s",
+      "6 m/s",
+      "12 m/s"
+    ],
+    "answerLatex": "6 m/s",
+    "explanationLatex": "The arc length per second is rω = 2 m × 3 rad/s = 6 m/s.",
+    "hintsLatex": [
+      "A turn of one radian covers an arc one radius long."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/circular-06.svg",
+      "alt": "Path from the bottom of the circle. Anticlockwise motion. Radius 2 m. ω = 3 rad/s.",
+      "labels": [
+        "Radius 2 m",
+        "ω = 3 rad/s"
+      ],
+      "startDegrees": 270,
+      "sweepDegrees": 360
+    }
+  },
+  {
+    "id": "PH-M2-C2-L1-Q07",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Circular motion",
+    "topicId": "PH-M2-C2",
+    "difficulty": "Level 1",
+    "difficultyLevel": 1,
+    "questionType": "mcq",
+    "promptLatex": "A toy car moves uniformly around a circle of radius 4 m at 6 m/s. What is the magnitude of its acceleration?",
+    "optionsLatex": [
+      "1.5 m/s²",
+      "9 m/s²",
+      "24 m/s²",
+      "0 m/s²"
+    ],
+    "answerLatex": "9 m/s²",
+    "explanationLatex": "Uniform circular motion has inward acceleration v²/r. Its magnitude is (6 m/s)² ÷ 4 m = 9 m/s².",
+    "hintsLatex": [
+      "Speed is constant, but the velocity direction changes. Use the radius of the path."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/circular-07.svg",
+      "alt": "Path from the left of the circle. Clockwise motion. Radius 4 m. Speed 6 m/s.",
+      "labels": [
+        "Radius 4 m",
+        "Speed 6 m/s"
+      ],
+      "startDegrees": 180,
+      "sweepDegrees": -360
+    }
+  },
+  {
+    "id": "PH-M2-C2-L1-Q08",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Circular motion",
+    "topicId": "PH-M2-C2",
+    "difficulty": "Level 1",
+    "difficultyLevel": 1,
+    "questionType": "mcq",
+    "promptLatex": "A point moves anticlockwise around a circle as seen in the diagram. At the rightmost point P, in which direction is its instantaneous velocity?",
+    "optionsLatex": [
+      "Upwards",
+      "Downwards",
+      "Towards the centre",
+      "Away from the centre"
+    ],
+    "answerLatex": "Upwards",
+    "explanationLatex": "The radius at P points right, so the tangent is vertical. Anticlockwise motion carries the point from the rightmost point towards the top. Its velocity points upwards.",
+    "hintsLatex": [
+      "The velocity is tangent to the circle and points along the motion."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/circular-08.svg",
+      "alt": "Point P is on the right of the centre. Motion is anticlockwise.",
+      "labels": [
+        "At P on the right",
+        "Velocity direction?"
+      ],
+      "startDegrees": 0,
+      "sweepDegrees": 0,
+      "sense": 1
+    }
+  },
+  {
+    "id": "PH-M2-C2-L1-Q09",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Circular motion",
+    "topicId": "PH-M2-C2",
+    "difficulty": "Level 1",
+    "difficultyLevel": 1,
+    "questionType": "mcq",
+    "promptLatex": "A bead moves clockwise at constant speed. At the top of its circular path in the diagram, which way does its acceleration point?",
+    "optionsLatex": [
+      "Upwards",
+      "To the right",
+      "To the left",
+      "Downwards"
+    ],
+    "answerLatex": "Downwards",
+    "explanationLatex": "The acceleration changes the direction of the velocity and points towards the centre. At the top of the circle the centre is directly below P, so the acceleration points downwards.",
+    "hintsLatex": [
+      "When the speed is constant, what changes about the velocity?"
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/circular-09.svg",
+      "alt": "Point P is at the top of the circle. Motion is clockwise at constant speed.",
+      "labels": [
+        "At P at the top",
+        "Constant speed"
+      ],
+      "startDegrees": 90,
+      "sweepDegrees": 0,
+      "sense": -1
+    }
+  },
+  {
+    "id": "PH-M2-C2-L1-Q10",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Circular motion",
+    "topicId": "PH-M2-C2",
+    "difficulty": "Level 1",
+    "difficultyLevel": 1,
+    "questionType": "mcq",
+    "promptLatex": "A rotating platform makes 15 complete turns in 5 s at a constant rate. What is its rotation frequency?",
+    "optionsLatex": [
+      "5 Hz",
+      "15 Hz",
+      "3 Hz",
+      "0.2 Hz"
+    ],
+    "answerLatex": "3 Hz",
+    "explanationLatex": "The number of turns divided by elapsed time is 15 ÷ 5 s = 3 Hz. One cycle takes one third of a second.",
+    "hintsLatex": [
+      "Frequency counts cycles per second."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/circular-10.svg",
+      "alt": "Path from the lower left of the circle. Anticlockwise motion. 15 turns in 5 s. Frequency?",
+      "labels": [
+        "15 turns in 5 s",
+        "Frequency?"
+      ],
+      "startDegrees": 225,
+      "sweepDegrees": 360
+    }
+  },
+  {
+    "id": "PH-M2-C2-L2-Q11",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Circular motion",
+    "topicId": "PH-M2-C2",
+    "difficulty": "Level 2",
+    "difficultyLevel": 2,
+    "questionType": "mcq",
+    "promptLatex": "A point covers one quarter of a circle of radius 6 m in 3 s. What is the magnitude of its average velocity over this interval?",
+    "optionsLatex": [
+      "π m/s",
+      "2√2 m/s",
+      "2 m/s",
+      "4 m/s"
+    ],
+    "answerLatex": "2√2 m/s",
+    "explanationLatex": "The displacement magnitude is √(6² + 6²) m = 6√2 m. Dividing by 3 s gives 2√2 m/s. The arc length divided by time would give the average speed.",
+    "hintsLatex": [
+      "The initial and final radii are perpendicular. Find the length of the chord."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/circular-11.svg",
+      "alt": "Path from the left of the circle. Anticlockwise motion. Radius 6 m. Quarter turn in 3 s.",
+      "labels": [
+        "Radius 6 m",
+        "Quarter turn in 3 s"
+      ],
+      "startDegrees": 180,
+      "sweepDegrees": 90
+    }
+  },
+  {
+    "id": "PH-M2-C2-L2-Q12",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Circular motion",
+    "topicId": "PH-M2-C2",
+    "difficulty": "Level 2",
+    "difficultyLevel": 2,
+    "questionType": "mcq",
+    "promptLatex": "An object moves uniformly at 8 m/s and completes a semicircle in 4 s. What is the magnitude of its average acceleration over the semicircle?",
+    "optionsLatex": [
+      "4 m/s²",
+      "2 m/s²",
+      "8 m/s²",
+      "0 m/s²"
+    ],
+    "answerLatex": "4 m/s²",
+    "explanationLatex": "The final velocity is opposite to the initial velocity. The magnitude of the change is 8 + 8 = 16 m/s. Dividing by 4 s gives 4 m/s² for the average acceleration.",
+    "hintsLatex": [
+      "Compare the velocity vectors at the two ends of a diameter."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/circular-12.svg",
+      "alt": "Path from the right of the circle. Anticlockwise motion. Speed 8 m/s. Half turn in 4 s.",
+      "labels": [
+        "Speed 8 m/s",
+        "Half turn in 4 s"
+      ],
+      "startDegrees": 0,
+      "sweepDegrees": 180
+    }
+  },
+  {
+    "id": "PH-M2-C2-L2-Q13",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Circular motion",
+    "topicId": "PH-M2-C2",
+    "difficulty": "Level 2",
+    "difficultyLevel": 2,
+    "questionType": "mcq",
+    "promptLatex": "A vehicle moves at a constant 10 m/s along a circular bend. Its inward acceleration is 5 m/s². What is the radius of the bend?",
+    "optionsLatex": [
+      "2 m",
+      "50 m",
+      "10 m",
+      "20 m"
+    ],
+    "answerLatex": "20 m",
+    "explanationLatex": "From a = v²/r the radius is r = (10 m/s)² ÷ (5 m/s²) = 20 m.",
+    "hintsLatex": [
+      "Rearrange the relation between inward acceleration, speed and radius."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/circular-13.svg",
+      "alt": "Path from the upper right of the circle. Clockwise motion. Speed 10 m/s. Inward acceleration 5 m/s².",
+      "labels": [
+        "Speed 10 m/s",
+        "Inward acceleration 5 m/s²"
+      ],
+      "startDegrees": 45,
+      "sweepDegrees": -360
+    }
+  },
+  {
+    "id": "PH-M2-C2-L2-Q14",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Circular motion",
+    "topicId": "PH-M2-C2",
+    "difficulty": "Level 2",
+    "difficultyLevel": 2,
+    "questionType": "mcq",
+    "promptLatex": "A dot is 0.5 m from the axis of a disc that spins uniformly at 2 revolutions per second. What is its centripetal acceleration magnitude?",
+    "optionsLatex": [
+      "2π² m/s²",
+      "4π² m/s²",
+      "8π² m/s²",
+      "16π² m/s²"
+    ],
+    "answerLatex": "8π² m/s²",
+    "explanationLatex": "The angular speed is 2π × 2 = 4π rad/s. The acceleration magnitude is ω²r = (4π)² × 0.5 = 8π² m/s².",
+    "hintsLatex": [
+      "Convert turns per second to radians per second before squaring the angular speed."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/circular-14.svg",
+      "alt": "Path from the upper left of the circle. Anticlockwise motion. Radius 0.5 m. Frequency 2 Hz.",
+      "labels": [
+        "Radius 0.5 m",
+        "2 turns per second"
+      ],
+      "startDegrees": 135,
+      "sweepDegrees": 360
+    }
+  },
+  {
+    "id": "PH-M2-C2-L2-Q15",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Circular motion",
+    "topicId": "PH-M2-C2",
+    "difficulty": "Level 2",
+    "difficultyLevel": 2,
+    "questionType": "mcq",
+    "promptLatex": "Two marks A and B lie 2 m and 6 m from the axis of a rigid disc rotating at a nonzero constant angular speed. What is the ratio of B’s speed to A’s speed?",
+    "optionsLatex": [
+      "9",
+      "3",
+      "1",
+      "1/3"
+    ],
+    "answerLatex": "3",
+    "explanationLatex": "Both marks share ω. Their speed ratio is (6ω)/(2ω) = 3. The mark farther from the axis travels farther in each revolution.",
+    "hintsLatex": [
+      "In the same time the marks sweep out the same angle. Compare their arc lengths."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/circular-15.svg",
+      "alt": "Two marks on the same radius of a spinning disc. A is 2 m from the axis and B is 6 m from it.",
+      "labels": [
+        "A at 2 m · B at 6 m",
+        "Same rigid disc"
+      ],
+      "startDegrees": 0,
+      "sweepDegrees": 360,
+      "innerFraction": 0.3333333333333333
+    }
+  },
+  {
+    "id": "PH-M2-C2-L2-Q16",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Circular motion",
+    "topicId": "PH-M2-C2",
+    "difficulty": "Level 2",
+    "difficultyLevel": 2,
+    "questionType": "mcq",
+    "promptLatex": "A particle follows a circle of radius 4 m. At one instant its speed is 4 m/s and is increasing at 3 m/s². What is the magnitude of its total acceleration?",
+    "optionsLatex": [
+      "5 m/s²",
+      "7 m/s²",
+      "4 m/s²",
+      "3 m/s²"
+    ],
+    "answerLatex": "5 m/s²",
+    "explanationLatex": "The inward component is 4²/4 = 4 m/s² and the tangential component is 3 m/s². The magnitude is √(4² + 3²) = 5 m/s².",
+    "hintsLatex": [
+      "The radial and tangential components of acceleration are perpendicular."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/circular-16.svg",
+      "alt": "Instantaneous position at the bottom of the circle. Anticlockwise motion. Radius 4 m. Speed 4 m/s and rising.",
+      "labels": [
+        "Radius 4 m",
+        "Speed 4 m/s and rising"
+      ],
+      "startDegrees": 270,
+      "sweepDegrees": 0,
+      "sense": 1
+    }
+  },
+  {
+    "id": "PH-M2-C2-L2-Q17",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Circular motion",
+    "topicId": "PH-M2-C2",
+    "difficulty": "Level 2",
+    "difficultyLevel": 2,
+    "questionType": "mcq",
+    "promptLatex": "A point remains 3 m from a fixed rotation axis. The angular speed increases uniformly at 2 rad/s². What is the magnitude of its tangential acceleration?",
+    "optionsLatex": [
+      "12 m/s²",
+      "2 m/s²",
+      "18 m/s²",
+      "6 m/s²"
+    ],
+    "answerLatex": "6 m/s²",
+    "explanationLatex": "The rate of increase in speed is r|α| = 3 m × 2 rad/s² = 6 m/s². No angular speed is needed for this component.",
+    "hintsLatex": [
+      "At fixed radius, differentiate v = rω with respect to time."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/circular-17.svg",
+      "alt": "Instantaneous position at the upper left of the circle. Clockwise motion. Radius 3 m. |α| = 2 rad/s².",
+      "labels": [
+        "Radius 3 m",
+        "|α| = 2 rad/s²"
+      ],
+      "startDegrees": 135,
+      "sweepDegrees": 0,
+      "sense": -1
+    }
+  },
+  {
+    "id": "PH-M2-C2-L2-Q18",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Circular motion",
+    "topicId": "PH-M2-C2",
+    "difficulty": "Level 2",
+    "difficultyLevel": 2,
+    "questionType": "mcq",
+    "promptLatex": "A rotor starts with angular speed 1 rad/s and speeds up uniformly at 2 rad/s² for 2 s without reversing. What angle does it sweep out in that time?",
+    "optionsLatex": [
+      "4 rad",
+      "5 rad",
+      "6 rad",
+      "10 rad"
+    ],
+    "answerLatex": "6 rad",
+    "explanationLatex": "The final angular speed is 1 + 2 × 2 = 5 rad/s. The mean is (1 + 5)/2 = 3 rad/s. In 2 s the angle swept is 6 rad.",
+    "hintsLatex": [
+      "Find the final angular speed, then use the mean angular speed for constant angular acceleration."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/circular-18.svg",
+      "alt": "The rotor speeds up anticlockwise for 2 s with initial angular speed 1 rad/s and angular acceleration 2 rad/s².",
+      "labels": [
+        "Initial ω = 1 rad/s",
+        "α = 2 rad/s² for 2 s"
+      ],
+      "startDegrees": 0,
+      "sweepDegrees": 0,
+      "sense": 1
+    }
+  },
+  {
+    "id": "PH-M2-C2-L2-Q19",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Circular motion",
+    "topicId": "PH-M2-C2",
+    "difficulty": "Level 2",
+    "difficultyLevel": 2,
+    "questionType": "mcq",
+    "promptLatex": "A car travels at constant speed around a circular track of radius 9 m. Its centripetal acceleration must be at most 4 m/s². What is the greatest allowed speed?",
+    "optionsLatex": [
+      "3 m/s",
+      "6 m/s",
+      "9 m/s",
+      "12 m/s"
+    ],
+    "answerLatex": "6 m/s",
+    "explanationLatex": "The bound v²/9 ≤ 4 gives v² ≤ 36 in SI units. A speed of 6 m/s gives exactly 4 m/s², so the maximum is attainable.",
+    "hintsLatex": [
+      "Write the limit as an inequality in the square of the speed."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/circular-19.svg",
+      "alt": "Path from the left of the circle. Anticlockwise motion. Radius 9 m. Inward acceleration ≤ 4 m/s².",
+      "labels": [
+        "Radius 9 m",
+        "Inward acceleration ≤ 4 m/s²"
+      ],
+      "startDegrees": 180,
+      "sweepDegrees": 360
+    }
+  },
+  {
+    "id": "PH-M2-C2-L2-Q20",
+    "subject": "Physics",
+    "chapterName": "Motion in a plane",
+    "chapterId": "PH-M2",
+    "topic": "Circular motion",
+    "topicId": "PH-M2-C2",
+    "difficulty": "Level 2",
+    "difficultyLevel": 2,
+    "questionType": "mcq",
+    "promptLatex": "Two runners start together at the same point on a circular track. They run in the same direction at constant speeds with lap times 6 s and 9 s. After how many seconds do they first meet again?",
+    "optionsLatex": [
+      "18 s",
+      "3 s",
+      "9 s",
+      "36 s"
+    ],
+    "answerLatex": "18 s",
+    "explanationLatex": "The gain per second is 1/6 − 1/9 = 1/18 of a lap. The first positive gain of one full lap takes 18 s. By then they have completed three and two laps.",
+    "hintsLatex": [
+      "Find how many laps the faster runner gains per second. A meeting requires a whole lap of relative gain."
+    ],
+    "figure": {
+      "image": "../assets/graphs/kinematics/circular-20.svg",
+      "alt": "Two runners leave the top of a circular track in the same direction. Their lap times are 6 s and 9 s.",
+      "labels": [
+        "Same starting point",
+        "Periods 6 s and 9 s"
+      ],
+      "startDegrees": 90,
+      "sweepDegrees": 0,
+      "sense": 1
+    }
+  }
+]

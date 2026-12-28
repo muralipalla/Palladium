@@ -41,6 +41,34 @@
       },
       "instructions": "Motion is along one straight line. The coordinate x is signed position (displacement from a fixed origin); displacement over an interval is the change in x. Treat the labelled graph values as exact. Straight segments are linear. In the curved x–t graph, use the marked tangent for instantaneous velocity.",
       "description": "Twenty graph-based MCQs: ten x–t and ten v–t questions on velocity, acceleration, displacement and average velocity, with hints and worked solutions."
+    },
+    {
+      "id": "physics-projectile-motion",
+      "title": "Projectile motion",
+      "subject": "Physics",
+      "format": "latex",
+      "file": "../assets/data/question_banks/physics_projectile_motion.json",
+      "selectionGroup": {
+        "id": "PH-M2-C1",
+        "title": "Projectile motion",
+        "difficulty": "Levels 1–2"
+      },
+      "instructions": "Ignore air resistance. Use constant gravity g = 10 m/s² downwards. Measure angles from the horizontal. The diagram is schematic.",
+      "description": "20 illustrated questions on launch components, height, flight time, range and velocity."
+    },
+    {
+      "id": "physics-circular-motion",
+      "title": "Circular motion",
+      "subject": "Physics",
+      "format": "latex",
+      "file": "../assets/data/question_banks/physics_circular_motion.json",
+      "selectionGroup": {
+        "id": "PH-M2-C2",
+        "title": "Circular motion",
+        "difficulty": "Levels 1–2"
+      },
+      "instructions": "The circle has a fixed centre O. The arrow shows the direction of travel. Diagrams are schematic. Use radians for angular quantities unless stated otherwise.",
+      "description": "20 illustrated questions on angular motion, period, frequency, arcs, velocity and acceleration."
     }
   ]
 }
