@@ -5,6 +5,7 @@
   const canvas = $("#canvas"), hint = $("#hint"), guide = $("dialog");
   const drawing = $("#drawing"), preview = $("#preview"), reveal = $("#reveal");
   const finish = $("#finish"), layout = $("#layout"), save = $("#export"), caption = $("#caption");
+  const modelSave = $("#model-export"), modelCaption = $("#model-caption");
   const touch = matchMedia("(pointer: coarse)").matches;
   const click = touch ? "Tap" : "Click";
   const mint = "#66efce";
@@ -23,7 +24,7 @@
   const width = () => canvas.clientWidth;
   const height = () => canvas.clientHeight;
   const bondTool = () => Boolean(Number(tool));
-  const viewer = createMoleculeViewer(() => ({ m, ...displayOptions() }));
+  const viewer = createMoleculeViewer(() => ({ m, ...displayOptions() }), updateExport);
 
   for (const [key, title] of Object.entries(ringNames)) {
     $("#rings .tools").insertAdjacentHTML("beforeend", '<button data-tool="' + key + '" title="' + title +
@@ -134,7 +135,9 @@
   }
   function updateExport() {
     caption.disabled = save.disabled = !m.atoms.length || saving || !!pending;
+    modelCaption.disabled = modelSave.disabled = !viewer.ready || saving || !!pending;
     $("#export span").textContent = pending === "export" ? "Checking…" : "Export PNG";
+    $("#model-export span").textContent = pending === "export" ? "Checking…" : "Export 3D PNG";
   }
   function updateStereo() {
     const finished = tool === "finished";
@@ -497,12 +500,13 @@
     finishDrawing();
     canvas.scrollIntoView({ block: "center" });
   };
-  async function download(name) {
+  async function download(name, frame) {
     saving = true;
     updateExport();
-    const filename = "molecule-" + M.formula(m) + ".png";
+    const formula = M.formula(m);
+    const filename = (frame ? "molecule-3D-" : "molecule-") + formula + ".png";
     try {
-      const blob = await D.png(m, { ...displayOptions(), name });
+      const blob = frame ? await D.modelPNG(frame, name, formula) : await D.png(m, { ...displayOptions(), name });
       const link = document.createElement("a");
       link.download = filename;
       link.href = URL.createObjectURL(blob);
@@ -511,17 +515,25 @@
       link.remove();
       setTimeout(() => URL.revokeObjectURL(link.href), 30000);
     } catch {
-      warn("Couldn’t export the image. Try Export PNG again.");
+      if (frame) $("#model-export-error").textContent = "Couldn’t save the model. Try Export 3D PNG again.";
+      else warn("Couldn’t export the image. Try Export PNG again.");
     } finally {
       saving = false;
       updateExport();
     }
   }
   caption.onchange = instructions;
-  save.onclick = () => {
-    if (!caption.checked) download();
-    else if (answer) download(answer.name);
-    else checkName("export");
+  function exportPNG(withCaption, frame) {
+    if (!withCaption) download(null, frame);
+    else if (answer) download(answer.name, frame);
+    else checkName("export", frame);
+  }
+  save.onclick = () => exportPNG(caption.checked);
+  modelCaption.onchange = () => { $("#model-export-error").textContent = ""; };
+  modelSave.onclick = () => {
+    $("#model-export-error").textContent = "";
+    try { exportPNG(modelCaption.checked, viewer.snapshot()); }
+    catch { $("#model-export-error").textContent = "Couldn’t capture the model. Reset the 3D view and try again."; }
   };
   document.querySelectorAll("[data-tool]").forEach(b => b.onclick = () => choose(b.dataset.tool));
   document.querySelectorAll("[data-panel]").forEach(b => b.onclick = () => openPanel(b.dataset.panel));
@@ -533,9 +545,12 @@
 
   // A caption uses the same verified result as Reveal, but must not change
   // the learner's view, finish an active sketch or expose hidden numbers.
-  function checkName(purpose) {
+  function checkName(purpose, frame) {
     const forPNG = purpose === "export";
-    const report = message => warn(message + (forPNG ? " Uncheck IUPAC name & formula to export the drawing alone." : ""));
+    const report = message => {
+      if (frame) $("#model-export-error").textContent = message + " Uncheck IUPAC name & formula to save just the model.";
+      else warn(message + (forPNG ? " Uncheck IUPAC name & formula to export the drawing alone." : ""));
+    };
     if (!M.connected(m)) {
       if (forPNG) report("Join the fragments to include a name.");
       else instructions();
@@ -549,7 +564,7 @@
       if (!forPNG) answer = value;
       update();
       if (error) { report(error); return; }
-      if (forPNG) { download(value.name); return; }
+      if (forPNG) { download(value.name, frame); return; }
       if (answer && $("#answer").getBoundingClientRect().bottom > innerHeight) {
         $("#answer").scrollIntoView({ block: "nearest" });
       }
