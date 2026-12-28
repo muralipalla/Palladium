@@ -4,20 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#06162f">
-  <meta name="description" content="Draw organic molecules on a skeletal canvas. Add rings, multiple bonds and functional groups, then reveal the IUPAC name and parent numbering.">
+  <meta name="description" content="Draw organic molecules, explore a rotating 3D ball-and-stick model in full screen, and reveal the IUPAC name and parent chain.">
   <title>Organic Molecule Builder | Palladium</title>
   <link rel="canonical" href="https://muralipalla.github.io/Palladium/chemistry/molecule-builder/">
   <link rel="stylesheet" href="../../css/style.css?v=midnight-1">
-  <link rel="stylesheet" href="builder.css?v=parent-1">
+  <link rel="stylesheet" href="builder.css?v=3d-1">
   <script defer src="../../vendor/openchemlib/openchemlib-minimal.js"></script>
-  <script defer src="molecule.js?v=zigzag-1"></script>
+  <script defer src="molecule.js?v=3d-1"></script>
   <script defer src="drawing.js?v=parent-1"></script>
   <script defer src="naming.js?v=ez-1"></script>
-  <script defer src="builder.js?v=parent-1"></script>
+  <script defer src="model-view.js?v=3d-1"></script>
+  <script defer src="builder.js?v=3d-1"></script>
   <script defer src="../../js/site-analytics.js"></script>
 </head>
 <body class="midnight-theme">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="skeletal" viewBox="0 0 24 24"><path d="m2 16 6-9 8 9 6-9M10 5l8 9"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6"/></symbol>
+    <symbol id="orbit" viewBox="0 0 24 24"><path d="M6 18a9 9 0 1 1 12 0M18 13v5h5"/><circle cx="12" cy="11" r="3"/></symbol>
     <symbol id="undo" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2"/></symbol>
     <symbol id="redo" viewBox="0 0 24 24"><path d="m15 5 6 6-6 6m6-6H10a6 6 0 0 0-6 6v2"/></symbol>
     <symbol id="move" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></symbol>
@@ -47,6 +53,13 @@
     </header>
 
     <section class="workbench" aria-label="Molecule editor" inert>
+      <div class="view-bar">
+        <div role="group" aria-label="Molecule view">
+          <button id="show-2d" aria-pressed="true"><svg><use href="#skeletal"/></svg>2D drawing</button>
+          <button id="show-3d" aria-pressed="false" disabled><svg><use href="#cube"/></svg>3D model</button>
+        </div>
+        <button id="fullscreen" aria-label="Full screen" title="Full screen"><svg><use href="#expand"/></svg><span>Full screen</span></button>
+      </div>
       <aside aria-label="Drawing tools">
         <div class="tabs" aria-label="Tool categories">
           <button data-panel="bonds" aria-pressed="true">Bonds</button>
@@ -106,6 +119,27 @@
             <button id="plus" title="Zoom in" aria-label="Zoom in">+</button>
           </div>
         </div>
+        <section id="model-view" aria-label="Interactive 3D molecule" hidden>
+          <div class="model-tools">
+            <label><input id="hydrogens" type="checkbox" checked> Show H</label>
+            <button id="spin" aria-pressed="false"><svg><use href="#orbit"/></svg>Spin</button>
+            <div role="group" aria-label="3D camera">
+              <button id="model-minus" title="Zoom out" aria-label="Zoom out in 3D">−</button>
+              <button id="model-reset" title="Reset view" aria-label="Reset 3D view"><svg><use href="#fit"/></svg></button>
+              <button id="model-plus" title="Zoom in" aria-label="Zoom in in 3D">+</button>
+            </div>
+          </div>
+          <div class="model-stage">
+            <canvas id="model-canvas" aria-label="3D ball-and-stick model" aria-describedby="model-hint model-status" tabindex="0"></canvas>
+            <div id="model-labels" aria-hidden="true"></div>
+            <div id="model-status" role="status"></div>
+          </div>
+          <div class="model-footer">
+            <div id="elements" aria-label="Atom colours"></div>
+            <div id="model-hint">Drag to rotate · Pinch or scroll to zoom</div>
+            <div id="model-note"></div>
+          </div>
+        </section>
         <div class="drawing-status">
           <div id="hint" role="status"></div>
           <button id="finish" title="Finish and tidy the structure" aria-keyshortcuts="Escape" disabled>
@@ -171,6 +205,9 @@
   <dialog aria-labelledby="guide-title">
     <form method="dialog"><button aria-label="Close guide">×</button></form>
     <h2 id="guide-title">How to draw</h2>
+    <p><b>Explore in 3D.</b> Draw one connected molecule and select <strong>3D model</strong>. Drag or use the arrow keys to rotate. Pinch, scroll or use + and − to zoom. Reset the view with the centre button. <strong>Spin</strong> rotates the model automatically. Select <strong>2D drawing</strong> to edit or export the sketch.</p>
+    <p><b>Read the model.</b> The balls and sticks show one calculated arrangement. Their sizes are schematic. If R/S or E/Z is unspecified, the model shows one possibility. Set the configuration in 2D to explore a particular isomer.</p>
+    <p><b>Full screen.</b> Expand either view with the corner icon. Use the same icon or Escape to return.</p>
     <p><b>Build a chain.</b> Click or tap once to place a carbon. Tap empty space to extend the chain from the green highlight. To branch, select an earlier carbon, then tap where the branch should end. Drag from one atom to another to close a ring.</p>
     <p><b>Finish drawing.</b> Tap <strong>Finish Drawing</strong> below the canvas, right-click the canvas or press <kbd>Esc</kbd>. Revealing the name also finishes the drawing. Tapping empty space leaves your molecule unchanged.</p>
     <p><b>Check the layout.</b> Finish drawing to even out bond lengths. Open chains follow a 120° zigzag from either end. Triple-bond segments stay straight. A double bond can change the zigzag to preserve the groups’ positions on each side. These angles are drawing conventions. The builder uses <a href="https://github.com/cheminfo/openchemlib-js">OpenChemLib</a> for rings and crowded structures. Use <strong>Original sketch</strong> and <strong>Tidy layout</strong> to compare the two views before editing again.</p>
