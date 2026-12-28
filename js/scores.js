@@ -26,7 +26,7 @@
   let deleting = false;
   let requestVersion = 0;
   const labels = {
-    "general-chemistry-v1": "Custom Chemistry Quiz", "physics-daily-practice-v1": "Physics Daily Practice Quiz",
+    "general-chemistry-v1": "Custom Chemistry Quiz", "physics-daily-practice-v1": "Kinematics",
     "newtons-laws-v1": "Newton’s Laws of Motion",
     "ionic-formula-v1": "Ionic Formula Quiz",
     "organic-nomenclature-v1": "Nomenclature in Organic Chemistry",

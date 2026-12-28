@@ -66,7 +66,124 @@ const contact = cart(124, "A", 2) + cart(210, "B", 3);
 const towing = (a, b) => cart(53, "A", a, 78) + rope("M131 108 H239") + cart(239, "B", b, 78);
 const ceiling = line("M95 15 H213", "#9dbbe0", 6) + rope("M154 18 V83");
 
+// Positive pushes enter at the left edge. The opposite push enters at the right.
+function push(masses, right, left = 0, caption = "") {
+  const width = masses.length === 3 ? 74 : 86;
+  const start = 210 - width * masses.length / 2;
+  const label = value => typeof value === "number" ? value + " N" : value;
+  return track + masses.map((m, i) => cart(start + i * width, "ABC"[i], m, width)).join("")
+    + (right ? horizontal(18, 108, start - 18, label(right)) : "")
+    + (left ? horizontal(402, 108, 18 - start, label(left)) : "")
+    + (caption ? text(210, 40, caption, light, 18) : masses.length === 2 ? note(start + width, "Contact A–B") : "");
+}
+
+function stack(top, bottom, acceleration, caption) {
+  return line("M65 169 V13 H245 V169", "#7493bc", 4) + floor(58, 169, 194)
+    + block(117, 33, 76, 68, "A", top) + block(98, 101, 114, 68, "B", bottom)
+    + (acceleration ? arrow(320, acceleration > 0 ? 150 : 60, 0, -90 * Math.sign(acceleration), true)
+      + text(320, 43, "a = " + Math.abs(acceleration) + " m/s²", mint)
+      : text(332, 95, caption, light, 18));
+}
+
+function platform(m, a, braking = false) {
+  return block(166, 73, 88, 62, "", m) + floor(49, 135, 322)
+    + line("M49 150 H371", "#7493bc", 7)
+    + '<g fill="#92a9c3"><circle cx="98" cy="164" r="11"/><circle cx="322" cy="164" r="11"/></g>'
+    + horizontal(a > 0 ? 149 : 271, 50, 122 * Math.sign(a), "a = " + Math.abs(a) + " m/s²", true)
+    + (braking ? horizontal(274, 103, 91, "v", true) : "");
+}
+
+// Use a coordinate frame along the incline. A block's lower edge lies at local y = 0.
+function ramp(angle, length, content, label) {
+  const radians = angle * Math.PI / 180;
+  const end = 50 + length * Math.cos(radians);
+  const height = length * Math.sin(radians);
+  return line(`M50 235 H${end} v-${height}`, "#6283ac", 2)
+    + `<g transform="translate(50 235) rotate(${-angle})">` + floor(0, 0, length) + content + "</g>"
+    + text(188, 221, label, light, 19);
+}
+
+function slope(m, angle, pull, caption = "") {
+  const degrees = angle === 30 ? 30 : Math.asin(angle) * 180 / Math.PI;
+  const pair = Array.isArray(m);
+  const bodies = pair ? block(91, -60, 75, 60, "A", m[0]) + block(166, -60, 75, 60, "B", m[1])
+    : block(109, -60, 82, 60, "", m);
+  const force = typeof pull === "number" ? pull + " N" : pull;
+  const applied = pull ? horizontal(pair ? 9 : 191, -30, 82, force) : "";
+  return ramp(degrees, 309, bodies + applied, angle === 30 ? "30°" : "sin θ = " + angle)
+    + (caption ? text(210, 25, caption, light, 18) : "");
+}
+
+function wheel(x, y, r) {
+  return `<circle cx="${x}" cy="${y}" r="${r}" fill="#264369" stroke="#93b7de" stroke-width="3"/>`
+    + `<circle cx="${x}" cy="${y}" r="6" fill="#cbe4ff"/>`;
+}
+
+function atwood(a, b, caption = "Released from rest") {
+  return line("M180 10 H240 M210 10 V70", "#93b7de", 5)
+    + wheel(210, 70, 48) + rope("M162 127 V70 A48 48 0 0 1 258 70 V127")
+    + block(122, 127, 80, 64, "A", a) + block(218, 127, 80, 64, "B", b)
+    + text(210, 220, caption, light, 19);
+}
+
+function edge(a, b, caption) {
+  return floor(22, 113, 232) + line("M254 195 V113 L286 107", "#92a9c3", 4)
+    + wheel(286, 107, 26) + rope("M159 81 H286 A26 26 0 0 1 312 107 V149")
+    + block(79, 49, 80, 64, "A", a) + block(272, 149, 80, 64, "B", b)
+    + text(210, 26, caption, light, 19);
+}
+
+function rampPulley(a, b) {
+  // Radius equals the distance from the ramp to the rope at A's centre.
+  const cx = 50 + 260 * Math.cos(Math.PI / 6);
+  const cy = 235 - 260 / 2;
+  const body = block(87, -60, 78, 60, "A", a) + rope("M165 -30 H260");
+  return ramp(30, 214, body, "30°") + line(`M${50 + 214 * Math.cos(Math.PI / 6)} 128 L${cx} ${cy}`, "#92a9c3", 5) + wheel(cx, cy, 30)
+    + rope(`M${cx - 15} ${cy - 30 * Math.cos(Math.PI / 6)} A30 30 0 0 1 ${cx + 30} ${cy} V151`)
+    + block(cx - 38, 151, 76, 64, "B", b);
+}
+
 const diagrams = {
+  "joint-acceleration": push([2, 4], 18),
+  "drive-force": push([3, 5], "F", 0, "a = 2 m/s² right"),
+  "rear-net": push([4, 2], 30),
+  "contact-known": push([2, 6], "F", 0, "A on B = 18 N"),
+  "front-mass": push([3, "?"], 24, 0, "A on B = 15 N"),
+  "squeezed": push([2, 5], 12, 12),
+  "larger-left-push": push([2, 3], 5, 20),
+  "far-contact": push([3, 2, 5], 40),
+  "middle-net": push([1, 3, 2], 0, 24),
+  "three-reaction": push([2, 4, 3], 36),
+  "rough-contact": push([3, 2], 25, 0, "Friction left · A 2 N, B 3 N"),
+  "steady-contact": push([2, 4], "F", 0, "Sliding right at constant speed"),
+  "contact-limit": push([4, 2], "F", 0, "Contact ≤ 10 N"),
+  "push-removed": push([3, 4], 0, 0, "Push removed · moving right"),
+  "contact-time": push([2, 3], 15, 0, "From rest · 4 s"),
+  "lift-stack": stack(2, 5, 3),
+  "lift-floor": stack(3, 5, -2),
+  "lift-inverse": stack(4, 6, 0, "Contact = 32 N"),
+  "platform-friction": platform(3, 2),
+  "braking-platform": platform(5, -3, true),
+  "slope-release": slope(4, 30, 0, "Released from rest"),
+  "slope-hold": slope(6, 30, "T", "At rest"),
+  "slope-pull": slope(5, 0.6, 45),
+  "slope-friction": slope(4, 0.6, 0, "Sliding down · friction 8 N"),
+  "slope-stop": slope(2, 30, 0, "Initial speed uphill · 8 m/s"),
+  "slope-steady": slope(3, 30, "F", "Moving uphill · friction 4 N"),
+  "slope-rest": slope(5, 30, 10, "At rest · rough incline"),
+  "slope-cable": slope(4, 30, "T", "Tension ≤ 32 N"),
+  "slope-contact": slope([2, 3], 30, 35, "A pushes B uphill"),
+  "slope-distance": slope(3, 0.6, 0, "From rest · 2 s"),
+  "pulley-direction": atwood(2, 3),
+  "pulley-tension": atwood(3, 5, "T = ?"),
+  "pulley-balanced": atwood(4, 4, "A moves down at 2 m/s"),
+  "pulley-mass": atwood(2, "?", "A accelerates up at 2 m/s²"),
+  "pulley-support": atwood(2, 6, "Support force on pulley?"),
+  "pulley-table": edge(3, 2, "Smooth table"),
+  "pulley-rough": edge(4, 2, "Friction on A · 8 N"),
+  "pulley-threshold": edge(5, "?", "Static friction ≤ 15 N"),
+  "pulley-incline": rampPulley(4, 3),
+  "pulley-steady": edge(6, 3, "B descends at constant speed"),
   coasting: track + cart(115, "", null, 94) + horizontal(162, 47, 137, "v = 4 m/s", true)
     + text(210, 177, "Smooth track", light, 18),
   "steady-pull": track + cart(167, "", null) + horizontal(167, 106, -137, "18 N")
@@ -122,7 +239,8 @@ for (const { id, figure } of topic.questions) {
   const key = id.slice(3);
   assert.ok(diagrams[key], id);
   assert.equal(figure.src, `newton/${key}.svg`);
-  const height = heights[key] || 190;
+  const height = heights[key] || (key.startsWith("slope-") || key === "pulley-incline" ? 258 :
+    key.startsWith("pulley-") ? 236 : 190);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="${height}" viewBox="0 0 420 ${height}" role="img" aria-labelledby="title desc">
 <title id="title">One-dimensional motion · schematic</title>
 <desc id="desc">${xml(figure.alt)}</desc>

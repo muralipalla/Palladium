@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="258" viewBox="0 0 420 258" role="img" aria-labelledby="title desc">
+<title id="title">One-dimensional motion · schematic</title>
+<desc id="desc">The rope from A runs uphill along the 30° ramp, over the pulley and vertically down to B.</desc>
+<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M24 0 H0 V24" fill="none" stroke="#173454" stroke-width="1"/></pattern></defs>
+<rect width="100%" height="100%" fill="#081b33"/>
+<rect width="100%" height="100%" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif" font-weight="bold">
+<path d="M50 235 H235.32943640986988 v-106.99999999999999" fill="none" stroke="#6283ac" stroke-width="2"/>
+<g transform="translate(50 235) rotate(-30)">
+<path d="M11 2 l-9 9 M23 2 l-9 9 M35 2 l-9 9 M47 2 l-9 9 M59 2 l-9 9 M71 2 l-9 9 M83 2 l-9 9 M95 2 l-9 9 M107 2 l-9 9 M119 2 l-9 9 M131 2 l-9 9 M143 2 l-9 9 M155 2 l-9 9 M167 2 l-9 9 M179 2 l-9 9 M191 2 l-9 9 M203 2 l-9 9" fill="none" stroke="#4e7199" stroke-width="2"/>
+<path d="M0 0 h214" fill="none" stroke="#9dbbe0" stroke-width="3"/>
+<rect x="87" y="-60" width="78" height="60" rx="5" fill="#8ad9ff" stroke="#09223b" stroke-width="2"/>
+<path d="M92 -55 h68" fill="none" stroke="#ffffff77" stroke-width="3"/>
+<path d="M90 -5 h72" fill="none" stroke="#09223b33" stroke-width="6"/>
+<text x="126" y="-33" font-size="22" fill="#09223b" text-anchor="middle">A</text>
+<text x="126" y="-11" font-size="19" fill="#09223b" text-anchor="middle">4 kg</text>
+<path d="M165 -30 H260" fill="none" stroke="#bed0e7" stroke-width="6"/>
+<path d="M165 -30 H260" fill="none" stroke="#536d90" stroke-width="3" stroke-dasharray="4 4"/>
+</g>
+<text x="188" y="221" font-size="19" fill="#d4e6ff" text-anchor="middle">30°</text>
+<path d="M235.32943640986988 128 L275.1666049839541 105" fill="none" stroke="#92a9c3" stroke-width="5"/>
+<circle cx="275.1666049839541" cy="105" r="30" fill="#264369" stroke="#93b7de" stroke-width="3"/>
+<circle cx="275.1666049839541" cy="105" r="6" fill="#cbe4ff"/>
+<path d="M260.1666049839541 79.01923788646684 A30 30 0 0 1 305.1666049839541 105 V151" fill="none" stroke="#bed0e7" stroke-width="6"/>
+<path d="M260.1666049839541 79.01923788646684 A30 30 0 0 1 305.1666049839541 105 V151" fill="none" stroke="#536d90" stroke-width="3" stroke-dasharray="4 4"/>
+<rect x="237.16660498395407" y="151" width="76" height="64" rx="5" fill="#c5b4ff" stroke="#09223b" stroke-width="2"/>
+<path d="M242.16660498395407 156 h66" fill="none" stroke="#ffffff77" stroke-width="3"/>
+<path d="M240.16660498395407 210 h70" fill="none" stroke="#09223b33" stroke-width="6"/>
+<text x="275.1666049839541" y="180" font-size="22" fill="#09223b" text-anchor="middle">B</text>
+<text x="275.1666049839541" y="202" font-size="19" fill="#09223b" text-anchor="middle">3 kg</text>
+</g>
+</svg>

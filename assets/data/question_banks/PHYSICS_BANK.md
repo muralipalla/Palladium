@@ -1,6 +1,8 @@
-# Physics practice question bank
+# Physics quiz banks
 
-The Physics Daily Practice Quiz reads its banks from `questionbank_index.json`.
+## Kinematics
+
+Kinematics reads its banks from `questionbank_index.json`.
 Add questions to `physics_motion.json`, or add another JSON bank and register it
 in the index with `"subject": "Physics"`. The quiz discovers the available
 topics and question counts from the bank; no page changes are needed.
@@ -17,10 +19,10 @@ A bank can optionally specify `selectionGroup` in the index with `id`, `title`
 and `difficulty`. This combines its questions into one selection row without
 changing their individual topic IDs or difficulty levels.
 
-Physics practice initially selects up to 10 questions, distributed across the
+Kinematics initially selects up to 10 questions, distributed across the
 available topic rows. Learners can change each count or use the quick-selection
-buttons before starting. A completed signed-in attempt appears as Physics Daily
-Practice Quiz in account scores.
+buttons before starting. Account scores show Kinematics for both past and
+new attempts under the existing ID `physics-daily-practice-v1`.
 
 ## Motion graphs
 
@@ -45,4 +47,15 @@ node scripts/validate-physics-motion-graphs.cjs
 
 The validator independently calculates gradients, signed areas and interval
 averages, checks each distractor, and calibrates the SVG coordinates against
-its displayed axis ticks. New banks retain the Custom Quiz's existing grading.
+its displayed axis ticks. New banks retain the existing Kinematics grading.
+
+## Newton’s Laws of Motion
+
+The illustrated question bank is embedded in `quizzes/newtons-laws.html`.
+The three concept keys are `contact`, `systems` and `planes`. Each includes
+20 questions. The initial counts are 7, 7 and 6. Students can change each
+count or choose all 20 questions in one concept.
+
+Run `node scripts/generate-newton-figures.cjs` after editing drawings or
+alternative text. Verify with `node scripts/generate-newton-figures.cjs --check`
+and `node scripts/validate-newtons-laws.cjs`.

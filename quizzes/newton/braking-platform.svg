@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="190" viewBox="0 0 420 190" role="img" aria-labelledby="title desc">
+<title id="title">One-dimensional motion · schematic</title>
+<desc id="desc">The trolley and block move right while accelerating left at 3 m/s².</desc>
+<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M24 0 H0 V24" fill="none" stroke="#173454" stroke-width="1"/></pattern></defs>
+<rect width="100%" height="100%" fill="#081b33"/>
+<rect width="100%" height="100%" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif" font-weight="bold">
+<rect x="166" y="73" width="88" height="62" rx="5" fill="#8ad9ff" stroke="#09223b" stroke-width="2"/>
+<path d="M171 78 h78" fill="none" stroke="#ffffff77" stroke-width="3"/>
+<path d="M169 130 h82" fill="none" stroke="#09223b33" stroke-width="6"/>
+<text x="210" y="111" font-size="21" fill="#09223b" text-anchor="middle">5 kg</text>
+<path d="M60 137 l-9 9 M72 137 l-9 9 M84 137 l-9 9 M96 137 l-9 9 M108 137 l-9 9 M120 137 l-9 9 M132 137 l-9 9 M144 137 l-9 9 M156 137 l-9 9 M168 137 l-9 9 M180 137 l-9 9 M192 137 l-9 9 M204 137 l-9 9 M216 137 l-9 9 M228 137 l-9 9 M240 137 l-9 9 M252 137 l-9 9 M264 137 l-9 9 M276 137 l-9 9 M288 137 l-9 9 M300 137 l-9 9 M312 137 l-9 9 M324 137 l-9 9 M336 137 l-9 9 M348 137 l-9 9 M360 137 l-9 9" fill="none" stroke="#4e7199" stroke-width="2"/>
+<path d="M49 135 h322" fill="none" stroke="#9dbbe0" stroke-width="3"/>
+<path d="M49 150 H371" fill="none" stroke="#7493bc" stroke-width="7"/>
+<g fill="#92a9c3">
+<circle cx="98" cy="164" r="11"/>
+<circle cx="322" cy="164" r="11"/>
+</g>
+<g transform="translate(271 50) rotate(180)">
+<path d="M0 0 H109" fill="none" stroke="#66f1be" stroke-width="5" stroke-dasharray="10 5"/>
+<path d="M122 0 l-17 -10 v20 Z" fill="#66f1be"/>
+</g>
+<text x="210" y="35" font-size="20" fill="#66f1be" text-anchor="middle">a = 3 m/s²</text>
+<g transform="translate(274 103) rotate(0)">
+<path d="M0 0 H78" fill="none" stroke="#66f1be" stroke-width="5" stroke-dasharray="10 5"/>
+<path d="M91 0 l-17 -10 v20 Z" fill="#66f1be"/>
+</g>
+<text x="319.5" y="88" font-size="20" fill="#66f1be" text-anchor="middle">v</text>
+</g>
+</svg>
