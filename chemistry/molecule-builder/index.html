@@ -8,12 +8,12 @@
   <title>Organic Molecule Builder | Palladium</title>
   <link rel="canonical" href="https://muralipalla.github.io/Palladium/chemistry/molecule-builder/">
   <link rel="stylesheet" href="../../css/style.css?v=midnight-1">
-  <link rel="stylesheet" href="builder.css?v=caption-1">
+  <link rel="stylesheet" href="builder.css?v=rs-1">
   <script defer src="../../vendor/openchemlib/openchemlib-minimal.js"></script>
-  <script defer src="molecule.js?v=layout-1"></script>
-  <script defer src="drawing.js?v=caption-1"></script>
-  <script defer src="naming.js"></script>
-  <script defer src="builder.js?v=caption-1"></script>
+  <script defer src="molecule.js?v=rs-1"></script>
+  <script defer src="drawing.js?v=rs-1"></script>
+  <script defer src="naming.js?v=rs-1"></script>
+  <script defer src="builder.js?v=rs-1"></script>
   <script defer src="../../js/site-analytics.js"></script>
 </head>
 <body class="midnight-theme">
@@ -113,6 +113,17 @@
           </button>
           <button id="layout" hidden><svg aria-hidden="true"><use href="#swap"/></svg><span>Original sketch</span></button>
         </div>
+        <div id="stereo" role="group" aria-label="R/S configuration" hidden>
+          <div class="stereo-title">
+            <strong id="configuration" aria-live="polite"></strong>
+            <button id="next-center" hidden>Next centre →</button>
+          </div>
+          <div class="depth" aria-label="Highlighted bond">
+            <button data-depth="flat" title="Leave configuration unspecified"><svg viewBox="0 0 24 16"><path d="M2 8H22"/></svg>Flat</button>
+            <button data-depth="toward" title="Solid wedge toward you"><svg viewBox="0 0 24 16"><path fill="currentColor" d="M2 8 22 2V14Z"/></svg>Toward</button>
+            <button data-depth="away" title="Hashed wedge away from you"><svg viewBox="0 0 24 16"><path d="M2 8v.1m5-1.6v3m5-4.5v6m5-7.5v9m5-10.5v12"/></svg>Away</button>
+          </div>
+        </div>
         <div class="result">
           <div class="formula"><h2>Formula</h2><output id="formula">—</output></div>
           <div id="answer" aria-live="polite" hidden>
@@ -130,7 +141,8 @@
       <div id="examples"></div>
     </section>
     <footer>
-      <p>Each unlabelled end or corner is a carbon. The drawing is schematic. Names describe connectivity only, without R/S or E/Z stereochemistry.</p>
+      <p>Each unlabelled end or corner is a carbon. Finish drawing to set R/S at supported tetrahedral carbons. E/Z is not assigned.</p>
+      <button id="try-rs" title="Load butan-2-ol to explore the two configurations">Try R/S</button>
       <a href="../../quizzes/organic-nomenclature.html">Practise naming →</a>
     </footer>
   </main>
@@ -140,6 +152,8 @@
     <p><b>Build a chain.</b> Click or tap once to place a carbon. Tap empty space to extend the chain from the green highlight. To branch, select an earlier carbon, then tap where the branch should end. Drag from one atom to another to close a ring.</p>
     <p><b>Finish drawing.</b> Tap <strong>Finish Drawing</strong> below the canvas, right-click the canvas or press <kbd>Esc</kbd>. Revealing the name also finishes the drawing. Tapping empty space leaves your molecule unchanged.</p>
     <p><b>Check the layout.</b> Finishing uses <a href="https://github.com/cheminfo/openchemlib-js">OpenChemLib</a> to even out bond lengths and tidy rings. Open chains typically zigzag at 120°, including at ordinary double bonds. Triple-bond segments are straight. These angles are drawing conventions. Use <strong>Original sketch</strong> and <strong>Tidy layout</strong> to compare the two views before editing again.</p>
+    <p><b>Set R/S.</b> Finish drawing a carbon with four different substituents. A question mark means its configuration is unspecified. For the highlighted bond choose <strong>Toward</strong> (solid wedge) or <strong>Away</strong> (hashed wedge). Its narrow end is at the stereocentre. Use <strong>Next centre</strong> for another carbon or <strong>Flat</strong> to remove a designation.</p>
+    <p><b>Read the configuration.</b> With the lowest-priority group pointing away, trace priorities 1 → 2 → 3. Clockwise is R and anticlockwise is S. The result depends on all four groups. Use <strong>Try R/S</strong> below the examples to compare the two forms of butan-2-ol. The builder covers ordinary tetrahedral carbon centres. See the <a href="https://iupac.qmul.ac.uk/BlueBook/P9.html">IUPAC stereochemistry rules</a>.</p>
     <p><b>Export PNG.</b> Save the whole structure on white at any zoom level, including the C and H labels and parent numbers you have turned on. Check <strong>IUPAC name &amp; formula</strong> to print both below the structure. You can keep the answer hidden on screen. If the name cannot be verified, uncheck the box to export the drawing alone.</p>
     <p><b>Resume.</b> Click or tap an atom to start a single bond from it. You can also choose a tool to edit the drawing.</p>
     <p><b>On a phone or tablet,</b> use the tabs above the canvas to choose bonds, rings, groups or halogens. A single tap works like a click. Use the curved arrow pointing left to undo.</p>

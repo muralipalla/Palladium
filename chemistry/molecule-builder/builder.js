@@ -17,6 +17,7 @@
   const past = [], future = [];
   let m = M.empty(), tool = "1", answer = null, pending = false, drag = null, cursor = null;
   let layouts = null, layoutFailed = false, saving = false;
+  let sites = [], focus = -1;
   let view = { x: 0, y: 0, scale: 1 };
   const width = () => canvas.clientWidth;
   const height = () => canvas.clientHeight;
@@ -56,6 +57,7 @@
     if (tool === "finished") {
       const numbered = answer?.locants.length && $("#numbers").checked;
       message = (numbered ? "Gold numbers mark the parent atoms. " : "Finished. ") + click + " an atom to resume drawing.";
+      if (focus >= 0) message = "Set the highlighted bond’s direction below. " + click + " an atom to resume.";
     } else if (tool === "move") message = "Drag an atom to reposition it, or drag empty space to pan.";
     else if (tool === "erase") message = click + " an atom or bond to remove it. Undo restores the last edit.";
     else if (M.isRing(tool)) {
@@ -93,7 +95,7 @@
     view = { x: box.x, y: box.y + offset, scale };
   }
   const displayOptions = () => ({
-    labels: $("#labels").checked, locants: answer && $("#numbers").checked ? answer.locants : []
+    labels: $("#labels").checked, locants: answer && $("#numbers").checked ? answer.locants : [], sites
   });
   function render(scene = m) {
     const transform = "translate(" + width()/2 + " " + height()/2 + ") scale(" + view.scale + ") translate(" + -view.x + " " + -view.y + ")";
@@ -101,7 +103,7 @@
     preview.setAttribute("transform", transform);
     preview.replaceChildren();
     drawing.innerHTML = D.molecule(scene, {
-      ...displayOptions(), selected: ["finished", "erase", "move"].includes(tool) ? -1 : scene.active
+      ...displayOptions(), focus, selected: ["finished", "erase", "move"].includes(tool) ? -1 : scene.active
     });
     $(".empty").hidden = !!scene.atoms.length;
     const title = M.isRing(tool) ? click + " to place a ring" : M.groups[tool] ? click + " to place a carbon with " + M.groups[tool][0] :
@@ -114,12 +116,29 @@
     caption.disabled = save.disabled = !m.atoms.length || saving || !!pending;
     $("#export span").textContent = pending === "export" ? "Checking…" : "Export PNG";
   }
+  function updateStereo() {
+    const finished = tool === "finished";
+    sites = finished || m.atoms.some(a => a.parity) ? M.stereoSites(m) : [];
+    const panel = $("#stereo");
+    panel.hidden = !finished || !sites.length;
+    if (panel.hidden) { focus = -1; return; }
+    const current = sites.find(s => s.center === focus) || sites[0];
+    focus = current.center;
+    const title = sites.length > 1 ? "Centre " + (sites.indexOf(current) + 1) + " of " + sites.length :
+      current.rs ? "Configuration" : "R/S";
+    $("#configuration").textContent = title + " · " + (current.rs || "Unassigned");
+    $("#next-center").hidden = sites.length < 2;
+    document.querySelectorAll("[data-depth]").forEach(button => {
+      button.setAttribute("aria-pressed", button.dataset.depth === current.direction);
+    });
+  }
   function update() {
     const blank = !m.atoms.length;
     $("#back").disabled = !past.length;
     $("#forward").disabled = !future.length;
     $("#clear").disabled = blank;
     updateExport();
+    updateStereo();
     const finished = tool === "finished";
     finish.hidden = !!layouts;
     layout.hidden = !layouts;
@@ -233,7 +252,7 @@
         return;
       } else if (bond >= 0) {
         if (next.bonds[bond].order === +tool) return;
-        next.bonds[bond].order = +tool;
+        M.connect(next, next.bonds[bond].a, next.bonds[bond].b, +tool);
       } else next.active = M.add(next, p, "C", m.active, +tool);
     } else return M.place(next, tool, p, atom, bond);
     return M.validate(next);
@@ -324,7 +343,7 @@
       if (atom < 0) return;
       const next = structuredClone(m);
       Object.assign(next.atoms[atom], p);
-      try { commit(M.validate(next)); } catch (error) { render(); warn(error.message); }
+      try { commit(M.validate(next, true)); } catch (error) { render(); warn(error.message); }
     } else if (moved && bondTool() && atom >= 0) apply(p, atom);
     else if (moved && bondTool() && !m.atoms.length) {
       const first = M.empty();
@@ -355,6 +374,45 @@
     m = m === layouts.original ? layouts.tidy : layouts.original;
     fit();
     update();
+  };
+  $("#next-center").onclick = () => {
+    const index = sites.findIndex(s => s.center === focus);
+    focus = sites[(index + 1) % sites.length].center;
+    update();
+  };
+  function assignDepth(direction) {
+    const site = sites.find(s => s.center === focus);
+    if (!site || site.direction === direction) return;
+    const refresh = answer || pending === "reveal";
+    try {
+      const next = M.setStereo(m, site, direction);
+      // The alternate view needs the same parity, even if the projection
+      // requires reversing the wedge. Never reuse a previous configuration.
+      let alternate = null;
+      if (layouts) {
+        const original = m === layouts.original;
+        const other = structuredClone(original ? layouts.tidy : layouts.original);
+        other.atoms.forEach((a, i) => { a.parity = next.atoms[i].parity; });
+        try {
+          M.validate(other, true);
+          alternate = original ? { original: next, tidy: other } : { original: other, tidy: next };
+        } catch { /* A degenerate sketch cannot display the new configuration. */ }
+      }
+      commit(next);
+      layouts = alternate;
+      if (refresh) checkName("reveal");
+      else update();
+    } catch (error) { warn(error.message); }
+  }
+  document.querySelectorAll("[data-depth]").forEach(b => b.onclick = () => assignDepth(b.dataset.depth));
+  $("#try-rs").onclick = () => {
+    const sample = M.example("butanol");
+    const [site] = M.stereoSites(sample);
+    if (!site) { warn("The stereochemistry tools could not load. Reload the builder to try again."); return; }
+    choose("1");
+    commit(M.setStereo(sample, site, "toward"), true);
+    finishDrawing();
+    canvas.scrollIntoView({ block: "center" });
   };
   async function download(name) {
     saving = true;

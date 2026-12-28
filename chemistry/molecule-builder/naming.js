@@ -20,8 +20,11 @@ function checkedName(engine, drawn) {
     .replace(/^([a-z]+yl) formate$/, "$1 methanoate");
   const parsed = engine.nameToMolecule(name);
   const n = drawn.atoms.length;
+  const stereo = drawn.stereo || [], decoded = parsed.stereo || [];
   if (parsed.atoms.length !== n || drawn.bonds.length !== parsed.bonds.length ||
-      parsed.atoms.some(a => a.charge || a.isotope || a.radical_electrons) || parsed.stereo?.length) {
+      parsed.atoms.some(a => a.charge || a.isotope || a.radical_electrons) ||
+      decoded.length !== stereo.length || parsed.stereo_groups?.length ||
+      [...stereo, ...decoded].some(s => s.kind !== "tetrahedral" || !["clockwise", "anticlockwise"].includes(s.winding))) {
     throw Error("Different structure");
   }
 
@@ -39,6 +42,22 @@ function checkedName(engine, drawn) {
   const source = graph(drawn), target = graph(parsed);
   const candidates = source.keys.map(key => target.keys.flatMap((other, i) => key === other ? [i] : []));
   const match = Array(n).fill(-1), used = new Set();
+
+  // The name parser may list the four ligands in a different order. An odd
+  // permutation must reverse the stored winding for the same stereoisomer.
+  function sameStereo() {
+    return stereo.every(s => {
+      const other = decoded.find(t => t.center === match[s.center]);
+      if (!other) return false;
+      const order = s.neighbors.map(i => other.neighbors.indexOf(match[i]));
+      if (order.includes(-1) || new Set(order).size !== 4) return false;
+      let inversions = 0;
+      for (let i = 0; i < 4; i++) {
+        for (let j = 0; j < i; j++) if (order[j] > order[i]) inversions++;
+      }
+      return (inversions % 2 === 0) === (s.winding === other.winding);
+    });
+  }
 
   // Equivalent Kekulé drawings of a benzene ring may disagree on *all six*
   // bond orders. Only accept isolated alternating six-carbon flips.
@@ -66,7 +85,7 @@ function checkedName(engine, drawn) {
 
   // Map atoms bijectively, extending along an already matched edge whenever possible.
   function search(allowFlip) {
-    if (used.size === n) return !allowFlip || benzeneFlips();
+    if (used.size === n) return (!allowFlip || benzeneFlips()) && sameStereo();
     let i = -1, rank = Infinity;
     for (let k = 0; k < n; k++) {
       if (match[k] !== -1) continue;

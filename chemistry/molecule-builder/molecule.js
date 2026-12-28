@@ -1,5 +1,5 @@
-// Heavy atoms and explicit bond orders are the sole source of chemical state.
-// Coordinates are schematic and carry no stereochemical information.
+// Coordinates are schematic. A tetrahedral assignment stores local parity
+// relative to atom indices, never an R/S label or a screen direction.
 const Molecule = (() => {
   "use strict";
   const length = 76;
@@ -56,28 +56,107 @@ const Molecule = (() => {
 
   function toIR(m) {
     const h = hydrogens(m);
-    return {
+    const ir = {
       nazuchem_ir: 1,
       atoms: m.atoms.map(({ el }, i) => ({ element: atomicNumber[el], hydrogens: h[i] })),
       bonds: m.bonds.map(({ a, b, order }) => ({ atoms: [a, b], order: ["", "single", "double", "triple"][order] }))
     };
+    // The parser expands H at tetrahedral centres. Match its representation
+    // so the round trip can compare all four neighbours, including H.
+    m.atoms.forEach(({ parity }, center) => {
+      if (!parity) return;
+      const refs = neighbours(m, center).sort((a, b) => a - b);
+      if (h[center] === 1) {
+        ir.atoms[center].hydrogens = 0;
+        const hydrogen = ir.atoms.push({ element: 1, hydrogens: 0 }) - 1;
+        ir.bonds.push({ atoms: [center, hydrogen], order: "single" });
+        refs.push(hydrogen);
+      }
+      (ir.stereo ||= []).push({ kind: "tetrahedral", center, neighbors: refs,
+        winding: parity === 1 ? "clockwise" : "anticlockwise" });
+    });
+    return ir;
   }
 
-  // Let OpenChemLib place a copy of the connectivity graph. Atom map numbers
-  // keep the positions tied to our indices even if the library reorders atoms.
-  // Never import its interpretation of bond orders, hydrogens or stereochemistry.
-  function tidy(m) {
-    if (!m.bonds.length || !connected(m)) return m;
+  function graphFor(m, wedges = new Map(), mapAtoms = false) {
     const graph = new OCL.Molecule(m.atoms.length, m.bonds.length);
     m.atoms.forEach(({ el, x, y }, i) => {
       const j = graph.addAtom(atomicNumber[el]);
-      graph.setAtomMapNo(j, i + 1);
+      if (mapAtoms) graph.setAtomMapNo(j, i + 1);
       graph.setAtomX(j, x);
       graph.setAtomY(j, y);
     });
-    for (const { a, b, order } of m.bonds) graph.setBondOrder(graph.addBond(a, b), order);
+    m.bonds.forEach(({ a, b, order }, i) => {
+      const wedge = wedges.get(i);
+      if (!wedge) graph.setBondOrder(graph.addBond(a, b), order);
+      else {
+        const bond = graph.addBond(wedge.center, wedge.center === a ? b : a);
+        graph.setBondType(bond, wedge.direction === "away" ? OCL.Molecule.cBondTypeDown : OCL.Molecule.cBondTypeUp);
+      }
+    });
+    return graph;
+  }
+
+  function stereoSites(m) {
+    if (typeof OCL === "undefined" || !connected(m) || m.atoms.length < 4) return [];
+    const G = OCL.Molecule;
+    const plain = graphFor(m);
+    plain.ensureHelperArrays(G.cHelperCIP);
+    const wedges = new Map();
+    m.atoms.forEach(({ el }, center) => {
+      if (el !== "C" || !plain.isAtomStereoCenter(center) || plain.isAtomParityPseudo(center)) return;
+      const adjacent = m.bonds.flatMap(({ a, b, order }, i) =>
+        order === 1 && (a === center || b === center) ? [i] : []);
+      if (adjacent.length < 3) return;
+      const preferred = plain.getAtomPreferredStereoBond(center);
+      const bond = [preferred, ...adjacent].find(i => adjacent.includes(i) && !wedges.has(i));
+      if (bond !== undefined) wedges.set(bond, { center, bond, direction: "toward" });
+    });
+    if (!wedges.size) return [];
+
+    // A solid wedge may mean either R or S. Probe this particular projection
+    // to find its local parity, then restore any assignments after a redraw.
+    const probe = graphFor(m, wedges);
+    probe.ensureHelperArrays(G.cHelperCIP);
+    const sites = [];
+    for (const site of wedges.values()) {
+      const { center } = site;
+      const toward = probe.getAtomParity(center);
+      if (![G.cAtomParity1, G.cAtomParity2].includes(toward) || probe.isAtomParityPseudo(center)) continue;
+      const parity = m.atoms[center].parity;
+      site.toward = toward;
+      site.direction = !parity ? "flat" : parity === toward ? "toward" : "away";
+      sites.push(site);
+    }
+    const assigned = sites.filter(s => s.direction !== "flat");
+    if (assigned.length) {
+      const actual = graphFor(m, new Map(assigned.map(s => [s.bond, s])));
+      actual.ensureHelperArrays(G.cHelperCIP);
+      for (const site of assigned) {
+        const i = site.center;
+        if (actual.getAtomParity(i) !== m.atoms[i].parity || actual.isAtomParityPseudo(i)) continue;
+        const cip = actual.getAtomCIPParity(i);
+        if (cip === G.cAtomCIPParityRorM) site.rs = "R";
+        if (cip === G.cAtomCIPParitySorP) site.rs = "S";
+      }
+    }
+    return sites;
+  }
+
+  function setStereo(m, site, direction) {
+    const next = structuredClone(m);
+    const atom = next.atoms[site.center];
+    if (direction === "flat") delete atom.parity;
+    else atom.parity = direction === "toward" ? site.toward : 3 - site.toward;
+    return validate(next, true);
+  }
+
+  // Only copy the new positions. Atom maps preserve indices through layout.
+  function tidy(m) {
+    if (!m.bonds.length || !connected(m)) return m;
+    const graph = graphFor(m, new Map(), true);
     // Respect which side of a double bond each substituent was drawn on
-    // when the sketch makes that clear. Naming still uses connectivity only.
+    // when the sketch makes that clear. E/Z is not assigned.
     graph.ensureHelperArrays(OCL.Molecule.cHelperParities);
     graph.inventCoordinates();
     const points = [];
@@ -115,24 +194,31 @@ const Molecule = (() => {
       }
     }
     if (!Number.isFinite(best)) throw Error("Invalid sketch coordinates.");
-    return validate(result);
+    return validate(result, true);
   }
 
   function add(m, point, el = "C", from = -1, order = 1) {
     const i = m.atoms.push({ ...point, el }) - 1;
-    if (from >= 0) m.bonds.push({ a: from, b: i, order });
+    if (from >= 0) {
+      delete m.atoms[from].parity;
+      m.bonds.push({ a: from, b: i, order });
+    }
     return i;
   }
 
   function connect(m, a, b, order) {
     if (a === b) throw Error("Choose two different atoms.");
     const edge = m.bonds.find(e => (e.a === a && e.b === b) || (e.a === b && e.b === a));
+    if (edge?.order === order) return;
+    delete m.atoms[a].parity;
+    delete m.atoms[b].parity;
     if (edge) edge.order = order;
     else m.bonds.push({ a, b, order });
   }
 
   function erase(m, atom, bond) {
     if (atom >= 0) {
+      for (const j of neighbours(m, atom)) delete m.atoms[j].parity;
       m.atoms.splice(atom, 1);
       m.bonds = m.bonds.filter(e => e.a !== atom && e.b !== atom);
       for (const e of m.bonds) {
@@ -141,10 +227,14 @@ const Molecule = (() => {
       }
       if (m.active === atom) m.active = m.atoms.length - 1;
       else if (m.active > atom) m.active--;
-    } else if (bond >= 0) m.bonds.splice(bond, 1);
+    } else if (bond >= 0) {
+      const [{ a, b }] = m.bonds.splice(bond, 1);
+      delete m.atoms[a].parity;
+      delete m.atoms[b].parity;
+    }
   }
 
-  function validate(m) {
+  function validate(m, preserveStereo = false) {
     const over = hydrogens(m).findIndex(n => n < 0);
     if (over >= 0) {
       const { el } = m.atoms[over];
@@ -164,6 +254,14 @@ const Molecule = (() => {
           throw Error("That bond would pass through another atom. Try a different direction.");
         }
       }
+    }
+    if (m.atoms.some(a => a.parity)) {
+      const sites = stereoSites(m);
+      m.atoms.forEach((a, i) => {
+        if (!a.parity || sites.some(s => s.center === i && s.rs)) return;
+        if (preserveStereo) throw Error("Cannot show that configuration here. Try a different layout.");
+        delete a.parity; // An edit may have made two substituents identical.
+      });
     }
     return m;
   }
@@ -294,7 +392,12 @@ const Molecule = (() => {
     }
     const start = add(m, first);
     const up = -turn / 2, down = turn / 2;
-    if (key === "ester") {
+    if (key === "butanol") {
+      const fork = add(m, step(first, up), "C", start);
+      const end = add(m, step(m.atoms[fork], down), "C", fork);
+      add(m, step(m.atoms[end], up), "C", end);
+      attach(m, fork, -Math.PI / 2, "OH", 1);
+    } else if (key === "ester") {
       // Extend the palette's methyl ester to CH3–C(=O)–O–CH2–CH3.
       attach(m, start, up, "COOMe", 1);
       const end = m.atoms.length - 1;
@@ -316,5 +419,5 @@ const Molecule = (() => {
   }
 
   return { groups, length, empty, distance, angle, step, sub, neighbours, hydrogens, formula, connected,
-    toIR, tidy, add, connect, erase, validate, directions, isRing, place, example };
+    toIR, stereoSites, setStereo, tidy, add, connect, erase, validate, directions, isRing, place, example };
 })();
