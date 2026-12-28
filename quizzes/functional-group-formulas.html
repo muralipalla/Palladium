@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06162f">
+  <meta name="description" content="Read 30 skeletal structures with functional groups. Write each molecular formula and select the matching condensed structural formula.">
+  <title>Functional Groups · Formulas Quiz | Chemistry Quizzes | Palladium</title>
+  <link rel="canonical" href="https://muralipalla.github.io/Palladium/quizzes/functional-group-formulas.html">
+  <link rel="stylesheet" href="../css/midnight.css">
+  <link rel="stylesheet" href="../styles/maths_vector_quiz.css?v=midnight-1">
+  <link rel="stylesheet" href="../styles/quiz-timer.css?v=midnight-1">
+  <link rel="stylesheet" href="../css/practice-rewards.css?v=midnight-1">
+  <link rel="stylesheet" href="../styles/hydrocarbon-quiz.css?v=groups-1">
+  <script defer src="../js/site-analytics.js"></script>
+</head>
+<body class="midnight-theme" data-quiz-id="functional-group-formulas-v1" data-family="functional-groups" data-mode="formulas">
+  <header>
+    <nav class="quiz-topbar" aria-label="Quiz navigation">
+      <a class="palladium-brand" href="../index.html" aria-label="Palladium learning lab — Home">
+        <span class="palladium-mark" aria-hidden="true"><span class="palladium-number">46</span><span class="palladium-symbol">Pd</span></span>
+        <span class="palladium-name">Palla<span class="palladium-dium">dium</span></span>
+      </a>
+      <a class="back-link" href="../chemistry/quizzes.html">Chemistry Quizzes</a>
+    </nav>
+  </header>
+  <main class="quiz-shell">
+    <header class="quiz-heading">
+      <p class="eyebrow">Organic chemistry · 30 questions</p>
+      <h1>Functional Groups · Formulas</h1>
+      <p class="intro">Write the molecular formula, then choose the condensed structural formula. Each part earns one mark.</p>
+      <div class="study-links">
+        <a href="functional-group-names.html">Try the naming quiz</a>
+        <a href="../chemistry/concepts/organic-nomenclature.html#suffix">Functional group guide</a>
+      </div>
+    </header>
+    <div class="tools">
+      <details>
+        <summary>How to read a drawing</summary>
+        <p>Each unlabelled line end, bend or junction is a carbon. Labels such as O, OH, NH₂, Cl and Br show the atoms there. In a straight C–C≡N segment, count the carbon where the two extra lines begin.</p>
+        <p><strong>Count the atoms.</strong> For each carbon, subtract its total bond order from four to find the missing H atoms. Count single, double and triple bonds as 1, 2 and 3. Include every H shown explicitly, including those on O and N, exactly once.</p>
+        <p><strong>Write the molecular formula.</strong> Combine each element’s atoms into one total. For example, CH₃COOH contains two C, four H and two O. Type C2H4O2 or C₂H₄O₂. Omit a count of one. Element order does not affect your mark.</p>
+        <p><strong>Trace the structure.</strong> Parentheses indicate attachments to the preceding atom. In C(=O), oxygen is double-bonded to carbon. In CH(OH), the same carbon carries H and an OH group. Check the bonds even when two options have the same atom counts.</p>
+      </details>
+      <details>
+        <summary>Stopwatch</summary>
+        <div data-quiz-timer></div>
+      </details>
+    </div>
+    <section class="quiz-card" aria-label="Functional Groups · Formulas quiz">
+      <p id="loadStatus" class="screen" role="status">Loading the quiz…</p>
+      <section id="quizScreen" class="screen" hidden>
+        <div class="quiz-meta"><span id="progress" aria-live="polite"></span><span id="step"></span><span id="level"></span></div>
+        <div class="progress-track" aria-hidden="true"><div id="progressBar" class="progress-bar"></div></div>
+        <h2 id="question" tabindex="-1">What is the molecular formula of this compound?</h2>
+        <div id="structure" class="drawing"></div>
+        <details class="quiz-hint">
+          <summary>Hint · Mark the carbons</summary>
+          <p id="hint"></p>
+        </details>
+        <div class="molecular" id="molecular">
+          <div>
+            <h3><label for="formulaInput">Molecular formula</label></h3>
+            <p id="entryTip">Type one total per element, as in C2H4O2. Check your formula before showing the choices. It will then be locked.</p>
+          </div>
+          <input type="text" id="formulaInput" aria-describedby="entryTip" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" maxlength="40" placeholder="Type your formula">
+        </div>
+        <p id="savedFormula" hidden>Your formula <strong id="enteredFormula"></strong> · Locked</p>
+        <div class="options" id="options" role="group" aria-labelledby="question" hidden></div>
+        <div class="quiz-navigation">
+          <button id="prevBtn" type="button" class="action-button secondary">Previous</button>
+          <span id="quizStatus" role="status"></span>
+          <button id="showChoicesBtn" type="button" class="action-button" aria-controls="options" aria-describedby="entryTip">Show choices</button>
+          <button id="nextBtn" type="button" class="action-button" hidden>Next</button>
+          <button id="submitBtn" type="button" class="action-button" hidden>Submit</button>
+        </div>
+        <p id="feedback" role="alert"></p>
+      </section>
+      <section id="resultScreen" class="screen result-screen" hidden>
+        <h2 id="resultTitle" tabindex="-1">Result</h2>
+        <div data-practice-result hidden></div>
+        <div class="result-grid">
+          <div class="result-box"><strong id="finalScore"></strong><span>marks</span></div>
+          <div class="result-box"><strong id="finalPercent"></strong><span>score</span></div>
+          <div class="result-box"><strong id="finalTime"></strong><span>time</span></div>
+        </div>
+        <p id="breakdown"></p>
+        <div class="result-actions">
+          <button id="againBtn" type="button" class="action-button">New quiz</button>
+          <a class="all-quizzes-link" href="functional-group-names.html">Try the naming quiz</a>
+        </div>
+        <h3>Answers and explanations</h3>
+        <p class="review-key">Yellow labels show each carbon with its hydrogens. Red labels show the other atoms and their hydrogens. Trace the bonds to check which groups are attached.</p>
+        <label id="filter"><input type="checkbox" id="missed"> Only show questions to revisit</label>
+        <div id="reviewList" class="review-list"></div>
+        <a class="all-quizzes-link" href="#resultTitle">Back to result</a>
+      </section>
+    </section>
+  </main>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.2/dist/umd/supabase.min.js"></script>
+  <script defer src="../js/supabase-client.js"></script>
+  <script defer src="../js/quiz-timer.js?v=stopwatch-1"></script>
+  <script defer src="../js/progress-store.js?v=focus-rewards-1"></script>
+  <script defer src="../js/practice-rewards.js?v=mugambo-comic-1"></script>
+  <script defer src="../js/functional-group-bank.js?v=1"></script>
+  <script defer src="../js/functional-group-drawing.js?v=1"></script>
+  <script defer src="../js/hydrocarbon-quiz.js?v=groups-1"></script>
+</body>
+</html>

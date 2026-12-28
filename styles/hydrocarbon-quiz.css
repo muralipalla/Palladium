@@ -3,7 +3,7 @@
 h1 { font-size: clamp(2rem, 5vw, 3.25rem); overflow-wrap: anywhere; }
 .intro { margin: 14px 0; line-height: 1.55; max-width: 74ch; }
 .study-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
-.study-links a { color: var(--accent); text-underline-offset: 3px; }
+.study-links a, .tools a { color: var(--accent); text-underline-offset: 3px; }
 .tools { display: flex; gap: 14px; margin: 14px 0; align-items: start; }
 .tools details {
   flex: 1;
@@ -55,6 +55,7 @@ h1 { font-size: clamp(2rem, 5vw, 3.25rem); overflow-wrap: anywhere; }
 .review-item .condensed, .condensed > span { font: inherit; color: inherit; }
 .condensed > span { white-space: nowrap; }
 .option .condensed { text-wrap: balance; }
+[data-family="functional-groups"][data-mode="names"] .option > span:last-child { text-wrap: balance; }
 .molecular {
   margin-top: 18px;
   padding: 14px 16px;
@@ -87,6 +88,20 @@ h1 { font-size: clamp(2rem, 5vw, 3.25rem); overflow-wrap: anywhere; }
   font: 600 1.1rem system-ui, sans-serif;
 }
 .atom-counts input::placeholder { color: var(--muted); }
+#formulaInput {
+  flex: 1 1 190px;
+  min-width: 0;
+  width: 100%;
+  max-width: 265px;
+  padding: 11px 14px;
+  border: 1px solid var(--control-border);
+  border-radius: 7px;
+  color: var(--text);
+  background: var(--panel);
+  font: 650 1.15rem system-ui, sans-serif;
+}
+#formulaInput::placeholder { color: var(--muted); font: 400 1rem system-ui, sans-serif; }
+[data-family="functional-groups"] .molecular > div:first-child { flex-basis: 365px; }
 input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .quiz-navigation { margin-top: 20px; }
 .quiz-navigation button { min-width: 106px; }
@@ -112,12 +127,14 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 640px) {
   .tools { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
   .drawing svg { height: 144px; }
+  [data-family="functional-groups"] #structure svg { height: 180px; }
   .quiz-navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #quizStatus { text-align: center; grid-area: 1 / 1 / 2 / 3; }
   .quiz-navigation button { padding-inline: 8px; }
   .review-item { padding: 12px; }
   .molecular { padding: 12px; }
   .atom-counts { margin-inline: auto; }
+  #formulaInput { max-width: none; }
   .answer-line { min-width: 0; }
 }
 @media (max-width: 400px) {

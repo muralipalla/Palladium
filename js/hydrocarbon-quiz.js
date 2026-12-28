@@ -2,14 +2,19 @@
   "use strict";
 
   const byId = id => document.getElementById(id);
-  const { mode, quizId } = document.body.dataset;
+  // Both paired quizzes use the same two-step grading and review flow.
+  const { mode, quizId, family } = document.body.dataset;
+  const functional = family === "functional-groups";
+  const bank = functional ? window.FunctionalGroups : window.Hydrocarbons;
+  const draw = functional ? window.drawFunctionalGroup : window.drawHydrocarbon;
   const formulas = mode === "formulas";
   const points = formulas ? 2 : 1;
   const field = formulas ? "condensed" : "name";
   const hint = document.querySelector(".quiz-hint");
   const validCount = /^[1-9][0-9]?$/;
   const levels = ["", "Foundations", "Application", "Challenge"];
-  const inputs = formulas ? [byId("carbons"), byId("hydrogens")] : [];
+  const inputs = Array.from(document.querySelectorAll("#molecular input"));
+  const firstPrompt = byId("question").textContent;
   let questions, index, attemptId;
 
   function shuffled(values) {
@@ -30,13 +35,13 @@
 
   function start() {
     // Shuffle within a level, preserving an easy start on every attempt.
-    questions = shuffled(window.Hydrocarbons).map(item => ({
+    questions = shuffled(bank).map(item => ({
       ...item,
       level: formulas ? item.formulaLevel : item.level,
       hint: formulas ? item.formulaHint : item.hint,
       explanation: formulas ? item.formulaExplanation : item.explanation,
       options: shuffled(item.choices.map(choice => choice[field])),
-      response: { choice: "", carbons: "", hydrogens: "", locked: false }
+      response: { choice: "", locked: false }
     })).sort((a, b) => a.level - b.level);
     index = 0;
     attemptId = window.ProgressStore?.createAttemptId();
@@ -61,7 +66,9 @@
   // Keep each chain carbon, its hydrogens and any attached branches together.
   function condensedText(formula) {
     const text = element("span", "", "condensed");
-    const groups = formula.split(/([=≡]?(?:HC|CH[₂₃]?|C)(?:\([CH₂₃]+\)₂?)*)/u).filter(Boolean);
+    const groups = functional
+      ? formula.split(/(COOH|CONH₂|C≡N|HC≡C|CHO|=?(?:HC|CH[₂₃]?|C)(?:\([A-Za-z₂₃=]+\)₂?)*(?:OH|NH₂|Br|Cl)?|H₂N|HO|Br|O)/u).filter(Boolean)
+      : formula.split(/([=≡]?(?:HC|CH[₂₃]?|C)(?:\([CH₂₃]+\)₂?)*)/u).filter(Boolean);
     for (const group of groups) {
       if (text.childNodes.length) text.append(document.createElement("wbr"));
       text.append(element("span", group));
@@ -100,21 +107,19 @@
     byId("progress").textContent = "Question " + (index + 1) + " of " + questions.length;
     byId("progressBar").style.width = ((index + 1) / questions.length * 100) + "%";
     byId("level").textContent = levels[q.level];
-    byId("structure").replaceChildren(window.drawHydrocarbon(q));
+    byId("structure").replaceChildren(draw(q));
     hint.open = false;
     byId("hint").textContent = q.hint;
     if (formulas) {
       byId("step").textContent = counting ? "Step 1 of 2" : "Step 2 of 2";
-      byId("question").textContent = counting
-        ? "What is the molecular formula of this hydrocarbon?"
-        : "Which condensed structural formula matches this drawing?";
+      byId("question").textContent = counting ? firstPrompt : "Which condensed structural formula matches this drawing?";
       byId("molecular").hidden = !counting;
       byId("savedFormula").hidden = counting;
       byId("enteredFormula").textContent = counting ? "" : molecular(q.response);
       byId("showChoicesBtn").hidden = !counting;
       for (const input of inputs) {
         input.disabled = !counting;
-        input.value = q.response[input.id];
+        input.value = q.response[input.id] || "";
       }
     }
     byId("options").hidden = counting;
@@ -133,11 +138,21 @@
   function lockCounts() {
     const { response } = questions[index];
     if (response.locked) return;
-    const invalid = inputs.find(input => !validCount.test(response[input.id]));
-    if (invalid) {
-      byId("feedback").textContent = "Enter a whole number from 1 to 99 for each atom count.";
-      invalid.focus();
-      return;
+    if (functional) {
+      response.molecular = window.readMolecularFormula(response.formulaInput || "", message => {
+        byId("feedback").textContent = message;
+      });
+      if (!response.molecular) {
+        byId("formulaInput").focus();
+        return;
+      }
+    } else {
+      const invalid = inputs.find(input => !validCount.test(response[input.id]));
+      if (invalid) {
+        byId("feedback").textContent = "Enter a whole number from 1 to 99 for each atom count.";
+        invalid.focus();
+        return;
+      }
     }
     // Seeing the choices can reveal the atom totals. Keep the first answer
     // locked for the entire attempt, including visits via Previous.
@@ -156,11 +171,13 @@
     return String(number).replace(/[0-9]/g, digit => "₀₁₂₃₄₅₆₇₈₉"[digit]);
   }
 
-  function molecular({ carbons, hydrogens }) {
-    return "C" + subscript(carbons) + "H" + subscript(hydrogens);
+  function molecular(answer) {
+    if (functional) return answer.molecular;
+    return "C" + subscript(answer.carbons) + "H" + subscript(answer.hydrogens);
   }
 
   function countExplanation(q) {
+    if (functional) return q.countExplanation;
     const parts = q.counts.map((n, h) => n ? n + " × " + ["C", "CH", "CH₂", "CH₃"][h] : "");
     const terms = q.counts.map((n, h) => n && h ? n + " × " + h : "");
     const order = Math.max(...q.bonds);
@@ -174,7 +191,7 @@
 
   function assess(q) {
     const correctChoice = q.response.choice === q[field];
-    const correctCounts = formulas && Number(q.response.carbons) === q.carbons && Number(q.response.hydrogens) === q.hydrogens;
+    const correctCounts = formulas && molecular(q.response) === molecular(q);
     return { ...q, correctChoice, correctCounts, earned: Number(correctChoice) + Number(correctCounts) };
   }
 
@@ -196,7 +213,7 @@
     const item = element("article", "", "review-item " + (q.earned === points ? "is-correct" : "is-wrong"));
     item.append(element("h4", "Question " + (i + 1) + " · " + levels[q.level] + " · " + q.earned + "/" + points));
     const drawing = element("div", "", "drawing");
-    drawing.append(window.drawHydrocarbon(q, mode));
+    drawing.append(draw(q, mode));
     item.append(drawing);
     if (formulas) item.append(answerLine("Molecular formula", molecular(q.response), molecular(q), countExplanation(q)));
     item.append(answerLine(formulas ? "Condensed formula" : "IUPAC name", q.response.choice, q[field], q.explanation, formulas));
@@ -254,8 +271,8 @@
     input.addEventListener("keydown", event => {
       if (event.key !== "Enter") return;
       event.preventDefault();
-      if (input === inputs[0]) inputs[1].focus();
-      else byId("showChoicesBtn").focus();
+      const next = inputs[inputs.indexOf(input) + 1] || byId("showChoicesBtn");
+      next.focus();
     });
   }
   byId("prevBtn").addEventListener("click", () => {
@@ -270,6 +287,6 @@
     for (const item of byId("reviewList").querySelectorAll(".is-correct")) item.hidden = event.target.checked;
   });
 
-  if (window.Hydrocarbons?.length === 30 && window.drawHydrocarbon) start();
-  else byId("loadStatus").textContent = "Unable to load the hydrocarbon drawings. Reload the page to try again.";
+  if (bank?.length === 30 && draw) start();
+  else byId("loadStatus").textContent = "Unable to load the molecular drawings. Reload the page to try again.";
 })();

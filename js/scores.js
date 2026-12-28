@@ -32,6 +32,8 @@
     "organic-nomenclature-v1": "Nomenclature in Organic Chemistry",
     "hydrocarbon-formulas-v1": "Hydrocarbon Formulas",
     "hydrocarbon-names-v1": "Hydrocarbon Names",
+    "functional-group-formulas-v1": "Functional Groups · Formulas",
+    "functional-group-names-v1": "Functional Groups · IUPAC Names",
     "multiplication-practice-v1": "Multiplication Practice", "oxidation-numbers-v1": "Oxidation Numbers",
     "trig-angles-v1": "Trigonometric Angles", "units-and-dimensions-v1": "Units and Dimensions",
     "pythagorean-identities-v1": "Pythagorean Identities · Levels 2 and 3",
