@@ -26,6 +26,9 @@
     loadError: document.getElementById("loadError")
   };
   const questionFigure = document.querySelector("[data-question-figure]");
+  const conceptPicker = document.querySelector("[data-concept-picker]");
+  const conceptLabel = document.querySelector("[data-current-concept]");
+  let picker = null;
   const questionHint = document.querySelector("[data-question-hint]");
   const hintText = questionHint?.querySelector("p");
   const syllabusControls = document.querySelector("[data-syllabus-controls]");
@@ -367,6 +370,7 @@
     const selectedAnswer = answers[current];
 
     elements.question.textContent = item.prompt;
+    if (conceptLabel) conceptLabel.textContent = topic.concepts[item.concept].title;
     if (questionFigure) {
       questionFigure.replaceChildren();
       if (item.figure) questionFigure.append(createFigure(item.figure));
@@ -405,9 +409,10 @@
   function startQuiz() {
     if (!topic) return;
 
-    quiz = shuffle(topic.questions)
-      .slice(0, topic.questionCount)
-      .map(question => ({ ...question, ...window.MathQuizNotation?.[question.id], options: shuffle(question.options) }));
+    const selected = picker ? picker.sample() : shuffle(topic.questions).slice(0, topic.questionCount);
+    if (!selected.length) return;
+    if (conceptPicker) conceptPicker.hidden = true;
+    quiz = selected.map(question => ({ ...question, ...window.MathQuizNotation?.[question.id], options: shuffle(question.options) }));
     if (topic.orderByLevel) quiz.sort((a, b) => a.level - b.level);
     totalMarks = quiz.reduce((total, item) => total + questionMarks(item), 0);
     current = 0;
@@ -549,7 +554,24 @@
       }
 
       elements.loadStatus.hidden = true;
-      startQuiz();
+      if (conceptPicker) {
+        picker = window.createConceptPicker(conceptPicker, topic, shuffle, startQuiz);
+        for (const button of document.querySelectorAll("[data-choose-concepts]")) {
+          button.addEventListener("click", () => {
+            if (!elements.quizScreen.hidden) {
+              if (answers.some(Boolean) && !window.confirm("End this attempt and discard your answers?")) return;
+              stopTimer();
+              window.ProgressStore?.finishTabTracking(0);
+              elements.quizScreen.hidden = true;
+            }
+            elements.resultScreen.hidden = true;
+            conceptPicker.hidden = false;
+            conceptPicker.querySelector("h2").focus();
+          });
+        }
+      } else {
+        startQuiz();
+      }
     } catch (error) {
       console.error(error);
       elements.loadStatus.hidden = true;

@@ -33,7 +33,7 @@ export const skillGroups = [
       { id: "motion-graphs", title: "Describe straight-line motion from graphs", grade: "XI",
         goal: "Choose a reference frame and a sign convention. Distinguish distance from displacement and speed from velocity. Read instantaneous quantities from slopes and displacement from signed area under a velocity–time graph.",
         prerequisites: ["#units-and-dimensions", "Graph slopes, signed areas and elementary rates of change"],
-        resource: ["Motion practice", "../quizzes/universal_quiz_latex.html?subject=physics"] },
+        resource: ["Kinematics", "../quizzes/universal_quiz_latex.html?subject=physics"] },
       { id: "constant-acceleration", title: "Predict motion under constant acceleration", grade: "XI",
         goal: "Connect the constant-acceleration equations to slopes and areas or elementary calculus. Choose an equation using the known variables and keep the direction signs consistent.",
         prerequisites: ["#motion-graphs", "Rearranging linear and quadratic equations"] },

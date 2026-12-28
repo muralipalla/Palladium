@@ -7758,8 +7758,8 @@
       const collectionLink = document.getElementById("quizCollectionLink");
       collectionLink.href = "../physics/quizzes.html";
       collectionLink.textContent = "← Physics quizzes";
-      document.title = "Physics Daily Practice Quiz | Palladium";
-      document.getElementById("quizTitle").textContent = "Physics Daily Practice Quiz";
+      document.title = "Kinematics | Palladium";
+      document.getElementById("quizTitle").textContent = "Kinematics";
       document.getElementById("quizSubtitle").textContent = "Choose topics and the number of questions for your practice.";
       document.getElementById("setupNote").textContent = "Up to 10 questions are selected for you. Change the number beside each topic to choose what to practise. Check Answer shows an explanation.";
       document.getElementById("toolsToggleBtn").style.display = "none";
@@ -7824,7 +7824,16 @@
       });
     }
 
-    async function ensureMathJax() {
+    // Page setup and an early Start click must share the same MathJax startup.
+    let pendingMathJax = null;
+    function ensureMathJax() {
+      if (!pendingMathJax) {
+        pendingMathJax = loadMathJax().finally(() => { pendingMathJax = null; });
+      }
+      return pendingMathJax;
+    }
+
+    async function loadMathJax() {
       if (window.MathJax && MathJax.typesetPromise) {
         mathJaxReady = true;
         return true;

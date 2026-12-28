@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#06162f">
-  <meta name="description" content="Practise Newton’s three laws in one dimension with 20 illustrated questions on pushing blocks, pulling ropes, contact forces, tension and gravity. Includes hints and worked solutions.">
+  <meta name="description" content="Build a Newton’s laws quiz from 60 illustrated questions. Choose horizontal forces on bodies in contact, accelerating systems, or inclined planes and pulleys.">
   <title>Newton’s Laws of Motion Quiz | Palladium</title>
   <link rel="canonical" href="https://muralipalla.github.io/Palladium/quizzes/newtons-laws.html">
   <link rel="stylesheet" href="../css/midnight.css">
   <link rel="stylesheet" href="../styles/maths_vector_quiz.css?v=midnight-1">
   <link rel="stylesheet" href="../styles/quiz-timer.css?v=midnight-1">
   <link rel="stylesheet" href="../css/practice-rewards.css?v=midnight-1">
-  <link rel="stylesheet" href="../styles/newtons-laws-quiz.css">
+  <link rel="stylesheet" href="../styles/newtons-laws-quiz.css?v=concepts-1">
   <script defer src="../js/site-analytics.js"></script>
 </head>
 <body class="midnight-theme" data-quiz-topic="newtons-laws" data-quiz-id="newtons-laws-v1">
@@ -28,12 +28,13 @@
     <header class="quiz-heading">
       <p class="eyebrow">Physics · Motion in 1D</p>
       <h1>Newton’s Laws of Motion</h1>
-      <p>Answer 20 questions with optional hints. Ropes are massless and inextensible. Use <i>g</i> = 10&nbsp;m/s² and ignore air resistance.</p>
+      <p>Choose from 20 questions per concept. Each question has a diagram, an optional hint and a worked solution.</p>
     </header>
     <div class="quiz-settings">
       <details>
         <summary>Model and symbols</summary>
-        <p>Use the ground as an inertial frame. Blocks move along a single horizontal or vertical line without rotating. Ignore friction unless stated.</p>
+        <p>Use the ground as an inertial frame. Each block moves along a straight line without rotating. Inclines are fixed, with angles measured from the horizontal. Use <i>g</i> = 10&nbsp;m/s². Ignore air resistance and any friction not stated.</p>
+        <p>Ropes are massless and inextensible. An ideal fixed pulley is massless and frictionless. A taut rope over it has the same tension on both sides, and its ends have equal acceleration magnitudes. Consider motion before a block reaches a stop or a pulley.</p>
         <p>Each schematic shows selected quantities. Solid gold arrows indicate forces. Dashed green arrows show velocity <i>v</i> or acceleration <i>a</i>. Block sizes and arrow lengths are drawn for clarity.</p>
       </details>
       <details>
@@ -44,9 +45,42 @@
     <section class="quiz-card" aria-label="Newton’s laws quiz">
       <p id="loadStatus" class="screen" role="status">Loading quiz…</p>
       <p id="loadError" class="bank-error" role="alert" hidden></p>
+      <form data-concept-picker class="screen" aria-labelledby="chooseTitle" hidden>
+        <div class="picker-tools">
+          <h2 id="chooseTitle" tabindex="-1">Choose concepts</h2>
+          <div class="presets">
+            <button type="button" data-preset="mixed">Mixed 20</button>
+            <button type="button" data-preset="all">All 60</button>
+            <button type="button" data-preset="clear">Clear</button>
+          </div>
+        </div>
+        <p>Set the number of questions for each concept. Choose zero to skip it.</p>
+        <div class="concept-list"></div>
+        <template>
+          <section class="concept">
+            <img alt="">
+            <h3></h3>
+            <p></p>
+            <div class="count-control">
+              <button type="button" data-step="-1">−</button>
+              <input type="number" min="0" step="1" inputmode="numeric" required>
+              <button type="button" data-step="1">+</button>
+            </div>
+            <button class="only" type="button">Only this concept</button>
+          </section>
+        </template>
+        <div class="selection-summary">
+          <output aria-live="polite"></output>
+          <button class="action-button" type="submit">Start quiz</button>
+        </div>
+      </form>
       <section id="quizScreen" class="screen" hidden>
-        <div class="quiz-meta"><span id="progress" aria-live="polite">Question 1 of 20</span><span id="timer"></span><span data-question-level></span></div>
+        <div class="quiz-meta"><span id="progress" aria-live="polite"></span><span id="timer"></span><span data-question-level></span></div>
         <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="question-topic">
+          <p class="eyebrow" data-current-concept></p>
+          <button type="button" data-choose-concepts>Change concepts</button>
+        </div>
         <div class="quiz-prompt">
           <h2 id="question" tabindex="-1">Loading question…</h2>
           <div data-question-figure></div>
@@ -67,12 +101,13 @@
         <h2 id="resultTitle" tabindex="-1">Your result</h2>
         <div data-practice-result hidden></div>
         <div class="result-grid">
-          <div class="result-box"><strong id="finalScore">0/20</strong><span>marks</span></div>
+          <div class="result-box"><strong id="finalScore"></strong><span>marks</span></div>
           <div class="result-box"><strong id="finalPercent">0%</strong><span>score</span></div>
           <div class="result-box"><strong id="finalTime">00:00</strong><span>time</span></div>
         </div>
         <div class="result-actions">
           <button id="againBtn" class="action-button" type="button">Try again</button>
+          <button data-choose-concepts class="action-button secondary" type="button">Change concepts</button>
           <a class="all-quizzes-link" href="../physics/quizzes.html">All physics quizzes</a>
         </div>
         <h3>Answers and worked solutions</h3>
@@ -95,9 +130,30 @@
     "marksPerQuestion": 1,
     "orderByLevel": true,
     "showExplanations": true,
+    "concepts": {
+      "contact": {
+        "title": "Horizontal forces on bodies in contact",
+        "description": "Pushes, contact forces, friction and chains of blocks.",
+        "initial": 7,
+        "preview": "nl-three-in-contact"
+      },
+      "systems": {
+        "title": "Accelerating systems",
+        "description": "Bodies in contact, ropes, lifts, free fall and zero acceleration.",
+        "initial": 7,
+        "preview": "nl-lift-stack"
+      },
+      "planes": {
+        "title": "Inclined planes and pulleys",
+        "description": "Forces along slopes, hanging masses and connected blocks.",
+        "initial": 6,
+        "preview": "nl-pulley-incline"
+      }
+    },
     "questions": [
       {
         "id": "nl-coasting",
+        "concept": "systems",
         "level": 1,
         "prompt": "A push ends when a block is moving at 4 m/s to the right on a smooth horizontal track. No further horizontal force acts. What is its velocity 3 s later?",
         "figure": {
@@ -116,6 +172,7 @@
       },
       {
         "id": "nl-steady-pull",
+        "concept": "systems",
         "level": 1,
         "prompt": "A block slides to the left at constant speed on a rough horizontal floor. A pull of 18 N to the left and friction are the only horizontal forces. What is the friction force on the block?",
         "figure": {
@@ -134,6 +191,7 @@
       },
       {
         "id": "nl-opposing-forces",
+        "concept": "systems",
         "level": 1,
         "prompt": "A 4 kg block is sliding to the right on a smooth horizontal track. Two forces act horizontally, 21 N to the left and 9 N to the right. What is the block’s acceleration?",
         "figure": {
@@ -152,6 +210,7 @@
       },
       {
         "id": "nl-reversal",
+        "concept": "systems",
         "level": 1,
         "prompt": "A 3 kg block moves along a straight track. Its velocity changes from 2 m/s left to 6 m/s right in 4 s. What is the average net force on it during this interval?",
         "figure": {
@@ -170,6 +229,7 @@
       },
       {
         "id": "nl-contact-pair",
+        "concept": "contact",
         "level": 1,
         "prompt": "A push makes two touching blocks accelerate together. Block A (2 kg) pushes B (5 kg) with 14 N to the right. What force does B exert on A?",
         "figure": {
@@ -188,6 +248,7 @@
       },
       {
         "id": "nl-weight-pair",
+        "concept": "systems",
         "level": 1,
         "prompt": "A block hangs at rest from a vertical rope. Earth pulls the block downward by gravity. According to Newton’s third law, which force pairs with this pull?",
         "figure": {
@@ -206,6 +267,7 @@
       },
       {
         "id": "nl-highest-point",
+        "concept": "systems",
         "level": 1,
         "prompt": "A 2 kg block is thrown vertically up. At the highest point of its flight, what is the net force on it? Ignore air resistance and use g = 10 m/s².",
         "figure": {
@@ -224,6 +286,7 @@
       },
       {
         "id": "nl-lowering",
+        "concept": "systems",
         "level": 1,
         "prompt": "A vertical rope lowers a 3 kg block at a constant speed of 2 m/s. What is the rope tension? Use g = 10 m/s².",
         "figure": {
@@ -242,6 +305,7 @@
       },
       {
         "id": "nl-push-right",
+        "concept": "contact",
         "level": 2,
         "prompt": "A (2 kg) touches B (3 kg) on a smooth horizontal track, with A on the left. A force of 20 N pushes A to the right. What contact force does A exert on B?",
         "figure": {
@@ -260,6 +324,7 @@
       },
       {
         "id": "nl-push-left",
+        "concept": "contact",
         "level": 2,
         "prompt": "A (2 kg) is just to the left of B (3 kg), touching it on a smooth horizontal track. A force of 20 N pushes B to the left. What contact force does A exert on B?",
         "figure": {
@@ -278,6 +343,7 @@
       },
       {
         "id": "nl-three-in-contact",
+        "concept": "contact",
         "level": 2,
         "prompt": "Three touching blocks sit in the order A (2 kg), B (3 kg), C (1 kg) from left to right on a smooth horizontal track. A 24 N push on A drives them right. How hard does A push B?",
         "figure": {
@@ -296,6 +362,7 @@
       },
       {
         "id": "nl-two-pushes",
+        "concept": "contact",
         "level": 2,
         "prompt": "On a smooth horizontal track, A (3 kg) touches B (2 kg) on its right. An external push of 26 N acts right on A and another of 6 N acts left on B. What is the magnitude of the contact force between them?",
         "figure": {
@@ -314,6 +381,7 @@
       },
       {
         "id": "nl-one-rope",
+        "concept": "systems",
         "level": 2,
         "prompt": "A (3 kg) trails B (5 kg) on a smooth horizontal track. A taut horizontal rope joins them. A 32 N force pulls B to the right. What is the tension in the rope between the blocks?",
         "figure": {
@@ -332,6 +400,7 @@
       },
       {
         "id": "nl-two-ropes",
+        "concept": "systems",
         "level": 2,
         "prompt": "From left to right, A (2 kg), B (4 kg) and C (3 kg) are joined by two taut ropes on a smooth horizontal track. A 27 N force pulls A left. What are the tensions in AB and BC, respectively?",
         "figure": {
@@ -350,6 +419,7 @@
       },
       {
         "id": "nl-opposed-pulls",
+        "concept": "systems",
         "level": 2,
         "prompt": "A (3 kg) and B (2 kg) are joined by a taut horizontal rope on a smooth track, with A on the left. External forces pull A left with 5 N and B right with 20 N. What is the rope tension?",
         "figure": {
@@ -368,6 +438,7 @@
       },
       {
         "id": "nl-rope-cut",
+        "concept": "systems",
         "level": 2,
         "prompt": "A (2 kg) trails B (3 kg) on a smooth horizontal track. Both move right at 5 m/s when their rope is cut without an impulse. A constant 12 N pull on B continues. What are the speeds of A and B, respectively, 2 s later?",
         "figure": {
@@ -386,6 +457,7 @@
       },
       {
         "id": "nl-rope-limit",
+        "concept": "systems",
         "level": 2,
         "prompt": "A (4 kg) trails B (6 kg) on a smooth horizontal track. Their taut rope can safely sustain a tension of at most 16 N. What is the largest constant horizontal pull on B that keeps the rope safe?",
         "figure": {
@@ -404,6 +476,7 @@
       },
       {
         "id": "nl-lift",
+        "concept": "systems",
         "level": 2,
         "prompt": "A 4 kg block rests on the floor of a lift that is moving up but slowing down at 2 m/s². What upward normal force does the floor exert on the block? Use g = 10 m/s².",
         "figure": {
@@ -422,6 +495,7 @@
       },
       {
         "id": "nl-vertical-pair",
+        "concept": "systems",
         "level": 2,
         "prompt": "A vertical rope connects an upper block A (2 kg) to a lower block B (3 kg). A force of 65 N pulls A upwards, keeping the rope taut. What is the tension between the blocks? Use g = 10 m/s².",
         "figure": {
@@ -440,6 +514,7 @@
       },
       {
         "id": "nl-free-fall",
+        "concept": "systems",
         "level": 2,
         "prompt": "A 2 kg block A rests on a 6 kg block B. Their support is suddenly removed without an impulse. During free fall, before either block hits the ground, how hard does A press on B? Ignore air resistance and use g = 10 m/s².",
         "figure": {
@@ -455,11 +530,772 @@
         "answer": "0 N",
         "hint": "How much downward acceleration does gravity alone give each block? Would a push between them be needed?",
         "explanation": "Both blocks accelerate down at g. Taking down as positive for A gives mg − N = mg, so N = 0. A can stay just in contact with B without pressing on it. By the third law the force of A on B is also zero."
+      },
+      {
+        "id": "nl-joint-acceleration",
+        "concept": "contact",
+        "level": 1,
+        "prompt": "On a smooth horizontal track A (2 kg) touches B (4 kg) on its right. An 18 N push on A drives them right. What is B’s acceleration?",
+        "figure": {
+          "src": "newton/joint-acceleration.svg",
+          "alt": "A and B touch on a level track. The 18 N push is on the left face of A."
+        },
+        "options": [
+          "9 m/s²",
+          "4.5 m/s²",
+          "3 m/s²",
+          "6 m/s²"
+        ],
+        "answer": "3 m/s²",
+        "hint": "The contact force disappears from the equation for the pair.",
+        "explanation": "The push accelerates 2 + 4 = 6 kg. Both blocks accelerate right at 18 N ÷ 6 kg = 3 m/s²."
+      },
+      {
+        "id": "nl-drive-force",
+        "concept": "contact",
+        "level": 1,
+        "prompt": "A (3 kg) pushes B (5 kg) along a smooth horizontal floor. They accelerate together at 2 m/s² right. What external push on A produces this motion?",
+        "figure": {
+          "src": "newton/drive-force.svg",
+          "alt": "The push acts on A. Both touching blocks accelerate right at 2 m/s²."
+        },
+        "options": [
+          "6 N",
+          "16 N",
+          "10 N",
+          "8 N"
+        ],
+        "answer": "16 N",
+        "hint": "Which masses does the external push accelerate?",
+        "explanation": "The external push accelerates both blocks. F = (3 + 5) kg × 2 m/s² = 16 N. The force at the contact is only 10 N."
+      },
+      {
+        "id": "nl-rear-net",
+        "concept": "contact",
+        "level": 1,
+        "prompt": "A 30 N push drives A (4 kg) right against B (2 kg) on a smooth horizontal track. What is the net horizontal force on A?",
+        "figure": {
+          "src": "newton/rear-net.svg",
+          "alt": "A pushes B to the right. The external 30 N force acts on A."
+        },
+        "options": [
+          "20 N right",
+          "30 N right",
+          "10 N right",
+          "10 N left"
+        ],
+        "answer": "20 N right",
+        "hint": "Find the acceleration of the pair, then use only A’s mass.",
+        "explanation": "Both accelerate right at 30 N ÷ 6 kg = 5 m/s². The net force on A is 4 kg × 5 m/s² = 20 N right. B pushes back with 10 N."
+      },
+      {
+        "id": "nl-contact-known",
+        "concept": "contact",
+        "level": 1,
+        "prompt": "On a smooth level track A (2 kg) pushes B (6 kg) to the right with a contact force of 18 N. What is the only external horizontal push on the pair, applied to A?",
+        "figure": {
+          "src": "newton/contact-known.svg",
+          "alt": "From left to right, the external push acts on A and A pushes B with 18 N."
+        },
+        "options": [
+          "18 N",
+          "6 N",
+          "72 N",
+          "24 N"
+        ],
+        "answer": "24 N",
+        "hint": "Only the contact force accelerates B. Use that to find the acceleration.",
+        "explanation": "B accelerates at 18 N ÷ 6 kg = 3 m/s². A needs a net 6 N to share that acceleration. The push must supply 18 N + 6 N = 24 N."
+      },
+      {
+        "id": "nl-front-mass",
+        "concept": "contact",
+        "level": 2,
+        "prompt": "A 24 N push on A (3 kg) drives it right against B on a smooth level track. A pushes B with 15 N. What is the mass of B?",
+        "figure": {
+          "src": "newton/front-mass.svg",
+          "alt": "A pushes the unknown mass B to the right with 15 N under a 24 N external push."
+        },
+        "options": [
+          "3 kg",
+          "8 kg",
+          "5 kg",
+          "1.875 kg"
+        ],
+        "answer": "5 kg",
+        "hint": "Use the reaction on A to find its net force.",
+        "explanation": "B pushes A back with 15 N, so A accelerates at (24 − 15) N ÷ 3 kg = 3 m/s². B therefore has mass 15 N ÷ 3 m/s² = 5 kg."
+      },
+      {
+        "id": "nl-squeezed",
+        "concept": "contact",
+        "level": 1,
+        "prompt": "A (2 kg) and B (5 kg) touch on a smooth horizontal track. External pushes of 12 N right on A and 12 N left on B squeeze them together. How hard does A push B?",
+        "figure": {
+          "src": "newton/squeezed.svg",
+          "alt": "Equal pushes of 12 N act inwards on the outer faces of A and B."
+        },
+        "options": [
+          "0 N",
+          "12 N",
+          "24 N",
+          "6 N"
+        ],
+        "answer": "12 N",
+        "hint": "Does zero net force mean that each individual force is zero?",
+        "explanation": "The two external pushes balance. B has zero acceleration, so the rightward contact force must balance the 12 N leftward push. The contact force is 12 N."
+      },
+      {
+        "id": "nl-larger-left-push",
+        "concept": "contact",
+        "level": 2,
+        "prompt": "A (2 kg) touches B (3 kg) on its right on a smooth level track. A is pushed right with 5 N and B left with 20 N. What force does B exert on A?",
+        "figure": {
+          "src": "newton/larger-left-push.svg",
+          "alt": "The 20 N push left on B opposes the 5 N push right on A."
+        },
+        "options": [
+          "11 N left",
+          "11 N right",
+          "6 N left",
+          "15 N left"
+        ],
+        "answer": "11 N left",
+        "hint": "Take right as positive. Include the 5 N push when isolating A.",
+        "explanation": "The acceleration is (5 − 20) N ÷ 5 kg = −3 m/s². A needs 6 N net to the left. B must therefore push A left with 6 N + 5 N = 11 N."
+      },
+      {
+        "id": "nl-far-contact",
+        "concept": "contact",
+        "level": 1,
+        "prompt": "On a smooth horizontal track A (3 kg), B (2 kg) and C (5 kg) touch in that order from left to right. A push of 40 N on A drives them right. How hard does B push C?",
+        "figure": {
+          "src": "newton/far-contact.svg",
+          "alt": "A, B and C touch in a row. A 40 N force pushes A to the right."
+        },
+        "options": [
+          "8 N",
+          "28 N",
+          "40 N",
+          "20 N"
+        ],
+        "answer": "20 N",
+        "hint": "Which horizontal force acts on the last block?",
+        "explanation": "The acceleration is 40 N ÷ 10 kg = 4 m/s². The only horizontal force on C is B’s push, 5 kg × 4 m/s² = 20 N."
+      },
+      {
+        "id": "nl-middle-net",
+        "concept": "contact",
+        "level": 2,
+        "prompt": "A (1 kg), B (3 kg) and C (2 kg) touch in order from left to right on a smooth horizontal track. A 24 N push on C drives them left. What is the net force on B?",
+        "figure": {
+          "src": "newton/middle-net.svg",
+          "alt": "A, B and C touch in a row. A 24 N force pushes C to the left."
+        },
+        "options": [
+          "16 N left",
+          "4 N left",
+          "12 N left",
+          "12 N right"
+        ],
+        "answer": "12 N left",
+        "hint": "The two contact forces on B act in opposite directions.",
+        "explanation": "The common acceleration is 24 N ÷ 6 kg = 4 m/s² left. The net force on B is 3 kg × 4 m/s² = 12 N left. C pushes B with 16 N left and A pushes it with 4 N right."
+      },
+      {
+        "id": "nl-three-reaction",
+        "concept": "contact",
+        "level": 2,
+        "prompt": "A (2 kg), B (4 kg) and C (3 kg) touch in order from left to right on a smooth horizontal track. A is pushed right with 36 N. What force does C exert on B?",
+        "figure": {
+          "src": "newton/three-reaction.svg",
+          "alt": "The force of 36 N acts on the leftmost of the three touching blocks."
+        },
+        "options": [
+          "12 N right",
+          "12 N left",
+          "28 N left",
+          "16 N left"
+        ],
+        "answer": "12 N left",
+        "hint": "Find the force on C before applying the third law.",
+        "explanation": "Each block accelerates right at 36 N ÷ 9 kg = 4 m/s². B pushes C right with 3 kg × 4 m/s² = 12 N. C pushes B left with 12 N."
+      },
+      {
+        "id": "nl-rough-contact",
+        "concept": "contact",
+        "level": 2,
+        "prompt": "A (3 kg) pushes B (2 kg) while both slide right on a rough level floor. An external push of 25 N acts right on A. Friction acts left with 2 N on A and 3 N on B. How hard does A push B?",
+        "figure": {
+          "src": "newton/rough-contact.svg",
+          "alt": "The 25 N push on A acts right. Both friction forces act left."
+        },
+        "options": [
+          "11 N",
+          "8 N",
+          "10 N",
+          "13 N"
+        ],
+        "answer": "11 N",
+        "hint": "Subtract both friction forces for the pair, but only B’s friction when isolating B.",
+        "explanation": "The acceleration is (25 − 2 − 3) N ÷ 5 kg = 4 m/s². B needs 8 N net, so the contact force must be 8 N + 3 N = 11 N."
+      },
+      {
+        "id": "nl-steady-contact",
+        "concept": "contact",
+        "level": 1,
+        "prompt": "Touching blocks A (2 kg) and B (4 kg) slide right at constant speed on a rough level floor. Only A is pushed externally to the right. Friction on A is 3 N and on B is 7 N. What is the contact force magnitude?",
+        "figure": {
+          "src": "newton/steady-contact.svg",
+          "alt": "The push acts on A. A and B slide right together at constant speed."
+        },
+        "options": [
+          "10 N",
+          "3 N",
+          "4 N",
+          "7 N"
+        ],
+        "answer": "7 N",
+        "hint": "Isolate B. What balances the friction on B?",
+        "explanation": "B has zero acceleration. The push from A must balance the 7 N friction on B. The external push on A is 10 N, of which 3 N balances A’s own friction."
+      },
+      {
+        "id": "nl-contact-limit",
+        "concept": "contact",
+        "level": 2,
+        "prompt": "A (4 kg) touches B (2 kg) on its right on a smooth level track. Their contact can safely transmit at most 10 N. What is the largest constant push to the right on A that stays within this limit?",
+        "figure": {
+          "src": "newton/contact-limit.svg",
+          "alt": "A is pushed into B from the left. The contact rating is 10 N."
+        },
+        "options": [
+          "10 N",
+          "15 N",
+          "30 N",
+          "20 N"
+        ],
+        "answer": "30 N",
+        "hint": "At the allowed maximum, find B’s acceleration first.",
+        "explanation": "The contact force alone accelerates B, so a ≤ 10 N ÷ 2 kg = 5 m/s². The largest external push is 6 kg × 5 m/s² = 30 N. This gives exactly the permitted 10 N at the contact."
+      },
+      {
+        "id": "nl-push-removed",
+        "concept": "contact",
+        "level": 1,
+        "prompt": "A (3 kg) has been pushing B (4 kg) to the right on a smooth level track. The external push is removed. Once both coast at the same velocity with no horizontal external forces, how hard does A press on B?",
+        "figure": {
+          "src": "newton/push-removed.svg",
+          "alt": "A and B coast right with the push removed."
+        },
+        "options": [
+          "3 N",
+          "0 N",
+          "4 N",
+          "7 N"
+        ],
+        "answer": "0 N",
+        "hint": "Do the blocks need a force to maintain their common velocity?",
+        "explanation": "Both blocks keep their velocity by the first law. A force between them would accelerate them in opposite directions. For B, the contact force is 4 kg × 0 m/s² = 0 N."
+      },
+      {
+        "id": "nl-contact-time",
+        "concept": "contact",
+        "level": 2,
+        "prompt": "A (2 kg) touches B (3 kg) on a smooth horizontal track. The blocks start from rest. A constant 15 N push on A drives them right for 4 s. What is the magnitude of the impulse A delivers to B?",
+        "figure": {
+          "src": "newton/contact-time.svg",
+          "alt": "A is pushed right against B for four seconds from rest."
+        },
+        "options": [
+          "36 N·s",
+          "60 N·s",
+          "24 N·s",
+          "9 N·s"
+        ],
+        "answer": "36 N·s",
+        "hint": "The impulse on B is its change in momentum. Use the common acceleration to find its final velocity.",
+        "explanation": "The acceleration is 15 N ÷ 5 kg = 3 m/s², so B reaches 12 m/s right in 4 s. Its change in momentum is 3 kg × 12 m/s = 36 N·s to the right."
+      },
+      {
+        "id": "nl-lift-stack",
+        "concept": "systems",
+        "level": 1,
+        "prompt": "A (2 kg) rests on B (5 kg) on a lift floor. The lift accelerates up at 3 m/s². How hard does A press on B? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/lift-stack.svg",
+          "alt": "The lift carries A on B with an upward acceleration of 3 m/s²."
+        },
+        "options": [
+          "20 N",
+          "14 N",
+          "91 N",
+          "26 N"
+        ],
+        "answer": "26 N",
+        "hint": "Draw the forces on the upper block. Then use Newton’s third law.",
+        "explanation": "B must support A’s weight and accelerate it upwards. The force on A is 2 kg × (10 + 3) m/s² = 26 N up. A therefore pushes B with 26 N down."
+      },
+      {
+        "id": "nl-lift-floor",
+        "concept": "systems",
+        "level": 2,
+        "prompt": "Block A (3 kg) rests on B (5 kg) on a lift floor. The lift accelerates down at 2 m/s². What normal force does the floor exert on B? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/lift-floor.svg",
+          "alt": "The lift carries A on B with a downward acceleration of 2 m/s²."
+        },
+        "options": [
+          "40 N",
+          "80 N",
+          "64 N",
+          "96 N"
+        ],
+        "answer": "64 N",
+        "hint": "The floor supports both blocks. Treat their mutual contact as internal.",
+        "explanation": "The combined weight is 80 N. A net force of 8 kg × 2 m/s² = 16 N down is needed. The floor pushes up with 80 N − 16 N = 64 N."
+      },
+      {
+        "id": "nl-lift-inverse",
+        "concept": "systems",
+        "level": 2,
+        "prompt": "A (4 kg) sits on B (6 kg) inside a lift. Both move with the lift, and the contact force between them is 32 N. What is the lift’s acceleration? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/lift-inverse.svg",
+          "alt": "The contact between A and B in the lift measures 32 N."
+        },
+        "options": [
+          "2 m/s² up",
+          "2 m/s² down",
+          "8 m/s² down",
+          "8 m/s² up"
+        ],
+        "answer": "2 m/s² down",
+        "hint": "Isolate A and compare its weight with the measured support force.",
+        "explanation": "Take up as positive. A weighs 40 N and B pushes it up with 32 N. Its acceleration is (32 − 40) N ÷ 4 kg = −2 m/s². Both blocks accelerate down at 2 m/s²."
+      },
+      {
+        "id": "nl-platform-friction",
+        "concept": "systems",
+        "level": 1,
+        "prompt": "A 3 kg block rides without slipping on a horizontal platform accelerating right at 2 m/s². Friction from the platform is the only horizontal force on the block. What is this force?",
+        "figure": {
+          "src": "newton/platform-friction.svg",
+          "alt": "The platform and block accelerate right together at 2 m/s²."
+        },
+        "options": [
+          "6 N right",
+          "6 N left",
+          "0 N",
+          "30 N right"
+        ],
+        "answer": "6 N right",
+        "hint": "Use the acceleration of the block relative to the ground.",
+        "explanation": "Without slipping, the block shares the platform’s acceleration. Static friction must supply 3 kg × 2 m/s² = 6 N right. It prevents the block from sliding backwards relative to the platform."
+      },
+      {
+        "id": "nl-braking-platform",
+        "concept": "systems",
+        "level": 2,
+        "prompt": "A horizontal trolley moves right but slows at 3 m/s². A 5 kg block stays fixed on its deck. There is no other horizontal interaction with the block. What horizontal force does the block exert on the trolley?",
+        "figure": {
+          "src": "newton/braking-platform.svg",
+          "alt": "The trolley and block move right while accelerating left at 3 m/s²."
+        },
+        "options": [
+          "15 N left",
+          "0 N",
+          "50 N right",
+          "15 N right"
+        ],
+        "answer": "15 N right",
+        "hint": "Find the friction on the block first. Which object receives the force asked for?",
+        "explanation": "The block accelerates left, so the trolley exerts 5 kg × 3 m/s² = 15 N left on it. The block exerts the third-law partner, 15 N right on the trolley."
+      },
+      {
+        "id": "nl-slope-release",
+        "concept": "planes",
+        "level": 1,
+        "prompt": "A 4 kg block is released on a smooth fixed plane inclined at 30° to the horizontal. What is its acceleration down the plane? Use g = 10 m/s² and sin 30° = 0.5.",
+        "figure": {
+          "src": "newton/slope-release.svg",
+          "alt": "A block is released on a plane rising at 30° to the right."
+        },
+        "options": [
+          "10 m/s²",
+          "2.5 m/s²",
+          "5 m/s²",
+          "20 m/s²"
+        ],
+        "answer": "5 m/s²",
+        "hint": "Only the component of weight parallel to the plane changes the speed.",
+        "explanation": "The downslope force is mg sin 30° = 4 kg × 10 m/s² × 0.5 = 20 N. Dividing by 4 kg gives 5 m/s² down the plane."
+      },
+      {
+        "id": "nl-slope-hold",
+        "concept": "planes",
+        "level": 1,
+        "prompt": "A 6 kg block is held at rest on a smooth 30° incline by a rope parallel to the plane. What is its tension? Use g = 10 m/s² and sin 30° = 0.5.",
+        "figure": {
+          "src": "newton/slope-hold.svg",
+          "alt": "A rope holds the block at rest parallel to a 30° slope."
+        },
+        "options": [
+          "60 N",
+          "30 N",
+          "15 N",
+          "45 N"
+        ],
+        "answer": "30 N",
+        "hint": "Which component of the weight must the rope balance?",
+        "explanation": "At rest the force along the plane sums to zero. The tension equals mg sin 30° = 6 kg × 10 m/s² × 0.5 = 30 N."
+      },
+      {
+        "id": "nl-slope-pull",
+        "concept": "planes",
+        "level": 1,
+        "prompt": "A 5 kg block on a smooth incline is pulled uphill with 45 N parallel to the plane. The angle θ to the horizontal satisfies sin θ = 0.6. What is the acceleration? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/slope-pull.svg",
+          "alt": "A 45 N force pulls a block up a slope with sine 0.6."
+        },
+        "options": [
+          "3 m/s² uphill",
+          "3 m/s² downhill",
+          "9 m/s² uphill",
+          "6 m/s² downhill"
+        ],
+        "answer": "3 m/s² uphill",
+        "hint": "Compare the pull to the downslope component of weight.",
+        "explanation": "Gravity contributes 5 kg × 10 m/s² × 0.6 = 30 N downhill. Taking uphill as positive gives a = (45 − 30) N ÷ 5 kg = 3 m/s² uphill."
+      },
+      {
+        "id": "nl-slope-friction",
+        "concept": "planes",
+        "level": 1,
+        "prompt": "A 4 kg block slides down a rough incline with sin θ = 0.6. Kinetic friction has magnitude 8 N. What is the acceleration along the plane? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/slope-friction.svg",
+          "alt": "A block slides downhill to the left on a slope with sine 0.6. Friction opposes its motion."
+        },
+        "options": [
+          "4 m/s² uphill",
+          "6 m/s² downhill",
+          "8 m/s² downhill",
+          "4 m/s² downhill"
+        ],
+        "answer": "4 m/s² downhill",
+        "hint": "Friction points uphill while the block slides down.",
+        "explanation": "The component of gravity along the plane is 24 N downhill. Friction leaves 24 N − 8 N = 16 N downhill. Dividing by 4 kg gives 4 m/s² downhill."
+      },
+      {
+        "id": "nl-slope-stop",
+        "concept": "planes",
+        "level": 2,
+        "prompt": "A 2 kg block is launched up a long smooth 30° ramp at 8 m/s. How long after release does it first stop? Use g = 10 m/s² and sin 30° = 0.5.",
+        "figure": {
+          "src": "newton/slope-stop.svg",
+          "alt": "The block starts up a 30° slope at 8 m/s."
+        },
+        "options": [
+          "0.8 s",
+          "2 s",
+          "1.6 s",
+          "4 s"
+        ],
+        "answer": "1.6 s",
+        "hint": "Use the constant downslope acceleration to reduce the initial uphill speed to zero.",
+        "explanation": "Gravity slows the block by 10 m/s² × 0.5 = 5 m/s². The stopping time is 8 m/s ÷ 5 m/s² = 1.6 s. The acceleration is still downhill at that instant."
+      },
+      {
+        "id": "nl-slope-steady",
+        "concept": "planes",
+        "level": 2,
+        "prompt": "A 3 kg block moves up a rough 30° incline at constant speed. Kinetic friction is 4 N. What parallel uphill force maintains this motion? Use g = 10 m/s² and sin 30° = 0.5.",
+        "figure": {
+          "src": "newton/slope-steady.svg",
+          "alt": "An uphill pull maintains constant speed against friction and gravity on a 30° slope."
+        },
+        "options": [
+          "15 N",
+          "19 N",
+          "11 N",
+          "34 N"
+        ],
+        "answer": "19 N",
+        "hint": "Both friction and the component of weight oppose the uphill motion.",
+        "explanation": "Constant velocity requires zero net force. The downslope component of weight is 15 N. Adding the 4 N friction gives a required uphill pull of 19 N."
+      },
+      {
+        "id": "nl-slope-rest",
+        "concept": "planes",
+        "level": 2,
+        "prompt": "A 5 kg block remains at rest on a rough 30° plane while a 10 N force pulls it uphill parallel to the plane. What static friction acts on it? Use g = 10 m/s² and sin 30° = 0.5.",
+        "figure": {
+          "src": "newton/slope-rest.svg",
+          "alt": "A 10 N force pulls uphill on a stationary block on a 30° slope."
+        },
+        "options": [
+          "15 N uphill",
+          "15 N downhill",
+          "25 N uphill",
+          "35 N uphill"
+        ],
+        "answer": "15 N uphill",
+        "hint": "Without friction, would the block tend to move up or down the plane?",
+        "explanation": "Weight contributes 25 N downhill. The uphill pull supplies only 10 N, so friction must supply the missing 15 N uphill. Static friction takes the value needed for equilibrium."
+      },
+      {
+        "id": "nl-slope-cable",
+        "concept": "planes",
+        "level": 2,
+        "prompt": "A rope pulls a 4 kg block up a smooth 30° plane. The tension can be at most 32 N. What is the largest possible uphill acceleration? Use g = 10 m/s² and sin 30° = 0.5.",
+        "figure": {
+          "src": "newton/slope-cable.svg",
+          "alt": "The cable pulling uphill on a 30° slope has a tension limit of 32 N."
+        },
+        "options": [
+          "8 m/s²",
+          "5 m/s²",
+          "13 m/s²",
+          "3 m/s²"
+        ],
+        "answer": "3 m/s²",
+        "hint": "Subtract the downslope component of weight from the largest allowed tension.",
+        "explanation": "The weight component is 20 N downhill. At the allowed tension of 32 N the net uphill force is 12 N. Thus the maximum acceleration is 12 N ÷ 4 kg = 3 m/s²."
+      },
+      {
+        "id": "nl-slope-contact",
+        "concept": "planes",
+        "level": 2,
+        "prompt": "A (2 kg) is just downhill of B (3 kg), touching it on a smooth 30° incline. A parallel 35 N push on A drives both uphill. How hard does A push B? Use g = 10 m/s² and sin 30° = 0.5.",
+        "figure": {
+          "src": "newton/slope-contact.svg",
+          "alt": "A touches B on its uphill side. A 35 N push on A is parallel to the slope."
+        },
+        "options": [
+          "6 N",
+          "15 N",
+          "21 N",
+          "14 N"
+        ],
+        "answer": "21 N",
+        "hint": "For B alone, the contact force has to overcome part of B’s weight and accelerate B.",
+        "explanation": "The pair has 25 N of weight along the slope. Its uphill acceleration is (35 − 25) N ÷ 5 kg = 2 m/s². B needs 6 N net uphill in addition to balancing 15 N downhill. The contact force is 21 N."
+      },
+      {
+        "id": "nl-slope-distance",
+        "concept": "planes",
+        "level": 2,
+        "prompt": "A 3 kg block is released from rest on a long smooth incline with sin θ = 0.6. How far along the incline does it travel in 2 s? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/slope-distance.svg",
+          "alt": "A block starts from rest on a slope with sine 0.6."
+        },
+        "options": [
+          "6 m",
+          "12 m",
+          "20 m",
+          "24 m"
+        ],
+        "answer": "12 m",
+        "hint": "Find the acceleration along the incline before using the distance formula.",
+        "explanation": "The downslope acceleration is 0.6g = 6 m/s². Starting from rest, the block travels ½ × 6 m/s² × (2 s)² = 12 m."
+      },
+      {
+        "id": "nl-pulley-direction",
+        "concept": "planes",
+        "level": 1,
+        "prompt": "A (2 kg) and B (3 kg) hang from opposite ends of a taut rope over an ideal fixed pulley. They are released from rest. What is B’s acceleration? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/pulley-direction.svg",
+          "alt": "A hangs on the left and heavier B on the right of a fixed pulley."
+        },
+        "options": [
+          "2 m/s² down",
+          "2 m/s² up",
+          "6 m/s² down",
+          "10 m/s² down"
+        ],
+        "answer": "2 m/s² down",
+        "hint": "The difference in weights drives both masses. Which block is heavier?",
+        "explanation": "B is heavier, so it descends. The driving force is (3 − 2) kg × 10 m/s² = 10 N. Both masses move, giving 10 N ÷ 5 kg = 2 m/s² down for B."
+      },
+      {
+        "id": "nl-pulley-tension",
+        "concept": "planes",
+        "level": 2,
+        "prompt": "A (3 kg) and B (5 kg) are released from rest on a taut rope over an ideal fixed pulley. What is the rope tension during motion? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/pulley-tension.svg",
+          "alt": "A and B hang from the two vertical strands of the same rope."
+        },
+        "options": [
+          "30 N",
+          "50 N",
+          "40 N",
+          "37.5 N"
+        ],
+        "answer": "37.5 N",
+        "hint": "Calculate the acceleration. The lighter block accelerates upwards, so its tension exceeds its weight.",
+        "explanation": "The acceleration magnitude is (50 − 30) N ÷ 8 kg = 2.5 m/s². For A, T − 30 N = 3 kg × 2.5 m/s². This gives T = 37.5 N."
+      },
+      {
+        "id": "nl-pulley-balanced",
+        "concept": "planes",
+        "level": 1,
+        "prompt": "Equal blocks A and B, each of mass 4 kg, hang on a taut rope over an ideal fixed pulley. A is moving down at 2 m/s. What is its velocity 1 s later if neither block reaches a stop?",
+        "figure": {
+          "src": "newton/pulley-balanced.svg",
+          "alt": "Equal masses hang on either side of the pulley. A moves down at 2 m/s."
+        },
+        "options": [
+          "2 m/s up",
+          "0 m/s",
+          "2 m/s down",
+          "12 m/s down"
+        ],
+        "answer": "2 m/s down",
+        "hint": "What is the driving force along the rope when the weights match?",
+        "explanation": "The weights are equal, so the acceleration is zero. By the first law A keeps moving at 2 m/s down, while B rises at the same speed."
+      },
+      {
+        "id": "nl-pulley-mass",
+        "concept": "planes",
+        "level": 2,
+        "prompt": "A (2 kg) and a heavier block B hang from a taut rope over an ideal fixed pulley. A accelerates up at 2 m/s². What is B’s mass? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/pulley-mass.svg",
+          "alt": "The lighter block A accelerates up on the left. B has unknown mass."
+        },
+        "options": [
+          "2.4 kg",
+          "3 kg",
+          "4 kg",
+          "1.5 kg"
+        ],
+        "answer": "3 kg",
+        "hint": "Find the common tension using A. Then apply the same tension to B, which accelerates downwards.",
+        "explanation": "The tension is 2 kg × (10 + 2) m/s² = 24 N. B accelerates down, so its tension is its mass times (10 − 2) m/s². Its mass is 24 N ÷ 8 m/s² = 3 kg."
+      },
+      {
+        "id": "nl-pulley-support",
+        "concept": "planes",
+        "level": 2,
+        "prompt": "A (2 kg) and B (6 kg) hang from a taut rope over an ideal fixed pulley and are released. Both rope segments are vertical. What upward force does the support exert on the massless pulley? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/pulley-support.svg",
+          "alt": "Both strands hang vertically from a fixed pulley supported at the axle."
+        },
+        "options": [
+          "60 N",
+          "30 N",
+          "80 N",
+          "40 N"
+        ],
+        "answer": "60 N",
+        "hint": "Both strands pull down on the pulley. First find the force in one strand.",
+        "explanation": "The acceleration magnitude is (60 − 20) N ÷ 8 kg = 5 m/s². A rises, so T = 2 kg × (10 + 5) m/s² = 30 N. The fixed pulley is pulled down by two tensions, so its support supplies 2T = 60 N."
+      },
+      {
+        "id": "nl-pulley-table",
+        "concept": "planes",
+        "level": 1,
+        "prompt": "A (3 kg) lies on a smooth horizontal table. A taut rope over an ideal fixed pulley at the edge connects A to hanging B (2 kg). The pair is released. What is A’s acceleration towards the pulley? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/pulley-table.svg",
+          "alt": "A on the smooth table is connected over the right edge to hanging B."
+        },
+        "options": [
+          "10 m/s²",
+          "6 m/s²",
+          "2 m/s²",
+          "4 m/s²"
+        ],
+        "answer": "4 m/s²",
+        "hint": "Only the weight of B drives the motion along the rope. Both masses resist acceleration.",
+        "explanation": "B’s weight is 20 N. For A, T = 3 kg × a. For B, 20 N − T = 2 kg × a. Adding gives a = 20 N ÷ 5 kg = 4 m/s²."
+      },
+      {
+        "id": "nl-pulley-rough",
+        "concept": "planes",
+        "level": 2,
+        "prompt": "A (4 kg) slides on a level table towards an ideal fixed pulley. Its taut rope passes over the pulley to hanging B (2 kg). Kinetic friction on A is 8 N. What is the tension? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/pulley-rough.svg",
+          "alt": "A slides towards the pulley against 8 N of friction. B hangs on the right."
+        },
+        "options": [
+          "8 N",
+          "12 N",
+          "16 N",
+          "20 N"
+        ],
+        "answer": "16 N",
+        "hint": "Tension must both overcome friction on A and accelerate A.",
+        "explanation": "The driving force is 20 N − 8 N = 12 N. The common acceleration magnitude is 12 N ÷ 6 kg = 2 m/s². Tension on A is 8 N + 4 kg × 2 m/s² = 16 N."
+      },
+      {
+        "id": "nl-pulley-threshold",
+        "concept": "planes",
+        "level": 2,
+        "prompt": "A (5 kg) rests on a rough horizontal table. A taut rope over an ideal fixed pulley connects it to hanging B. Static friction on A can reach at most 15 N. What is the greatest mass of B that can remain at rest? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/pulley-threshold.svg",
+          "alt": "The rope connects stationary A on a rough table to hanging B of unknown mass."
+        },
+        "options": [
+          "3 kg",
+          "1.5 kg",
+          "5 kg",
+          "0.3 kg"
+        ],
+        "answer": "1.5 kg",
+        "hint": "At rest, the tension balances the hanging weight and static friction balances the tension.",
+        "explanation": "Equilibrium requires the weight of B to be at most 15 N. The largest mass is 15 N ÷ 10 m/s² = 1.5 kg. At equality the maximum available static friction just suffices."
+      },
+      {
+        "id": "nl-pulley-incline",
+        "concept": "planes",
+        "level": 2,
+        "prompt": "A (4 kg) is on a smooth 30° incline. A taut rope runs parallel to the plane, over an ideal fixed pulley and down to B (3 kg). From rest, what is A’s acceleration to two decimal places? Use g = 10 m/s² and sin 30° = 0.5.",
+        "figure": {
+          "src": "newton/pulley-incline.svg",
+          "alt": "The rope from A runs uphill along the 30° ramp, over the pulley and vertically down to B."
+        },
+        "options": [
+          "1.43 m/s² uphill",
+          "1.43 m/s² downhill",
+          "2.5 m/s² uphill",
+          "5 m/s² uphill"
+        ],
+        "answer": "1.43 m/s² uphill",
+        "hint": "Compare B’s weight with the component of A’s weight along the incline. Divide their difference by the combined mass.",
+        "explanation": "B pulls with a driving weight of 30 N while A contributes 20 N down the plane. The net driving force is 10 N, so A accelerates uphill at 10 N ÷ 7 kg ≈ 1.43 m/s²."
+      },
+      {
+        "id": "nl-pulley-steady",
+        "concept": "planes",
+        "level": 2,
+        "prompt": "A (6 kg) slides on a rough level table, connected by a taut rope over an ideal fixed pulley to B (3 kg). B descends at constant speed. What is the coefficient of kinetic friction between A and the table? Use g = 10 m/s².",
+        "figure": {
+          "src": "newton/pulley-steady.svg",
+          "alt": "Block A on a rough table is pulled towards the edge as B descends steadily."
+        },
+        "options": [
+          "2",
+          "0.25",
+          "0.75",
+          "0.5"
+        ],
+        "answer": "0.5",
+        "hint": "Since both accelerations vanish, the friction force equals the weight of B. Which block determines the normal force?",
+        "explanation": "The tension and friction are each 3 kg × 10 m/s² = 30 N. The normal force on A is 6 kg × 10 m/s² = 60 N. The coefficient is the ratio 30 N ÷ 60 N = 0.5."
       }
     ]
   }
 ]
   </script>
-  <script defer src="../js/maths-vector-quiz.js?v=quiz-figures-1"></script>
+  <script defer src="../js/quiz-concepts.js?v=1"></script>
+  <script defer src="../js/maths-vector-quiz.js?v=quiz-concepts-1"></script>
 </body>
 </html>

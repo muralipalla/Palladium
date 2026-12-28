@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="190" viewBox="0 0 420 190" role="img" aria-labelledby="title desc">
+<title id="title">One-dimensional motion · schematic</title>
+<desc id="desc">The contact between A and B in the lift measures 32 N.</desc>
+<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M24 0 H0 V24" fill="none" stroke="#173454" stroke-width="1"/></pattern></defs>
+<rect width="100%" height="100%" fill="#081b33"/>
+<rect width="100%" height="100%" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif" font-weight="bold">
+<path d="M65 169 V13 H245 V169" fill="none" stroke="#7493bc" stroke-width="4"/>
+<path d="M69 171 l-9 9 M81 171 l-9 9 M93 171 l-9 9 M105 171 l-9 9 M117 171 l-9 9 M129 171 l-9 9 M141 171 l-9 9 M153 171 l-9 9 M165 171 l-9 9 M177 171 l-9 9 M189 171 l-9 9 M201 171 l-9 9 M213 171 l-9 9 M225 171 l-9 9 M237 171 l-9 9 M249 171 l-9 9" fill="none" stroke="#4e7199" stroke-width="2"/>
+<path d="M58 169 h194" fill="none" stroke="#9dbbe0" stroke-width="3"/>
+<rect x="117" y="33" width="76" height="68" rx="5" fill="#8ad9ff" stroke="#09223b" stroke-width="2"/>
+<path d="M122 38 h66" fill="none" stroke="#ffffff77" stroke-width="3"/>
+<path d="M120 96 h70" fill="none" stroke="#09223b33" stroke-width="6"/>
+<text x="155" y="64" font-size="22" fill="#09223b" text-anchor="middle">A</text>
+<text x="155" y="86" font-size="19" fill="#09223b" text-anchor="middle">4 kg</text>
+<rect x="98" y="101" width="114" height="68" rx="5" fill="#c5b4ff" stroke="#09223b" stroke-width="2"/>
+<path d="M103 106 h104" fill="none" stroke="#ffffff77" stroke-width="3"/>
+<path d="M101 164 h108" fill="none" stroke="#09223b33" stroke-width="6"/>
+<text x="155" y="132" font-size="22" fill="#09223b" text-anchor="middle">B</text>
+<text x="155" y="154" font-size="19" fill="#09223b" text-anchor="middle">6 kg</text>
+<text x="332" y="95" font-size="18" fill="#d4e6ff" text-anchor="middle">Contact = 32 N</text>
+</g>
+</svg>

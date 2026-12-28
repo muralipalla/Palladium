@@ -46,6 +46,117 @@ h1 {
   padding: clamp(16px, 3vw, 30px);
 }
 
+.picker-tools, .presets, .selection-summary, .count-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.picker-tools, .selection-summary {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.picker-tools h2, .concept h3 {
+  margin: 0;
+  line-height: 1.25;
+}
+
+.picker-tools h2 { font-size: 1.45rem; }
+.concept h3 { font-size: 1.1rem; }
+.concept p, .picker-tools + p {
+  margin: 8px 0 16px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.presets button, .count-control button, .count-control input, .only {
+  font: inherit;
+  border-radius: 7px;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--control-border);
+  font-weight: 650;
+  cursor: pointer;
+  padding: 8px 12px;
+  min-height: 40px;
+}
+
+.concept-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.concept {
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  padding: 14px;
+  text-align: center;
+}
+
+.concept.selected { border-color: var(--control-border); }
+.concept img { width: 100%; height: 112px; object-fit: contain; margin-bottom: 10px; }
+.concept p, .presets, .only { font-size: .92rem; }
+.count-control { justify-content: center; margin-top: auto; }
+.count-control button { width: 44px; font-size: 1.25rem; padding: 0; }
+.count-control button:disabled { opacity: .4; cursor: default; }
+.count-control input {
+  color: var(--text);
+  background: var(--panel);
+  width: 66px;
+  text-align: center;
+  cursor: text;
+  appearance: textfield;
+}
+.count-control input::-webkit-inner-spin-button { appearance: none; }
+.count-control input:focus-visible { outline: 2px solid var(--accent); }
+.only { border-color: transparent; margin-top: 5px; padding-block: 4px; }
+.selection-summary { margin-top: 18px; font-weight: 700; }
+.selection-summary button { min-width: 154px; }
+[data-concept-picker] button:not(.action-button):enabled:hover { background: var(--accent-soft); }
+
+.question-topic {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 12px;
+}
+.question-topic p { margin: 0; }
+.question-topic button {
+  color: var(--accent);
+  background: none;
+  border: none;
+  padding: 5px 0;
+  font-size: .9rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+  .concept-list { grid-template-columns: minmax(0, 1fr); }
+  .concept { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; text-align: left; }
+  .concept img { display: none; }
+  .concept h3, .concept p { grid-column: 1 / -1; }
+  .concept p, .only { margin: 0; }
+  .count-control { gap: 4px; }
+  .count-control input { width: 48px; padding-inline: 2px; }
+  .only { padding-inline: 2px; }
+  .selection-summary { justify-content: center; }
+}
+
+@media (max-width: 380px) {
+  .concept { grid-template-columns: 1fr; text-align: center; gap: 5px; }
+  .presets { gap: 4px; }
+  .presets button { padding: 6px 8px; }
+}
+
 .progress-track {
   margin-bottom: 20px;
 }

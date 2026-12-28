@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="236" viewBox="0 0 420 236" role="img" aria-labelledby="title desc">
+<title id="title">One-dimensional motion · schematic</title>
+<desc id="desc">A on the smooth table is connected over the right edge to hanging B.</desc>
+<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M24 0 H0 V24" fill="none" stroke="#173454" stroke-width="1"/></pattern></defs>
+<rect width="100%" height="100%" fill="#081b33"/>
+<rect width="100%" height="100%" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif" font-weight="bold">
+<path d="M33 115 l-9 9 M45 115 l-9 9 M57 115 l-9 9 M69 115 l-9 9 M81 115 l-9 9 M93 115 l-9 9 M105 115 l-9 9 M117 115 l-9 9 M129 115 l-9 9 M141 115 l-9 9 M153 115 l-9 9 M165 115 l-9 9 M177 115 l-9 9 M189 115 l-9 9 M201 115 l-9 9 M213 115 l-9 9 M225 115 l-9 9 M237 115 l-9 9 M249 115 l-9 9" fill="none" stroke="#4e7199" stroke-width="2"/>
+<path d="M22 113 h232" fill="none" stroke="#9dbbe0" stroke-width="3"/>
+<path d="M254 195 V113 L286 107" fill="none" stroke="#92a9c3" stroke-width="4"/>
+<circle cx="286" cy="107" r="26" fill="#264369" stroke="#93b7de" stroke-width="3"/>
+<circle cx="286" cy="107" r="6" fill="#cbe4ff"/>
+<path d="M159 81 H286 A26 26 0 0 1 312 107 V149" fill="none" stroke="#bed0e7" stroke-width="6"/>
+<path d="M159 81 H286 A26 26 0 0 1 312 107 V149" fill="none" stroke="#536d90" stroke-width="3" stroke-dasharray="4 4"/>
+<rect x="79" y="49" width="80" height="64" rx="5" fill="#8ad9ff" stroke="#09223b" stroke-width="2"/>
+<path d="M84 54 h70" fill="none" stroke="#ffffff77" stroke-width="3"/>
+<path d="M82 108 h74" fill="none" stroke="#09223b33" stroke-width="6"/>
+<text x="119" y="78" font-size="22" fill="#09223b" text-anchor="middle">A</text>
+<text x="119" y="100" font-size="19" fill="#09223b" text-anchor="middle">3 kg</text>
+<rect x="272" y="149" width="80" height="64" rx="5" fill="#c5b4ff" stroke="#09223b" stroke-width="2"/>
+<path d="M277 154 h70" fill="none" stroke="#ffffff77" stroke-width="3"/>
+<path d="M275 208 h74" fill="none" stroke="#09223b33" stroke-width="6"/>
+<text x="312" y="178" font-size="22" fill="#09223b" text-anchor="middle">B</text>
+<text x="312" y="200" font-size="19" fill="#09223b" text-anchor="middle">2 kg</text>
+<text x="210" y="26" font-size="19" fill="#d4e6ff" text-anchor="middle">Smooth table</text>
+</g>
+</svg>
