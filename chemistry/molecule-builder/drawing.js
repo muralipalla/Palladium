@@ -120,22 +120,34 @@ const Drawing = (() => {
     return '<g data-wedge="' + site.direction + '" transform="' + transform + '">' + paths + '</g>';
   }
 
-  function molecule(m, { labels = false, locants = [], mini = false, selected = -1, paper = false,
+  function molecule(m, { labels = false, locants = [], highlight = [], mini = false, selected = -1, paper = false,
       sites = [], focus = -1, alkenes = [], focusBond = -1 } = {}) {
     const h = M.hydrogens(m);
     const line = paper ? paperColors.C : ink;
     const background = paper ? "#fff" : mini ? "#132f4f" : bg;
     const weight = mini ? 6 : 3.4;
     const violet = paper ? "#63309a" : "#d2b9ff";
+    const gold = paper ? "#a45100" : "#ffc458";
+    const trace = [];
     const occupied = [...m.atoms];
     const parts = m.bonds.map((edge, i) => {
       const site = sites.find(s => s.bond === i);
       const alkene = alkenes.find(s => s.bond === i);
-      const color = site && site.center === focus ? mint : i === focusBond ? violet : line;
+      const parent = highlight[edge.a] && highlight[edge.b];
+      if (parent) {
+        const p = m.atoms[edge.a], q = m.atoms[edge.b];
+        // A continuous band keeps the path visible through a selected
+        // stereo bond, without obscuring individual strokes or wedges.
+        const width = edge.order > 1 || site?.rs ? 27 : 16;
+        trace.push('<path d="M' + p.x + ' ' + p.y + 'L' + q.x + ' ' + q.y + '" stroke-width="' + width + '"/>');
+      }
+      const color = site && site.center === focus ? mint : i === focusBond ? violet : parent ? gold : line;
       const paths = site?.rs ? stereoBond(m, edge, site, color, labels) :
-        bondLines(m, edge, color, color === mint ? 5 : weight, labels, alkene && !alkene.ez);
-      return '<g data-bond="' + i + '">' + paths + '</g>';
+        bondLines(m, edge, color, color === mint ? 5 : parent ? 4.2 : weight, labels, alkene && !alkene.ez);
+      return '<g data-bond="' + i + '"' + (parent ? ' data-parent=""' : '') + '>' + paths + '</g>';
     });
+    if (trace.length) parts.unshift('<g data-parent-trace="" fill="none" stroke="' + (paper ? "#ffb52e" : gold) +
+      '" stroke-linecap="round" opacity="' + (paper ? .26 : .18) + '">' + trace.join("") + '</g>');
     const font = mini ? 35 : 21;
     m.atoms.forEach((p, i) => {
       const adjacent = M.neighbours(m, i);
@@ -147,7 +159,9 @@ const Drawing = (() => {
         !m.bonds.some(e => (e.a === i || e.b === i) && e.order === 3));
       const flip = adjacent.length === 1 ? m.atoms[adjacent[0]].x - p.x > 1 :
         Math.cos(M.directions(m, i)[0]) < -.4;
-      parts.push('<g data-atom="' + i + '" data-el="' + p.el + '" transform="translate(' + p.x + ' ' + p.y + ')">');
+      const parent = highlight[i];
+      parts.push('<g data-atom="' + i + '" data-el="' + p.el + '"' + (parent ? ' data-parent=""' : '') +
+        ' transform="translate(' + p.x + ' ' + p.y + ')">');
       if (i === selected && !mini) {
         parts.push('<circle r="' + (visible ? 17 : 10) + '" fill="#174444" stroke="' + mint + '" stroke-width="1.7"/>');
       }
@@ -156,10 +170,10 @@ const Drawing = (() => {
         const text = flip ? hydrogen + p.el : p.el + hydrogen;
         const shift = (flip ? -1 : 1) * font * (h[i] === 0 ? 0 : h[i] === 1 ? .36 : .57);
         parts.push('<text y="' + font * .34 + '" x="' + shift + '" font-family="Arial,sans-serif" font-size="' + font +
-          '" font-weight="bold" text-anchor="middle" fill="' + (paper ? paperColors[p.el] : "currentColor") +
+          '" font-weight="bold" text-anchor="middle" fill="' + (parent && carbon ? gold : paper ? paperColors[p.el] : "currentColor") +
           '" paint-order="stroke" stroke="' + background + '" stroke-linejoin="round" stroke-width="8">' + text + '</text>');
       } else if (i === selected || straight) {
-        parts.push('<circle r="' + (i === selected ? 4 : 3.1) + '" fill="' + (i === selected ? mint : line) + '"/>');
+        parts.push('<circle r="' + (i === selected ? 4 : 3.1) + '" fill="' + (i === selected ? mint : parent ? gold : line) + '"/>');
       }
       const site = sites.find(s => s.center === i);
       const descriptor = site?.rs || (site && focus >= 0 ? "?" : "");
@@ -215,7 +229,7 @@ const Drawing = (() => {
 
   // Render the molecule itself, independent of the canvas zoom, pan and
   // selection. Leave room around the outer atoms for hydrogens and locants.
-  async function png(m, { labels, locants, name, sites, alkenes }) {
+  async function png(m, { labels, locants, highlight, name, sites, alkenes }) {
     const box = bounds(m);
     const w = Math.max(box.width + 132, name ? 250 : 0), h = box.height + 120;
     const canvas = document.createElement("canvas");
@@ -233,7 +247,7 @@ const Drawing = (() => {
     const viewBox = [box.x - w / 2, box.y - h / 2, w, h].join(" ");
     const svg = '<svg xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif" width="' + canvas.width +
       '" height="' + Math.ceil(h * scale) + '" viewBox="' + viewBox + '">' +
-      molecule(m, { labels, locants, sites, alkenes, paper: true }) + '</svg>';
+      molecule(m, { labels, locants, highlight, sites, alkenes, paper: true }) + '</svg>';
     const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
     try {
       const image = new Image();

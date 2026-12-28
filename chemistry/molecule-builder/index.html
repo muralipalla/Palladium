@@ -8,12 +8,12 @@
   <title>Organic Molecule Builder | Palladium</title>
   <link rel="canonical" href="https://muralipalla.github.io/Palladium/chemistry/molecule-builder/">
   <link rel="stylesheet" href="../../css/style.css?v=midnight-1">
-  <link rel="stylesheet" href="builder.css?v=ez-1">
+  <link rel="stylesheet" href="builder.css?v=parent-1">
   <script defer src="../../vendor/openchemlib/openchemlib-minimal.js"></script>
   <script defer src="molecule.js?v=zigzag-1"></script>
-  <script defer src="drawing.js?v=ez-1"></script>
+  <script defer src="drawing.js?v=parent-1"></script>
   <script defer src="naming.js?v=ez-1"></script>
-  <script defer src="builder.js?v=ez-1"></script>
+  <script defer src="builder.js?v=parent-1"></script>
   <script defer src="../../js/site-analytics.js"></script>
 </head>
 <body class="midnight-theme">
@@ -140,7 +140,10 @@
           <div id="answer" aria-live="polite" hidden>
             <h2>IUPAC name</h2><strong id="name"></strong>
             <small id="other"></small>
-            <label id="numbering"><input type="checkbox" id="numbers" checked> Number parent atoms</label>
+            <div id="numbering" role="group" aria-label="Parent structure" hidden>
+              <label><input type="checkbox" id="numbers" checked> Number parent atoms</label>
+              <label><input type="checkbox" id="highlight-parent"> <span id="highlight-label">Highlight parent chain</span></label>
+            </div>
           </div>
           <button id="reveal" disabled><svg><use href="#eye"/></svg><span>Reveal IUPAC name</span></button>
         </div>
@@ -176,7 +179,8 @@
     <p><b>Choose the parent chain.</b> For a simple alkene, use the CBSE rule in NCERT Class XI, Hydrocarbons §9.3.2. Take the longest chain containing the C=C and number from the end nearer the double bond. In the terminal =CH₂ example, start with CH₂ as C1, then C2 and the four-carbon arm. The other three carbons form a propyl group at C2. This gives <strong>2-propylhex-1-ene</strong>, also written <strong>2-propyl-1-hexene</strong>.</p>
     <p><b>Set R/S.</b> Finish drawing a carbon with four different substituents. A question mark means its configuration is unspecified. For the highlighted bond choose <strong>Toward</strong> (solid wedge) or <strong>Away</strong> (hashed wedge). Its narrow end is at the stereocentre. Use <strong>Next centre</strong> for another carbon or <strong>Flat</strong> to remove a designation.</p>
     <p><b>Read the configuration.</b> With the lowest-priority group pointing away, trace priorities 1 → 2 → 3. Clockwise is R and anticlockwise is S. The result depends on all four groups. Use <strong>Try R/S</strong> below the examples to compare the two forms of butan-2-ol. The builder covers ordinary tetrahedral carbon centres. See the <a href="https://iupac.qmul.ac.uk/BlueBook/P9.html">IUPAC stereochemistry rules</a>.</p>
-    <p><b>Export PNG.</b> Save the whole structure on white at any zoom level, including the C and H labels and parent numbers you have turned on. Check <strong>IUPAC name &amp; formula</strong> to print both below the structure. You can keep the answer hidden on screen. If the name cannot be verified, uncheck the box to export the drawing alone.</p>
+    <p><b>Trace the parent.</b> Reveal the name, then select <strong>Highlight parent chain</strong> to trace the parent in gold. For a ring, select <strong>Highlight parent ring</strong>. Turn <strong>Number parent atoms</strong> on or off independently. The selected E/Z or R/S bond keeps its violet or green colour. Hiding the name also hides the numbers and highlight.</p>
+    <p><b>Export PNG.</b> Save the whole structure on white at any zoom level. The PNG includes the C and H labels, parent numbers and highlight visible on the canvas. Check <strong>IUPAC name &amp; formula</strong> to print both below the structure. You can keep the answer hidden on screen. If the name cannot be verified, uncheck the box to export the drawing alone.</p>
     <p><b>Resume.</b> Click or tap an atom to start a single bond from it. You can also choose a tool to edit the drawing.</p>
     <p><b>On a phone or tablet,</b> use the tabs above the canvas to choose bonds, rings, groups or halogens. A single tap works like a click. Use the curved arrow pointing left to undo.</p>
     <p><b>Change a bond.</b> Choose Single, Double or Triple, then click a bond or draw a new one. The editor fills unused valences with hydrogen. Turn on Show C &amp; H to check them.</p>

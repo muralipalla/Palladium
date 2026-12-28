@@ -72,6 +72,7 @@ async function check(browser, touch) {
   assert.ok(await page.isDisabled("#export"));
   assert.ok(await page.isDisabled("#caption"));
   assert.ok(!await page.isChecked("#caption"));
+  assert.ok(await page.isHidden("#highlight-parent"));
   await draw(-80, 20);
   await draw(-23, -37);
   await draw(80, 20);
@@ -300,8 +301,51 @@ async function check(browser, touch) {
   assert.ok(await page.isHidden("#ez"));
   assert.deepEqual(await ez(), []);
   if (!await page.isChecked("#numbers")) await press("#numbers");
-  assert.deepEqual(await page.locator("#drawing [data-atom]").allTextContents(), ["6", "5", "4", "3", "2", "", "", "", "1"]);
-  await exportPNG(["2-propylhex-1-ene", "C₉H₁₈"]);
+  const parentIds = kind => page.locator("#drawing [data-" + kind + "][data-parent]")
+    .evaluateAll((nodes, key) => nodes.map(n => Number(n.dataset[key])), kind);
+  const checkParent = async (atoms, bonds) => {
+    assert.deepEqual(await parentIds("atom"), atoms);
+    assert.deepEqual(await parentIds("bond"), bonds);
+    assert.equal(await page.locator("#drawing [data-parent-trace] path").count(), bonds.length);
+  };
+  const numbers = () => page.locator("#drawing [data-atom]").allTextContents();
+  const sixCarbons = ["6", "5", "4", "3", "2", "", "", "", "1"];
+  assert.deepEqual(await numbers(), sixCarbons);
+  assert.equal(await page.textContent("#highlight-label"), "Highlight parent chain");
+  assert.ok(!await page.isChecked("#highlight-parent"));
+  await checkParent([], []);
+  const terminalPNG = () => exportPNG(["2-propylhex-1-ene", "C₉H₁₈"]);
+  const numbersOnly = await terminalPNG();
+  await press("#highlight-label");
+  assert.deepEqual(await numbers(), sixCarbons);
+  // C1 is the last atom drawn. The propyl arm at indices 5–7 is outside the parent.
+  await checkParent([0,1,2,3,4,8], [0,1,2,3,7]);
+  const both = await terminalPNG();
+  assert.ok(!numbersOnly.equals(both), "highlight reaches the downloaded PNG");
+  await press("#numbers");
+  assert.ok((await numbers()).every(x => !x));
+  await checkParent([0,1,2,3,4,8], [0,1,2,3,7]);
+  assert.ok(!both.equals(await terminalPNG()), "hide numbers without removing the highlight");
+  await press("#highlight-parent");
+  const plain = await terminalPNG();
+  await checkParent([], []);
+  await press("#numbers");
+  await press("#highlight-parent");
+  await press("#reveal");
+  assert.ok(await page.isHidden("#numbering"));
+  await checkParent([], []);
+  assert.ok(plain.equals(await terminalPNG()), "a hidden answer must not expose the parent");
+  await press("#reveal");
+  await checkName("2-propylhex-1-ene");
+  assert.ok(both.equals(await terminalPNG()), "revealing again restores both options");
+  const aromatic = examples.getByRole("button", { name: "Aromatic acid", exact: true });
+  if (touch) await aromatic.tap();
+  else await aromatic.click();
+  await checkParent([], []);
+  await press("#reveal");
+  await checkName("benzoic acid");
+  assert.equal(await page.textContent("#highlight-label"), "Highlight parent ring");
+  await checkParent([0,1,2,3,4,5], [0,1,2,3,4,5]);
   // Draw CH3–CH=CH–CH2–CH2–C≡CH in both directions. The uneven sketch
   // must give the same alternating bends and the same straight end.
   let reference;
@@ -332,10 +376,12 @@ async function check(browser, touch) {
     await press("#reveal");
     await checkName("(5E)-hept-5-en-1-yne");
     assert.deepEqual(await ez(), ["E"]);
+    await checkParent([0,1,2,3,4,5,6], [0,1,2,3,4,5]);
+    assert.equal(await page.textContent("#highlight-label"), "Highlight parent chain");
     await exportPNG(["(5E)-hept-5-en-1-yne", "C₇H₁₀"]);
   }
   assert.deepEqual(errors, []);
-  console.log((touch ? "Touch" : "Desktop") + " passed zigzags from either end, E/Z, R/S, parent numbering, restore, resume, branch, history, names and PNGs.");
+  console.log((touch ? "Touch" : "Desktop") + " passed parent chain and ring highlighting, numbering, zigzags from either end, E/Z, R/S, restore, resume, branch, history, names and PNGs.");
   await page.close();
 }
 
