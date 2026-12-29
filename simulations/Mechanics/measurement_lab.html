@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06162f">
+  <meta name="description" content="Learn to read Vernier callipers and a micrometer screw gauge. Adjust the gap, pitch, number of divisions and zero error, then practise on a new sample.">
+  <title>Vernier Callipers and Screw Gauge | Palladium Measurement Lab</title>
+  <link rel="canonical" href="https://muralipalla.github.io/Palladium/simulations/Mechanics/measurement_lab.html">
+  <link rel="stylesheet" href="../../css/midnight.css">
+  <link rel="stylesheet" href="css/measurement_lab.css">
+  <script defer src="../../js/site-analytics.js"></script>
+  <script defer src="js/measurement_graphics.js"></script>
+  <script defer src="js/measurement_lab.js"></script>
+</head>
+<body class="midnight-theme">
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="icons" aria-hidden="true">
+    <symbol id="callipers" viewBox="0 0 28 24">
+      <path d="M3 3v18l3-3v-6h19V8H6L3 3Zm8 1 3 4m-3 0v13l3-3v-3h5v-3M7 8v1m9-1v1m4-1v1"/>
+    </symbol>
+    <symbol id="gauge" viewBox="0 0 28 24">
+      <path d="M6 6H2v7a7 7 0 0 0 14 0v-3M3 10h3V6m4 0v4h8V6Zm8-2h6v8h-6zm6 3h2v2h-2M21 5v6"/>
+    </symbol>
+    <symbol id="book" viewBox="0 0 24 24">
+      <path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/>
+    </symbol>
+    <symbol id="reset-icon" viewBox="0 0 24 24">
+      <path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/>
+    </symbol>
+    <symbol id="sliders" viewBox="0 0 24 24">
+      <path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/>
+    </symbol>
+    <symbol id="zoom" viewBox="0 0 24 24">
+      <circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6M7 10h6m-3-3v6"/>
+    </symbol>
+    <symbol id="move" viewBox="0 0 24 24">
+      <path d="m7 7-5 5 5 5m10 0 5-5-5-5M2 12h20"/>
+    </symbol>
+    <symbol id="calculator" viewBox="0 0 24 24">
+      <rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 7h8m-8 5h.1m3.9 0h.1m3.9 0h.1M8 17h.1m3.9 0h.1m3.9 0h.1"/>
+    </symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <main class="lab">
+    <div class="row topline">
+      <nav aria-label="Breadcrumb">
+        <a href="../../index.html">Palladium</a><span>/</span>
+        <a href="../../index.html#physics">Physics</a><span>/</span>
+        <a href="../../physics/modules.html#mechanics">Mechanics</a>
+      </nav>
+      <button id="help" class="link"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>How to read</button>
+    </div>
+    <header class="row">
+      <h1>Measurement Lab</h1>
+      <div class="segments tools" role="group" aria-label="Instrument">
+        <button data-tool="vernier" aria-pressed="true">
+          <svg class="icon" aria-hidden="true"><use href="#callipers"/></svg>Vernier Callipers
+        </button>
+        <button data-tool="screw" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#gauge"/></svg>Screw Gauge
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <section class="panel display" aria-label="Instrument and scales">
+        <div class="stage">
+          <div class="row toolbar">
+            <span class="hint"><svg class="icon" aria-hidden="true"><use href="#move"/></svg><span id="drag-hint">Drag the sliding jaw</span></span>
+            <label class="switch"><input type="checkbox" id="labels" checked>Labels</label>
+          </div>
+          <svg id="instrument" viewBox="0 0 960 370" role="img" aria-label="Instrument"></svg>
+        </div>
+        <div class="detail">
+          <div class="row">
+            <h2><svg class="icon" aria-hidden="true"><use href="#zoom"/></svg>Scale close-up</h2>
+            <label class="switch"><input type="checkbox" id="highlight" aria-controls="instrument scale fine-key"><span id="highlight-label">Find coincidence</span></label>
+          </div>
+          <div class="scale-window" id="scale-window">
+            <svg id="scale" role="img" aria-label="Magnified scales"></svg>
+          </div>
+          <div class="row scale-info">
+            <div class="legend">
+              <span><i class="main-key"></i><span id="main-key"></span></span>
+              <span><i class="fine-key"></i><span id="fine-key" aria-live="polite"></span></span>
+            </div>
+            <button class="link" id="magnify" aria-controls="scale" aria-pressed="false">Zoom in</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel controls" aria-labelledby="controls-title">
+        <div class="row heading">
+          <h2 id="controls-title"><svg class="icon" aria-hidden="true"><use href="#sliders"/></svg>Controls</h2>
+          <button id="reset" class="link"><svg class="icon" aria-hidden="true"><use href="#reset-icon"/></svg>Reset</button>
+        </div>
+        <div id="gap-control">
+          <div class="row">
+            <label id="gap-label" for="size">Block width</label>
+            <div class="stepper">
+              <button id="smaller" aria-label="Decrease by one least count">−</button>
+              <span><input id="size" type="number" min="0" inputmode="decimal" aria-describedby="unit"><span id="unit">mm</span></span>
+              <button id="larger" aria-label="Increase by one least count">+</button>
+            </div>
+          </div>
+          <input id="gap" type="range" min="0" aria-labelledby="gap-label">
+          <div class="row ends"><span>0</span><span id="maximum"></span></div>
+        </div>
+        <div class="row" id="pitch-row" hidden>
+          <span id="pitch-label">Screw pitch</span>
+          <div class="segments" id="pitch" role="group" aria-labelledby="pitch-label">
+            <button data-pitch="500">0.5 mm</button>
+            <button data-pitch="1000">1 mm</button>
+          </div>
+        </div>
+        <div class="row" id="division-row">
+          <span id="division-label">Vernier divisions</span>
+          <div class="segments" id="divisions" role="group" aria-labelledby="division-label"></div>
+        </div>
+        <div class="row least">
+          <span>Least count</span><span id="least"></span>
+        </div>
+        <div class="zero-control">
+          <div class="row">
+            <label for="error">Zero error</label>
+            <output id="error-value" for="error"></output>
+          </div>
+          <input id="error" type="range" min="-5" max="5" step="1" value="0" list="centre">
+          <datalist id="centre"><option value="0"></option></datalist>
+          <div class="row ends"><span id="minimum-error"></span><span>0</span><span id="maximum-error"></span></div>
+        </div>
+        <button id="check-zero" class="outline" aria-pressed="false">Check zero</button>
+      </section>
+
+      <section class="panel results" aria-labelledby="reading-title">
+        <div class="row heading">
+          <h2 id="reading-title"><svg class="icon" aria-hidden="true"><use href="#calculator"/></svg><span id="mode">Reading</span></h2>
+          <button id="practise" class="link" aria-pressed="false">Practise</button>
+        </div>
+        <div id="calculation">
+          <dl>
+            <div><dt id="base-name">Main scale</dt><dd id="base"></dd></div>
+            <div><dt id="fine-name"></dt><dd id="fine"></dd></div>
+            <div><dt>Observed reading</dt><dd id="observed"></dd></div>
+            <div><dt>Zero correction</dt><dd id="correction"></dd></div>
+          </dl>
+          <div class="row total" aria-live="polite" aria-atomic="true">
+            <span>Corrected reading</span><strong id="corrected"></strong>
+          </div>
+          <p id="zero-note" hidden></p>
+        </div>
+        <form id="exercise" hidden>
+          <label for="answer">What is the corrected reading in mm?</label>
+          <div class="row">
+            <input id="answer" type="number" inputmode="decimal" step="any" min="0" required autocomplete="off">
+            <button class="primary">Check</button>
+          </div>
+          <p role="status" id="feedback"></p>
+          <div class="row">
+            <button class="link" id="reveal" type="button">Show solution</button>
+            <button class="outline" id="another" type="button">New sample</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="row">
+      <h2 id="guide-title"></h2>
+      <button class="link" id="dismiss" aria-label="Close guide"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <ol id="steps"></ol>
+    <p>Use <b>Check zero</b> to remove the block and close the instrument. A positive zero error makes the reading too high. A negative error makes it too low. Dashed graduations extend the scale below zero to show how the correction works.</p>
+    <p>Drag the instrument or adjust the block width. Each press of <b>−</b> or <b>+</b> moves one least count. Changing the scale rounds the width to the nearest available mark and keeps the zero error at the same number of divisions.</p>
+  </dialog>
+</body>
+</html>
