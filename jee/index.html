@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#06162f">
-  <meta name="description" content="Locate JEE Main and Advanced questions by chapter, year and paper. Jump to official English papers, answer keys and syllabus links.">
-  <title>JEE Main &amp; Advanced · Chapter-wise paper index | Palladium</title>
+  <meta name="description" content="Browse JEE Main and Advanced previous years’ questions by chapter, year and format. Open the official English question papers and check the latest syllabuses.">
+  <title>JEE Main &amp; Advanced · Chapter-wise questions | Palladium</title>
   <link rel="canonical" href="https://muralipalla.github.io/Palladium/jee/">
   <link rel="stylesheet" href="../css/style.css?v=midnight-1">
   <link rel="stylesheet" href="../css/subject-collections.css?v=midnight">
   <script defer src="../js/site-analytics.js"></script>
-  <link rel="stylesheet" href="index.css">
-  <script defer src="catalog.js"></script>
-  <script defer src="index.js"></script>
+  <link rel="stylesheet" href="index.css?v=questions-2">
+  <script defer src="catalog.js?v=questions-2"></script>
+  <script defer src="index.js?v=questions-2"></script>
 </head>
 <body class="collection-page midnight-theme">
   <header class="site-header">
@@ -28,38 +28,36 @@
         </span>
       </a>
       <div class="nav-links">
-        <a href="../exam-preparation/">Exam preparation</a><a href="#papers">Papers</a><a href="#keys">Official keys</a>
+        <a href="../index.html#jee">JEE home</a><a href="#papers">Questions</a><a href="syllabus/">Syllabus</a>
       </div>
     </nav>
   </header>
   <main class="collection-shell">
     <header class="collection-header">
-      <div class="eyebrow">Previous years · 2022–2026</div>
+      <div class="eyebrow">Previous years’ questions · 2022–2026</div>
       <h1>JEE Main &amp; Advanced</h1>
-      <p>Choose a chapter, then select a question number to open the official paper at the relevant page. Some PDF readers open at the first page. The printed page reference will help you find the question.</p>
+      <p>Choose a chapter and open a question in the official paper. Use the PDF page number if your reader opens at the beginning.</p>
+      <div class="collection-tabs"><a aria-current="page" href="#papers">Questions</a><a href="syllabus/">Syllabus by subject</a></div>
     </header>
-    <section id="papers" aria-label="Chapter finder">
+    <section id="papers" aria-label="Question finder">
       <div class="filters">
         <label>Exam<select id="exam"><option value="*">Both exams</option><option value="Main">JEE Main</option><option value="Advanced">JEE Advanced</option></select></label>
         <label>Subject<select id="subject"></select></label>
         <label>Chapter<select id="chapter"></select></label>
         <label>Year<select id="year"><option value="*">All years</option></select></label>
+        <label>Format<select id="format"><option value="*">All formats</option></select></label>
       </div>
       <div class="controls"><span id="hits" role="status"></span><label><input type="checkbox" id="tech" checked> Engineering papers only</label></div>
-      <div id="results"></div>
-      <noscript>Enable JavaScript for chapter navigation, or use the archive links below.</noscript>
-      <p class="muted">This is an independent topic index. It covers accessible papers in the public archives. Some shifts are missing, and some Main originals include a second language. Follow the English version in the source PDF.</p>
-      <div class="links"><a href="https://nta.ac.in/Downloads">NTA archive ↗</a><a href="https://jeemain.nta.nic.in/">JEE Main ↗</a><a href="https://jeeadv.ac.in/archive.html">JEE Advanced and AAT ↗</a></div>
-    </section>
-    <section id="keys">
-      <h2>Official answer keys</h2>
-      <p class="muted">For Main, match the question and option IDs in your paper. Advanced answers for 2025 and 2026 appear in the official papers. The 2022 Main keys retain NTA’s provisional designation.</p>
-      <div id="yearkeys"></div>
+      <div id="results" tabindex="0" aria-label="Matching question references"></div>
+      <noscript>Enable JavaScript to filter questions or visit the official archives below.</noscript>
+      <p class="muted">The chapter groupings are Palladium’s own. A question can occur in several papers. Some shifts are incomplete. Where a PDF page could not be verified, use the paper date, shift and question number in the NTA archive. Some official PDFs include a second language or print a key alongside the questions.</p>
+      <div class="links"><a href="https://nta.ac.in/Downloads">NTA archive ↗</a><a href="https://jeemain.nta.nic.in/">JEE Main ↗</a><a href="https://jeeadv.ac.in/archive.html">JEE Advanced ↗</a></div>
+      <details class="aat"><summary>Architecture Aptitude Test papers</summary><div class="links" id="aat"></div></details>
     </section>
     <section id="syllabus">
-      <h2>Official syllabuses</h2>
-      <div class="links"><a href="https://jeemain.nta.nic.in/document/syllabus-2027/">Main 2027 ↗</a><a href="https://jeeadv.ac.in/documents/jee-advanced-2026-syllabus.pdf">Advanced 2026 ↗</a><a href="https://jeeadv.ac.in/syllabus.html">Check Advanced 2027 ↗</a></div>
-      <p class="muted">Links checked 29 December 2026. All papers and keys open on the exam authorities’ websites. Palladium provides the chapter groupings.</p>
+      <h2>Latest available syllabuses</h2>
+      <div class="links"><a href="syllabus/#main">Main 2027 →</a><a href="syllabus/#advanced">Advanced 2026 →</a></div>
+      <p class="muted">The Advanced 2027 syllabus is pending release. <a href="https://jeeadv.ac.in/syllabus.html">Check IIT Delhi for updates ↗</a></p>
     </section>
   </main>
 </body>
