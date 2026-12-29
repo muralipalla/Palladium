@@ -10,6 +10,7 @@ const sectionPages = new Map([
 
 // Terms used by students that do not always appear in a catalogue heading.
 const aliases = {
+  "simulations/Mechanics/measurement_lab.html": "measurement lab vernier calipers micrometer pitch circular scale least count precision zero correction",
   "chemistry/molecule-builder/index.html": "organic nomenclature draw bond line skeleton canvas IUPAC alkane alkene alkyne double triple bond benzene cycloalkane",
   "simulations/Atom/bohr_model.html": "Balmer Rydberg H-alpha absorption emission spectrum energy levels photon spectral lines red line",
   "simulations/Waves/particle_wave.html#double-slit": "double slit Young interference fringes electron wave particle duality path detector diffraction",
