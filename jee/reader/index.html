@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>JEE · LaTeX question reader | Palladium</title>
+  <meta name="description" content="Read your own JEE study questions by chapter. Typeset maths and chemistry, printable pages and links to the official question index.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/subject-collections.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="type/katex.min.css">
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="type/katex.min.js"></script>
+  <script defer src="type/mhchem.min.js"></script>
+  <script defer src="reader.js"></script>
+</head>
+<body class="collection-page midnight-theme">
+  <header class="site-header">
+    <nav class="top-nav" aria-label="Site navigation">
+      <a class="brand palladium-brand" href="../../index.html" aria-label="Palladium learning lab — Home">
+        <span class="palladium-mark" aria-hidden="true">
+          <span class="palladium-number">46</span>
+          <span class="palladium-symbol">Pd</span>
+        </span>
+        <span class="palladium-wordmark" aria-hidden="true">
+          <span class="palladium-name"><span class="palladium-palla">Palla</span><span class="palladium-dium">dium</span></span>
+          <span class="palladium-tagline">EXPLORE · PRACTICE · LEVEL UP</span>
+        </span>
+      </a>
+      <div class="nav-links">
+        <a href="../../index.html#jee">JEE home</a><a href="../#papers">Questions</a><a href="../syllabus/">Syllabus</a>
+      </div>
+    </nav>
+  </header>
+  <main class="collection-shell">
+    <header class="collection-header">
+      <div class="eyebrow">JEE · English</div>
+      <h1>LaTeX question reader</h1>
+      <p>Choose a subject and read one question at a time. Open your own question set to study by chapter. Your file stays in this tab and clears when you reload.</p>
+      <div class="collection-tabs"><a href="../#papers">Official PYQ index</a><a aria-current="page" href="./">LaTeX question reader</a><a href="../syllabus/">Syllabus by subject</a></div>
+    </header>
+    <section aria-label="Question set">
+      <div class="actions">
+        <button id="open" type="button">Open question file</button>
+        <input type="file" id="file" hidden accept=".json,application/json">
+        <button id="demo" hidden>Close file</button>
+        <span id="status" role="status"></span>
+      </div>
+      <div class="filters">
+        <label>Exam<select id="exam"></select></label>
+        <label>Subject<select id="subject"></select></label>
+        <label>Chapter<select id="chapter"></select></label>
+        <label>Year<select id="year"></select></label>
+      </div>
+      <div class="actions">
+        <button id="back" aria-label="Previous question">← Previous</button>
+        <label class="jump">Question <select id="question"></select></label>
+        <span id="total"></span>
+        <button id="next">Next →</button>
+        <button id="print">Print question</button>
+      </div>
+      <article id="paper" aria-live="polite">
+        <div id="ref"></div>
+        <div id="stem"></div>
+        <ol id="choices" type="A"></ol>
+      </article>
+      <p class="muted">Use a <strong>Questions only.json</strong> file in the reader’s format. <a href="sample.json" download>Download a sample file</a>. The three examples are original practice questions. For exam papers, use the <a href="../#papers">official question links</a>.</p>
+      <noscript>Enable JavaScript for typesetting and file selection.</noscript>
+    </section>
+  </main>
+</body>
+</html>
