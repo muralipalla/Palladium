@@ -1,0 +1,39 @@
+/* Keep all seven collections in view above the notebook. */
+.note-categories a[href="#waves"] svg { color: #82cfff; }
+.note-categories a[href="#heat"] svg { color: #ffad88; }
+.note-categories a[href="#solids-fluids"] svg { color: #78dcee; }
+.note-categories a[href="#electricity"] svg { color: #ffd584; }
+.note-categories a[href="#magnetism"] svg { color: #ff9cb8; }
+.note-categories svg { stroke-linecap: round; stroke-linejoin: round; }
+
+@media (width > 62rem) {
+  .note-categories { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+  .note-categories .collection-link { grid-column: span 3; grid-template-columns: 2.65rem 1fr; gap: .16rem .8rem; }
+  .note-categories .collection-link:nth-child(-n+3) { grid-column: span 2; }
+}
+@media (max-width: 62rem) {
+  .note-categories { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+  .note-categories .collection-link { grid-template-columns: 2rem 1fr; padding: .75rem; gap: .1rem .6rem; }
+  .note-categories svg { grid-row: span 2; width: 100%; }
+  .note-categories a[href="#solids-fluids"] { grid-column: 1 / -1; }
+}
+@media (max-width: 45rem) {
+  .note-categories { gap: .5rem; }
+  .note-categories .collection-link {
+    grid-template-columns: 1fr; font-size: .9rem; padding: .6rem .2rem;
+    gap: .32rem; justify-items: center; align-items: center; text-align: center;
+  }
+  .note-categories svg { grid-row: auto; width: 2rem; }
+  .note-categories small { display: none; }
+  .note-categories a[href="#solids-fluids"] { display: flex; justify-content: center; gap: .6rem; }
+  .note-categories .collection-link[aria-current] { box-shadow: inset 0 -3px var(--ink); }
+}
+@media screen and (max-width: 29rem) {
+  .study .collection-tabs { display: grid; grid-template-columns: 1.4fr auto auto 1.4fr; }
+  .study .collection-tabs a {
+    display: grid; place-items: center; height: 100%; padding: .5rem .25rem; text-align: center; line-height: 1.3;
+  }
+}
+@media (max-width: 23rem) {
+  .note-categories .collection-link { font-size: .82rem; }
+}

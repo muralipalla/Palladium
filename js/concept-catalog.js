@@ -53,7 +53,21 @@ async function readCollection(page, subject, kind) {
   return Array.from(doc.querySelectorAll(".collection-link"), link => linkedEntry(link, page, subject, kind));
 }
 
-// Load the same topic and grade lists as the notes and practice pages.
+// Index individual formulas by topic as well as the category cards on the page.
+function formulaTopics(notes, subject, keywords) {
+  return notes.flatMap(group => group.topics.map(topic => ({
+    href: new URL(subject.toLowerCase() + "/notes.html#" + topic.id, root).href,
+    title: topic.title, subject, kind: "Notes", context: group.title,
+    description: topic.entries.map(entry => entry.label).join(" · "),
+    keywords: ["formulas formulae", keywords, topic.keywords].filter(Boolean).join(" ")
+  })));
+}
+
+async function readPhysicsNotes() {
+  await import("../physics/formulas.js?v=1");
+  return formulaTopics(window.PhysicsNotes, "Physics");
+}
+
 async function readMathStudy() {
   await Promise.all([
     import("../mathematics/formulas.js?v=3"),
@@ -66,12 +80,7 @@ async function readMathStudy() {
     import("../assets/data/question_banks/maths_integration.js")
   ]);
   const subject = "Mathematics";
-  const entries = window.MathematicsNotes.flatMap(group => group.topics.map(topic => ({
-    href: new URL("mathematics/notes.html#" + topic.id, root).href,
-    title: topic.title, subject, kind: "Notes", context: group.title,
-    description: topic.entries.map(entry => entry.label).join(" · "),
-    keywords: "formulas formulae identities"
-  })));
+  const entries = formulaTopics(window.MathematicsNotes, subject, "identities");
   for (const track of Object.values(window.CalculusTracks)) {
     for (const grade of track.grades) {
       entries.push({
@@ -155,7 +164,7 @@ export async function loadCatalog() {
     }
   }
 
-  const collections = [readMathStudy()];
+  const collections = [readMathStudy(), readPhysicsNotes()];
   const examURL = new URL("exam-preparation/", root);
   const examPage = await readPage(examURL);
   for (const link of examPage.querySelectorAll("[data-exam-subject]")) {
