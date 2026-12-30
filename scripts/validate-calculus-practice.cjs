@@ -11,14 +11,16 @@ for (const file of [
   "assets/data/question_banks/maths_integration.js",
   "assets/data/question_banks/maths_derivative_applications.js",
   "assets/data/question_banks/maths_definite_integrals.js",
+  "assets/data/question_banks/maths_standard_integrals.js",
+  "assets/data/question_banks/maths_multistep_integrals.js",
   "js/calculus-tracks.js",
   "js/calculus-sets.js",
   "mathematics/formulas.js"
 ]) vm.runInNewContext(read(file), { window }, { filename: file });
 
 const { grades, tracks, prepare, mix, mark } = window.CalculusSets;
-assert.deepEqual(Object.keys(tracks), ["derivatives", "applications", "integration", "definite-integrals"]);
-assert.equal(grades.size, 48);
+assert.deepEqual(Object.keys(tracks), ["derivatives", "applications", "integration", "definite-integrals", "standard-integrals", "multi-concept"]);
+assert.equal(grades.size, 72);
 
 function checkGraph(q) {
   if (q.gradeId === "a3" || q.gradeId === "a4") {
@@ -50,12 +52,14 @@ function checkGraph(q) {
 }
 
 const bank = new Set();
+const integrals = new Set();
 for (const [track, group] of Object.entries(tracks)) {
   assert.equal(group.grades.length, 12);
   const prompts = new Set();
   for (const [i, grade] of group.grades.entries()) {
     assert.equal(grade.id, group.prefix + (i + 1));
     assert.ok(grade.title && grade.goal && grade.rule);
+    if (group.prefix === "s") assert.match(grade.form, /^\\int/, grade.id);
     assert.equal(grade.questions.length, 24, grade.id);
     for (const q of grade.questions) {
       assert.ok(q.tex && q.hint && q.steps.length >= 2, q.id);
@@ -70,8 +74,23 @@ for (const [track, group] of Object.entries(tracks)) {
         assert.ok(q.options.every(tex => !tex.endsWith("+C")), q.id);
         checkGraph(q);
       }
+      if (group.prefix === "s" || group.prefix === "m") {
+        assert.ok(q.instruction && q.steps.length >= 3, q.id);
+        assert.match(q.tex, /^\\int.*dx$/, q.id);
+        assert.ok(!integrals.has(q.tex), "Duplicate integral " + q.id);
+        integrals.add(q.tex);
+        if (group.prefix === "m") {
+          assert.ok(q.techniques.every(method => typeof method === "string" && method.trim()), q.id);
+          assert.ok(new Set(q.techniques).size >= 2, q.id);
+          if (grade.number > 8) {
+            assert.match(q.tex, /^\\int_/, q.id);
+            assert.ok(q.options.every(tex => !tex.endsWith("+C")), q.id);
+            assert.ok(q.steps.at(-1).includes(q.options[0]), q.id);
+          }
+        }
+      }
       assert.doesNotMatch(JSON.stringify(q), /undefined|NaN|Infinity|\[object Object\]/, q.id);
-      if (track === "integration") {
+      if (track === "integration" || group.prefix === "s" || (group.prefix === "m" && grade.number <= 8)) {
         assert.ok(q.options.every(tex => tex.endsWith("+C")), q.id);
         assert.ok(q.steps.at(-1).includes(q.options[0]), q.id);
       }
@@ -80,13 +99,15 @@ for (const [track, group] of Object.entries(tracks)) {
     }
   }
 }
-assert.equal(bank.size, 1152);
+assert.equal(bank.size, 1728);
+assert.equal(integrals.size, 576);
 
 const sets = [["d1"], ["d3", "d7"], ["i12", "i9", "i7"], ["a3", "f11"],
-  ["d5", "i2", "a12", "d12", "f10"], [...grades.keys()]];
+  ["d5", "i2", "a12", "d12", "f10", "s10", "m11"], ["s3", "m7", "m9"],
+  tracks["multi-concept"].grades.map(grade => grade.id), [...grades.keys()]];
 for (const ids of sets) {
   const seen = new Set();
-  for (const n of [10, 12, 20, 24, 48]) {
+  for (const n of [10, 12, 20, 24, 48, 72]) {
     if (n > ids.length * 24) continue;
     for (let repeat = 0; repeat < 12; repeat++) {
       const questions = mix(ids, n);

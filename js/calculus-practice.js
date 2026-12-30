@@ -49,7 +49,16 @@
     if (track === "mixed") return;
 
     const group = tracks[track];
+    document.title = group.title + " | Calculus practice | Palladium";
     get("trackName").textContent = group.title + " · " + group.grades.length + " grades";
+    get("trackMix").href = "#mix-24-" + group.grades.map(entry => entry.id).join("-");
+    get("trackMix").setAttribute("aria-label", "Mix 24 questions from " + group.title);
+    const intro = {
+      "standard-integrals": "Choose the form you want to recognise. The first six grades cover reciprocals, the next four use general quadratics and the last two put the square root in the numerator.",
+      "multi-concept": "Each integral needs more than one technique. Grades 1–8 cover indefinite integrals and grades 9–12 cover definite integrals. Mix these grades to choose the methods yourself."
+    }[track];
+    get("trackIntro").hidden = !intro;
+    get("trackIntro").textContent = intro || "";
     let completed = 0;
     get("gradeList").replaceChildren(...group.grades.map(entry => {
       const card = element("a", "grade");
@@ -57,7 +66,9 @@
       const badge = element("span", "grade-number");
       badge.append(element("small", "", "Grade"), element("b", "", pad(entry.number)));
       const copy = element("div");
-      copy.append(element("strong", "", entry.title), element("p", "", entry.goal));
+      copy.append(element("strong", "", entry.title));
+      if (entry.form) copy.append(formula(entry.form, true));
+      copy.append(element("p", "", entry.goal));
       const best = bestScore(entry.id);
       if (best != null) {
         completed++;
@@ -183,10 +194,45 @@
     return block;
   }
 
+  // Long antiderivatives can wrap between signed terms. Keep function arguments,
+  // exponents, fractions and the final constant of integration together.
+  function answerMath(q, tex) {
+    const whole = formula(tex, true);
+    if (!q.techniques || !whole.classList.contains("wide") || tex.includes("|")) return whole;
+    const terms = [];
+    let start = 0, depth = 0;
+    for (let i = 0; i < tex.length; i++) {
+      if ("({[".includes(tex[i])) depth++;
+      if (")}]".includes(tex[i])) depth--;
+      if (depth || i === 0 || !"+-".includes(tex[i]) || tex.slice(i) === "+C") continue;
+      terms.push(tex.slice(start, i));
+      start = i;
+    }
+    if (!terms.length) return whole;
+    terms.push(tex.slice(start));
+    const line = element("span", "math-block wide answer-sum");
+    terms.forEach(term => line.append(formula(term, true)));
+    return line;
+  }
+
   function solution(item) {
+    const result = document.createDocumentFragment();
+    if (item.q.techniques) {
+      const methods = element("div", "methods");
+      methods.setAttribute("aria-label", "Techniques used in order");
+      item.q.techniques.forEach((method, i) => methods.append(element("span", "", (i + 1) + ". " + method)));
+      result.append(methods);
+    }
     const list = element("ol", "steps");
-    for (const line of item.q.steps) list.append(prose("li", line));
-    return list;
+    for (const line of item.q.steps) {
+      if (item.q.techniques && line === String.raw`The result is \(${item.q.options[0]}\).`) {
+        const last = element("li", "", "The result is");
+        last.append(answerMath(item.q, item.q.options[0]));
+        list.append(last);
+      } else list.append(prose("li", line));
+    }
+    result.append(list);
+    return result;
   }
 
   function updateAnswers() {
@@ -232,7 +278,7 @@
     get("answers").replaceChildren(...item.order.map((choice, i) => {
       const button = element("button", "choice");
       button.type = "button";
-      button.append(element("span", "letter", letters[i]), formula(q.options[choice], true));
+      button.append(element("span", "letter", letters[i]), answerMath(q, q.options[choice]));
       button.onclick = () => {
         if (item.checked) return;
         item.answer = choice;
@@ -337,8 +383,14 @@
     const head = element("div", "row-head");
     head.append(element("strong", correct ? "good" : "bad", `${i + 1}. ${status}`), notesLink(q.gradeId));
     card.append(head, element("p", "fine", label(grades.get(q.gradeId)) + " · " + grades.get(q.gradeId).title), prompt(q, "review"));
-    if (answer !== null && !correct) card.append(prose("p", String.raw`Your answer was \(${q.options[answer]}\).`, "bad"));
-    card.append(prose("p", String.raw`Correct answer · ${letters[item.order.indexOf(0)]}  \(${q.options[0]}\)`, "good"), solution(item));
+    if (answer !== null && !correct) {
+      const chosen = element("p", "bad", "Your answer");
+      chosen.append(answerMath(q, q.options[answer]));
+      card.append(chosen);
+    }
+    const key = element("p", "good", "Correct answer · " + letters[item.order.indexOf(0)]);
+    key.append(answerMath(q, q.options[0]));
+    card.append(key, solution(item));
     if (q.graph) {
       const details = element("details");
       details.append(element("summary", "", "View graph"));

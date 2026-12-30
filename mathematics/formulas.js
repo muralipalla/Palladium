@@ -820,6 +820,315 @@
           ],
           example: t`For \(I(x)=\int_x^{x^2}\cos t\,dt\), the upper limit has derivative \(2x\) and the lower limit has derivative 1. Hence \(I'(x)=2x\cos(x^2)-\cos x\).`,
           grades: ["f12"]
+        },
+        {
+          id: "standard-arctangent",
+          title: "Reciprocal of a sum of squares",
+          intro: t`Take \(a>0\). The denominator \(x^2+a^2\) stays positive for every real \(x\). Scale \(x\) by \(a\) to get the derivative of inverse tangent.`,
+          entries: [
+            formula("Scale the variable", t`u=\frac xa,\quad dx=a\,du`),
+            formula("Recognise inverse tangent", t`\frac{dx}{x^2+a^2}=\frac1a\frac{du}{1+u^2}`),
+            formula("Standard integral", t`\int\frac{dx}{x^2+a^2}=\frac1a\arctan\frac xa+C`)
+          ],
+          example: t`In \(\int\frac{6\,dx}{x^2+9}\), the constant square is \(3^2\). Multiply \(6\) by \(1/3\) to get \(2\arctan(x/3)+C\).`,
+          grades: ["s1"]
+        },
+        {
+          id: "standard-difference-squares",
+          title: "Reciprocal of x² − a²",
+          intro: t`Let \(a>0\) and exclude \(x=\pm a\). Factor the denominator and subtract the two simple fractions. The absolute value keeps the logarithm real on each interval.`,
+          entries: [
+            formula("Factorise", t`x^2-a^2=(x-a)(x+a)`),
+            formula("Partial fractions", t`\frac{2a}{x^2-a^2}=\frac1{x-a}-\frac1{x+a}`),
+            formula("Standard integral", t`\int\frac{dx}{x^2-a^2}=\frac1{2a}\ln\left|\frac{x-a}{x+a}\right|+C`)
+          ],
+          example: t`For \(a=2\), \(\frac4{x^2-4}=\frac1{x-2}-\frac1{x+2}\). Integrating gives \(\ln|x-2|-\ln|x+2|+C\).`,
+          grades: ["s2"]
+        },
+        {
+          id: "standard-reversed-squares",
+          title: "Reciprocal of a² − x²",
+          intro: t`Use \(a>0\) and \(x\ne\pm a\). Reversing the difference of squares changes the sign of the antiderivative. Equivalently, invert the fraction inside the logarithm.`,
+          entries: [
+            formula("Reverse the sign", t`\frac1{a^2-x^2}=-\frac1{x^2-a^2}`),
+            formula("Partial fractions", t`\frac{2a}{a^2-x^2}=\frac1{a+x}+\frac1{a-x}`),
+            formula("Standard integral", t`\int\frac{dx}{a^2-x^2}=\frac1{2a}\ln\left|\frac{a+x}{a-x}\right|+C`)
+          ],
+          example: t`In \(\int\frac{dx}{9-x^2}\), \(a=3\). The factor is \(1/6\), and the \(3-x\) term gives a minus sign. The result is \(\tfrac16(\ln|3+x|-\ln|3-x|)+C\).`,
+          grades: ["s3"]
+        },
+        {
+          id: "standard-root-sum",
+          title: "Reciprocal of √(x² + a²)",
+          intro: t`Take \(a>0\). Here \(R=\sqrt{x^2+a^2}\) is greater than \(|x|\), so \(x+R\) is positive even for negative \(x\). The formula works on the entire real line.`,
+          entries: [
+            formula("Derivative of the root", t`R'=\frac{x}{R}`),
+            formula("Logarithmic derivative", t`\frac{1+R'}{x+R}=\frac{1+x/R}{x+R}=\frac1R`),
+            formula("Standard integral", t`\int\frac{dx}{\sqrt{x^2+a^2}}=\ln|x+R|+C`)
+          ],
+          example: t`For \(x^2+16\), take \(a=4\). The sum \(x+\sqrt{x^2+16}\) stays positive, so \(\int\frac{dx}{\sqrt{x^2+16}}\) equals \(\ln(x+\sqrt{x^2+16})+C\).`,
+          grades: ["s4"]
+        },
+        {
+          id: "standard-root-difference",
+          title: "Reciprocal of √(x² − a²)",
+          intro: t`For \(a>0\), the denominator requires \(|x|>a\). Take \(R=\sqrt{x^2-a^2}\) and keep the absolute value in the logarithm. The integration constant may differ on the two intervals.`,
+          entries: [
+            formula("Right interval, x > a", t`x+R>0`),
+            formula("Left interval, x < −a", t`x+R<0`),
+            formula("Standard integral", t`\int\frac{dx}{\sqrt{x^2-a^2}}=\ln|x+R|+C`)
+          ],
+          example: t`For \(a=3\) on \(x<-3\), \(x+\sqrt{x^2-9}\) is negative. The formula becomes \(\ln(-x-\sqrt{x^2-9})+C\), whose derivative is \(1/\sqrt{x^2-9}\).`,
+          grades: ["s5"]
+        },
+        {
+          id: "standard-root-arcsine",
+          title: "Reciprocal of √(a² − x²)",
+          intro: t`Let \(a>0\) and \(-a<x<a\). Write \(x=a\sin\theta\) with \(-\pi/2<\theta<\pi/2\) so that \(\cos\theta\) is positive.`,
+          entries: [
+            formula("Match the differential", t`dx=a\cos\theta\,d\theta`),
+            formula("Simplify the root", t`\sqrt{a^2-x^2}=a\cos\theta`),
+            formula("Standard integral", t`\int\frac{dx}{\sqrt{a^2-x^2}}=\arcsin\frac xa+C`)
+          ],
+          example: t`In \(\int\frac{dx}{\sqrt{25-x^2}}\), put \(x=5\sin\theta\). The factors \(5\cos\theta\) cancel, leaving \(\int d\theta=\arcsin(x/5)+C\).`,
+          grades: ["s6"]
+        },
+        {
+          id: "reciprocal-quadratic",
+          title: "Completing the square in a denominator",
+          intro: t`Let \(Q=ax^2+bx+c\) with \(a\ne0\). To find \(J=\int dx/Q\), complete the square, keep the factor \(1/a\) and choose the row matching the sign of \(d\). Use \(k>0\) and exclude all zeros of \(Q\).`,
+          entries: [
+            formula("Shift the variable", t`u=x+\frac b{2a},\quad du=dx`),
+            formula("Read the remaining constant", t`Q=a(u^2+d),\quad d=\frac{4ac-b^2}{4a^2}`),
+            formula("Sum of squares, d = k²", t`J=\frac1{ak}\arctan\frac uk+C`),
+            formula("Repeated root, d = 0", t`J=-\frac1{au}+C`),
+            formula("Difference of squares, d = −k²", t`J=\frac1{2ak}\ln\left|\frac{u-k}{u+k}\right|+C`)
+          ],
+          example: t`For \(Q=2x^2+4x+10\), factor out 2 to get \(Q=2((x+1)^2+4)\). Then \(u=x+1\) and \(k=2\), giving \(J=\tfrac14\arctan((x+1)/2)+C\).`,
+          grades: ["s7"]
+        },
+        {
+          id: "reciprocal-quadratic-root",
+          title: "Completing the square under a root",
+          intro: t`For \(Q=ax^2+bx+c\) with \(a\ne0\), find \(J=\int dx/\sqrt Q\) only where \(Q>0\). Use \(k>0\). If \(a<0\) and \(d\ge0\), there is no real interval of definition.`,
+          entries: [
+            formula("Shift the variable", t`u=x+\frac b{2a},\quad d=\frac{4ac-b^2}{4a^2}`),
+            formula("Completed square", t`Q=a(u^2+d)`),
+            formula("a > 0, d = k², all u", t`J=\frac{\ln|u+\sqrt{u^2+k^2}|}{\sqrt a}+C`),
+            formula("a > 0, d = −k², |u| > k", t`J=\frac{\ln|u+\sqrt{u^2-k^2}|}{\sqrt a}+C`),
+            formula("a > 0, d = 0, u > 0", t`J=\frac{\ln u}{\sqrt a}+C`),
+            formula("a > 0, d = 0, u < 0", t`J=-\frac{\ln(-u)}{\sqrt a}+C`),
+            formula("a < 0, d = −k², |u| < k", t`J=\frac1{\sqrt{-a}}\arcsin\frac uk+C`)
+          ],
+          example: t`For \(Q=8+2x-x^2\), write \(Q=9-(x-1)^2\). Use \(u=x-1\) and \(k=3\). The result is \(J=\arcsin((x-1)/3)+C\) on \(-2<x<4\).`,
+          grades: ["s8"]
+        },
+        {
+          id: "linear-over-quadratic",
+          title: "Linear numerator over a quadratic",
+          intro: t`Let \(Q=ax^2+bx+c\) with \(a\ne0\). Split \(px+q\) into a multiple of \(Q'\) and a constant. The first part gives a logarithm. Complete the square for the rest. Exclude \(Q=0\).`,
+          entries: [
+            formula("Match the numerator", t`px+q=\lambda(2ax+b)+\mu`),
+            formula("Compare coefficients", t`\lambda=\frac p{2a},\quad \mu=q-b\lambda`),
+            formula("Choose a primitive H", t`H'=\frac1Q`),
+            formula("Combine the two terms", t`\int\frac{px+q}{Q}\,dx=\lambda\ln|Q|+\mu H+C`)
+          ],
+          example: t`For \(Q=x^2+2x+5=(x+1)^2+4\), write \(4x+5=2Q'+1\). Thus \(\int\frac{4x+5}{Q}\,dx\) equals \(2\ln Q+\tfrac12\arctan((x+1)/2)+C\).`,
+          grades: ["s9"]
+        },
+        {
+          id: "linear-over-quadratic-root",
+          title: "Linear numerator over a quadratic root",
+          intro: t`For \(Q=ax^2+bx+c\), take \(a\ne0\) and work where \(Q>0\). Split off a multiple of \(Q'\). The derivative of the square root explains the factor of 2 in the answer.`,
+          entries: [
+            formula("Split the numerator", t`px+q=\lambda Q'+\mu`),
+            formula("Choose the constants", t`\lambda=\frac p{2a},\quad \mu=q-b\lambda`),
+            formula("Recognise the first part", t`(2\sqrt Q)'=\frac{Q'}{\sqrt Q}`),
+            formula("Choose a primitive H", t`H'=\frac1{\sqrt Q}`),
+            formula("Combine the two terms", t`\int\frac{px+q}{\sqrt Q}\,dx=2\lambda\sqrt Q+\mu H+C`)
+          ],
+          example: t`For \(Q=x^2+4\), write \(2x+3=Q'+3\). Then \(\int\frac{2x+3}{\sqrt Q}\,dx\) equals \(2\sqrt Q+3\ln|x+\sqrt Q|+C\).`,
+          grades: ["s10"]
+        },
+        {
+          id: "integrating-square-roots",
+          title: "Integrating √(a² + x²) and √(a² − x²)",
+          intro: t`Let \(a>0\). Both primitives start with half of \(x\) times the root. The remaining term is a logarithm for the sum and an inverse sine for the difference.`,
+          entries: [
+            formula("Sum, all real x", t`R=\sqrt{a^2+x^2}`),
+            formula("Logarithm for the sum of squares", t`\int R\,dx=\frac{xR+a^2\ln|x+R|}2+C`),
+            formula("Difference, |x| ≤ a", t`S=\sqrt{a^2-x^2}`),
+            formula("Inverse sine for the difference", t`\int S\,dx=\frac{xS+a^2\arcsin(x/a)}2+C`)
+          ],
+          example: t`With \(a=2\), the coefficient \(a^2/2\) is 2. For \(\sqrt{4+x^2}\), add \(2\ln|x+R|\) to \(xR/2\). For \(\sqrt{4-x^2}\), add \(2\arcsin(x/2)\) to \(xS/2\). Include \(C\) in each case.`,
+          grades: ["s11"]
+        },
+        {
+          id: "integrating-root-difference",
+          title: "Integrating √(x² − a²)",
+          intro: t`Take \(a>0\) and \(|x|\ge a\). The minus sign before the logarithm comes from \(x^2=R^2+a^2\). Work on one interval at a time and check derivatives where \(|x|>a\).`,
+          entries: [
+            formula("Name the root and integral", t`R=\sqrt{x^2-a^2},\quad I=\int R\,dx`),
+            formula("Use parts with u = R and dv = dx", t`I=xR-\int\frac{x^2}R\,dx`),
+            formula("Separate the repeated integral", t`2I=xR-a^2\int\frac{dx}{R}`),
+            formula("Solve for I", t`I=\frac{xR-a^2\ln|x+R|}2+C`)
+          ],
+          example: t`For \(\sqrt{x^2-9}\), let \(R=\sqrt{x^2-9}\) and write \(x^2/R=R+9/R\). The result is \(xR/2-\tfrac92\ln|x+R|+C\).`,
+          grades: ["s12"]
+        },
+        {
+          id: "substitution-partial-fractions",
+          title: "Substitution and partial fractions",
+          intro: t`Look for a repeated expression \(g(x)\) with its derivative nearby. Put \(u=g(x)\), then factor the new denominator. Work on intervals where neither factor vanishes.`,
+          entries: [
+            formula("Change variable", t`u=g(x),\quad du=g'(x)\,dx`),
+            formula("Split distinct factors, a ≠ b", t`\frac{pu+q}{(u+a)(u+b)}=\frac A{u+a}+\frac B{u+b}`),
+            formula("Clear the denominator", t`pu+q=A(u+b)+B(u+a)`),
+            formula("Set u = −a and u = −b", t`A=\frac{q-pa}{b-a},\quad B=\frac{q-pb}{a-b}`)
+          ],
+          example: t`In \(\int\frac{2x\,dx}{(x^2+1)(x^2+3)}\), take \(u=x^2\). The coefficients are \(1/2\) and \(-1/2\). Integrate the two fractions and substitute back to get \(\tfrac12\ln\frac{x^2+1}{x^2+3}+C\).`,
+          grades: ["m1"]
+        },
+        {
+          id: "substitution-by-parts",
+          title: "Substitution and integration by parts",
+          intro: t`A substitution may leave a product such as \(ue^u\) or \(u\cos u\). Differentiate the factor \(u\) in the next step to simplify the product.`,
+          entries: [
+            formula("Look for a complete differential", t`u=g(x),\quad du=g'(x)\,dx`),
+            formula("Transfer the derivative", t`\int u\,dv=uv-\int v\,du`),
+            formula("Exponential product", t`\int ue^u\,du=(u-1)e^u+C`),
+            formula("Cosine product", t`\int u\cos u\,du=u\sin u+\cos u+C`)
+          ],
+          example: t`In \(\int x^3 e^{x^2}\,dx\), take \(u=x^2\) so \(x^3\,dx=u\,du/2\). By parts, \(\tfrac12\int ue^u\,du\) gives \(\tfrac12(x^2-1)e^{x^2}+C\).`,
+          grades: ["m2"]
+        },
+        {
+          id: "trig-identity-substitution",
+          title: "Trigonometric identities and substitution",
+          intro: "When a sine or cosine has an odd power, keep one factor for the differential. Rewrite the remaining even power using the Pythagorean identity.",
+          entries: [
+            formula("Keep one sine", t`\sin^3 x=(1-\cos^2 x)\sin x`),
+            formula("Substitute cosine", t`u=\cos x,\quad du=-\sin x\,dx`),
+            formula("Keep one cosine", t`\cos^3 x=(1-\sin^2 x)\cos x`),
+            formula("Substitute sine", t`u=\sin x,\quad du=\cos x\,dx`)
+          ],
+          example: t`For \(\int\sin^3 x\cos^2 x\,dx\), keep one sine and put \(u=\cos x\). The integral becomes \(\int(u^4-u^2)\,du\), giving \(\cos^5 x/5-\cos^3 x/3+C\).`,
+          grades: ["m3"]
+        },
+        {
+          id: "division-completing-square",
+          title: "Polynomial division and completing the square",
+          intro: t`If the numerator \(P\) has degree at least that of the denominator \(Q\), divide first. Complete the square in the remaining fraction. A sum of squares with a constant numerator gives inverse tangent.`,
+          entries: [
+            formula("Quotient S and remainder R", t`P=SQ+R,\quad \deg R<\deg Q`),
+            formula("Integrate the polynomial separately", t`\int\frac P Q\,dx=\int S\,dx+\int\frac RQ\,dx`),
+            formula("Shift the variable, k > 0", t`u=x+h,\quad Q=u^2+k^2`),
+            formula("Constant remainder r", t`\int\frac{r\,du}{u^2+k^2}=\frac rk\arctan\frac uk+C`)
+          ],
+          example: t`Divide \(x^2+2x+7\) by \(x^2+2x+5\). The quotient is 1 and the remainder is 2. Integrating \(1+\frac2{(x+1)^2+4}\) gives \(x+\arctan((x+1)/2)+C\).`,
+          grades: ["m4"]
+        },
+        {
+          id: "shift-split-root",
+          title: "Completing the square and splitting the numerator",
+          intro: t`Shift the variable to remove the linear term under the root. Write the numerator in the same variable. One part matches the derivative of the radicand and the other uses a standard integral.`,
+          entries: [
+            formula("Shift by u = x − h", t`px+q=pu+(ph+q)`),
+            formula("Difference of squares, a > 0 and |u| < a", t`R=\sqrt{a^2-u^2}`),
+            formula("Linear part", t`\int\frac{u\,du}R=-R+C`),
+            formula("Constant part", t`\int\frac{du}R=\arcsin\frac ua+C`)
+          ],
+          example: t`For \(\int\frac{3-x}{\sqrt{8+2x-x^2}}\,dx\) on \((-2,4)\), put \(u=x-1\). The fraction becomes \((2-u)/\sqrt{9-u^2}\). Integrate to get \(2\arcsin(u/3)+\sqrt{9-u^2}+C\), then replace \(u\) by \(x-1\).`,
+          grades: ["m5"]
+        },
+        {
+          id: "parts-partial-fractions",
+          title: "Integration by parts and partial fractions",
+          intro: t`For a logarithm alone, take \(dv=dx\). The new integral is rational. Divide out any polynomial part before splitting the remaining fraction. Exclude the zeros of \(Q\).`,
+          entries: [
+            formula("Take u = ln |Q|", t`du=\frac{Q'}Q\,dx,\quad v=x`),
+            formula("Apply parts", t`\int\ln|Q|\,dx=x\ln|Q|-\int\frac{xQ'}Q\,dx`),
+            formula("For Q = x² − 1, divide", t`\frac{xQ'}Q=2+\frac2{x^2-1}`),
+            formula("Separate the fractions", t`\frac2{x^2-1}=\frac1{x-1}-\frac1{x+1}`)
+          ],
+          example: t`For \(Q=x^2-1\), the three terms give \(H=2x+\ln\left|\frac{x-1}{x+1}\right|\). Subtract this entire expression to get \(\int\ln|Q|\,dx=x\ln|Q|-H+C\).`,
+          grades: ["m6"]
+        },
+        {
+          id: "cyclic-by-parts",
+          title: "Integration by parts twice",
+          intro: t`When an exponential multiplies a sine or cosine, two rounds of integration by parts bring back the original integral. Move it to the left, solve the equation and add \(C\) at the end.`,
+          entries: [
+            formula("Name the two integrals", t`\begin{aligned}I&=\int e^x\sin x\,dx\\J&=\int e^x\cos x\,dx\end{aligned}`),
+            formula("First round, differentiate sine", t`I=e^x\sin x-J`),
+            formula("Second round, differentiate cosine", t`J=e^x\cos x+I`),
+            formula("Eliminate J", t`I=e^x(\sin x-\cos x)-I`)
+          ],
+          example: t`Add \(I\) to both sides so that \(2I=e^x(\sin x-\cos x)\). Divide by 2 to get \(I=\tfrac12e^x(\sin x-\cos x)+C\).`,
+          grades: ["m7"]
+        },
+        {
+          id: "trig-substitution-reduction",
+          title: "Trigonometric substitution and power reduction",
+          intro: t`For \(\sqrt{a^2-x^2}\) with \(a>0\) and \(|x|<a\), use \(x=a\sin\theta\) on \(-\pi/2<\theta<\pi/2\). The cosine is positive. Reduce any remaining square with a double angle.`,
+          entries: [
+            formula("Replace the root and differential", t`\begin{aligned}\sqrt{a^2-x^2}&=a\cos\theta\\dx&=a\cos\theta\,d\theta\end{aligned}`),
+            formula("Reduce sine squared", t`\sin^2\theta=\tfrac12(1-\cos2\theta)`),
+            formula("Reduce cosine squared", t`\cos^2\theta=\tfrac12(1+\cos2\theta)`),
+            formula("Return to x", t`\begin{aligned}\theta&=\arcsin\frac xa\\\sin2\theta&=\frac{2x\sqrt{a^2-x^2}}{a^2}\end{aligned}`)
+          ],
+          example: t`For \(\int\frac{x^2\,dx}{\sqrt{4-x^2}}\), put \(x=2\sin\theta\). Then \(4\int\sin^2\theta\,d\theta\) gives \(2\theta-\sin2\theta\). Substitute back to get \(2\arcsin(x/2)-\tfrac x2\sqrt{4-x^2}+C\).`,
+          grades: ["m8"]
+        },
+        {
+          id: "parity-substitution",
+          title: "Symmetric limits and substitution",
+          intro: t`On \([-a,a]\) with \(a>0\), separate odd and even terms before substituting. If the integral exists, the odd part cancels and the even part needs only the positive half of the interval.`,
+          entries: [
+            formula("Odd part, O(−x) = −O(x)", t`\int_{-a}^a O(x)\,dx=0`),
+            formula("Even part, E(−x) = E(x)", t`\int_{-a}^a E(x)\,dx=2\int_0^a E(x)\,dx`),
+            formula("On the positive half", t`|x|=x,\quad u=x^2,\quad du=2x\,dx`)
+          ],
+          example: t`In \(\int_{-1}^1(x^3+|x|e^{x^2})\,dx\), the cubic cancels. What remains is \(2\int_0^1 xe^{x^2}\,dx\). Set \(u=x^2\) to get \(\int_0^1 e^u\,du=e-1\).`,
+          grades: ["m9"]
+        },
+        {
+          id: "reflection-substitution",
+          title: "Reflection and substitution",
+          intro: t`For \(I=\int_0^\pi x f(x)\,dx\), first check \(f(\pi-x)=f(x)\). Reflection changes the factor \(x\) to \(\pi-x\). Adding the two integrals removes the variable factor.`,
+          entries: [
+            formula("Reflect the integrand", t`I=\int_0^\pi(\pi-x) f(x)\,dx`),
+            formula("Add and divide by two", t`I=\frac\pi2\int_0^\pi f(x)\,dx`),
+            formula("For a remaining sine factor", t`u=\cos x,\quad du=-\sin x\,dx`),
+            formula("Change the limits", t`x=0\mapsto u=1,\quad x=\pi\mapsto u=-1`)
+          ],
+          example: t`Take \(f(x)=\sin x/(1+\cos^2 x)\). Reflection leaves both \(\sin x\) and \(\cos^2 x\) unchanged. Substitution gives \(I=\tfrac\pi2\int_{-1}^1\frac{du}{1+u^2}\). Hence \(I=\tfrac\pi2[\arctan u]_{-1}^1=\pi^2/4\).`,
+          grades: ["m10"]
+        },
+        {
+          id: "absolute-value-substitution",
+          title: "Splitting an absolute value and substituting",
+          intro: t`Locate every sign change inside the limits. Write a separate integral for each interval and keep its sign when changing variables.`,
+          entries: [
+            formula("Sign change in [0, 2]", t`x^2-1=0\quad\text{at }x=1`),
+            formula("Remove the modulus", t`|x^2-1|=\begin{cases}1-x^2&0\le x\le1\\x^2-1&1<x\le2\end{cases}`),
+            formula("Substitute on both pieces", t`u=x^2-1,\quad du=2x\,dx`),
+            formula("Transform the three bounds", t`x=0,1,2\quad\mapsto\quad u=-1,0,3`)
+          ],
+          example: t`For \(\int_0^2 2x|x^2-1|\,dx\), split at 1 and substitute. The first piece is \(\int_{-1}^0(-u)\,du=1/2\), and the second is \(\int_0^3 u\,du=9/2\). The total is 5.`,
+          grades: ["m11"]
+        },
+        {
+          id: "bounds-by-parts",
+          title: "Changing limits and integrating by parts",
+          intro: t`After substituting \(u=g(x)\), use the new limits for both the product and the remaining integral. Evaluate the answer directly in \(u\).`,
+          entries: [
+            formula("New limits", t`A=g(a),\quad B=g(b)`),
+            formula("Parts in the new variable", t`\int_A^B p\,dq=[pq]_A^B-\int_A^B q\,dp`),
+            formula("For ln u with positive bounds", t`\int_A^B\ln u\,du=[u\ln u]_A^B-\int_A^B du`)
+          ],
+          example: t`For \(\int_0^1 2x\ln(1+x^2)\,dx\), set \(u=1+x^2\). The integral becomes \(\int_1^2\ln u\,du\). By parts the value is \([u\ln u-u]_1^2=2\ln2-1\).`,
+          grades: ["m12"]
         }
       ]
     }

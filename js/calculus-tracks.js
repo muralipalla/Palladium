@@ -15,5 +15,13 @@ window.CalculusTracks = {
   "definite-integrals": {
     title: "Definite integrals", prefix: "f", keywords: "definite integration",
     get grades() { return window.CalculusDefiniteIntegrals; }
+  },
+  "standard-integrals": {
+    title: "Standard integrals", prefix: "s", keywords: "standard forms indefinite integration quadratics radicals antiderivatives",
+    get grades() { return window.CalculusStandardIntegrals; }
+  },
+  "multi-concept": {
+    title: "Multi-concept integrals", prefix: "m", keywords: "multiconcept multistep multi step combined techniques integration",
+    get grades() { return window.CalculusMultistepIntegrals; }
   }
 };

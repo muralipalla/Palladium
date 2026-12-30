@@ -56,8 +56,10 @@ async function readCollection(page, subject, kind) {
 // Load the same topic and grade lists as the notes and practice pages.
 async function readMathStudy() {
   await Promise.all([
-    import("../mathematics/formulas.js?v=2"),
-    import("./calculus-tracks.js"),
+    import("../mathematics/formulas.js?v=3"),
+    import("./calculus-tracks.js?v=2"),
+    import("../assets/data/question_banks/maths_standard_integrals.js"),
+    import("../assets/data/question_banks/maths_multistep_integrals.js"),
     import("../assets/data/question_banks/maths_derivative_applications.js"),
     import("../assets/data/question_banks/maths_definite_integrals.js"),
     import("../assets/data/question_banks/maths_derivatives.js"),

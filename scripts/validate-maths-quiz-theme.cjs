@@ -141,7 +141,7 @@ expect(read("exam-preparation/index.html").includes('href="../mathematics/skills
 const modules = read("mathematics/modules.html");
 expect(modules.includes('href="../calculus/index.html"'), "Mathematics Interactive Modules must link to the Calculus chapter.");
 
-const calculusPractice = ["derivatives", "applications", "integration", "definite-integrals", "mixed"].map(mode => "calculus_practice.html#" + mode);
+const calculusPractice = ["derivatives", "applications", "integration", "definite-integrals", "standard-integrals", "multi-concept", "mixed"].map(mode => "calculus_practice.html#" + mode);
 for (const [category, children] of [
   ["trigonometry_skill_builder.html", ["trig_angles_quiz_v1.html", "pythagorean_identities_quiz.html", "sum_difference_identities_quiz.html", "double_triple_identities_quiz.html"]],
   ["basic_arithmetic_skill_builder.html", ["multiplication_practice_v1.html"]],
