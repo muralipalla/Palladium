@@ -1,0 +1,150 @@
+.contents a[href="#anion-charges"] { color: var(--mint); font-weight: 650; }
+#anion-charges {
+  margin-top: 1.8rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--line);
+}
+#anion-charges h3 {
+  margin: 1.7rem 0 .6rem;
+  font-size: 1.2rem;
+}
+#anion-charges p { margin: .6rem 0 0; color: var(--muted); }
+#anion-charges .compound-key { font-size: .9em; margin-top: .25rem; }
+#anion-charges .compound-tip {
+  padding-left: .9rem;
+  border-left: 2px solid var(--pd-warn);
+  font-size: .94em;
+  margin-top: .9rem;
+}
+.compound-tip strong { color: var(--pd-warn); }
+#anion-charges table { margin-top: .8rem; line-height: 1.35; }
+#anion-charges :is(td, th) {
+  width: auto;
+  padding: .65rem .3rem;
+  border-left: 1px solid var(--line);
+  text-align: center;
+  vertical-align: top;
+  font: 500 .95rem/1.35 "Segoe UI", Arial, sans-serif;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--text);
+}
+#anion-charges .read-down {
+  width: 7.3rem;
+  border-left: none;
+  color: var(--muted);
+  font: 650 .85rem/1.4 system-ui, sans-serif;
+  text-align: left;
+  padding-left: .85rem;
+}
+#anion-charges thead th { background: #163455; }
+#anion-charges tbody tr:hover { background: transparent; }
+#anion-charges tbody tr:first-child td {
+  vertical-align: middle;
+  color: var(--mint);
+  font-size: .91rem;
+  background: #0d2c41;
+}
+#anion-charges tbody tr:nth-child(2) { background: #112744; }
+#anion-charges small {
+  display: block;
+  margin-top: .15rem;
+  font: 400 .84rem/1.3 system-ui, sans-serif;
+  color: #c0d2e7;
+  overflow-wrap: anywhere;
+}
+.neutral-formula, .anion-formula {
+  white-space: nowrap;
+  font-size: 1.32em;
+  font-weight: 650;
+}
+.anion-formula, .anion-formula sup { color: var(--peach); }
+.comparison + .comparison {
+  border-top: 1px dashed var(--line);
+  margin-top: .55rem;
+  padding-top: .55rem;
+}
+.comparison .neutral-formula { font-size: .95em; }
+.comparison .anion-formula { font-size: 1.12em; }
+.comparison .neutral-formula::after { content: " → "; font-weight: 400; color: var(--muted); white-space: normal; }
+.comparison .anion-answer { display: inline; }
+@media screen {
+  .testing #anion-charges :is(.compound-tip, .anion-formula sup) { display: none; }
+  .testing .comparison .neutral-formula { display: block; }
+  .testing .comparison .neutral-formula::after { content: " ↓"; }
+  .testing .comparison .anion-answer { white-space: nowrap; }
+  .testing .comparison small { white-space: normal; }
+  .testing .anion-reveal {
+    display: inline-flex;
+    min-height: 2rem;
+    min-width: 2rem;
+    padding: .15rem;
+    margin-left: .2rem;
+    color: var(--peach);
+  }
+  .testing .checked .anion-reveal { border-color: var(--peach); }
+}
+@media screen and (max-width: 68rem) {
+  /* Keep the compound, calculation and variations together in each column. */
+  #anion-charges table {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #anion-charges :is(thead, tbody, tr) { display: contents; }
+  #anion-charges .read-down { display: none; }
+  #anion-charges tr > :is(th, td):not(.read-down) {
+    display: block;
+    grid-row: var(--triple-row);
+    grid-column: auto;
+    border-top: 1px solid var(--line);
+  }
+  #anion-charges tbody tr:nth-child(2) td { background: #112744; }
+  #anion-charges tbody tr:nth-child(3) td::before {
+    content: "Variations";
+    display: block;
+    color: var(--muted);
+    font-size: .8em;
+    margin-bottom: .4rem;
+  }
+}
+@media screen and (max-width: 39rem) {
+  #anion-charges table { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #anion-charges tr > :is(th, td):not(.read-down) { grid-row: var(--pair-row); }
+  #anion-charges :is(th, td) { font-size: .89rem; padding: .55rem .2rem; }
+  #anion-charges small { font-size: .8rem; }
+  #anion-charges #monatomic-compounds table { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #anion-charges #monatomic-compounds tr > td,
+  #anion-charges #monatomic-compounds tr > th { grid-row: var(--triple-row); }
+  #anion-charges #monatomic-compounds tbody tr:first-child td { font-size: .8rem; }
+}
+@media print {
+  #anion-charges {
+    --line: #b3c3cb;
+    margin: 0;
+    padding: 0;
+    border: none;
+    break-after: page;
+    print-color-adjust: exact;
+  }
+  #anion-charges h3 { margin: .78rem 0 .35rem; font-size: 12pt; }
+  #anion-charges p, #anion-charges .compound-key, #anion-charges .compound-tip {
+    margin-top: .35rem;
+    font-size: 9pt;
+    line-height: 1.35;
+  }
+  #anion-charges table { margin-top: .4rem; }
+  #anion-charges :is(th, td), #anion-charges tbody tr:first-child td {
+    padding: .28rem .12rem;
+    font-size: 8.5pt;
+  }
+  #anion-charges .read-down { width: 4.65rem; font-size: 8pt; padding-left: .25rem; }
+  #anion-charges small { margin-top: .1rem; font-size: 7.6pt; }
+  #anion-charges .comparison + .comparison { margin-top: .22rem; padding-top: .22rem; }
+  #anion-charges thead th { background: #e1eaf5 !important; }
+  #anion-charges table :is(span, sup, small) { background: transparent !important; }
+  #anion-charges .positive, #anion-charges tbody tr:first-child td { color: #006357 !important; }
+  #anion-charges :is(.negative, .anion-formula, sup) { color: #983600 !important; }
+  #anion-charges .comparison .neutral-formula { display: block; font-size: 1.05em; }
+  #anion-charges .comparison .neutral-formula::after { content: " ↓"; color: #4a5568; }
+  #anion-charges #monatomic-compounds tbody tr:first-child td { font-size: 7.5pt; }
+}
