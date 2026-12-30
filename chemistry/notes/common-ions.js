@@ -7,6 +7,30 @@
   const hide = document.querySelector("#hide");
   const reset = document.querySelector("#reset");
   const status = document.querySelector("#status");
+  const tiers = document.querySelector(".tiers");
+  const choice = new URLSearchParams(location.search).get("tier");
+  const tier = choice === "core" || choice === "other" ? choice : "all";
+  tiers.querySelector('[data-tier="' + tier + '"]').setAttribute("aria-current", "page");
+  tiers.hidden = false;
+
+  // Keep one copy of each formula, example and charge across all three study sets.
+  if (tier !== "all") {
+    const core = tier === "core";
+    const heading = document.querySelector("h1");
+    heading.innerHTML = core ? "Must-Know Tier <em>High-Frequency Core</em>" : "Other ions <em>and their charges</em>";
+    heading.nextElementSibling.textContent = core
+      ? "Learn these 48 ions by heart. Aim to recall each name, formula and charge as soon as you see it in a redox, stoichiometry or equilibrium problem."
+      : "These 92 ions complete the reference beyond the Must-Know Tier. Use the examples to connect them to salts, organic reactions and coordination compounds.";
+    document.title = (core ? "Must-Know Tier (High-Frequency Core)" : "Other ions") + " | Chemistry Notes | Palladium";
+    document.querySelectorAll(core ? "tbody tr:not(.family, [data-core])" : "tr[data-core]").forEach(row => row.remove());
+    if (core) {
+      document.body.classList.add("core");
+      document.querySelectorAll("[data-core-label]").forEach(cell => { cell.textContent = cell.dataset.coreLabel; });
+      // Start with the simple ions before moving on to polyatomic ions.
+      document.querySelector("article").prepend(...document.querySelectorAll(".ion-group[id^='monatomic-']"));
+      document.querySelector(".contents h2").after(...document.querySelectorAll(".contents a[href^='#monatomic-']"));
+    }
+  }
   const groups = [...document.querySelectorAll(".ion-group")];
   const aliases = {
     "Hydronium": "oxonium", "Nitrosonium": "nitrosyl", "Acetylium": "acylium",
@@ -54,6 +78,11 @@
     }
   }
 
+  const availableCharges = new Set(ions.map(ion => ion.value));
+  for (const option of charge.options) {
+    if (option.value && !availableCharges.has(option.value)) option.disabled = true;
+  }
+
   function filter(scrollToResults = true) {
     const raw = lookup.value.trim();
     const query = normal(raw);
@@ -86,7 +115,7 @@
     reset.hidden = !active;
     // A sticky toolbar stays in view even if filtering removes every row above the viewport.
     if (scrollToResults) {
-      const top = document.querySelector(".intro").getBoundingClientRect().bottom;
+      const top = tiers.getBoundingClientRect().bottom;
       if (top < 0 || top > window.innerHeight / 3) window.scrollBy({ top, behavior: "instant" });
     }
   }

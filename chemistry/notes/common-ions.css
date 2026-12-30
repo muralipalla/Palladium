@@ -35,6 +35,7 @@ h1 {
   letter-spacing: -.045em;
 }
 h1 em { display: block; color: var(--mint); }
+.core h1 em { display: block; font-size: .8em; margin-top: .12em; }
 .intro p:last-child {
   margin: 0;
   max-width: 62ch;
@@ -65,6 +66,28 @@ figcaption {
   font-weight: 550;
 }
 figcaption b { color: var(--text); margin-left: .35em; font-size: 1.1em; }
+
+.tiers { display: flex; gap: 1.75rem; }
+.tiers a {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  border-bottom: 3px solid transparent;
+  padding: .6rem .2rem;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 650;
+}
+.tiers a:hover, .tiers [aria-current] { color: var(--mint); }
+.tiers [aria-current] { border-color: currentColor; }
+.tiers small {
+  padding: .1rem .5rem;
+  background: var(--panel);
+  border-radius: .7rem;
+  font-variant-numeric: tabular-nums;
+}
+.tiers [aria-current] small { background: var(--mint); color: var(--bg); }
+.tiers[hidden] ~ .layout tr[data-core] th::after { content: " · Must-know"; color: var(--mint); }
 
 .toolbar, .feedback, .contents a, button { display: flex; align-items: center; }
 .toolbar {
@@ -285,6 +308,10 @@ footer > a { display: inline-block; margin-top: 1rem; }
 }
 @media screen and (max-width: 45rem) {
   body { --bar: 7.9rem; }
+  .core h1 em { font-size: min(8.7vw, .85em); }
+  .tiers { gap: .4rem; justify-content: space-between; }
+  .tiers a { flex-direction: column; gap: .25rem; font-size: .88rem; padding-inline: .1rem; }
+  .tiers small { font-size: .8rem; }
   .toolbar { display: grid; grid-template-columns: 1fr auto auto; padding: .6rem 0; }
   .search { grid-column: 1 / -1; }
   select, button { min-width: 0; font-size: .92rem; }
@@ -310,6 +337,8 @@ footer > a { display: inline-block; margin-top: 1rem; }
   #mnemonics .ladder { font-size: clamp(1rem, 4.8vw, 1.4rem); }
 }
 @media screen and (max-width: 24rem) {
+  h1 { font-size: 2.25rem; }
+  .tiers a { font-size: .8rem; }
   .toolbar { gap: .35rem; }
   #hide svg { display: none; }
   button, select { padding-inline: .35rem; }
@@ -349,6 +378,13 @@ footer > a { display: inline-block; margin-top: 1rem; }
   table thead tr th:nth-child(2) { width: 20% !important; }
   table thead tr th:nth-child(3) { width: 10% !important; }
   .family th { font-style: italic; }
+  .core h1 em { display: inline; }
+  .core h1 em::before { content: "("; }
+  .core h1 em::after { content: ")"; }
+  .core table thead tr th:first-child { width: 21% !important; }
+  .core table thead tr th:nth-child(2) { width: 15% !important; }
+  .core:not(.filtering) table tr > :is(th, td):nth-child(n) { padding-block: .12rem; line-height: 1.25; }
+  .core:not(.filtering) #polyatomic-cations { break-before: page; margin-top: 0; }
   #mnemonics { break-before: page; padding-top: 0; }
   #mnemonics h3 { font-size: 12pt; margin-top: .75rem; }
   #mnemonics p { margin: .25rem 0; max-width: none; line-height: 1.4; }

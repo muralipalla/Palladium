@@ -9,9 +9,9 @@
   <link rel="canonical" href="https://muralipalla.github.io/Palladium/chemistry/notes/common-ions.html">
   <link rel="stylesheet" href="../../css/style.css?v=midnight-1">
   <link rel="stylesheet" href="../../css/subject-collections.css?v=midnight">
-  <link rel="stylesheet" href="common-ions.css">
+  <link rel="stylesheet" href="common-ions.css?v=tiers-1">
   <script defer src="../../js/site-analytics.js"></script>
-  <script defer src="common-ions.js"></script>
+  <script defer src="common-ions.js?v=tiers-1"></script>
 </head>
 <body class="collection-page midnight-theme" data-subject="chemistry">
   <main id="top">
@@ -35,6 +35,14 @@
       </figure>
     </header>
 
+    <nav class="tiers" aria-label="Choose ions to study" hidden>
+      <a href="common-ions.html?tier=core" data-tier="core">Must-Know Tier <small>48</small></a>
+      <a href="common-ions.html?tier=other" data-tier="other">Other ions <small>92</small></a>
+      <a href="common-ions.html" data-tier="all">All ions <small>140</small></a>
+    </nav>
+    <noscript>
+      <p>The 48 ions in the Must-Know Tier are marked in the full reference below.</p>
+    </noscript>
     <div class="toolbar" hidden>
       <label class="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
@@ -84,8 +92,8 @@
           <table aria-labelledby="pc-title">
             <thead><tr><th scope="col">Ion name</th><th scope="col">Formula</th><th scope="col">Charge</th><th scope="col">Example or clue</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Ammonium</th><td>NH₄<sup>+</sup></td><td>+1</td><td>Ammonia, NH₃, accepts a proton.</td></tr>
-              <tr><th scope="row">Hydronium</th><td>H₃O<sup>+</sup></td><td>+1</td><td>Water accepts a proton. Also called oxonium.</td></tr>
+              <tr data-core><th scope="row">Ammonium</th><td>NH₄<sup>+</sup></td><td>+1</td><td>Ammonia, NH₃, accepts a proton.</td></tr>
+              <tr data-core><th scope="row">Hydronium</th><td>H₃O<sup>+</sup></td><td>+1</td><td>Water accepts a proton. Also called oxonium.</td></tr>
               <tr><th scope="row">Nitrosonium</th><td>NO<sup>+</sup></td><td>+1</td><td>Also called nitrosyl cation. It has 10 valence electrons, like CO.</td></tr>
               <tr><th scope="row">Nitronium</th><td>NO₂<sup>+</sup></td><td>+1</td><td>The electrophile in the nitration of benzene.</td></tr>
               <tr><th scope="row">Mercury(I)</th><td>Hg₂<sup>2+</sup></td><td>+2</td><td>Mercurous ion. Two bonded Hg atoms each contribute +1.</td></tr>
@@ -118,7 +126,7 @@
             <thead><tr><th scope="col">Ion name</th><th scope="col">Formula</th><th scope="col">Charge</th><th scope="col">Example or clue</th></tr></thead>
             <tbody>
               <tr class="family"><th colspan="4" scope="rowgroup">Oxygen and hydrogen</th></tr>
-              <tr><th scope="row">Hydroxide</th><td>OH<sup>−</sup></td><td>−1</td><td>NaOH has one hydroxide per sodium ion.</td></tr>
+              <tr data-core><th scope="row">Hydroxide</th><td>OH<sup>−</sup></td><td>−1</td><td>NaOH has one hydroxide per sodium ion.</td></tr>
               <tr><th scope="row">Hydroperoxide</th><td>HO₂<sup>−</sup></td><td>−1</td><td>Hydrogen peroxide, H₂O₂, loses one proton.</td></tr>
               <tr><th scope="row">Superoxide</th><td>O₂<sup>−</sup></td><td>−1</td><td>One K⁺ balances the O₂ unit in KO₂.</td></tr>
               <tr><th scope="row">Peroxide</th><td>O₂<sup>2−</sup></td><td>−2</td><td>Two Na⁺ ions balance the O₂ unit in Na₂O₂.</td></tr>
@@ -126,22 +134,22 @@
             </tbody>
             <tbody>
               <tr class="family"><th colspan="4" scope="rowgroup">Carbon and nitrogen</th></tr>
-              <tr><th scope="row">Nitrate</th><td>NO₃<sup>−</sup></td><td>−1</td><td>Nitric acid, HNO₃, loses one proton.</td></tr>
-              <tr><th scope="row">Nitrite</th><td>NO₂<sup>−</sup></td><td>−1</td><td>One fewer oxygen than nitrate, with the same charge.</td></tr>
-              <tr><th scope="row">Carbonate</th><td>CO₃<sup>2−</sup></td><td>−2</td><td>Two Na⁺ ions balance one carbonate in Na₂CO₃.</td></tr>
-              <tr><th scope="row">Hydrogen carbonate</th><td>HCO₃<sup>−</sup></td><td>−1</td><td>Bicarbonate. Baking soda is NaHCO₃.</td></tr>
-              <tr><th scope="row">Cyanide</th><td>CN<sup>−</sup></td><td>−1</td><td>The ligand in the hexacyanidoferrate ions.</td></tr>
+              <tr data-core><th scope="row">Nitrate</th><td>NO₃<sup>−</sup></td><td>−1</td><td>Nitric acid, HNO₃, loses one proton.</td></tr>
+              <tr data-core><th scope="row">Nitrite</th><td>NO₂<sup>−</sup></td><td>−1</td><td>One fewer oxygen than nitrate, with the same charge.</td></tr>
+              <tr data-core><th scope="row">Carbonate</th><td>CO₃<sup>2−</sup></td><td>−2</td><td>Two Na⁺ ions balance one carbonate in Na₂CO₃.</td></tr>
+              <tr data-core><th scope="row">Hydrogen carbonate</th><td>HCO₃<sup>−</sup></td><td>−1</td><td>Bicarbonate. Baking soda is NaHCO₃.</td></tr>
+              <tr data-core><th scope="row">Cyanide</th><td>CN<sup>−</sup></td><td>−1</td><td>The ligand in the hexacyanidoferrate ions.</td></tr>
               <tr><th scope="row">Cyanate</th><td>OCN<sup>−</sup></td><td>−1</td><td>Potassium cyanate has the formula KOCN.</td></tr>
-              <tr><th scope="row">Thiocyanate</th><td>SCN<sup>−</sup></td><td>−1</td><td>Forms a blood-red complex with iron(III).</td></tr>
+              <tr data-core><th scope="row">Thiocyanate</th><td>SCN<sup>−</sup></td><td>−1</td><td>Forms a blood-red complex with iron(III).</td></tr>
               <tr><th scope="row">Azide</th><td>N₃<sup>−</sup></td><td>−1</td><td>Sodium azide is NaN₃. Compare the single N atom in nitride.</td></tr>
               <tr><th scope="row">Amide</th><td>NH₂<sup>−</sup></td><td>−1</td><td>Sodium amide, NaNH₂, is a strong base.</td></tr>
               <tr><th scope="row">Acetylide</th><td>C₂<sup>2−</sup></td><td>−2</td><td>Calcium carbide, CaC₂, contains a pair of bonded carbon atoms.</td></tr>
             </tbody>
             <tbody>
               <tr class="family"><th colspan="4" scope="rowgroup">Sulphur</th></tr>
-              <tr><th scope="row">Sulphate</th><td>SO₄<sup>2−</sup></td><td>−2</td><td>Sulphuric acid, H₂SO₄, loses both acidic protons.</td></tr>
-              <tr><th scope="row">Sulphite</th><td>SO₃<sup>2−</sup></td><td>−2</td><td>One fewer oxygen than sulphate, with the same charge.</td></tr>
-              <tr><th scope="row">Hydrogen sulphate</th><td>HSO₄<sup>−</sup></td><td>−1</td><td>Bisulphate. One proton remains on sulphate.</td></tr>
+              <tr data-core><th scope="row">Sulphate</th><td>SO₄<sup>2−</sup></td><td>−2</td><td>Sulphuric acid, H₂SO₄, loses both acidic protons.</td></tr>
+              <tr data-core><th scope="row">Sulphite</th><td>SO₃<sup>2−</sup></td><td>−2</td><td>One fewer oxygen than sulphate, with the same charge.</td></tr>
+              <tr data-core><th scope="row">Hydrogen sulphate</th><td>HSO₄<sup>−</sup></td><td>−1</td><td>Bisulphate. One proton remains on sulphate.</td></tr>
               <tr><th scope="row">Hydrogen sulphite</th><td>HSO₃<sup>−</sup></td><td>−1</td><td>Bisulphite. Sodium hydrogen sulphite is NaHSO₃.</td></tr>
               <tr><th scope="row">Hydrogensulphide</th><td>HS<sup>−</sup></td><td>−1</td><td>Hydrosulphide. H₂S loses one proton.</td></tr>
               <tr><th scope="row">Thiosulphate</th><td>S₂O₃<sup>2−</sup></td><td>−2</td><td>Replace one O in sulphate with S. The charge stays the same.</td></tr>
@@ -150,8 +158,8 @@
               <tr><th scope="row">Peroxomonosulphate</th><td>SO₅<sup>2−</sup></td><td>−2</td><td>Caro’s acid, H₂SO₅, loses two protons.</td></tr>
             </tbody>
             <tbody>
-              <tr class="family"><th colspan="4" scope="rowgroup">Phosphorus, boron and silicon</th></tr>
-              <tr><th scope="row">Phosphate</th><td>PO₄<sup>3−</sup></td><td>−3</td><td>Orthophosphate. Three Na⁺ ions balance it in Na₃PO₄.</td></tr>
+              <tr class="family"><th colspan="4" scope="rowgroup" data-core-label="Phosphorus">Phosphorus, boron and silicon</th></tr>
+              <tr data-core><th scope="row">Phosphate</th><td>PO₄<sup>3−</sup></td><td>−3</td><td>Orthophosphate. Three Na⁺ ions balance it in Na₃PO₄.</td></tr>
               <tr><th scope="row">Hydrogen phosphate</th><td>HPO₄<sup>2−</sup></td><td>−2</td><td>Add one H⁺ to phosphate.</td></tr>
               <tr><th scope="row">Dihydrogen phosphate</th><td>H₂PO₄<sup>−</sup></td><td>−1</td><td>Add two H⁺ to phosphate.</td></tr>
               <tr><th scope="row">Hydrogen phosphite</th><td>HPO₃<sup>2−</sup></td><td>−2</td><td>Phosphorous acid, H₃PO₃, has only two O–H bonds.</td></tr>
@@ -166,10 +174,10 @@
             </tbody>
             <tbody>
               <tr class="family"><th colspan="4" scope="rowgroup">Halogens</th></tr>
-              <tr><th scope="row">Hypochlorite</th><td>ClO<sup>−</sup></td><td>−1</td><td>Also written OCl⁻. Sodium hypochlorite is used in bleach.</td></tr>
+              <tr data-core><th scope="row">Hypochlorite</th><td>ClO<sup>−</sup></td><td>−1</td><td>Also written OCl⁻. Sodium hypochlorite is used in bleach.</td></tr>
               <tr><th scope="row">Chlorite</th><td>ClO₂<sup>−</sup></td><td>−1</td><td>The second member of the chlorine oxyanion series.</td></tr>
-              <tr><th scope="row">Chlorate</th><td>ClO₃<sup>−</sup></td><td>−1</td><td>One K⁺ balances one chlorate in KClO₃.</td></tr>
-              <tr><th scope="row">Perchlorate</th><td>ClO₄<sup>−</sup></td><td>−1</td><td>The most oxygen-rich of the four chlorine oxyanions.</td></tr>
+              <tr data-core><th scope="row">Chlorate</th><td>ClO₃<sup>−</sup></td><td>−1</td><td>One K⁺ balances one chlorate in KClO₃.</td></tr>
+              <tr data-core><th scope="row">Perchlorate</th><td>ClO₄<sup>−</sup></td><td>−1</td><td>The most oxygen-rich of the four chlorine oxyanions.</td></tr>
               <tr><th scope="row">Hypobromite</th><td>BrO<sup>−</sup></td><td>−1</td><td>Compare hypochlorite, ClO⁻.</td></tr>
               <tr><th scope="row">Bromate</th><td>BrO₃<sup>−</sup></td><td>−1</td><td>Compare chlorate, ClO₃⁻.</td></tr>
               <tr><th scope="row">Iodate</th><td>IO₃<sup>−</sup></td><td>−1</td><td>Potassium iodate, KIO₃, is used in iodised salt.</td></tr>
@@ -178,9 +186,9 @@
             </tbody>
             <tbody>
               <tr class="family"><th colspan="4" scope="rowgroup">Chromium and manganese</th></tr>
-              <tr><th scope="row">Chromate</th><td>CrO₄<sup>2−</sup></td><td>−2</td><td>Yellow in solution. Potassium chromate is K₂CrO₄.</td></tr>
-              <tr><th scope="row">Dichromate</th><td>Cr₂O₇<sup>2−</sup></td><td>−2</td><td>Orange in solution. Potassium dichromate is K₂Cr₂O₇.</td></tr>
-              <tr><th scope="row">Permanganate</th><td>MnO₄<sup>−</sup></td><td>−1</td><td>Purple in solution. One K⁺ ion in KMnO₄.</td></tr>
+              <tr data-core><th scope="row">Chromate</th><td>CrO₄<sup>2−</sup></td><td>−2</td><td>Yellow in solution. Potassium chromate is K₂CrO₄.</td></tr>
+              <tr data-core><th scope="row">Dichromate</th><td>Cr₂O₇<sup>2−</sup></td><td>−2</td><td>Orange in solution. Potassium dichromate is K₂Cr₂O₇.</td></tr>
+              <tr data-core><th scope="row">Permanganate</th><td>MnO₄<sup>−</sup></td><td>−1</td><td>Purple in solution. One K⁺ ion in KMnO₄.</td></tr>
               <tr><th scope="row">Manganate</th><td>MnO₄<sup>2−</sup></td><td>−2</td><td>Green in solution. Two K⁺ ions in K₂MnO₄.</td></tr>
             </tbody>
             <tbody>
@@ -191,8 +199,8 @@
             <tbody>
               <tr class="family"><th colspan="4" scope="rowgroup">Organic anions</th></tr>
               <tr><th scope="row">Formate</th><td>HCOO<sup>−</sup></td><td>−1</td><td>Methanoate, from formic acid.</td></tr>
-              <tr><th scope="row">Acetate</th><td>CH₃COO<sup>−</sup></td><td>−1</td><td>Ethanoate, from acetic acid. Also written C₂H₃O₂⁻.</td></tr>
-              <tr><th scope="row">Oxalate</th><td>C₂O₄<sup>2−</sup></td><td>−2</td><td>Ethanedioate. Each of its two carboxylate groups contributes −1.</td></tr>
+              <tr data-core><th scope="row">Acetate</th><td>CH₃COO<sup>−</sup></td><td>−1</td><td>Ethanoate, from acetic acid. Also written C₂H₃O₂⁻.</td></tr>
+              <tr data-core><th scope="row">Oxalate</th><td>C₂O₄<sup>2−</sup></td><td>−2</td><td>Ethanedioate. Each of its two carboxylate groups contributes −1.</td></tr>
               <tr><th scope="row">Hydrogen oxalate</th><td>HC₂O₄<sup>−</sup></td><td>−1</td><td>Oxalic acid, H₂C₂O₄, loses its first proton.</td></tr>
               <tr><th scope="row">Benzoate</th><td>C₆H₅COO<sup>−</sup></td><td>−1</td><td>Benzoic acid loses a proton from its –COOH group.</td></tr>
               <tr><th scope="row">Phenoxide</th><td>C₆H₅O<sup>−</sup></td><td>−1</td><td>Phenol loses its O–H proton.</td></tr>
@@ -224,37 +232,37 @@
           <table aria-labelledby="mc-title">
             <thead><tr><th scope="col">Ion name</th><th scope="col">Formula</th><th scope="col">Charge</th><th scope="col">Example or clue</th></tr></thead>
             <tbody>
-              <tr class="family"><th colspan="4" scope="rowgroup">Hydrogen and Group 1 metals</th></tr>
+              <tr class="family"><th colspan="4" scope="rowgroup" data-core-label="Group 1 metals">Hydrogen and Group 1 metals</th></tr>
               <tr><th scope="row">Hydrogen</th><td>H<sup>+</sup></td><td>+1</td><td>A proton. In water, H⁺ is shorthand for a hydrated proton.</td></tr>
-              <tr><th scope="row">Lithium</th><td>Li<sup>+</sup></td><td>+1</td><td>Lithium fluoride, LiF.</td></tr>
-              <tr><th scope="row">Sodium</th><td>Na<sup>+</sup></td><td>+1</td><td>Sodium chloride, NaCl.</td></tr>
-              <tr><th scope="row">Potassium</th><td>K<sup>+</sup></td><td>+1</td><td>Potassium iodide, KI.</td></tr>
+              <tr data-core><th scope="row">Lithium</th><td>Li<sup>+</sup></td><td>+1</td><td>Lithium fluoride, LiF.</td></tr>
+              <tr data-core><th scope="row">Sodium</th><td>Na<sup>+</sup></td><td>+1</td><td>Sodium chloride, NaCl.</td></tr>
+              <tr data-core><th scope="row">Potassium</th><td>K<sup>+</sup></td><td>+1</td><td>Potassium iodide, KI.</td></tr>
               <tr><th scope="row">Rubidium</th><td>Rb<sup>+</sup></td><td>+1</td><td>Rubidium chloride, RbCl.</td></tr>
               <tr><th scope="row">Caesium</th><td>Cs<sup>+</sup></td><td>+1</td><td>Caesium chloride, CsCl.</td></tr>
             </tbody>
             <tbody>
               <tr class="family"><th colspan="4" scope="rowgroup">Group 2 metals</th></tr>
               <tr><th scope="row">Beryllium</th><td>Be<sup>2+</sup></td><td>+2</td><td>In the hydrated ion [Be(H₂O)₄]²⁺.</td></tr>
-              <tr><th scope="row">Magnesium</th><td>Mg<sup>2+</sup></td><td>+2</td><td>Magnesium chloride, MgCl₂.</td></tr>
-              <tr><th scope="row">Calcium</th><td>Ca<sup>2+</sup></td><td>+2</td><td>Calcium carbonate, CaCO₃.</td></tr>
+              <tr data-core><th scope="row">Magnesium</th><td>Mg<sup>2+</sup></td><td>+2</td><td>Magnesium chloride, MgCl₂.</td></tr>
+              <tr data-core><th scope="row">Calcium</th><td>Ca<sup>2+</sup></td><td>+2</td><td>Calcium carbonate, CaCO₃.</td></tr>
               <tr><th scope="row">Strontium</th><td>Sr<sup>2+</sup></td><td>+2</td><td>Strontium nitrate, Sr(NO₃)₂.</td></tr>
-              <tr><th scope="row">Barium</th><td>Ba<sup>2+</sup></td><td>+2</td><td>Barium sulphate, BaSO₄.</td></tr>
+              <tr data-core><th scope="row">Barium</th><td>Ba<sup>2+</sup></td><td>+2</td><td>Barium sulphate, BaSO₄.</td></tr>
             </tbody>
             <tbody>
               <tr class="family"><th colspan="4" scope="rowgroup">Transition metals and Group 12</th></tr>
-              <tr><th scope="row">Silver</th><td>Ag<sup>+</sup></td><td>+1</td><td>Silver nitrate, AgNO₃.</td></tr>
-              <tr><th scope="row">Copper(I)</th><td>Cu<sup>+</sup></td><td>+1</td><td>Cuprous ion. Copper(I) oxide is Cu₂O.</td></tr>
-              <tr><th scope="row">Copper(II)</th><td>Cu<sup>2+</sup></td><td>+2</td><td>Cupric ion. Copper(II) sulphate is CuSO₄.</td></tr>
-              <tr><th scope="row">Iron(II)</th><td>Fe<sup>2+</sup></td><td>+2</td><td>Ferrous ion. Iron(II) sulphate is FeSO₄.</td></tr>
-              <tr><th scope="row">Iron(III)</th><td>Fe<sup>3+</sup></td><td>+3</td><td>Ferric ion. Iron(III) chloride is FeCl₃.</td></tr>
+              <tr data-core><th scope="row">Silver</th><td>Ag<sup>+</sup></td><td>+1</td><td>Silver nitrate, AgNO₃.</td></tr>
+              <tr data-core><th scope="row">Copper(I)</th><td>Cu<sup>+</sup></td><td>+1</td><td>Cuprous ion. Copper(I) oxide is Cu₂O.</td></tr>
+              <tr data-core><th scope="row">Copper(II)</th><td>Cu<sup>2+</sup></td><td>+2</td><td>Cupric ion. Copper(II) sulphate is CuSO₄.</td></tr>
+              <tr data-core><th scope="row">Iron(II)</th><td>Fe<sup>2+</sup></td><td>+2</td><td>Ferrous ion. Iron(II) sulphate is FeSO₄.</td></tr>
+              <tr data-core><th scope="row">Iron(III)</th><td>Fe<sup>3+</sup></td><td>+3</td><td>Ferric ion. Iron(III) chloride is FeCl₃.</td></tr>
               <tr><th scope="row">Chromium(II)</th><td>Cr<sup>2+</sup></td><td>+2</td><td>Chromous ion. Chromium(II) chloride is CrCl₂.</td></tr>
-              <tr><th scope="row">Chromium(III)</th><td>Cr<sup>3+</sup></td><td>+3</td><td>Chromic ion. Chromium(III) oxide is Cr₂O₃.</td></tr>
-              <tr><th scope="row">Manganese(II)</th><td>Mn<sup>2+</sup></td><td>+2</td><td>Manganous ion. Acidified permanganate can be reduced to Mn²⁺.</td></tr>
+              <tr data-core><th scope="row">Chromium(III)</th><td>Cr<sup>3+</sup></td><td>+3</td><td>Chromic ion. Chromium(III) oxide is Cr₂O₃.</td></tr>
+              <tr data-core><th scope="row">Manganese(II)</th><td>Mn<sup>2+</sup></td><td>+2</td><td>Manganous ion. Acidified permanganate can be reduced to Mn²⁺.</td></tr>
               <tr><th scope="row">Manganese(III)</th><td>Mn<sup>3+</sup></td><td>+3</td><td>Manganic ion. Manganese(III) oxide is Mn₂O₃.</td></tr>
               <tr><th scope="row">Cobalt(II)</th><td>Co<sup>2+</sup></td><td>+2</td><td>Cobalt(II) chloride, CoCl₂.</td></tr>
               <tr><th scope="row">Cobalt(III)</th><td>Co<sup>3+</sup></td><td>+3</td><td>Often stabilised by ligands, as in [Co(NH₃)₆]³⁺.</td></tr>
               <tr><th scope="row">Nickel(II)</th><td>Ni<sup>2+</sup></td><td>+2</td><td>Nickel(II) sulphate, NiSO₄.</td></tr>
-              <tr><th scope="row">Zinc</th><td>Zn<sup>2+</sup></td><td>+2</td><td>Zinc sulphide, ZnS.</td></tr>
+              <tr data-core><th scope="row">Zinc</th><td>Zn<sup>2+</sup></td><td>+2</td><td>Zinc sulphide, ZnS.</td></tr>
               <tr><th scope="row">Cadmium</th><td>Cd<sup>2+</sup></td><td>+2</td><td>Cadmium sulphide, CdS.</td></tr>
               <tr><th scope="row">Mercury(II)</th><td>Hg<sup>2+</sup></td><td>+2</td><td>Mercuric ion. Compare the two Hg atoms in mercury(I).</td></tr>
               <tr><th scope="row">Scandium(III)</th><td>Sc<sup>3+</sup></td><td>+3</td><td>Scandium(III) oxide, Sc₂O₃.</td></tr>
@@ -263,11 +271,11 @@
               <tr><th scope="row">Vanadium(III)</th><td>V<sup>3+</sup></td><td>+3</td><td>The hydrated ion is green.</td></tr>
             </tbody>
             <tbody>
-              <tr class="family"><th colspan="4" scope="rowgroup">Other common metal ions and salt analysis</th></tr>
-              <tr><th scope="row">Aluminium</th><td>Al<sup>3+</sup></td><td>+3</td><td>Aluminium sulphate, Al₂(SO₄)₃.</td></tr>
-              <tr><th scope="row">Tin(II)</th><td>Sn<sup>2+</sup></td><td>+2</td><td>Stannous ion. Tin(II) chloride is SnCl₂.</td></tr>
-              <tr><th scope="row">Tin(IV)</th><td>Sn<sup>4+</sup></td><td>+4</td><td>Stannic. Tin has oxidation state +4 in SnO₂.</td></tr>
-              <tr><th scope="row">Lead(II)</th><td>Pb<sup>2+</sup></td><td>+2</td><td>Plumbous ion. Lead(II) nitrate is Pb(NO₃)₂.</td></tr>
+              <tr class="family"><th colspan="4" scope="rowgroup" data-core-label="Aluminium, tin and lead">Other common metal ions and salt analysis</th></tr>
+              <tr data-core><th scope="row">Aluminium</th><td>Al<sup>3+</sup></td><td>+3</td><td>Aluminium sulphate, Al₂(SO₄)₃.</td></tr>
+              <tr data-core><th scope="row">Tin(II)</th><td>Sn<sup>2+</sup></td><td>+2</td><td>Stannous ion. Tin(II) chloride is SnCl₂.</td></tr>
+              <tr data-core><th scope="row">Tin(IV)</th><td>Sn<sup>4+</sup></td><td>+4</td><td>Stannic. Tin has oxidation state +4 in SnO₂.</td></tr>
+              <tr data-core><th scope="row">Lead(II)</th><td>Pb<sup>2+</sup></td><td>+2</td><td>Plumbous ion. Lead(II) nitrate is Pb(NO₃)₂.</td></tr>
               <tr><th scope="row">Lead(IV)</th><td>Pb<sup>4+</sup></td><td>+4</td><td>Plumbic. Lead has oxidation state +4 in PbO₂.</td></tr>
               <tr><th scope="row">Arsenic(III)</th><td>As<sup>3+</sup></td><td>+3</td><td>Conventional salt-analysis symbol for arsenic(III) species.</td></tr>
               <tr><th scope="row">Bismuth(III)</th><td>Bi<sup>3+</sup></td><td>+3</td><td>Bismuth(III) sulphide, Bi₂S₃.</td></tr>
@@ -286,20 +294,20 @@
             <thead><tr><th scope="col">Ion name</th><th scope="col">Formula</th><th scope="col">Charge</th><th scope="col">Example or clue</th></tr></thead>
             <tbody>
               <tr class="family"><th colspan="4" scope="rowgroup">Hydride and halides</th></tr>
-              <tr><th scope="row">Hydride</th><td>H<sup>−</sup></td><td>−1</td><td>Sodium hydride, NaH. Hydrogen gains one electron.</td></tr>
-              <tr><th scope="row">Fluoride</th><td>F<sup>−</sup></td><td>−1</td><td>Calcium fluoride, CaF₂.</td></tr>
-              <tr><th scope="row">Chloride</th><td>Cl<sup>−</sup></td><td>−1</td><td>Sodium chloride, NaCl.</td></tr>
-              <tr><th scope="row">Bromide</th><td>Br<sup>−</sup></td><td>−1</td><td>Silver bromide, AgBr.</td></tr>
-              <tr><th scope="row">Iodide</th><td>I<sup>−</sup></td><td>−1</td><td>Potassium iodide, KI.</td></tr>
+              <tr data-core><th scope="row">Hydride</th><td>H<sup>−</sup></td><td>−1</td><td>Sodium hydride, NaH. Hydrogen gains one electron.</td></tr>
+              <tr data-core><th scope="row">Fluoride</th><td>F<sup>−</sup></td><td>−1</td><td>Calcium fluoride, CaF₂.</td></tr>
+              <tr data-core><th scope="row">Chloride</th><td>Cl<sup>−</sup></td><td>−1</td><td>Sodium chloride, NaCl.</td></tr>
+              <tr data-core><th scope="row">Bromide</th><td>Br<sup>−</sup></td><td>−1</td><td>Silver bromide, AgBr.</td></tr>
+              <tr data-core><th scope="row">Iodide</th><td>I<sup>−</sup></td><td>−1</td><td>Potassium iodide, KI.</td></tr>
             </tbody>
             <tbody>
-              <tr class="family"><th colspan="4" scope="rowgroup">Groups 16, 15 and 14</th></tr>
-              <tr><th scope="row">Oxide</th><td>O<sup>2−</sup></td><td>−2</td><td>One O atom in MgO. Compare peroxide and superoxide.</td></tr>
-              <tr><th scope="row">Sulphide</th><td>S<sup>2−</sup></td><td>−2</td><td>Sodium sulphide, Na₂S.</td></tr>
+              <tr class="family"><th colspan="4" scope="rowgroup" data-core-label="Groups 16 and 15">Groups 16, 15 and 14</th></tr>
+              <tr data-core><th scope="row">Oxide</th><td>O<sup>2−</sup></td><td>−2</td><td>One O atom in MgO. Compare peroxide and superoxide.</td></tr>
+              <tr data-core><th scope="row">Sulphide</th><td>S<sup>2−</sup></td><td>−2</td><td>Sodium sulphide, Na₂S.</td></tr>
               <tr><th scope="row">Selenide</th><td>Se<sup>2−</sup></td><td>−2</td><td>Zinc selenide, ZnSe.</td></tr>
               <tr><th scope="row">Telluride</th><td>Te<sup>2−</sup></td><td>−2</td><td>Cadmium telluride, CdTe.</td></tr>
-              <tr><th scope="row">Nitride</th><td>N<sup>3−</sup></td><td>−3</td><td>Magnesium nitride, Mg₃N₂. Compare azide, N₃⁻.</td></tr>
-              <tr><th scope="row">Phosphide</th><td>P<sup>3−</sup></td><td>−3</td><td>Calcium phosphide, Ca₃P₂.</td></tr>
+              <tr data-core><th scope="row">Nitride</th><td>N<sup>3−</sup></td><td>−3</td><td>Magnesium nitride, Mg₃N₂. Compare azide, N₃⁻.</td></tr>
+              <tr data-core><th scope="row">Phosphide</th><td>P<sup>3−</sup></td><td>−3</td><td>Calcium phosphide, Ca₃P₂.</td></tr>
               <tr><th scope="row">Arsenide</th><td>As<sup>3−</sup></td><td>−3</td><td>Magnesium arsenide, Mg₃As₂.</td></tr>
               <tr><th scope="row">Carbide (methanide)</th><td>C<sup>4−</sup></td><td>−4</td><td>Carbon has oxidation state −4 in Al₄C₃. CaC₂ contains acetylide instead.</td></tr>
             </tbody>

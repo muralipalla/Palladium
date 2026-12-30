@@ -15,6 +15,7 @@ for (const tab of ["modules", "concepts", "quizzes"]) {
   assert.ok(read(`chemistry/${tab}.html`).includes('href="notes.html"'), tab);
 }
 assert.ok(read(notes).includes('href="notes/common-ions.html"'));
+assert.ok(read(notes).includes('href="notes/common-ions.html?tier=core"'));
 assert.ok(html.includes('href="../notes.html"'));
 for (const route of [notes, article]) {
   assert.ok(sitemap.includes(`/${route}</loc>`), route);
@@ -26,11 +27,12 @@ for (const route of [notes, article]) {
 const groups = new Set(["polyatomic-cations", "polyatomic-anions", "monatomic-cations", "monatomic-anions"]);
 const names = new Set();
 const ions = new Map();
+const core = new Set();
 for (const [, id, body] of html.matchAll(/<section\b(?=[^>]*class="[^"]*\bion-group\b)[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)) {
   assert.ok(groups.delete(id), `Unexpected or duplicate group: ${id}`);
-  const rows = [...body.matchAll(/<tr\b[^>]*>\s*(<th\b[^>]*scope="row"[\s\S]*?)<\/tr>/g)];
+  const rows = [...body.matchAll(/<tr\b([^>]*)>\s*(<th\b[^>]*scope="row"[\s\S]*?)<\/tr>/g)];
   assert.ok(rows.length, `Empty group: ${id}`);
-  for (const [, row] of rows) {
+  for (const [, attributes, row] of rows) {
     const cells = [...row.matchAll(/<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/g)].map(m => m[1].trim());
     const [name, formula, charge] = cells;
     assert.ok(name && formula && charge, row);
@@ -47,6 +49,7 @@ for (const [, id, body] of html.matchAll(/<section\b(?=[^>]*class="[^"]*\bion-gr
       assert.equal(roman[1], numeral[Number(magnitude || 1)], name);
     }
     const key = base + charge; // Keep oxide, peroxide and superoxide distinct.
+    if (/\bdata-core\b/.test(attributes)) core.add(key);
     assert.ok(!ions.has(key), `Duplicate formula: ${key}`);
     const label = name.toLowerCase().replace(/\s+/g, "").replace("sulph", "sulf");
     assert.ok(!names.has(label), `Duplicate name: ${name}`);
@@ -55,6 +58,17 @@ for (const [, id, body] of html.matchAll(/<section\b(?=[^>]*class="[^"]*\bion-gr
   }
 }
 assert.equal(groups.size, 0, `Missing groups: ${[...groups]}`);
+assert.deepEqual(core, new Set([
+  "Li+1", "Na+1", "K+1", "Mg+2", "Ca+2", "Ba+2", "Al+3", "Ag+1", "Zn+2",
+  "Cu+1", "Cu+2", "Fe+2", "Fe+3", "Cr+3", "Mn+2", "Sn+2", "Sn+4", "Pb+2",
+  "H−1", "F−1", "Cl−1", "Br−1", "I−1", "O−2", "S−2", "N−3", "P−3",
+  "NH₄+1", "H₃O+1", "OH−1", "NO₃−1", "NO₂−1", "CO₃−2", "HCO₃−1", "SO₄−2", "SO₃−2",
+  "HSO₄−1", "PO₄−3", "CN−1", "SCN−1", "ClO−1", "ClO₃−1", "ClO₄−1", "CrO₄−2",
+  "Cr₂O₇−2", "MnO₄−1", "CH₃COO−1", "C₂O₄−2"
+]), "Must-Know Tier membership");
+for (const [tier, size] of Object.entries({ core: core.size, other: ions.size - core.size, all: ions.size })) {
+  assert.match(html, new RegExp(`data-tier="${tier}">[^<]+<small>${size}</small>`));
+}
 
 for (const [key, name] of Object.entries({
   "NH₄+1": "ammonium", "H₃O+1": "hydronium", "Hg₂+2": "mercury(i)",
@@ -64,4 +78,4 @@ for (const [key, name] of Object.entries({
 })) {
   assert.ok(ions.get(key)?.startsWith(name), `Expected ${name} for ${key}, found ${ions.get(key)}`);
 }
-console.log(`Validated ${ions.size} ions in four groups and Chemistry Notes navigation.`);
+console.log(`Validated ${core.size} must-know and ${ions.size - core.size} other ions in four groups and Chemistry Notes navigation.`);
