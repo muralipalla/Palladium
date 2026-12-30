@@ -141,13 +141,14 @@ expect(read("exam-preparation/index.html").includes('href="../mathematics/skills
 const modules = read("mathematics/modules.html");
 expect(modules.includes('href="../calculus/index.html"'), "Mathematics Interactive Modules must link to the Calculus chapter.");
 
+const calculusPractice = ["derivatives", "integration", "mixed"].map(mode => "calculus_practice.html#" + mode);
 for (const [category, children] of [
   ["trigonometry_skill_builder.html", ["trig_angles_quiz_v1.html", "pythagorean_identities_quiz.html", "sum_difference_identities_quiz.html", "double_triple_identities_quiz.html"]],
   ["basic_arithmetic_skill_builder.html", ["multiplication_practice_v1.html"]],
   ["algebraic_inequalities_skill_builder.html", ["algebraic_inequalities_quiz.html"]],
   ["exponents_skill_builder.html", ["exponents_quiz.html"]],
   ["logarithms_skill_builder.html", ["logarithms_quiz.html"]],
-  ["calculus_skill_builder.html", ["calculus_domain_range_quiz.html", "calculus_inverse_functions_quiz.html", "calculus_functional_equations_quiz.html", "calculus_evaluation_of_limits.html"]]
+  ["calculus_skill_builder.html", ["calculus_domain_range_quiz.html", "calculus_inverse_functions_quiz.html", "calculus_functional_equations_quiz.html", "calculus_evaluation_of_limits.html", ...calculusPractice]]
 ]) {
   const html = read(path.join("quizzes", category));
   const childRoutes = [...html.matchAll(/class="skill-card" href="([^"]+)"/g)].map(match => match[1]);
@@ -155,7 +156,10 @@ for (const [category, children] of [
   expect(html.includes('href="maths_skill_builders.html"'), `${category} must return to Skill Builders.`);
   expect(/href="\.\.\/styles\/maths_vector_quiz\.css\?v=[^"]+"/.test(html), `${category} must use the shared maths theme.`);
   for (const child of children) {
-    expect(read(path.join("quizzes", child)).includes(`class="back-link" href="${category}"`), `${child} must return to its own category.`);
+    const [file, mode] = child.split("#");
+    const page = read(path.join("quizzes", file));
+    expect(page.includes(`class="back-link" href="${category}"`), `${child} must return to its own category.`);
+    if (mode) expect(page.includes(`href="#${mode}"`), `${child} must have a matching mode.`);
   }
 }
 
@@ -164,7 +168,7 @@ expect(skillBuilders.includes("<h1>Mathematics Quizzes</h1>"), "The quiz collect
 const expectedTopics = [
   "basic_arithmetic_skill_builder.html", "exponents_skill_builder.html", "logarithms_skill_builder.html",
   "algebraic_inequalities_skill_builder.html", "permutations_combinations_level_1.html", "geometric_progressions_quiz.html",
-  "trigonometry_skill_builder.html", "vectors_skill_builder.html", "calculus_skill_builder.html"
+  "trigonometry_skill_builder.html", "vectors_skill_builder.html", ...calculusPractice, "calculus_skill_builder.html"
 ];
 const topicRoutes = [...skillBuilders.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)]
   .map(match => match[1])

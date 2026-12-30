@@ -58,6 +58,9 @@
     "permutations-combinations-level-1": "Permutations and Combinations · Level 1",
     "geometric-progressions-v1": "Geometric Progressions · 10 marks",
     "calculus-domain-range-v1": "Calculus · Domain and Range",
+    "calculus-derivatives-v1": "Calculus · Derivatives",
+    "calculus-integration-v1": "Calculus · Integration",
+    "calculus-mixed-v1": "Calculus · Mixed practice",
     "calculus-inverse-functions-v1": "Calculus · Inverse Functions",
     "calculus-functional-equations-v1": "Calculus · Functional Equations"
   };
@@ -110,7 +113,8 @@
   function resultRow(attempt) {
     const row = document.createElement("tr");
     const date = new Date(attempt.completed_at);
-    const quiz = quizLabels[attempt.quiz_id] || attempt.quiz_id;
+    const quiz = (quizLabels[attempt.quiz_id] || attempt.quiz_id) +
+      (attempt.details?.calculusGrade ? " · Grade " + attempt.details.calculusGrade : "");
     const selectionCell = document.createElement("td");
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";

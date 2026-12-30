@@ -50,6 +50,9 @@
     "exponents-v1": "Exponents · 30 marks",
     "logarithms-properties-v1": "Logarithms and Properties · 30 marks",
     "calculus-domain-range-v1": "Calculus · Domain and Range",
+    "calculus-derivatives-v1": "Calculus · Derivatives",
+    "calculus-integration-v1": "Calculus · Integration",
+    "calculus-mixed-v1": "Calculus · Mixed practice",
     "calculus-inverse-functions-v1": "Calculus · Inverse Functions",
     "calculus-functional-equations-v1": "Calculus · Functional Equations",
     "vector-addition-v1": "Vector Addition", "vector-subtraction-v1": "Vector Subtraction",
@@ -116,7 +119,8 @@
       body.replaceChildren(...visibleAttempts.map(attempt => {
         const row = document.createElement("tr");
         const percent = Math.round((attempt.score / attempt.total) * 100);
-        const activity = labels[attempt.quiz_id] || attempt.quiz_id;
+        const activity = (labels[attempt.quiz_id] || attempt.quiz_id) +
+          (attempt.details?.calculusGrade ? " · Grade " + attempt.details.calculusGrade : "");
         const completed = new Date(attempt.completed_at).toLocaleString();
         const selectionCell = document.createElement("td");
         const checkbox = document.createElement("input");

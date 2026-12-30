@@ -1,4 +1,8 @@
-Optional self-hosted MathJax folder.
+tex-svg.js is the unmodified MathJax 3.2.2 es5/tex-svg.js bundle from
+https://registry.npmjs.org/mathjax/-/mathjax-3.2.2.tgz (Apache 2.0, see LICENSE).
+Mathematics Notes and graded calculus practice load this file locally.
+
+Optional self-hosted MathJax for other quizzes
 
 The quiz first tries to load:
   ../vendor/mathjax/tex-mml-chtml.js
