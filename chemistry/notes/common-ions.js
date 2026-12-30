@@ -28,7 +28,7 @@
       document.querySelectorAll("[data-core-label]").forEach(cell => { cell.textContent = cell.dataset.coreLabel; });
       // Start with the simple ions before moving on to polyatomic ions.
       document.querySelector("article").prepend(...document.querySelectorAll(".ion-group[id^='monatomic-']"));
-      document.querySelector(".contents h2").after(...document.querySelectorAll(".contents a[href^='#monatomic-']"));
+      document.querySelector('.contents a[href="#periodic-table"]').after(...document.querySelectorAll(".contents a[href^='#monatomic-']"));
     }
   }
   const groups = [...document.querySelectorAll(".ion-group")];
@@ -74,10 +74,13 @@
       showAnswer(false);
       reveal.addEventListener("click", () => showAnswer(!row.classList.contains("revealed")));
       answer.replaceChildren(label, reveal);
-      ions.push({ row, value, words, symbol, suffix, showAnswer });
+      ions.push({ row, value, words, symbol, suffix, showAnswer, name: name.textContent });
     }
   }
 
+  const updateTable = tier === "core" && window.PeriodicEnergyData && window.buildIonTable
+    ? window.buildIonTable(window.PeriodicEnergyData.elements, ions.filter(ion => ion.row.closest('[id^="monatomic-"]')))
+    : null;
   const availableCharges = new Set(ions.map(ion => ion.value));
   for (const option of charge.options) {
     if (option.value && !availableCharges.has(option.value)) option.disabled = true;
@@ -111,6 +114,7 @@
       link.hidden = !total;
     }
     document.body.classList.toggle("filtering", active);
+    updateTable?.(Boolean(query));
     status.textContent = !active ? "" : matches ? matches + " of " + ions.length + " ions" : "No matching ions.";
     reset.hidden = !active;
     // A sticky toolbar stays in view even if filtering removes every row above the viewport.
@@ -128,6 +132,7 @@
     const testing = document.body.classList.toggle("testing");
     hide.querySelector("span").textContent = testing ? "Show charges" : "Hide charges";
     document.querySelector("#hint").hidden = !testing;
+    updateTable?.(Boolean(lookup.value.trim()));
     for (const { row, showAnswer } of ions) {
       if (row.classList.contains("revealed")) showAnswer(false);
     }

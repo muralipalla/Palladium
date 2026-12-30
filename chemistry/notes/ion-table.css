@@ -1,0 +1,172 @@
+#periodic-table {
+  --cell: clamp(3.35rem, 4.35vw, 3.55rem);
+  --gap: .25rem;
+  margin-top: 1.75rem;
+  padding-bottom: 1.3rem;
+  border-bottom: 1px solid var(--line);
+}
+.map-header, .map-key, .map-links, .map-jumps {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+}
+.map-header { justify-content: space-between; }
+.map-key { font-size: .9rem; font-weight: 600; }
+.map-key span::before { content: ""; background: currentColor; display: inline-block; width: .67em; height: .67em; margin-right: .45em; border-radius: .16em; }
+.multiple { --accent: var(--pd-warn); color: var(--accent); }
+.map-guide, .map-note { margin: .5rem 0; font-size: .94rem; color: var(--muted); }
+.map-note { margin: 1rem 0 0; }
+.map-note p { margin: .25rem 0; }
+.map-note strong { color: var(--text); }
+.map-note span { font-size: 1.1em; font-weight: 650; white-space: nowrap; }
+.map-figure { position: relative; }
+.map-jumps { display: none; }
+.map-scroll { overflow-x: auto; scrollbar-color: #557696 var(--pd-well); }
+.map-grid {
+  position: relative;
+  display: grid;
+  min-width: 53rem;
+  grid-template-columns: 1.35rem repeat(18, minmax(0, 1fr));
+  grid-template-rows: 1.6rem repeat(7, var(--cell)) 2.65rem 2rem;
+  gap: var(--gap);
+}
+.map-grid > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  line-height: 1;
+  gap: .12rem;
+}
+.map-axis, .map-series {
+  font-size: .8rem;
+  font-weight: 600;
+  color: #b0c8e3;
+  font-variant-numeric: tabular-nums;
+}
+.map-series { font-size: .73rem; }
+.map-element, .map-gap {
+  position: relative;
+  color: #93acc9;
+  border: 1px solid #25415f;
+  background: #0d233c;
+  border-radius: .35rem;
+  min-height: 0;
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 550;
+}
+.map-lanthanides { margin-top: .65rem; }
+.map-gap { border-style: dashed; font-size: .72rem; }
+.map-number {
+  position: absolute;
+  font-size: .61rem;
+  top: .2rem;
+  left: .25rem;
+  font-weight: 500;
+  opacity: .9;
+}
+.map-symbol { padding-top: .38rem; white-space: nowrap; }
+.map-f .map-symbol { font-size: .85rem; padding: 0; }
+.map-f .map-number { display: none; }
+.map-element:disabled { cursor: default; }
+.map-element.active-ion {
+  font-weight: 700;
+  font-size: clamp(1.12rem, 1.6vw, 1.4rem);
+  background: color-mix(in srgb, var(--accent) 16%, #081a32);
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 62%, #081a32);
+}
+.map-symbol sup, .map-links sup { color: inherit; font-size: .68em; margin-left: .04em; }
+.map-element.multiple { font-size: .96rem; padding-top: .68rem; gap: .28rem; }
+.multiple .map-number { top: .1rem; left: .16rem; font-size: .55rem; }
+.map-element.multiple .map-symbol { padding-top: 0; }
+.different-charge { opacity: .56; }
+.map-element.unknown { --accent: #cadfff; }
+.map-element.active-ion:hover, .map-element.active-ion[aria-pressed="true"] {
+  background: var(--accent);
+  color: #06162f;
+}
+.comparing .active-ion:not(.same-charge) {
+  background: #102a46;
+  color: #abc0d6;
+  border-color: #345273;
+}
+.map-element.same-charge { box-shadow: inset 0 0 0 1px var(--accent); }
+.map-element.active-ion:focus-visible, .map-scroll:focus-visible { outline: 2px solid white; outline-offset: -3px; }
+.map-detail {
+  position: absolute;
+  z-index: 1;
+  left: 14%;
+  width: 51%;
+  top: 1.85rem;
+  height: calc(3 * var(--cell) + 2 * var(--gap));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: .75rem 2.5rem .75rem 1rem;
+  font-size: .95rem;
+  line-height: 1.4;
+  color: var(--muted);
+  overflow-y: auto;
+  border-left: 2px solid #416186;
+}
+.map-detail strong { font-size: 1.05rem; color: var(--text); }
+.map-detail p { margin: .35rem 0 0; }
+.map-links { margin: .4rem 0 .15rem; }
+.map-links a, .contents a[href="#periodic-table"] { color: var(--mint); font-weight: 650; }
+.map-reset {
+  position: absolute;
+  top: .35rem;
+  right: .2rem;
+  min-height: 2.1rem;
+  width: 2.1rem;
+  padding: 0;
+  font-size: 1.25rem;
+}
+.ion-group tr[id] { scroll-margin-top: calc(var(--bar) + .8rem); }
+.ion-group tbody tr:target, .ion-group tbody tr:focus { background: #164362; outline: 2px solid var(--mint); outline-offset: -2px; }
+.testing .map-key, .testing .map-note { display: none; }
+
+@media screen and (max-width: 58rem) {
+  .map-note strong { display: block; }
+  .map-detail {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    min-height: 7.25rem;
+    font-size: .9rem;
+    background: #0d2746;
+    border-radius: .4rem;
+    margin-top: .8rem;
+  }
+  .map-detail strong { font-size: .98rem; }
+  .map-jumps { display: flex; margin: .7rem 0 .2rem; gap: .4rem; }
+  .map-jumps button { flex: 1 0 auto; font-size: .86rem; min-height: 2.4rem; padding: .4rem; }
+  .map-scroll { padding-bottom: .6rem; }
+  .map-grid { min-width: 55rem; }
+}
+@media print {
+  #periodic-table { --cell: 2.55rem; --gap: .12rem; break-after: page; border-bottom: 0; }
+  .map-header h2 { font-size: 16pt; }
+  .map-guide, .map-reset, .map-jumps, .map-detail, .map-number { display: none; }
+  .map-key, .testing .map-key { display: flex; font-size: 9pt; margin: .25rem 0; }
+  .map-key span::before { background: var(--accent); border: 1px solid #666; }
+  .map-scroll { overflow: visible; }
+  .map-grid { min-width: 0; grid-template-columns: 1rem repeat(18, minmax(0, 1fr)); }
+  .map-grid .map-element { border-color: #ced7e0; font-size: 8pt; }
+  .map-grid .active-ion { border: 1.3pt solid #132b47; font-size: 10pt; }
+  .map-grid .positive { background: #d9f7ee !important; }
+  .map-grid .negative { background: #ffe5d5 !important; }
+  .map-grid .multiple { background: #fff0be !important; }
+  .map-grid .map-element span, .map-grid sup { background: transparent !important; }
+  .map-grid, .map-key { print-color-adjust: exact; }
+  .map-grid .multiple { font-size: 9pt; }
+  .map-grid .map-symbol { padding: 0; }
+  .map-grid .map-series { font-size: 7pt; }
+  .map-grid .map-axis { font-size: 8pt; }
+  .map-grid .same-charge { box-shadow: none; }
+  .map-note, .testing .map-note { display: block; margin-top: .6rem; font-size: 10pt; }
+}

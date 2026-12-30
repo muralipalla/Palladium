@@ -1,6 +1,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const vm = require("node:vm");
 
 const root = path.resolve(__dirname, "..");
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
@@ -28,6 +29,7 @@ const groups = new Set(["polyatomic-cations", "polyatomic-anions", "monatomic-ca
 const names = new Set();
 const ions = new Map();
 const core = new Set();
+const coreAtoms = [];
 for (const [, id, body] of html.matchAll(/<section\b(?=[^>]*class="[^"]*\bion-group\b)[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)) {
   assert.ok(groups.delete(id), `Unexpected or duplicate group: ${id}`);
   const rows = [...body.matchAll(/<tr\b([^>]*)>\s*(<th\b[^>]*scope="row"[\s\S]*?)<\/tr>/g)];
@@ -49,7 +51,10 @@ for (const [, id, body] of html.matchAll(/<section\b(?=[^>]*class="[^"]*\bion-gr
       assert.equal(roman[1], numeral[Number(magnitude || 1)], name);
     }
     const key = base + charge; // Keep oxide, peroxide and superoxide distinct.
-    if (/\bdata-core\b/.test(attributes)) core.add(key);
+    if (/\bdata-core\b/.test(attributes)) {
+      core.add(key);
+      if (monatomic) coreAtoms.push(base);
+    }
     assert.ok(!ions.has(key), `Duplicate formula: ${key}`);
     const label = name.toLowerCase().replace(/\s+/g, "").replace("sulph", "sulf");
     assert.ok(!names.has(label), `Duplicate name: ${name}`);
@@ -68,6 +73,27 @@ assert.deepEqual(core, new Set([
 ]), "Must-Know Tier membership");
 for (const [tier, size] of Object.entries({ core: core.size, other: ions.size - core.size, all: ions.size })) {
   assert.match(html, new RegExp(`data-tier="${tier}">[^<]+<small>${size}</small>`));
+}
+
+assert.match(html, /<script\b[^>]*\bsrc="\.\.\/periodic-energy\/energy-data\.js(?:\?[^"]*)?"/);
+assert.match(html, /\bid="periodic-table"/);
+const browser = {};
+vm.runInNewContext(read("chemistry/periodic-energy/energy-data.js"), { window: browser });
+const positions = { // [period, group]
+  H: [1, 1],
+  Li: [2, 1], N: [2, 15], O: [2, 16], F: [2, 17],
+  Na: [3, 1], Mg: [3, 2], Al: [3, 13], P: [3, 15], S: [3, 16], Cl: [3, 17],
+  K: [4, 1], Ca: [4, 2], Cr: [4, 6], Mn: [4, 7], Fe: [4, 8], Cu: [4, 11], Zn: [4, 12], Br: [4, 17],
+  Ag: [5, 11], Sn: [5, 14], I: [5, 17],
+  Ba: [6, 2], Pb: [6, 14]
+};
+assert.equal(coreAtoms.length, 27, "Core monatomic ions");
+assert.equal(new Set(coreAtoms).size, 24, "Distinct core elements");
+assert.deepEqual(new Set(coreAtoms), new Set(Object.keys(positions)), "Core element symbols");
+for (const [symbol, expected] of Object.entries(positions)) {
+  const element = browser.PeriodicEnergyData.elements.find(e => e.symbol === symbol);
+  assert.ok(element, `Missing element: ${symbol}`);
+  assert.deepEqual([element.period, element.group], expected, `Periodic table position of ${symbol}`);
 }
 
 for (const [key, name] of Object.entries({
