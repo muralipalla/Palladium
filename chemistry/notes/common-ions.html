@@ -9,9 +9,12 @@
   <link rel="canonical" href="https://muralipalla.github.io/Palladium/chemistry/notes/common-ions.html">
   <link rel="stylesheet" href="../../css/style.css?v=midnight-1">
   <link rel="stylesheet" href="../../css/subject-collections.css?v=midnight">
-  <link rel="stylesheet" href="common-ions.css?v=tiers-1">
+  <link rel="stylesheet" href="common-ions.css?v=periodic-1">
+  <link rel="stylesheet" href="ion-table.css">
   <script defer src="../../js/site-analytics.js"></script>
-  <script defer src="common-ions.js?v=tiers-1"></script>
+  <script defer src="../periodic-energy/energy-data.js"></script>
+  <script defer src="ion-table.js"></script>
+  <script defer src="common-ions.js?v=periodic-1"></script>
 </head>
 <body class="collection-page midnight-theme" data-subject="chemistry">
   <main id="top">
@@ -72,9 +75,38 @@
       <span id="hint" hidden>Choose a question mark to check your answer.</span>
     </div>
 
+    <section id="periodic-table" aria-labelledby="periodic-title" hidden>
+      <div class="map-header">
+        <h2 id="periodic-title">Monatomic ions in the periodic table</h2>
+        <div class="map-key">
+          <span class="positive">Cations</span>
+          <span class="negative">Anions</span>
+          <span class="multiple">Two charges</span>
+        </div>
+      </div>
+      <p class="map-guide">Select a highlighted element to compare ions with the same charge. Choose an ion name to jump to its example.</p>
+      <div class="map-figure">
+        <div class="map-detail" aria-live="polite" aria-atomic="true"></div>
+        <div class="map-jumps" aria-label="Scroll to groups">
+          <button type="button" data-first="1">Groups 1–2</button>
+          <button type="button" data-first="6">6–12</button>
+          <button type="button" data-first="13">13–18</button>
+        </div>
+        <div class="map-scroll" tabindex="0" role="region" aria-label="Periodic table with group numbers across the top and periods down the left">
+          <div class="map-grid"></div>
+        </div>
+      </div>
+      <div class="map-note">
+        <p><strong>Across Period 3</strong> &nbsp; <span class="positive">Na⁺ &nbsp; Mg²⁺ &nbsp; Al³⁺</span> &nbsp; · &nbsp; <span class="negative">P³⁻ &nbsp; S²⁻ &nbsp; Cl⁻</span></p>
+        <p>The charges mirror each other across silicon. Pair ions with equal and opposite charges to get NaCl, MgS and AlP.</p>
+        <p>Only the Must-Know charges are shown. Hydrogen appears as hydride (H⁻) here. The metals below it form +1 ions.</p>
+      </div>
+    </section>
+
     <div class="layout">
       <nav class="contents" aria-label="On this page">
         <h2 class="eyebrow">Ion groups</h2>
+        <a href="#periodic-table" hidden>Periodic table</a>
         <a href="#polyatomic-cations">Polyatomic cations</a>
         <a href="#polyatomic-anions">Polyatomic anions</a>
         <a href="#monatomic-cations">Monatomic cations</a>
