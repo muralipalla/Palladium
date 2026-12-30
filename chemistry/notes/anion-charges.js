@@ -1,5 +1,5 @@
-// Each column starts with a neutral formula containing one anion.
-// The separator marks the boundary between the positive part and the anion.
+// The separator splits off the positive part, including any H⁺ lost by an acid.
+// For example, H|H₂PO₄ means H₃PO₄ loses its first proton.
 window.buildAnionTables = function buildAnionTables(headings) {
   "use strict";
   const section = document.querySelector("#anion-charges");
@@ -14,25 +14,26 @@ window.buildAnionTables = function buildAnionTables(headings) {
   }
 
   const families = [
-    ["starting-compounds", "Six familiar compounds", [
-      ["H₂|SO₄", "Sulphuric acid", "Na|HSO₄", "Na₂|SO₃"],
-      ["H₃|PO₄", "Phosphoric acid", "Na₂|HPO₄", "Na|H₂PO₄"],
-      ["H₂|CO₃", "Carbonic acid", "Na|HCO₃"],
+    ["starting-compounds", "Acids", [
+      ["H₂|SO₄", "Sulphuric acid", "H|HSO₄", "H₂|SO₃"],
+      ["H₃|PO₄", "Phosphoric acid", "H|H₂PO₄", "H₂|HPO₄"],
+      ["H₂|CO₃", "Carbonic acid", "H|HCO₃"],
+      ["H|NO₃", "Nitric acid", "H|NO₂"],
+      ["H₂|C₂O₄", "Oxalic acid", "H|HC₂O₄"],
+      ["H|Cl", "Hydrochloric acid", "H|F", "H|Br", "H|I"]
+    ]],
+    ["polyatomic-compounds", "Salts", [
       ["K|CN", "Potassium cyanide", "K|SCN", "K|OCN"],
       ["K|MnO₄", "Potassium permanganate", "K₂|MnO₄"],
-      ["CH₃COO|Na", "Sodium acetate", "HCOO|Na", "C₆H₅COO|Na"]
-    ]],
-    ["polyatomic-compounds", "More polyatomic anions", [
-      ["H|NO₃", "Nitric acid", "Na|NO₂"],
-      ["H₂|C₂O₄", "Oxalic acid", "Na|HC₂O₄"],
-      ["Na|OH", "Sodium hydroxide", "Na₂|O", "Na₂|O₂"],
+      ["CH₃COO|Na", "Sodium acetate", "HCOO|Na", "C₆H₅COO|Na"],
       ["K₂|Cr₂O₇", "Potassium dichromate", "K₂|CrO₄"],
       ["Na|ClO", "Sodium hypochlorite", "Na|ClO₂"],
       ["Na|ClO₃", "Sodium chlorate", "Na|ClO₄"]
     ]],
-    ["monatomic-compounds", "Monatomic anions from salts", [
-      ["Na|H"], ["Na|F"], ["Na|Cl"], ["Na|Br"], ["Na|I"],
-      ["Na₂|O"], ["Na₂|S"], ["Li₃|N"], ["Na₃|P"]
+    ["monatomic-compounds", "Monatomic anions and hydroxide", [
+      ["Na|H", "Sodium hydride"], ["Na|OH", "Sodium hydroxide"],
+      ["Na₂|O", "Sodium oxide"], ["Na₂|S", "Sodium sulphide"],
+      ["Li₃|N", "Lithium nitride"], ["Na₃|P", "Sodium phosphide"]
     ]]
   ];
 
@@ -53,9 +54,19 @@ window.buildAnionTables = function buildAnionTables(headings) {
     const cation = positive.replace(/[₂₃]/, "");
     const ion = anions.get(symbol + count);
     const compound = element("span", "neutral-formula");
-    compound.append(element("span", reversed ? "" : "positive", first),
-      element("span", reversed ? "positive" : "", last));
-    if (ion.core) compounds.set(first + last, ion.name);
+    const acid = cation === "H";
+    const partial = acid && symbol.startsWith("H");
+    if (partial) {
+      compound.append("Lose ", element("span", "positive", (count === 1 ? "" : count) + "H⁺"));
+    } else {
+      compound.append(element("span", reversed ? "" : "positive", first),
+        element("span", reversed ? "positive" : "", last));
+    }
+    if (ion.core) {
+      if (!partial) compounds.set(first + last, ion.name);
+      // Keep sodium salt searches working after moving the halides to acids.
+      if (acid) compounds.set("Na" + positive.slice(1) + symbol, ion.name);
+    }
     return { compound, cation, count, symbol, ...ion };
   }
 

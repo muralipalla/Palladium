@@ -11,11 +11,11 @@
   <link rel="stylesheet" href="../../css/subject-collections.css?v=midnight">
   <link rel="stylesheet" href="common-ions.css?v=compounds-1">
   <link rel="stylesheet" href="ion-table.css">
-  <link rel="stylesheet" href="anion-charges.css">
+  <link rel="stylesheet" href="anion-charges.css?v=acids-1">
   <script defer src="../../js/site-analytics.js"></script>
   <script defer src="../periodic-energy/energy-data.js"></script>
   <script defer src="ion-table.js"></script>
-  <script defer src="anion-charges.js"></script>
+  <script defer src="anion-charges.js?v=acids-1"></script>
   <script defer src="common-ions.js?v=compounds-1"></script>
 </head>
 <body class="collection-page midnight-theme" data-subject="chemistry">
@@ -107,19 +107,21 @@
 
     <section id="anion-charges" aria-labelledby="compound-title" hidden>
       <h2 id="compound-title">Anion charges from familiar compounds</h2>
-      <p>Read down each column. Each formula here has one <strong class="negative">anion</strong>. Add the <strong class="positive">positive charges</strong>
-        and reverse the sign so the total charge is zero.</p>
-      <p class="compound-key">For these acids, count the H⁺ ions the acid can lose. For salts, count each Na⁺, K⁺ or Li⁺ as +1.
-        ✦ marks an extra example outside the Must-Know Tier.</p>
+      <p>Read down each column. Add the <strong class="positive">positive charges</strong> and reverse the sign to find the charge on the
+        single <strong class="negative">anion</strong>.</p>
+      <p class="compound-key">Count each H⁺ lost by an acid or each Na⁺, K⁺ or Li⁺ in a compound as +1. ✦ marks an extra example outside the Must-Know Tier.</p>
+      <h3 id="acids">Acids</h3>
       <div id="starting-compounds"></div>
-      <p class="compound-tip"><strong>Follow the hydrogen.</strong> Removing one H⁺ from H₂SO₄ gives HSO₄⁻. Removing the second gives SO₄²⁻.
-        In CH₃COONa, all three H atoms stay with acetate. Count the single Na⁺.</p>
-      <h3 id="more-compounds">More polyatomic anions</h3>
+      <p class="compound-tip"><strong>Start with the acid at the top.</strong> For each H⁺ lost, the charge falls by one.
+        Follow H₃PO₄ → H₂PO₄⁻ → HPO₄²⁻ → PO₄³⁻. Each hydrogen halide can lose just one H⁺, so F⁻, Cl⁻, Br⁻ and I⁻ all carry −1.</p>
+      <h3 id="more-compounds">Salts</h3>
       <div id="polyatomic-compounds"></div>
-      <p class="compound-tip"><strong>Count the metal ions.</strong> NaClO, NaClO₂, NaClO₃ and NaClO₄ each have one Na⁺, so all four anions carry −1.
-        In KMnO₄ and K₂MnO₄ the oxygen count stays the same. One K⁺ means MnO₄⁻, while two K⁺ mean MnO₄²⁻.</p>
-      <h3 id="simple-salts">Monatomic anions from salts</h3>
+      <p class="compound-tip"><strong>Count the metal ions.</strong> In CH₃COONa, the three H atoms stay with acetate. A single Na⁺ balances CH₃COO⁻.
+        Compare KMnO₄ and K₂MnO₄. One K⁺ balances MnO₄⁻, while two K⁺ balance MnO₄²⁻.</p>
+      <h3 id="simple-salts">Monatomic anions and hydroxide</h3>
       <div id="monatomic-compounds"></div>
+      <p class="compound-tip"><strong>Read the charges in pairs.</strong> The pattern is −1, −1, −2, −2, −3, −3.
+        Hydroxide (OH⁻) is the only polyatomic anion in this table. Compare oxide (O²⁻) in Na₂O with peroxide (O₂²⁻) in Na₂O₂.</p>
       <p class="compound-tip"><strong>When there is more than one anion, divide.</strong>
         In Al₂(SO₄)₃, two Al³⁺ ions give +6. Three sulphate ions share −6, so each carries −2.</p>
     </section>
