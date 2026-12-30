@@ -1,0 +1,73 @@
+.tc-plot {
+  --tc-live: #5eead4;
+  --tc-label: #c4d6eb;
+  --tc-band: #f7cc70;
+  --tc-eq: #9fbeff;
+  --tc-buffer: #d3b0ff;
+  min-width: 0;
+  color: var(--tc-label);
+  font-size: .87rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+.tc-plot[hidden], .tc-plot [hidden] { display: none; }
+.tc-plot .tc-top,
+.tc-plot .tc-keys {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: .81rem;
+}
+.tc-plot .tc-top { justify-content: space-between; margin: 0 0 10px; }
+.tc-plot .tc-readout { min-width: min(15em, 100%); color: var(--tc-live); font-weight: 700; font-size: .9rem; }
+.tc-plot .tc-readout.tc-inspecting { color: white; }
+.tc-plot .tc-indicator::before,
+.tc-plot .tc-keys span::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  box-sizing: border-box;
+  border: 2px solid currentColor;
+  margin: 0 8px 1px 2px;
+  vertical-align: middle;
+}
+.tc-plot .tc-indicator::before {
+  width: 15px;
+  border: 1px solid var(--tc-band);
+  background: rgba(247, 204, 112, .28);
+}
+.tc-plot .tc-graph {
+  background: #081c31;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px rgba(148,197,255,.16);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.tc-plot .tc-graph[tabindex="0"] { cursor: crosshair; }
+.tc-plot .tc-graph:focus-visible { outline: 3px solid var(--pd-focus, #67e8f9); outline-offset: 2px; }
+.tc-plot svg { display: block; width: 100%; height: auto; fill: none; }
+.tc-plot svg text { font: 600 12px "Segoe UI", sans-serif; fill: var(--tc-label); }
+.tc-plot .tc-grid { stroke: #729acb; opacity: .21; }
+.tc-plot .tc-axis { stroke: #729acb; }
+.tc-plot .tc-band { fill: var(--tc-band); fill-opacity: .17; stroke: var(--tc-band); stroke-opacity: .46; }
+.tc-plot .tc-buffer { fill: var(--tc-buffer); fill-opacity: .12; }
+.tc-plot .tc-future { stroke: var(--tc-eq); stroke-dasharray: 5 4; stroke-width: 2; }
+.tc-plot .tc-trace { stroke: var(--tc-live); stroke-width: 2.8; stroke-linejoin: round; }
+.tc-plot .tc-current { fill: var(--tc-live); }
+.tc-plot .tc-current circle:first-child { opacity: .25; }
+.tc-plot .tc-current circle:last-child { stroke: #081c31; stroke-width: 1.5; }
+.tc-plot .tc-probe { stroke: white; stroke-dasharray: 3 3; }
+.tc-plot .tc-probe circle { fill: #081c31; stroke-width: 2; stroke-dasharray: none; }
+.tc-plot .tc-observed { color: var(--tc-band); }
+.tc-plot .tc-eq, .tc-plot .tc-prediction { color: var(--tc-eq); }
+.tc-plot .tc-half { color: var(--tc-buffer); }
+.tc-plot .tc-markers g { stroke: currentColor; stroke-width: 2; }
+.tc-plot .tc-markers path:first-child { stroke-width: 1.5; }
+.tc-plot .tc-keys:not(:empty) { margin-top: 9px; }
+.tc-plot .tc-keys .tc-observed::before { transform: rotate(45deg); }
+.tc-plot .tc-keys .tc-half::before { border-radius: 50%; }
+.tc-plot .tc-keys .tc-prediction::before { width: 18px; height: 0; border: 0; border-top: 2px dashed; }
+.tc-plot .tc-note { margin-top: 10px; }
+.tc-plot .tc-guide { color: #a9c1dc; margin-top: 6px; font-size: .8rem; }
