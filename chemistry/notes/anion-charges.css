@@ -7,7 +7,13 @@
 #anion-charges h3 {
   margin: 1.7rem 0 .6rem;
   font-size: 1.2rem;
+  scroll-margin-top: var(--bar);
 }
+#salt-link { color: var(--mint); }
+#anion-charges .extra-key { margin-top: .35rem; font-size: .85rem; }
+#anion-charges .extra-mark, .extra-key span { color: var(--pd-warn); }
+#anion-charges .extra-mark { cursor: help; }
+#anion-charges .salt-guide p { margin: .35rem 0 0; }
 #anion-charges p { margin: .6rem 0 0; color: var(--muted); }
 #anion-charges .compound-key { font-size: .9em; margin-top: .25rem; }
 #anion-charges .compound-tip {
@@ -66,13 +72,12 @@
 }
 .comparison .neutral-formula { font-size: .95em; }
 .comparison .anion-formula { font-size: 1.12em; }
-.comparison .neutral-formula::after { content: " → "; font-weight: 400; color: var(--muted); white-space: normal; }
+.comparison-arrow { color: var(--muted); font-weight: 400; }
 .comparison .anion-answer { display: inline; }
 @media screen {
   .testing #anion-charges :is(.compound-tip, .anion-formula sup) { display: none; }
-  .testing .comparison .neutral-formula { display: block; }
-  .testing .comparison .neutral-formula::after { content: " ↓"; }
-  .testing .comparison .anion-answer { white-space: nowrap; }
+  .testing .comparison-arrow { display: inline-block; transform: rotate(90deg); margin-left: .2em; }
+  .testing .comparison .anion-answer { display: block; white-space: nowrap; }
   .testing .comparison small { white-space: normal; }
   .testing .anion-reveal {
     display: inline-flex;
@@ -101,6 +106,10 @@
   /* Keep the equal-charge pairs on the same line. */
   #monatomic-compounds table { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #monatomic-compounds tr > :is(th, td):not(.read-down) { grid-row: var(--pair-row); }
+  /* The three element families share the first line and the last two split the next. */
+  #polyatomic-compounds table { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #polyatomic-compounds tr > :is(th, td):not(.read-down) { grid-column: span 2; }
+  #polyatomic-compounds tr > :nth-last-child(-n+2):not(.read-down) { grid-column: span 3; }
   #anion-charges tbody tr:nth-child(2) td { background: #112744; }
   #anion-charges tbody tr:nth-child(3) td::before {
     content: "Variations";
@@ -115,6 +124,8 @@
   #anion-charges tr > :is(th, td):not(.read-down) { grid-row: var(--pair-row); }
   #anion-charges :is(th, td) { font-size: .89rem; padding: .55rem .2rem; }
   #anion-charges small { font-size: .8rem; }
+  #anion-charges #polyatomic-compounds tr > :is(th, td):not(.read-down) { grid-column: span 1; }
+  #anion-charges #polyatomic-compounds tr > :nth-child(4):not(.read-down) { grid-column: 1 / -1; }
 }
 @media print {
   #anion-charges {
@@ -125,24 +136,25 @@
     break-after: page;
     print-color-adjust: exact;
   }
-  #anion-charges h3 { margin: .78rem 0 .35rem; font-size: 12pt; }
+  #anion-charges h3 { margin: .55rem 0 .2rem; font-size: 12pt; }
+  #anion-charges .extra-key { margin-top: .15rem; font-size: 8pt; }
   #anion-charges p, #anion-charges .compound-key, #anion-charges .compound-tip {
-    margin-top: .35rem;
+    margin-top: .25rem;
     font-size: 9pt;
-    line-height: 1.35;
+    line-height: 1.25;
   }
-  #anion-charges table { margin-top: .4rem; }
+  #anion-charges .salt-guide p { margin-top: .16rem; }
+  #anion-charges table { margin-top: .25rem; }
   #anion-charges :is(th, td), #anion-charges tbody tr:first-child td {
-    padding: .28rem .12rem;
+    padding: .2rem .12rem;
     font-size: 8.5pt;
   }
   #anion-charges .read-down { width: 4.65rem; font-size: 8pt; padding-left: .25rem; }
   #anion-charges small { margin-top: .1rem; font-size: 7.6pt; }
-  #anion-charges .comparison + .comparison { margin-top: .22rem; padding-top: .22rem; }
+  #anion-charges .comparison + .comparison { margin-top: .16rem; padding-top: .16rem; }
   #anion-charges thead th { background: #e1eaf5 !important; }
   #anion-charges table :is(span, sup, small) { background: transparent !important; }
   #anion-charges .positive, #anion-charges tbody tr:first-child td { color: #006357 !important; }
   #anion-charges :is(.negative, .anion-formula, sup) { color: #983600 !important; }
-  #anion-charges .comparison .neutral-formula { display: block; font-size: 1.05em; }
-  #anion-charges .comparison .neutral-formula::after { content: " ↓"; color: #4a5568; }
+  #anion-charges .comparison-arrow { color: #4a5568 !important; }
 }
