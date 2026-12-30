@@ -13,6 +13,11 @@
   tiers.querySelector('[data-tier="' + tier + '"]').setAttribute("aria-current", "page");
   tiers.hidden = false;
 
+  // Read comparison ions before the study set removes non-core rows.
+  const anionTables = tier === "core" && window.buildAnionTables
+    ? window.buildAnionTables(document.querySelectorAll(".ion-group.anions tr:not(.family) th[scope=row]"))
+    : null;
+
   // Keep one copy of each formula, example and charge across all three study sets.
   if (tier !== "all") {
     const core = tier === "core";
@@ -22,13 +27,15 @@
       ? "Learn these 48 ions by heart. Aim to recall each name, formula and charge as soon as you see it in a redox, stoichiometry or equilibrium problem."
       : "These 92 ions complete the reference beyond the Must-Know Tier. Use the examples to connect them to salts, organic reactions and coordination compounds.";
     document.title = (core ? "Must-Know Tier (High-Frequency Core)" : "Other ions") + " | Chemistry Notes | Palladium";
-    document.querySelectorAll(core ? "tbody tr:not(.family, [data-core])" : "tr[data-core]").forEach(row => row.remove());
+    document.querySelectorAll(core ? ".ion-group tbody tr:not(.family, [data-core])" : ".ion-group tr[data-core]").forEach(row => row.remove());
     if (core) {
       document.body.classList.add("core");
+      lookup.placeholder = "Ion or compound, e.g. H2SO4";
+      lookup.setAttribute("aria-label", "Find an ion by name, formula or example compound formula");
       document.querySelectorAll("[data-core-label]").forEach(cell => { cell.textContent = cell.dataset.coreLabel; });
       // Start with the simple ions before moving on to polyatomic ions.
       document.querySelector("article").prepend(...document.querySelectorAll(".ion-group[id^='monatomic-']"));
-      document.querySelector('.contents a[href="#periodic-table"]').after(...document.querySelectorAll(".contents a[href^='#monatomic-']"));
+      document.querySelector('.contents a[href="#anion-charges"]').after(...document.querySelectorAll(".contents a[href^='#monatomic-']"));
     }
   }
   const groups = [...document.querySelectorAll(".ion-group")];
@@ -49,6 +56,7 @@
   const normal = value => value.normalize("NFKC").toLowerCase().replaceAll("sulph", "sulf")
     .replaceAll("−", "-").replace(/[\s^]/g, "");
 
+  const fromCompound = new Map(Array.from(anionTables?.compounds || [], ([formula, name]) => [normal(formula), name]));
   const ions = [];
   for (const group of groups) {
     const link = document.querySelector('.contents a[href="#' + group.id + '"]');
@@ -91,9 +99,10 @@
     const query = normal(raw);
     const typed = raw.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+$/, "");
     const active = Boolean(query || charge.value);
+    const viaCompound = fromCompound.get(query);
     let matches = 0;
     for (const ion of ions) {
-      let found = ion.words.some(word => word.includes(query));
+      let found = viaCompound ? ion.name === viaCompound : ion.words.some(word => word.includes(query));
       if (/[+-]$/.test(query)) {
         found = query === normal(ion.symbol + ion.suffix)
           && (typed === raw || normal(typed) === normal(ion.symbol));
@@ -114,6 +123,7 @@
       link.hidden = !total;
     }
     document.body.classList.toggle("filtering", active);
+    anionTables?.filter(raw, charge.value);
     updateTable?.(Boolean(query));
     status.textContent = !active ? "" : matches ? matches + " of " + ions.length + " ions" : "No matching ions.";
     reset.hidden = !active;
@@ -132,6 +142,7 @@
     const testing = document.body.classList.toggle("testing");
     hide.querySelector("span").textContent = testing ? "Show charges" : "Hide charges";
     document.querySelector("#hint").hidden = !testing;
+    anionTables?.resetAnswers();
     updateTable?.(Boolean(lookup.value.trim()));
     for (const { row, showAnswer } of ions) {
       if (row.classList.contains("revealed")) showAnswer(false);

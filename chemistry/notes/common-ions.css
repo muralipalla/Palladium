@@ -236,11 +236,11 @@ sup { line-height: 0; color: var(--accent); }
 td:nth-child(3) { color: var(--accent); font-weight: 700; font-size: 1.04rem; }
 td:last-child { color: var(--muted); font-size: .92rem; }
 td button { display: none; }
-.testing tr > :nth-child(4), .testing td span, .testing tr:not(.revealed) sup { display: none; }
-.testing thead th:first-child { width: 47%; }
-.testing thead th:nth-child(2) { width: 33%; }
-.testing thead th:nth-child(3) { width: 20%; }
-.testing td button {
+.testing .ion-group tr > :nth-child(4), .testing .ion-group td span, .testing .ion-group tr:not(.revealed) sup { display: none; }
+.testing .ion-group thead th:first-child { width: 47%; }
+.testing .ion-group thead th:nth-child(2) { width: 33%; }
+.testing .ion-group thead th:nth-child(3) { width: 20%; }
+.testing .ion-group td button {
   display: flex;
   width: 2.8rem;
   min-height: 2.25rem;
@@ -364,7 +364,7 @@ footer > a { display: inline-block; margin-top: 1rem; }
   .intro, .layout, .testing .tip, .filtering .tip { display: block; padding: 0; margin: 0; }
   .intro { margin-bottom: 1rem; }
   h1 { font-size: 24pt; margin: .2rem 0; }
-  h1 em, .testing tr:not(.revealed) sup, .testing td span { display: inline; }
+  h1 em, .testing .ion-group :is(tr:not(.revealed) sup, td span) { display: inline; }
   .intro p:last-child, p, .words, #mnemonics .phrase, #mnemonics .ladder { font-size: 10pt; max-width: none; }
   section:not([hidden]) ~ section { margin-top: 1rem; }
   section h2 { font-size: 17pt; }
@@ -372,17 +372,17 @@ footer > a { display: inline-block; margin-top: 1rem; }
   h2, h3, .tip, .family, thead { break-after: avoid; }
   tr, .words { break-inside: avoid; }
   table { margin-top: .5rem; border-radius: 0; overflow: visible; line-height: 1.35; }
-  .testing tr > :nth-child(4) { display: table-cell; }
+  .testing .ion-group tr > :nth-child(4) { display: table-cell; }
   table tr > :is(th, td):nth-child(n) { padding: .19rem .35rem; font-size: 9pt; border-top: 1px solid #b6b6b6; }
-  table thead tr th:first-child { width: 28% !important; }
-  table thead tr th:nth-child(2) { width: 20% !important; }
-  table thead tr th:nth-child(3) { width: 10% !important; }
+  .ion-group table thead tr th:first-child { width: 28% !important; }
+  .ion-group table thead tr th:nth-child(2) { width: 20% !important; }
+  .ion-group table thead tr th:nth-child(3) { width: 10% !important; }
   .family th { font-style: italic; }
   .core h1 em { display: inline; }
   .core h1 em::before { content: "("; }
   .core h1 em::after { content: ")"; }
-  .core table thead tr th:first-child { width: 21% !important; }
-  .core table thead tr th:nth-child(2) { width: 15% !important; }
+  .core .ion-group table thead tr th:first-child { width: 21% !important; }
+  .core .ion-group table thead tr th:nth-child(2) { width: 15% !important; }
   .core:not(.filtering) table tr > :is(th, td):nth-child(n) { padding-block: .12rem; line-height: 1.25; }
   .core:not(.filtering) #polyatomic-cations { break-before: page; margin-top: 0; }
   #mnemonics { break-before: page; padding-top: 0; }

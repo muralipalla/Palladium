@@ -17,6 +17,7 @@ for (const tab of ["modules", "concepts", "quizzes"]) {
 }
 assert.ok(read(notes).includes('href="notes/common-ions.html"'));
 assert.ok(read(notes).includes('href="notes/common-ions.html?tier=core"'));
+assert.ok(read(notes).includes('href="notes/common-ions.html?tier=core#anion-charges"'));
 assert.ok(html.includes('href="../notes.html"'));
 for (const route of [notes, article]) {
   assert.ok(sitemap.includes(`/${route}</loc>`), route);
@@ -75,6 +76,35 @@ for (const [tier, size] of Object.entries({ core: core.size, other: ions.size - 
   assert.match(html, new RegExp(`data-tier="${tier}">[^<]+<small>${size}</small>`));
 }
 
+assert.match(html, /\bid="anion-charges"/);
+assert.match(html, /<script\b[^>]*\bsrc="anion-charges\.js(?:\?[^"]*)?"/);
+const data = read("chemistry/notes/anion-charges.js").match(/const families\s*=\s*(\[[\s\S]*?\]);/);
+assert.ok(data, "Compound tables are missing");
+const families = JSON.parse(data[1]);
+assert.equal(families[0][0], "starting-compounds");
+assert.deepEqual(families[0][2].map(column => column[0]), [
+  "H₂|SO₄", "H₃|PO₄", "H₂|CO₃", "K|CN", "K|MnO₄", "CH₃COO|Na"
+], "Starting compounds and their ion boundaries");
+const missingAnions = new Set([...core].filter(key => key.includes("−")));
+for (const [id, , columns] of families) {
+  assert.ok(html.includes(`id="${id}"`), `Missing table container: ${id}`);
+  for (const [source, , ...variations] of columns) {
+    for (const formula of [source, ...variations]) {
+      // These neutral formulas pair one anion with one or more +1 ions.
+      const parts = formula.split("|");
+      assert.equal(parts.length, 2, formula);
+      if (parts[1] === "Na") parts.reverse();
+      const [positive, anion] = parts;
+      const match = positive.match(/^(H|Li|Na|K)([₂₃]?)$/);
+      assert.ok(match && ions.has(match[1] + "+1"), `Unknown positive part: ${formula}`);
+      const key = anion + "−" + (match[2].normalize("NFKC") || "1");
+      assert.ok(ions.has(key), `No balancing anion ${key} for ${formula}`);
+      missingAnions.delete(key);
+    }
+  }
+}
+assert.equal(missingAnions.size, 0, `No compound for: ${[...missingAnions]}`);
+
 assert.match(html, /<script\b[^>]*\bsrc="\.\.\/periodic-energy\/energy-data\.js(?:\?[^"]*)?"/);
 assert.match(html, /\bid="periodic-table"/);
 const browser = {};
@@ -104,4 +134,4 @@ for (const [key, name] of Object.entries({
 })) {
   assert.ok(ions.get(key)?.startsWith(name), `Expected ${name} for ${key}, found ${ions.get(key)}`);
 }
-console.log(`Validated ${core.size} must-know and ${ions.size - core.size} other ions in four groups and Chemistry Notes navigation.`);
+console.log(`Validated ${core.size} must-know and ${ions.size - core.size} other ions, compound tables and Chemistry Notes navigation.`);
