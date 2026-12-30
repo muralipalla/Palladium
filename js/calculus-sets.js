@@ -1,9 +1,6 @@
 window.CalculusSets = (() => {
   "use strict";
-  const tracks = {
-    derivatives: { title: "Derivatives", grades: window.CalculusDerivatives },
-    integration: { title: "Integration", grades: window.CalculusIntegration }
-  };
+  const tracks = window.CalculusTracks;
   const grades = new Map();
   for (const [track, { grades: list }] of Object.entries(tracks)) {
     for (const grade of list) {
