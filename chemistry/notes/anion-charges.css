@@ -98,6 +98,9 @@
     grid-column: auto;
     border-top: 1px solid var(--line);
   }
+  /* Keep the equal-charge pairs on the same line. */
+  #monatomic-compounds table { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #monatomic-compounds tr > :is(th, td):not(.read-down) { grid-row: var(--pair-row); }
   #anion-charges tbody tr:nth-child(2) td { background: #112744; }
   #anion-charges tbody tr:nth-child(3) td::before {
     content: "Variations";
@@ -112,10 +115,6 @@
   #anion-charges tr > :is(th, td):not(.read-down) { grid-row: var(--pair-row); }
   #anion-charges :is(th, td) { font-size: .89rem; padding: .55rem .2rem; }
   #anion-charges small { font-size: .8rem; }
-  #anion-charges #monatomic-compounds table { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  #anion-charges #monatomic-compounds tr > td,
-  #anion-charges #monatomic-compounds tr > th { grid-row: var(--triple-row); }
-  #anion-charges #monatomic-compounds tbody tr:first-child td { font-size: .8rem; }
 }
 @media print {
   #anion-charges {
@@ -146,5 +145,4 @@
   #anion-charges :is(.negative, .anion-formula, sup) { color: #983600 !important; }
   #anion-charges .comparison .neutral-formula { display: block; font-size: 1.05em; }
   #anion-charges .comparison .neutral-formula::after { content: " ↓"; color: #4a5568; }
-  #anion-charges #monatomic-compounds tbody tr:first-child td { font-size: 7.5pt; }
 }

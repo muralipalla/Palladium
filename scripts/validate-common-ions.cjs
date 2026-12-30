@@ -81,10 +81,13 @@ assert.match(html, /<script\b[^>]*\bsrc="anion-charges\.js(?:\?[^"]*)?"/);
 const data = read("chemistry/notes/anion-charges.js").match(/const families\s*=\s*(\[[\s\S]*?\]);/);
 assert.ok(data, "Compound tables are missing");
 const families = JSON.parse(data[1]);
-assert.equal(families[0][0], "starting-compounds");
-assert.deepEqual(families[0][2].map(column => column[0]), [
-  "H₂|SO₄", "H₃|PO₄", "H₂|CO₃", "K|CN", "K|MnO₄", "CH₃COO|Na"
-], "Starting compounds and their ion boundaries");
+assert.deepEqual(families.map(([id, , columns]) => [id, columns.map(column => column[0])]), [
+  ["starting-compounds", ["H₂|SO₄", "H₃|PO₄", "H₂|CO₃", "H|NO₃", "H₂|C₂O₄", "H|Cl"]],
+  ["polyatomic-compounds", ["K|CN", "K|MnO₄", "CH₃COO|Na", "K₂|Cr₂O₇", "Na|ClO", "Na|ClO₃"]],
+  ["monatomic-compounds", ["Na|H", "Na|OH", "Na₂|O", "Na₂|S", "Li₃|N", "Na₃|P"]]
+], "Compound table headers and ion boundaries");
+const hydrogenHalides = families[0][2].find(([source]) => source === "H|Cl");
+assert.deepEqual(hydrogenHalides.slice(2), ["H|F", "H|Br", "H|I"], "Hydrogen halides under HCl");
 const missingAnions = new Set([...core].filter(key => key.includes("−")));
 for (const [id, , columns] of families) {
   assert.ok(html.includes(`id="${id}"`), `Missing table container: ${id}`);
@@ -95,6 +98,9 @@ for (const [id, , columns] of families) {
       assert.equal(parts.length, 2, formula);
       if (parts[1] === "Na") parts.reverse();
       const [positive, anion] = parts;
+      if (["F", "Cl", "Br", "I"].includes(anion)) {
+        assert.equal(positive, "H", `Unexpected metal halide: ${formula}`);
+      }
       const match = positive.match(/^(H|Li|Na|K)([₂₃]?)$/);
       assert.ok(match && ions.has(match[1] + "+1"), `Unknown positive part: ${formula}`);
       const key = anion + "−" + (match[2].normalize("NFKC") || "1");
