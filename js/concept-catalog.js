@@ -10,6 +10,7 @@ const sectionPages = new Map([
 
 // Terms used by students that do not always appear in a catalogue heading.
 const aliases = {
+  "chemistry/notes/common-ions.html": "ion ionic charges formula chart monoatomic class 12 JEE salt analysis ammonium nitrate sulphate sulfate phosphate carbonate permanganate",
   "simulations/Mechanics/measurement_lab.html": "measurement lab vernier calipers micrometer pitch circular scale least count precision zero correction",
   "chemistry/molecule-builder/index.html": "organic nomenclature draw bond line skeleton canvas IUPAC alkane alkene alkyne double triple bond benzene cycloalkane",
   "simulations/Atom/bohr_model.html": "Balmer Rydberg H-alpha absorption emission spectrum energy levels photon spectral lines red line",
@@ -144,8 +145,8 @@ export async function loadCatalog() {
       entries.push(entry);
       if (role === "modules" || role === "quizzes") {
         collections.push(readCollection(entry.href, subject, role === "modules" ? "Interactive module" : "Quiz"));
-      } else if (role === "concepts") {
-        collections.push(readCollection(entry.href, subject, "Concept notes"));
+      } else if (role === "concepts" || role === "notes") {
+        collections.push(readCollection(entry.href, subject, role === "notes" ? "Notes" : "Concept notes"));
       } else if (role === "curriculum") {
         collections.push(readCurriculum(entry.href, subject));
       } else if (role === "pyqs") {
