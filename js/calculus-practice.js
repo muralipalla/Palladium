@@ -36,6 +36,9 @@
 
   function catalog(track) {
     show("catalog");
+    const notes = document.querySelector(".notes-link");
+    notes.textContent = "Calculus notes ↗";
+    notes.hash = track === "mixed" ? "calculus" : tracks[track].grades[0].id;
     document.title = "Graded Calculus Practice | Palladium";
     document.querySelectorAll(".track-nav a").forEach(link => {
       if (link.hash === "#" + track) link.setAttribute("aria-current", "page");
@@ -46,7 +49,7 @@
     if (track === "mixed") return;
 
     const group = tracks[track];
-    get("trackName").textContent = group.title + " · 12 grades";
+    get("trackName").textContent = group.title + " · " + group.grades.length + " grades";
     let completed = 0;
     get("gradeList").replaceChildren(...group.grades.map(entry => {
       const card = element("a", "grade");
@@ -63,7 +66,7 @@
       card.append(badge, copy);
       return card;
     }));
-    get("trackScore").textContent = completed ? `${completed} of 12 attempted on this device` : "24 questions per grade";
+    get("trackScore").textContent = completed ? `${completed} of ${group.grades.length} attempted on this device` : "24 questions per grade";
   }
 
   function setupMix() {
@@ -73,8 +76,16 @@
       const toggle = element("button", "text-btn", "Clear");
       toggle.type = "button";
       toggle.onclick = () => toggleGroup(group);
-      heading.append(toggle);
-      group.append(heading);
+      const only = element("button", "text-btn", "Only this topic");
+      only.type = "button";
+      only.setAttribute("aria-label", "Select only " + track.title);
+      only.onclick = () => {
+        get("mixOptions").querySelectorAll("input").forEach(input => { input.checked = group.contains(input); });
+        update();
+      };
+      const controls = element("div", "mix-controls");
+      controls.append(toggle, only);
+      group.append(heading, controls);
       for (const entry of track.grades) {
         const row = element("label");
         const input = element("input");
@@ -95,7 +106,11 @@
     }
 
     function update() {
-      const count = selected().length;
+      const ids = selected();
+      const count = ids.length;
+      const capacity = available(ids);
+      for (const option of get("size").options) option.disabled = Number(option.value) > capacity;
+      if (count && Number(get("size").value) > capacity) get("size").value = String(capacity);
       get("mixCount").textContent = count === 0 ? "Select at least one grade" :
         `${count} grade${count === 1 ? "" : "s"} selected`;
       get("mix").querySelector("[type=submit]").disabled = !count;
@@ -117,11 +132,18 @@
     return update;
   }
 
+  function available(ids) {
+    return ids.reduce((sum, id) => sum + grades.get(id).questions.length, 0);
+  }
+
   function start(questions, retry = false) {
     items = prepare(questions);
     active = true;
     retrying = retry;
     const title = grade ? grade.title : "Mixed practice";
+    const notes = document.querySelector(".notes-link");
+    notes.textContent = grade ? "Notes for this grade ↗" : "Calculus notes ↗";
+    notes.hash = grade?.id || "calculus";
     get("mode").textContent = (grade ? label(grade) : "Calculus") + (retry ? " · Retry" : "");
     get("skill").textContent = title;
     document.title = title + " | Calculus | Palladium";
@@ -141,12 +163,22 @@
     display(0);
   }
 
-  function prompt(q, worksheet = false) {
+  function prompt(q, context = "question") {
     const block = element("div", "expression");
-    const tex = q.gradeId.startsWith("d")
-      ? (worksheet ? String.raw`\frac{d}{dx}\left[${q.tex}\right]` : "f(x)=" + q.tex)
-      : String.raw`\int\! \left(${q.tex}\right)\,dx`;
-    block.append(formula(tex, true));
+    if (q.instruction && context !== "question") block.append(prose("p", q.instruction, "task-text"));
+    let tex = q.tex;
+    if (q.gradeId.startsWith("d")) {
+      tex = context === "worksheet" ? String.raw`\frac{d}{dx}\left[${q.tex}\right]` : "f(x)=" + q.tex;
+    } else if (q.gradeId.startsWith("i")) {
+      tex = String.raw`\int\! \left(${q.tex}\right)\,dx`;
+    }
+    if (q.instruction && /,\\q?quad\b/.test(tex)) {
+      // Let separate givens wrap on small screens without shrinking the whole line.
+      const givens = element("div", "givens");
+      const parts = tex.split(/,\\q?quad\b\s*/);
+      parts.forEach((part, i) => givens.append(formula(part + (i < parts.length - 1 ? "," : ""), true)));
+      block.append(givens);
+    } else if (tex) block.append(formula(tex, true));
     if (q.domain) block.append(prose("p", String.raw`For \(${q.domain}\)`, "domain"));
     return block;
   }
@@ -192,8 +224,10 @@
     const { q } = item;
     const skill = grades.get(q.gradeId);
     get("progress").textContent = `Question ${index + 1} of ${items.length}`;
-    get("instruction").textContent = skill.track === "derivatives"
-      ? "Find the derivative with respect to x." : "Find the indefinite integral.";
+    const instruction = q.instruction || (skill.track === "derivatives"
+      ? "Find the derivative with respect to x." : "Find the indefinite integral.");
+    get("instruction").classList.toggle("long", instruction.length > 70);
+    get("instruction").replaceChildren(prose("span", instruction));
     get("problem").replaceChildren(prompt(q));
     get("answers").replaceChildren(...item.order.map((choice, i) => {
       const button = element("button", "choice");
@@ -228,6 +262,7 @@
     panel.hidden = false;
     panel.replaceChildren(element("strong", correct ? "good" : "bad",
       correct ? "Correct" : "The correct answer is " + letter + "."), solution(item));
+    if (item.q.graph) panel.append(CalculusGraphs.figure(item.q));
   }
 
   function submit() {
@@ -301,9 +336,15 @@
     const status = correct ? "Correct" : answer === null ? "Unanswered" : "Incorrect";
     const head = element("div", "row-head");
     head.append(element("strong", correct ? "good" : "bad", `${i + 1}. ${status}`), notesLink(q.gradeId));
-    card.append(head, element("p", "fine", label(grades.get(q.gradeId)) + " · " + grades.get(q.gradeId).title), prompt(q));
+    card.append(head, element("p", "fine", label(grades.get(q.gradeId)) + " · " + grades.get(q.gradeId).title), prompt(q, "review"));
     if (answer !== null && !correct) card.append(prose("p", String.raw`Your answer was \(${q.options[answer]}\).`, "bad"));
     card.append(prose("p", String.raw`Correct answer · ${letters[item.order.indexOf(0)]}  \(${q.options[0]}\)`, "good"), solution(item));
+    if (q.graph) {
+      const details = element("details");
+      details.append(element("summary", "", "View graph"));
+      details.addEventListener("toggle", () => details.append(CalculusGraphs.figure(q)), { once: true });
+      card.append(details);
+    }
     return card;
   }
 
@@ -313,10 +354,10 @@
     const sheet = get("printout");
     sheet.replaceChildren(element("h1", "", get("mode").textContent + " · " + get("skill").textContent));
     sheet.append(element("p", "", key ? "Worked solutions" : "Name _____________________   Date __________    Marks _____ / " + items.length),
-      element("p", "", "Differentiate or integrate with respect to x. Use radians and give a constant of integration where appropriate."));
+      element("p", "", "Show your working. Use radians unless stated otherwise. Include a constant of integration only for indefinite integrals."));
     items.forEach((item, i) => {
       const row = element("article");
-      row.append(element("strong", "", i + 1 + "."), prompt(item.q, true));
+      row.append(element("strong", "", i + 1 + "."), prompt(item.q, "worksheet"));
       if (key) row.append(solution(item));
       sheet.append(row);
     });
@@ -336,14 +377,14 @@
     grade = grades.get(hash);
     if (grade) return start(grade.questions);
     const [type, size, ...ids] = hash.split("-");
-    if (type === "mix" && ids.length && ids.every(id => grades.has(id)) &&
+    if (type === "mix" && ids.length && ids.every(id => grades.has(id)) && available([...new Set(ids)]) >= Number(size) &&
         [...get("size").options].some(option => option.value === size)) {
       get("size").value = size;
       get("mixOptions").querySelectorAll("input").forEach(input => { input.checked = ids.includes(input.value); });
       updateMix();
       return start(mix(ids, Number(size)));
     }
-    catalog(hash === "mixed" || hash === "integration" ? hash : "derivatives");
+    catalog(hash === "mixed" || Object.hasOwn(tracks, hash) ? hash : "derivatives");
   }
 
   const updateMix = setupMix();

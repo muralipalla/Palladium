@@ -53,10 +53,13 @@ async function readCollection(page, subject, kind) {
   return Array.from(doc.querySelectorAll(".collection-link"), link => linkedEntry(link, page, subject, kind));
 }
 
-// The notes and grade headings are built from local data rather than static links.
+// Load the same topic and grade lists as the notes and practice pages.
 async function readMathStudy() {
   await Promise.all([
-    import("../mathematics/formulas.js"),
+    import("../mathematics/formulas.js?v=2"),
+    import("./calculus-tracks.js"),
+    import("../assets/data/question_banks/maths_derivative_applications.js"),
+    import("../assets/data/question_banks/maths_definite_integrals.js"),
     import("../assets/data/question_banks/maths_derivatives.js"),
     import("../assets/data/question_banks/maths_integration.js")
   ]);
@@ -67,13 +70,14 @@ async function readMathStudy() {
     description: topic.entries.map(entry => entry.label).join(" · "),
     keywords: "formulas formulae identities"
   })));
-  for (const grade of [...window.CalculusDerivatives, ...window.CalculusIntegration]) {
-    const track = grade.id.startsWith("d") ? "Derivatives" : "Integration";
-    entries.push({
-      href: new URL("quizzes/calculus_practice.html#" + grade.id, root).href,
-      title: grade.title, subject, kind: "Quiz", context: track + " · Grade " + grade.id.slice(1),
-      description: grade.goal, keywords: "calculus practice exercises " + (track === "Derivatives" ? "differentiation" : "integrals")
-    });
+  for (const track of Object.values(window.CalculusTracks)) {
+    for (const grade of track.grades) {
+      entries.push({
+        href: new URL("quizzes/calculus_practice.html#" + grade.id, root).href,
+        title: grade.title, subject, kind: "Quiz", context: track.title + " · Grade " + grade.id.slice(1),
+        description: grade.goal, keywords: "calculus practice exercises " + track.keywords
+      });
+    }
   }
   return entries;
 }

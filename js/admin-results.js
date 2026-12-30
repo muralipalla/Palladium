@@ -59,7 +59,9 @@
     "geometric-progressions-v1": "Geometric Progressions · 10 marks",
     "calculus-domain-range-v1": "Calculus · Domain and Range",
     "calculus-derivatives-v1": "Calculus · Derivatives",
+    "calculus-applications-v1": "Calculus · Applications of derivatives",
     "calculus-integration-v1": "Calculus · Integration",
+    "calculus-definite-integrals-v1": "Calculus · Definite integrals",
     "calculus-mixed-v1": "Calculus · Mixed practice",
     "calculus-inverse-functions-v1": "Calculus · Inverse Functions",
     "calculus-functional-equations-v1": "Calculus · Functional Equations"

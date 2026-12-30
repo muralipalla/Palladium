@@ -3,6 +3,8 @@
 
   const { element, formula, prose } = MathDisplay;
   const notes = window.MathematicsNotes;
+  const tracks = Object.values(window.CalculusTracks);
+  const trackFor = id => tracks.find(track => id?.startsWith(track.prefix));
   const find = id => document.getElementById(id);
   const search = find("search");
   const categories = document.querySelectorAll(".note-categories a");
@@ -28,13 +30,15 @@
     return value.toLowerCase().replaceAll("∫", " integral ").replace(/[^a-z0-9]+/g, " ").trim();
   }
 
-  const topics = notes.flatMap(group => group.topics.map(topic => ({
-    ...topic, group,
-    keywords: normalise([group.title, topic.id, topic.title, topic.intro,
-      topic.grades?.some(id => id.startsWith("i")) ? "integrals integration antiderivatives" : "",
-      topic.grades?.some(id => id.startsWith("d")) ? "derivatives differentiation differentiate" : "",
-      ...topic.entries.flatMap(entry => [entry.label, entry.tex])].join(" "))
-  })));
+  const topics = notes.flatMap(group => group.topics.map(topic => {
+    const track = topic.id === "implicit-parametric" ? window.CalculusTracks.derivatives : trackFor(topic.grades?.[0]);
+    const section = track?.title || (group.id === "calculus" ? "Foundations" : group.title);
+    return {
+      ...topic, group, section,
+      keywords: normalise([group.title, section, track?.keywords, topic.id, topic.title, topic.intro,
+        ...topic.entries.flatMap(entry => [entry.label, entry.tex])].join(" "))
+    };
+  }));
 
   function practiceLink(text, href) {
     const link = element("a", "study-link", text);
@@ -52,7 +56,7 @@
     anchor.href = "#" + topic.id;
     anchor.setAttribute("aria-label", "Link to " + topic.title);
     heading.append(" ", anchor);
-    card.append(element("div", "kicker", topic.group.title), heading, prose("p", topic.intro, "intro"));
+    card.append(element("div", "kicker", topic.section), heading, prose("p", topic.intro, "intro"));
     const list = element("dl", "formulas");
     for (const { label, tex } of topic.entries) {
       const row = element("div");
@@ -68,7 +72,7 @@
     if (topic.grades?.length) {
       const links = element("div", "actions");
       for (const grade of topic.grades) {
-        const name = grade.startsWith("d") ? "Derivatives" : "Integration";
+        const name = trackFor(grade).title;
         links.append(practiceLink(`${name} · Grade ${grade.slice(1)} →`, "calculus_practice.html#" + grade));
       }
       card.append(links);
@@ -86,8 +90,10 @@
     const target = topics.find(t => t.id === hash || t.grades?.includes(hash));
     const section = target?.group || notes.find(group => group.id === hash) || notes[0];
     const query = normalise(search.value);
+    // A search for definite integrals should not also select every indefinite integral.
+    const terms = query.split(" ").map(term => term === "definite" ? " definite" : term);
     visible = topics.filter(topic => query
-      ? query.split(" ").every(term => topic.keywords.includes(term))
+      ? terms.every(term => topic.keywords.includes(term))
       : topic.group === section);
     for (const link of categories) {
       if (!query && link.hash === "#" + section.id) link.setAttribute("aria-current", "true");
@@ -104,11 +110,18 @@
     const top = element("a", "study-link", "↑ Back to all notes");
     top.href = "#top";
     contents.append(top);
+    let options = jump;
     for (const topic of visible) {
+      if ((query || topic.group.id === "calculus") && options.label !== topic.section) {
+        contents.append(element("h3", "", topic.section));
+        options = element("optgroup");
+        options.label = topic.section;
+        jump.append(options);
+      }
       const link = element("a", "", topic.title);
       link.href = "#" + topic.id;
       contents.append(link);
-      jump.add(new Option(topic.title, topic.id));
+      options.append(new Option(topic.title, topic.id));
     }
     if (!query && section.id !== "calculus") {
       const path = section.id === "algebra" ? "maths_skill_builders.html#algebra" : "trigonometry_skill_builder.html";

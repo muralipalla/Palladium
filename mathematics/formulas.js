@@ -419,6 +419,131 @@
           example: t`When \(x=t^2\) and \(y=t^3\), the slope is \(3t^2/(2t)=3t/2\) for \(t\ne0\). At \(t=2\), the slope is 3.`
         },
         {
+          id: "instantaneous-rate",
+          title: "Instantaneous rate of change",
+          intro: "Differentiate the formula first, then substitute the given time. State the rate in units of the quantity per unit of time.",
+          entries: [
+            formula("Average rate over h ≠ 0", t`\frac{Q(t+h)-Q(t)}{h}`),
+            formula("Instantaneous rate", t`Q'(t)=\lim_{h\to0}\frac{Q(t+h)-Q(t)}h`),
+            formula("Velocity from position", t`v(t)=s'(t)`),
+            formula("Speed and acceleration", t`\text{speed}=|v(t)|,\quad a(t)=v'(t)`)
+          ],
+          example: t`A particle’s position is \(s(t)=t^2-6t\) metres with \(t\) in seconds. Then \(v(t)=2t-6\). At 2 seconds its velocity is \(-2\) m/s and its speed is 2 m/s.`,
+          grades: ["a1"]
+        },
+        {
+          id: "related-rates",
+          title: "Related rates",
+          intro: "Write an equation connecting the changing quantities. Differentiate with respect to time before substituting the measurements at that instant. Use a negative rate for a shrinking length.",
+          entries: [
+            formula("Chain rule for a changing radius", t`\frac{dA}{dt}=\frac{dA}{dr}\frac{dr}{dt}`),
+            formula("Area of a circle", t`A=\pi r^2,\quad \frac{dA}{dt}=2\pi r\frac{dr}{dt}`),
+            formula("Volume of a sphere", t`V=\frac43\pi r^3,\quad \frac{dV}{dt}=4\pi r^2\frac{dr}{dt}`),
+            formula("Legs x, y of a right triangle with fixed hypotenuse", t`x\frac{dx}{dt}+y\frac{dy}{dt}=0`)
+          ],
+          example: t`A circular ripple’s radius grows at 3 cm/s. When \(r=4\) cm, its area grows at \(2\pi(4)(3)=24\pi\) cm²/s.`,
+          grades: ["a2"]
+        },
+        {
+          id: "tangents-normals",
+          title: "Tangent and normal lines",
+          intro: t`Both lines pass through \((a,f(a))\). The tangent has slope \(m=f'(a)\). The normal is perpendicular to the tangent.`,
+          entries: [
+            formula("Tangent", t`y-f(a)=m(x-a)`),
+            formula("Normal when m ≠ 0", t`y-f(a)=-\frac1m(x-a)`),
+            formula("Horizontal tangent when m = 0", t`y=f(a)`),
+            formula("Vertical normal when m = 0", t`x=a`)
+          ],
+          example: t`For \(y=x^2\) at \((1,1)\), the tangent slope is \(2(1)=2\). The tangent is \(y-1=2(x-1)\) and the normal is \(y-1=-\tfrac12(x-1)\).`,
+          grades: ["a3", "a4"]
+        },
+        {
+          id: "linear-approximation",
+          title: "Linear approximation and differentials",
+          intro: t`Choose a nearby point \(a\) where \(f(a)\) and \(f'(a)\) are easy to find. Use the tangent line to estimate the value a small distance \(h\) away.`,
+          entries: [
+            formula("Actual change", t`\Delta y=f(a+h)-f(a)`),
+            formula("Differential for dx = h", t`dy=f'(a)h\approx\Delta y`),
+            formula("Approximate value", t`f(a+h)\approx f(a)+hf'(a)`)
+          ],
+          example: t`To estimate \(\sqrt{25.2}\), take \(f(x)=\sqrt x\), \(a=25\) and \(h=0.2\). Since \(f'(25)=1/10\), the estimate is \(5+0.2/10=5.02\).`,
+          grades: ["a5"]
+        },
+        {
+          id: "increasing-decreasing",
+          title: "Increasing, decreasing and stationary points",
+          intro: t`Split the domain at breaks and at points where \(f'\) vanishes or is undefined. Test the sign of \(f'\) on each open interval. To find a stationary point, solve \(f'(c)=0\) and evaluate \(f(c)\).`,
+          entries: [
+            formula("Strictly increasing if", t`f'(x)>0\quad\text{throughout the interval}`),
+            formula("Strictly decreasing if", t`f'(x)<0\quad\text{throughout the interval}`),
+            formula("Stationary point", t`(c,f(c))\quad\text{where } f'(c)=0`)
+          ],
+          example: t`For \(f(x)=x^3-3x\), \(f'(x)=3(x-1)(x+1)\). The stationary points are \((-1,2)\) and \((1,-2)\). The function increases on \((-\infty,-1)\) and \((1,\infty)\), and decreases on \((-1,1)\).`,
+          grades: ["a6", "a7"]
+        },
+        {
+          id: "first-derivative-test",
+          title: "First derivative sign test",
+          intro: t`At an interior point \(c\) where \(f\) is continuous, compare the signs of \(f'\) immediately to the left and right. This test also works at a sharp corner.`,
+          entries: [
+            formula("Local maximum", t`f'\colon +\ \longrightarrow\ -`),
+            formula("Local minimum", t`f'\colon -\ \longrightarrow\ +`),
+            formula("Neither maximum nor minimum", t`f'\colon +\ \longrightarrow\ +\quad\text{or}\quad -\ \longrightarrow\ -`)
+          ],
+          example: t`For \(f(x)=x^3\), \(f'(0)=0\) but \(3x^2\) is positive on both sides of 0. The curve keeps rising through the stationary point \((0,0)\).`,
+          grades: ["a8"]
+        },
+        {
+          id: "second-derivative-test",
+          title: "Second derivative test",
+          intro: t`First check that \(f'(c)=0\). If the second derivative at \(c\) vanishes or does not exist, check how \(f'\) changes sign instead.`,
+          entries: [
+            formula("Local minimum at c", t`f'(c)=0,\quad f''(c)>0`),
+            formula("Local maximum at c", t`f'(c)=0,\quad f''(c)<0`),
+            formula("Inconclusive", t`f'(c)=0,\quad f''(c)=0`)
+          ],
+          example: t`For \(f(x)=x^3-12x\), \(f'(x)=3x^2-12=0\) at \(x=\pm2\). Since \(f''(x)=6x\), the point \((-2,16)\) is a local maximum and \((2,-16)\) is a local minimum.`,
+          grades: ["a9"]
+        },
+        {
+          id: "absolute-extrema",
+          title: "Absolute extrema on a closed interval",
+          intro: t`A continuous function on \([a,b]\) attains a maximum and a minimum. Compare the function values at both endpoints and every interior critical point, including corners.`,
+          entries: [
+            formula("Endpoints", t`x=a,\quad x=b`),
+            formula("Interior candidates, a < c < b", t`f'(c)=0\quad\text{or}\quad f'(c)\text{ is undefined}`),
+            formula("Example with one interior candidate", t`\max_{a\le x\le b}f(x)=\max\{f(a),f(c),f(b)\}`)
+          ],
+          example: t`On \([0,5]\), \(f(x)=x^2-4x+3\) has \(f'(x)=2x-4\), so check \(0,2,5\). The values are \(3,-1,8\). The absolute minimum is \(-1\) at 2 and the absolute maximum is 8 at 5.`,
+          grades: ["a10"]
+        },
+        {
+          id: "geometric-optimisation",
+          title: "Geometric optimisation",
+          intro: "Use the fixed length, area or volume to express the quantity you want to optimise in one variable. Find the feasible interval and check where the largest or smallest value occurs.",
+          entries: [
+            formula("Rectangle with fixed perimeter P", t`y=\frac P2-x,\quad 0<x<\frac P2`),
+            formula("Area in one variable", t`A(x)=x\left(\frac P2-x\right)`),
+            formula("Closed cylinder with fixed volume V", t`h=\frac V{\pi r^2},\quad r>0`),
+            formula("Total surface area", t`S(r)=2\pi r^2+\frac{2V}r`)
+          ],
+          example: t`A rectangle has perimeter 24 m. Its area is \(A(x)=x(12-x)\). The derivative \(12-2x\) changes from positive to negative at \(x=6\), so a 6 m square gives the maximum area of 36 m².`,
+          grades: ["a11"]
+        },
+        {
+          id: "profit-optimisation",
+          title: "Revenue, cost and optimal output",
+          intro: t`Let \(q\) be output and \(p(q)\) the selling price per unit. Check critical points and feasible endpoints. For whole units, compare the neighbouring feasible integers too.`,
+          entries: [
+            formula("Revenue", t`R(q)=q\,p(q)`),
+            formula("Profit after cost", t`P(q)=R(q)-C(q)`),
+            formula("Marginal profit", t`P'(q)=R'(q)-C'(q)`),
+            formula("Stationary profit", t`P'(q)=0\iff R'(q)=C'(q)`)
+          ],
+          example: t`For \(0\le q\le20\), let \(p(q)=20-q\) and \(C(q)=4q+12\). Profit is \(16q-q^2-12\). Its derivative \(16-2q\) changes from positive to negative at 8 units, giving maximum profit \(P(8)=52\).`,
+          grades: ["a12"]
+        },
+        {
           id: "power-integrals",
           title: "Antiderivatives of powers and sums",
           intro: t`An antiderivative \(F\) satisfies \(F'=f\). Add an arbitrary constant \(C\) once per indefinite integral, on each interval of definition. Check by differentiating.`,
@@ -556,18 +681,145 @@
         },
         {
           id: "definite-integrals",
-          title: "Definite integrals and area",
-          intro: t`For continuous \(f\) with \(F'=f\), subtract the value of \(F\) at the lower limit from its value at the upper limit. For geometric area, split at sign changes.`,
+          title: "Definite integrals and the fundamental theorem",
+          intro: t`For continuous \(f\) with \(F'=f\), use the given antiderivative \(F\) at both limits. Subtract the entire lower-limit value. Any constant of integration cancels.`,
           entries: [
-            formula("Fundamental theorem", t`\int_a^b f(x)\,dx=F(b)-F(a)`),
-            formula("Variable upper limit", t`\frac d{dx}\int_a^x f(t)\,dt=f(x)`),
-            formula("Reversing limits", t`\int_a^b f(x)\,dx=-\int_b^a f(x)\,dx`),
-            formula("Splitting at c", t`\int_a^b f\,dx=\int_a^c f\,dx+\int_c^b f\,dx`),
-            formula("Even function", t`\int_{-a}^a f(x)\,dx=2\int_0^a f(x)\,dx`),
-            formula("Odd function", t`\int_{-a}^a f(x)\,dx=0`),
-            formula("Area between curves, a < b", t`A=\int_a^b |f(x)-g(x)|\,dx`)
+            formula("Evaluate the antiderivative", t`\int_a^b f(x)\,dx=\big[F(x)\big]_a^b`),
+            formula("Upper value minus lower value", t`\big[F(x)\big]_a^b=F(b)-F(a)`),
+            formula("Net change", t`\int_a^b F'(x)\,dx=F(b)-F(a)`)
           ],
-          example: t`On \([-1,1]\), the odd function \(f(x)=x\) gives a signed integral of 0. The area between the line and the axis is \(2\int_0^1 x\,dx=1\).`
+          example: t`Suppose \(F(x)=x^3+2x\) is a primitive of \(f\). Then \(F(3)=33\) and \(F(1)=3\), so \(\int_1^3 f(x)\,dx=33-3=30\).`,
+          grades: ["f1"]
+        },
+        {
+          id: "definite-polynomials",
+          title: "Definite integrals of polynomials",
+          intro: "Integrate each term using the power rule. When a limit is negative, put it in brackets before raising it to a power.",
+          entries: [
+            formula("Constant term", t`\int_a^b k\,dx=k(b-a)`),
+            formula("Powers for integers n ≥ 0", t`\int_a^b x^n\,dx=\frac{b^{n+1}-a^{n+1}}{n+1}`),
+            formula("Term by term", t`\int_a^b (f+g)\,dx=\int_a^b f\,dx+\int_a^b g\,dx`)
+          ],
+          example: t`For \(\int_{-1}^2(3x^2-2x+2)\,dx\), take \(F(x)=x^3-x^2+2x\). Then \(F(2)=8\) and \(F(-1)=-4\), giving \(8-(-4)=12\).`,
+          grades: ["f2"]
+        },
+        {
+          id: "definite-trigonometry",
+          title: "Exact trigonometric integrals",
+          intro: t`Use radians and keep the angle values exact. For a multiple \(kx\) with \(k\ne0\), divide by \(k\) when finding the antiderivative.`,
+          entries: [
+            formula("Sine", t`\int_a^b \sin(kx)\,dx=\frac{\cos(ka)-\cos(kb)}k`),
+            formula("Cosine", t`\int_a^b \cos(kx)\,dx=\frac{\sin(kb)-\sin(ka)}k`),
+            formula("Secant squared, where cos x stays nonzero", t`\int_a^b \sec^2 x\,dx=\tan b-\tan a`)
+          ],
+          example: t`For \(\int_0^{\pi/3}\sin(2x)\,dx\), the endpoint cosines are \(\cos0=1\) and \(\cos(2\pi/3)=-1/2\). The value is \((1-(-1/2))/2=3/4\).`,
+          grades: ["f3"]
+        },
+        {
+          id: "definite-log-exponential",
+          title: "Logarithmic and exponential integrals",
+          intro: t`Keep exponentials and logarithms exact until the last step. If the interval contains zero, the integral of \(1/x\) diverges even when both endpoints are nonzero.`,
+          entries: [
+            formula("Exponential, k ≠ 0", t`\int_a^b e^{kx}\,dx=\frac{e^{kb}-e^{ka}}k`),
+            formula("Reciprocal, ab > 0", t`\int_a^b \frac{dx}{x}=\ln|b|-\ln|a|`),
+            formula("Logarithm, a and b positive", t`\int_a^b\ln x\,dx=\big[x\ln x-x\big]_a^b`),
+            formula("Inverse operations, u > 0", t`e^{\ln u}=u,\quad \ln(e^u)=u`)
+          ],
+          example: t`A primitive of \(e^{2x}\) is \(e^{2x}/2\). At \(x=\ln 3\), \(e^{2x}=3^2=9\). Thus \(\int_0^{\ln3}e^{2x}\,dx=(9-1)/2=4\).`,
+          grades: ["f4"]
+        },
+        {
+          id: "reversing-splitting",
+          title: "Reversing and splitting limits",
+          intro: t`Write \(I(a,b)=\int_a^b f(x)\,dx\). Match each pair of bounds to the given data. Reversing the direction changes the sign.`,
+          entries: [
+            formula("Identical limits", t`I(a,a)=0`),
+            formula("Reversed limits", t`I(b,a)=-I(a,b)`),
+            formula("Additivity at c", t`I(a,b)=I(a,c)+I(c,b)`)
+          ],
+          example: t`Given \(I(1,5)=9\) and \(I(1,3)=4\), subtract to find \(I(3,5)=9-4=5\). Reversing the limits gives \(I(5,3)=-5\).`,
+          grades: ["f5"]
+        },
+        {
+          id: "symmetric-limits",
+          title: "Even and odd functions on symmetric limits",
+          intro: t`Check that the integral exists on the whole interval \([-a,a]\), where \(a>0\). Compare \(f(-x)\) with \(f(x)\) to determine parity. Split a sum into even and odd terms when helpful.`,
+          entries: [
+            formula("Even function, f(−x) = f(x)", t`\int_{-a}^a f(x)\,dx=2\int_0^a f(x)\,dx`),
+            formula("Odd function, f(−x) = −f(x)", t`\int_{-a}^a f(x)\,dx=0`)
+          ],
+          example: t`On \([-1,1]\), the odd function \(f(x)=x\) gives a signed integral of 0. The area between the line and the axis is \(2\int_0^1 x\,dx=1\).`,
+          grades: ["f6"]
+        },
+        {
+          id: "integral-reflection",
+          title: "Reflection about the midpoint",
+          intro: t`Pair \(x\) with \(a+b-x\) on \([a,b]\). The reflected integral has the same value as the original. Add the two expressions if their integrands simplify together.`,
+          entries: [
+            formula("Reflection identity", t`\int_a^b f(x)\,dx=\int_a^b f(a+b-x)\,dx`),
+            formula("Constant pair sum", t`f(x)+f(a+b-x)=k`),
+            formula("Integral for a constant pair sum", t`\int_a^b f(x)\,dx=\frac{k(b-a)}2`)
+          ],
+          example: t`Let \(f(x)=\frac{x^3}{x^3+(1-x)^3}\). On \([0,1]\), \(f(x)+f(1-x)=1\). Thus \(2\int_0^1 f(x)\,dx=1\) and the integral is \(1/2\).`,
+          grades: ["f7"]
+        },
+        {
+          id: "changing-bounds",
+          title: "Substitution with new bounds",
+          intro: t`When replacing \(x\) by \(u=g(x)\), change both limits too. Keep them in the order they arise, even if the new upper value is smaller.`,
+          entries: [
+            formula("Differential", t`du=g'(x)\,dx`),
+            formula("New lower and upper limits", t`x=a\mapsto u=g(a),\quad x=b\mapsto u=g(b)`),
+            formula("Integral in u", t`\int_a^b f(g(x))g'(x)\,dx=\int_{g(a)}^{g(b)} f(u)\,du`)
+          ],
+          example: t`In \(\int_1^2\frac{2x}{1+x^2}\,dx\), set \(u=1+x^2\), so \(du=2x\,dx\). The bounds become 2 and 5. The answer is \(\int_2^5\frac{du}{u}=\ln(5/2)\).`,
+          grades: ["f8"]
+        },
+        {
+          id: "definite-by-parts",
+          title: "Integration by parts with endpoints",
+          intro: t`Choose \(u\) to simplify on differentiation and find \(v\) by integrating \(dv\). Evaluate the product at both endpoints before subtracting the remaining integral.`,
+          entries: [
+            formula("Integration by parts", t`\int_a^b u\,dv=\big[uv\big]_a^b-\int_a^b v\,du`),
+            formula("Endpoint term", t`\big[uv\big]_a^b=u(b)v(b)-u(a)v(a)`)
+          ],
+          example: t`For \(\int_0^1 xe^x\,dx\), choose \(u=x\) and \(dv=e^x\,dx\). Then \(du=dx\) and \(v=e^x\). The result is \([xe^x]_0^1-\int_0^1 e^x\,dx=e-(e-1)=1\).`,
+          grades: ["f9"]
+        },
+        {
+          id: "absolute-value-integrals",
+          title: "Absolute values and sign changes",
+          intro: t`For a continuous function, find the zeros and split where the sign changes. Below the axis, replace \(f\) by \(-f\). Above it, keep \(f\) unchanged.`,
+          entries: [
+            formula("Remove the absolute value", t`|f(x)|=\begin{cases}f(x)&f(x)\ge0\\-f(x)&f(x)<0\end{cases}`),
+            formula("Area between curve and axis, a < b", t`A=\int_a^b |f(x)|\,dx`)
+          ],
+          example: t`For \(\int_0^3|x-1|\,dx\), split at \(x=1\). The two pieces are \(\int_0^1(1-x)\,dx=1/2\) and \(\int_1^3(x-1)\,dx=2\). The total is \(5/2\).`,
+          grades: ["f10"]
+        },
+        {
+          id: "area-between-curves",
+          title: "Area between two curves",
+          intro: t`Solve \(f(x)=g(x)\) for the intersections. On each interval, subtract the lower curve from the upper curve. Add the pieces to obtain the area in square units.`,
+          entries: [
+            formula("Area between curves, a < b", t`A=\int_a^b |f(x)-g(x)|\,dx`),
+            formula("If f is above g on [a, b]", t`A=\int_a^b\big(f(x)-g(x)\big)\,dx`)
+          ],
+          example: t`The curves \(y=x\) and \(y=x^2\) meet at \(x=0,1\). The line lies above the parabola between them, so the area is \(\int_0^1(x-x^2)\,dx=1/2-1/3=1/6\) square unit.`,
+          grades: ["f11"]
+        },
+        {
+          id: "variable-limits",
+          title: "Differentiating integrals with variable limits",
+          intro: t`For continuous \(f\), evaluate it at each moving limit and multiply by that limit’s derivative. Subtract the contribution from the lower limit. A fixed limit contributes zero.`,
+          entries: [
+            formula("Variable upper limit", t`\frac d{dx}\int_a^x f(t)\,dt=f(x)`),
+            formula("Variable lower limit", t`\frac d{dx}\int_x^b f(t)\,dt=-f(x)`),
+            formula("Both limits variable", t`\begin{aligned}\frac d{dx}\int_{u(x)}^{v(x)} f(t)\,dt
+              &=f(v(x))v'(x)\\&\quad-f(u(x))u'(x)\end{aligned}`)
+          ],
+          example: t`For \(I(x)=\int_x^{x^2}\cos t\,dt\), the upper limit has derivative \(2x\) and the lower limit has derivative 1. Hence \(I'(x)=2x\cos(x^2)-\cos x\).`,
+          grades: ["f12"]
         }
       ]
     }
