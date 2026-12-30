@@ -1,0 +1,120 @@
+(() => {
+  "use strict";
+
+  const toolbar = document.querySelector(".toolbar");
+  const lookup = document.querySelector("#lookup");
+  const charge = document.querySelector("#charge");
+  const hide = document.querySelector("#hide");
+  const reset = document.querySelector("#reset");
+  const status = document.querySelector("#status");
+  const groups = [...document.querySelectorAll(".ion-group")];
+  const aliases = {
+    "Hydronium": "oxonium", "Nitrosonium": "nitrosyl", "Acetylium": "acylium",
+    "Hydrogen carbonate": "bicarbonate", "Hydrogen sulphate": "bisulphate",
+    "Hydrogen sulphite": "bisulphite", "Hydrogensulphide": "hydrosulphide bisulphide",
+    "Phosphate": "orthophosphate", "Pyrophosphate": "diphosphate",
+    "Peroxodisulphate": "persulphate", "Hypochlorite": "OCl", "Cyanate": "NCO",
+    "Formate": "methanoate", "Acetate": "ethanoate C2H3O2", "Oxalate": "ethanedioate",
+    "Hexacyanidoferrate(II)": "ferrocyanide", "Hexacyanidoferrate(III)": "ferricyanide",
+    "Iron(II)": "ferrous", "Iron(III)": "ferric", "Copper(I)": "cuprous", "Copper(II)": "cupric",
+    "Mercury(I)": "mercurous", "Mercury(II)": "mercuric", "Tin(II)": "stannous", "Tin(IV)": "stannic",
+    "Lead(II)": "plumbous", "Lead(IV)": "plumbic", "Aluminium": "aluminum", "Caesium": "cesium"
+  };
+
+  // Keep subscripts separate from charge magnitudes for pasted ions such as N₃⁻ and N³⁻.
+  const normal = value => value.normalize("NFKC").toLowerCase().replaceAll("sulph", "sulf")
+    .replaceAll("−", "-").replace(/[\s^]/g, "");
+
+  const ions = [];
+  for (const group of groups) {
+    const link = document.querySelector('.contents a[href="#' + group.id + '"]');
+    const count = document.createElement("small");
+    link.append(count);
+    const rows = [...group.querySelectorAll("tbody tr:not(.family)")];
+
+    for (const row of rows) {
+      const [name, formula, answer] = row.cells;
+      const value = answer.textContent;
+      const symbol = formula.firstChild.textContent;
+      const suffix = formula.querySelector("sup").textContent;
+      const words = [name.textContent, symbol, ...(aliases[name.textContent] || "").split(" ")].map(normal);
+      const label = document.createElement("span");
+      label.textContent = value;
+      const reveal = document.createElement("button");
+      reveal.type = "button";
+      function showAnswer(shown) {
+        row.classList.toggle("revealed", shown);
+        reveal.textContent = shown ? value : "?";
+        reveal.setAttribute("aria-label", shown ? name.textContent + " " + value + ". Hide charge" : "Reveal charge of " + name.textContent);
+      }
+      showAnswer(false);
+      reveal.addEventListener("click", () => showAnswer(!row.classList.contains("revealed")));
+      answer.replaceChildren(label, reveal);
+      ions.push({ row, value, words, symbol, suffix, showAnswer });
+    }
+  }
+
+  function filter(scrollToResults = true) {
+    const raw = lookup.value.trim();
+    const query = normal(raw);
+    const typed = raw.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+$/, "");
+    const active = Boolean(query || charge.value);
+    let matches = 0;
+    for (const ion of ions) {
+      let found = ion.words.some(word => word.includes(query));
+      if (/[+-]$/.test(query)) {
+        found = query === normal(ion.symbol + ion.suffix)
+          && (typed === raw || normal(typed) === normal(ion.symbol));
+      }
+      ion.row.hidden = !found || Boolean(charge.value && charge.value !== ion.value);
+      if (!ion.row.hidden) matches++;
+    }
+    for (const group of groups) {
+      let total = 0;
+      for (const body of group.querySelectorAll("tbody")) {
+        const size = body.querySelectorAll("tr:not(.family):not([hidden])").length;
+        body.hidden = !size;
+        total += size;
+      }
+      group.hidden = !total;
+      const link = document.querySelector('.contents a[href="#' + group.id + '"]');
+      link.querySelector("small").textContent = total;
+      link.hidden = !total;
+    }
+    document.body.classList.toggle("filtering", active);
+    status.textContent = !active ? "" : matches ? matches + " of " + ions.length + " ions" : "No matching ions.";
+    reset.hidden = !active;
+    // A sticky toolbar stays in view even if filtering removes every row above the viewport.
+    if (scrollToResults) {
+      const top = document.querySelector(".intro").getBoundingClientRect().bottom;
+      if (top < 0 || top > window.innerHeight / 3) window.scrollBy({ top, behavior: "instant" });
+    }
+  }
+
+  hide.addEventListener("click", () => {
+    // Keep the same ion in view when removing the example column changes row heights.
+    const edge = toolbar.getBoundingClientRect().bottom;
+    const anchor = ions.find(({ row }) => row.getBoundingClientRect().bottom > edge)?.row;
+    const previous = anchor?.getBoundingClientRect().top;
+    const testing = document.body.classList.toggle("testing");
+    hide.querySelector("span").textContent = testing ? "Show charges" : "Hide charges";
+    document.querySelector("#hint").hidden = !testing;
+    for (const { row, showAnswer } of ions) {
+      if (row.classList.contains("revealed")) showAnswer(false);
+    }
+    if (anchor && previous < edge + 90) {
+      window.scrollBy({ top: anchor.getBoundingClientRect().top - previous, behavior: "instant" });
+    }
+  });
+  lookup.addEventListener("input", () => filter());
+  charge.addEventListener("change", () => filter());
+  reset.addEventListener("click", () => {
+    lookup.value = "";
+    charge.value = "";
+    filter();
+    lookup.focus();
+  });
+  document.querySelector("#print").addEventListener("click", () => window.print());
+  toolbar.hidden = false;
+  filter(false);
+})();
