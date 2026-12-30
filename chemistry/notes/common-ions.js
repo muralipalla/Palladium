@@ -7,6 +7,7 @@
   const hide = document.querySelector("#hide");
   const reset = document.querySelector("#reset");
   const status = document.querySelector("#status");
+  const saltLink = document.querySelector("#salt-link");
   const tiers = document.querySelector(".tiers");
   const choice = new URLSearchParams(location.search).get("tier");
   const tier = choice === "core" || choice === "other" ? choice : "all";
@@ -25,7 +26,7 @@
     heading.innerHTML = core ? "Must-Know Tier <em>High-Frequency Core</em>" : "Other ions <em>and their charges</em>";
     heading.nextElementSibling.textContent = core
       ? "Learn these 48 ions by heart. Aim to recall each name, formula and charge as soon as you see it in a redox, stoichiometry or equilibrium problem."
-      : "These 92 ions complete the reference beyond the Must-Know Tier. Use the examples to connect them to salts, organic reactions and coordination compounds.";
+      : "These 95 ions complete the reference beyond the Must-Know Tier. Use the examples to connect them to salts, organic reactions and coordination compounds.";
     document.title = (core ? "Must-Know Tier (High-Frequency Core)" : "Other ions") + " | Chemistry Notes | Palladium";
     document.querySelectorAll(core ? ".ion-group tbody tr:not(.family, [data-core])" : ".ion-group tr[data-core]").forEach(row => row.remove());
     if (core) {
@@ -57,6 +58,19 @@
     .replaceAll("−", "-").replace(/[\s^]/g, "");
 
   const fromCompound = new Map(Array.from(anionTables?.compounds || [], ([formula, name]) => [normal(formula), name]));
+  // An exact family name should distinguish chlorate from perchlorate, for example.
+  const familyTerms = new Map();
+  for (const [name, terms] of Object.entries({
+    "Hypochlorite": ["NaClO"], "Chlorite": ["NaClO2"], "Chlorate": ["NaClO3"], "Perchlorate": ["NaClO4"],
+    "Permanganate": ["KMnO4", "manganate(VII)"], "Manganate": ["K2MnO4", "manganate(VI)", "MnO4²⁻"],
+    "Hypomanganate": ["K3MnO4", "manganate(V)", "MnO4³⁻"],
+    "Chromate": ["K2CrO4"], "Dichromate": ["K2Cr2O7"],
+    "Chromite (formal unit)": ["chromite", "NaCrO2", "CrO2"],
+    "Perchromate": ["tetraperoxochromate(V)", "K3[Cr(O2)4]", "[Cr(O2)4]", "CrO8"]
+  })) {
+    for (const term of [name, ...terms]) familyTerms.set(normal(term), name);
+  }
+  const historicalTerms = new Set(["manganite", "hypomanganite", "hypochromite"]);
   const ions = [];
   for (const group of groups) {
     const link = document.querySelector('.contents a[href="#' + group.id + '"]');
@@ -99,7 +113,7 @@
     const query = normal(raw);
     const typed = raw.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+$/, "");
     const active = Boolean(query || charge.value);
-    const viaCompound = fromCompound.get(query);
+    const viaCompound = fromCompound.get(query) || familyTerms.get(query);
     let matches = 0;
     for (const ion of ions) {
       let found = viaCompound ? ion.name === viaCompound : ion.words.some(word => word.includes(query));
@@ -123,9 +137,11 @@
       link.hidden = !total;
     }
     document.body.classList.toggle("filtering", active);
+    saltLink.hidden = Boolean(charge.value) || !(familyTerms.has(query) || historicalTerms.has(query));
     anionTables?.filter(raw, charge.value);
     updateTable?.(Boolean(query));
-    status.textContent = !active ? "" : matches ? matches + " of " + ions.length + " ions" : "No matching ions.";
+    status.textContent = !active ? "" : matches ? matches + " of " + ions.length + " ions"
+      : !saltLink.hidden ? "See the comparison notes." : "No matching ions.";
     reset.hidden = !active;
     // A sticky toolbar stays in view even if filtering removes every row above the viewport.
     if (scrollToResults) {
@@ -152,6 +168,11 @@
     }
   });
   lookup.addEventListener("input", () => filter());
+  saltLink.addEventListener("click", () => {
+    if (tier !== "core") return;
+    lookup.value = "";
+    filter(false);
+  });
   charge.addEventListener("change", () => filter());
   reset.addEventListener("click", () => {
     lookup.value = "";

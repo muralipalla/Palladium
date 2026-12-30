@@ -64,6 +64,7 @@ for (const [, id, body] of html.matchAll(/<section\b(?=[^>]*class="[^"]*\bion-gr
   }
 }
 assert.equal(groups.size, 0, `Missing groups: ${[...groups]}`);
+assert.equal(ions.size, 143, "Total ions in the reference");
 assert.deepEqual(core, new Set([
   "Li+1", "Na+1", "K+1", "Mg+2", "Ca+2", "Ba+2", "Al+3", "Ag+1", "Zn+2",
   "Cu+1", "Cu+2", "Fe+2", "Fe+3", "Cr+3", "Mn+2", "Sn+2", "Sn+4", "Pb+2",
@@ -83,11 +84,15 @@ assert.ok(data, "Compound tables are missing");
 const families = JSON.parse(data[1]);
 assert.deepEqual(families.map(([id, , columns]) => [id, columns.map(column => column[0])]), [
   ["starting-compounds", ["H₂|SO₄", "H₃|PO₄", "H₂|CO₃", "H|NO₃", "H₂|C₂O₄", "H|Cl"]],
-  ["polyatomic-compounds", ["K|CN", "K|MnO₄", "CH₃COO|Na", "K₂|Cr₂O₇", "Na|ClO", "Na|ClO₃"]],
+  ["polyatomic-compounds", ["Na|ClO", "K|MnO₄", "K₂|CrO₄", "K|CN", "CH₃COO|Na"]],
   ["monatomic-compounds", ["Na|H", "Na|OH", "Na₂|O", "Na₂|S", "Li₃|N", "Na₃|P"]]
 ], "Compound table headers and ion boundaries");
 const hydrogenHalides = families[0][2].find(([source]) => source === "H|Cl");
 assert.deepEqual(hydrogenHalides.slice(2), ["H|F", "H|Br", "H|I"], "Hydrogen halides under HCl");
+const [chlorine, manganese, chromium] = families[1][2];
+assert.deepEqual(chlorine.slice(2), ["Na|ClO₂", "Na|ClO₃", "Na|ClO₄"], "Chlorine oxyanions");
+assert.deepEqual(manganese.slice(2), ["K₂|MnO₄", "K₃|MnO₄"], "Manganese oxyanions");
+assert.deepEqual(chromium.slice(2), ["K₂|Cr₂O₇", "Na|CrO₂", "K₃|[Cr(O₂)₄]"], "Chromium oxyanions");
 const missingAnions = new Set([...core].filter(key => key.includes("−")));
 for (const [id, , columns] of families) {
   assert.ok(html.includes(`id="${id}"`), `Missing table container: ${id}`);
@@ -135,7 +140,10 @@ for (const [symbol, expected] of Object.entries(positions)) {
 for (const [key, name] of Object.entries({
   "NH₄+1": "ammonium", "H₃O+1": "hydronium", "Hg₂+2": "mercury(i)",
   "NO₃−1": "nitrate", "CO₃−2": "carbonate", "SO₄−2": "sulfate", "PO₄−3": "phosphate",
-  "MnO₄−1": "permanganate", "Cr₂O₇−2": "dichromate", "O₂−2": "peroxide", "O₂−1": "superoxide",
+  "ClO−1": "hypochlorite", "ClO₂−1": "chlorite", "ClO₃−1": "chlorate", "ClO₄−1": "perchlorate",
+  "MnO₄−1": "permanganate", "MnO₄−2": "manganate", "MnO₄−3": "hypomanganate",
+  "CrO₄−2": "chromate", "Cr₂O₇−2": "dichromate", "CrO₂−1": "chromite", "[Cr(O₂)₄]−3": "perchromate",
+  "O₂−2": "peroxide", "O₂−1": "superoxide",
   "Fe+2": "iron(ii)", "Fe+3": "iron(iii)", "Cl−1": "chloride", "O−2": "oxide", "N−3": "nitride"
 })) {
   assert.ok(ions.get(key)?.startsWith(name), `Expected ${name} for ${key}, found ${ions.get(key)}`);

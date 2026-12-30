@@ -22,13 +22,12 @@ window.buildAnionTables = function buildAnionTables(headings) {
       ["H₂|C₂O₄", "Oxalic acid", "H|HC₂O₄"],
       ["H|Cl", "Hydrochloric acid", "H|F", "H|Br", "H|I"]
     ]],
-    ["polyatomic-compounds", "Salts", [
+    ["polyatomic-compounds", "Salts by anion family", [
+      ["Na|ClO", "Sodium hypochlorite", "Na|ClO₂", "Na|ClO₃", "Na|ClO₄"],
+      ["K|MnO₄", "Potassium permanganate", "K₂|MnO₄", "K₃|MnO₄"],
+      ["K₂|CrO₄", "Potassium chromate", "K₂|Cr₂O₇", "Na|CrO₂", "K₃|[Cr(O₂)₄]"],
       ["K|CN", "Potassium cyanide", "K|SCN", "K|OCN"],
-      ["K|MnO₄", "Potassium permanganate", "K₂|MnO₄"],
-      ["CH₃COO|Na", "Sodium acetate", "HCOO|Na", "C₆H₅COO|Na"],
-      ["K₂|Cr₂O₇", "Potassium dichromate", "K₂|CrO₄"],
-      ["Na|ClO", "Sodium hypochlorite", "Na|ClO₂"],
-      ["Na|ClO₃", "Sodium chlorate", "Na|ClO₄"]
+      ["CH₃COO|Na", "Sodium acetate", "HCOO|Na", "C₆H₅COO|Na"]
     ]],
     ["monatomic-compounds", "Monatomic anions and hydroxide", [
       ["Na|H", "Sodium hydride"], ["Na|OH", "Sodium hydroxide"],
@@ -83,7 +82,15 @@ window.buildAnionTables = function buildAnionTables(headings) {
       reveal.textContent = shown ? "−" + count : "?";
       reveal.setAttribute("aria-label", shown ? name + " minus " + count + ". Hide charge" : "Reveal charge of " + name);
     });
-    wrapper.append(formula, reveal, element("small", "", name + (core ? "" : "\u00a0✦")));
+    const label = element("small", "", name);
+    if (!core) {
+      const mark = element("span", "extra-mark", "✦");
+      mark.title = "Extra example outside the 48 Must-Know ions";
+      mark.setAttribute("role", "img");
+      mark.setAttribute("aria-label", mark.title);
+      label.append("\u00a0", mark);
+    }
+    wrapper.append(formula, reveal, "\n", label);
     return wrapper;
   }
 
@@ -107,22 +114,24 @@ window.buildAnionTables = function buildAnionTables(headings) {
       const cells = rows.map((row, line) => {
         const cell = document.createElement(line ? "td" : "th");
         // Reflow whole columns in pairs or threes on small screens.
-        cell.style.setProperty("--pair-row", Math.floor(i / 2) * rows.length + line + 1);
+        // On phones the middle of five salt columns gets its own line.
+        const pair = columns.length === 5 && i >= 3 ? 2 : Math.floor(i / 2);
+        cell.style.setProperty("--pair-row", pair * rows.length + line + 1);
         cell.style.setProperty("--triple-row", Math.floor(i / 3) * rows.length + line + 1);
         row.append(cell);
         return cell;
       });
       cells[0].scope = "col";
       cells[0].append(main.compound);
-      if (name) cells[0].append(element("small", "", name));
+      if (name) cells[0].append("\n", element("small", "", name));
       const multiplier = main.count > 1 ? main.count + " × " : "";
       cells[1].textContent = multiplier + main.cation + "⁺ = +" + main.count;
       cells[2].append(answer(main));
       for (const variant of variants) {
         const other = split(variant);
         const comparison = element("div", "comparison");
-        comparison.append(other.compound, answer(other));
-        cells[3].append(comparison);
+        comparison.append(other.compound, element("span", "comparison-arrow", " → "), answer(other));
+        cells[3].append(comparison, "\n");
       }
     });
     document.getElementById(id).append(table);

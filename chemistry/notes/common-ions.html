@@ -11,12 +11,12 @@
   <link rel="stylesheet" href="../../css/subject-collections.css?v=midnight">
   <link rel="stylesheet" href="common-ions.css?v=compounds-1">
   <link rel="stylesheet" href="ion-table.css">
-  <link rel="stylesheet" href="anion-charges.css?v=acids-1">
+  <link rel="stylesheet" href="anion-charges.css?v=families-1">
   <script defer src="../../js/site-analytics.js"></script>
   <script defer src="../periodic-energy/energy-data.js"></script>
   <script defer src="ion-table.js"></script>
-  <script defer src="anion-charges.js?v=acids-1"></script>
-  <script defer src="common-ions.js?v=compounds-1"></script>
+  <script defer src="anion-charges.js?v=families-1"></script>
+  <script defer src="common-ions.js?v=families-1"></script>
 </head>
 <body class="collection-page midnight-theme" data-subject="chemistry">
   <main id="top">
@@ -42,8 +42,8 @@
 
     <nav class="tiers" aria-label="Choose ions to study" hidden>
       <a href="common-ions.html?tier=core" data-tier="core">Must-Know Tier <small>48</small></a>
-      <a href="common-ions.html?tier=other" data-tier="other">Other ions <small>92</small></a>
-      <a href="common-ions.html" data-tier="all">All ions <small>140</small></a>
+      <a href="common-ions.html?tier=other" data-tier="other">Other ions <small>95</small></a>
+      <a href="common-ions.html" data-tier="all">All ions <small>143</small></a>
     </nav>
     <noscript>
       <p>The 48 ions in the Must-Know Tier are marked in the full reference below.</p>
@@ -73,6 +73,7 @@
     </div>
     <div class="feedback">
       <span id="status" role="status"></span>
+      <a href="common-ions.html?tier=core#more-compounds" id="salt-link" hidden>Compare chlorine, manganese and chromium</a>
       <button id="reset" type="button" hidden>Clear filters</button>
       <span id="hint" hidden>Choose a question mark to check your answer.</span>
     </div>
@@ -109,15 +110,22 @@
       <h2 id="compound-title">Anion charges from familiar compounds</h2>
       <p>Read down each column. Add the <strong class="positive">positive charges</strong> and reverse the sign to find the charge on the
         single <strong class="negative">anion</strong>.</p>
-      <p class="compound-key">Count each H⁺ lost by an acid or each Na⁺, K⁺ or Li⁺ in a compound as +1. ✦ marks an extra example outside the Must-Know Tier.</p>
+      <p class="compound-key">Count each H⁺ lost by an acid or each Na⁺, K⁺ or Li⁺ in a compound as +1.</p>
       <h3 id="acids">Acids</h3>
       <div id="starting-compounds"></div>
+      <p class="extra-key"><span>✦</span> Extra example outside the 48 Must-Know ions.</p>
       <p class="compound-tip"><strong>Start with the acid at the top.</strong> For each H⁺ lost, the charge falls by one.
         Follow H₃PO₄ → H₂PO₄⁻ → HPO₄²⁻ → PO₄³⁻. Each hydrogen halide can lose just one H⁺, so F⁻, Cl⁻, Br⁻ and I⁻ all carry −1.</p>
-      <h3 id="more-compounds">Salts</h3>
+      <h3 id="more-compounds">Salts by anion family</h3>
       <div id="polyatomic-compounds"></div>
-      <p class="compound-tip"><strong>Count the metal ions.</strong> In CH₃COONa, the three H atoms stay with acetate. A single Na⁺ balances CH₃COO⁻.
-        Compare KMnO₄ and K₂MnO₄. One K⁺ balances MnO₄⁻, while two K⁺ balance MnO₄²⁻.</p>
+      <p class="extra-key"><span>✦</span> Extra example outside the 48 Must-Know ions.</p>
+      <div class="compound-tip salt-guide">
+        <p><strong>Chlorine · count O.</strong> The oxygen count rises from 1 to 4. Each salt has one Na⁺, so the charge stays −1.</p>
+        <p><strong>Manganese · count K⁺.</strong> All three ions have four oxygens. One, two or three K⁺ ions balance −1, −2 or −3.
+          Hypomanganate is manganate(V). <em>Manganite</em> can mean the mineral MnO(OH). <em>Hypomanganite</em> is an ambiguous older name.</p>
+        <p><strong>Chromium · check the structure.</strong> Chromate and dichromate both contain Cr(VI). CrO₂⁻ is a formal unit in solid NaCrO₂.
+          <em>Perchromate</em> here contains four peroxide groups. There is no standard <em>hypochromite</em> in this series.</p>
+      </div>
       <h3 id="simple-salts">Monatomic anions and hydroxide</h3>
       <div id="monatomic-compounds"></div>
       <p class="compound-tip"><strong>Read the charges in pairs.</strong> The pattern is −1, −1, −2, −2, −3, −3.
@@ -229,11 +237,14 @@
               <tr><th scope="row">Orthosilicate</th><td>SiO₄<sup>4−</sup></td><td>−4</td><td>Two Mg²⁺ ions balance one orthosilicate in Mg₂SiO₄.</td></tr>
             </tbody>
             <tbody>
-              <tr class="family"><th colspan="4" scope="rowgroup">Halogens</th></tr>
+              <tr class="family"><th colspan="4" scope="rowgroup">Chlorine oxyanions</th></tr>
               <tr data-core><th scope="row">Hypochlorite</th><td>ClO<sup>−</sup></td><td>−1</td><td>Also written OCl⁻. Sodium hypochlorite is used in bleach.</td></tr>
               <tr><th scope="row">Chlorite</th><td>ClO₂<sup>−</sup></td><td>−1</td><td>The second member of the chlorine oxyanion series.</td></tr>
               <tr data-core><th scope="row">Chlorate</th><td>ClO₃<sup>−</sup></td><td>−1</td><td>One K⁺ balances one chlorate in KClO₃.</td></tr>
               <tr data-core><th scope="row">Perchlorate</th><td>ClO₄<sup>−</sup></td><td>−1</td><td>The most oxygen-rich of the four chlorine oxyanions.</td></tr>
+            </tbody>
+            <tbody>
+              <tr class="family"><th colspan="4" scope="rowgroup">Bromine and iodine</th></tr>
               <tr><th scope="row">Hypobromite</th><td>BrO<sup>−</sup></td><td>−1</td><td>Compare hypochlorite, ClO⁻.</td></tr>
               <tr><th scope="row">Bromate</th><td>BrO₃<sup>−</sup></td><td>−1</td><td>Compare chlorate, ClO₃⁻.</td></tr>
               <tr><th scope="row">Iodate</th><td>IO₃<sup>−</sup></td><td>−1</td><td>Potassium iodate, KIO₃, is used in iodised salt.</td></tr>
@@ -241,11 +252,17 @@
               <tr><th scope="row">Triiodide</th><td>I₃<sup>−</sup></td><td>−1</td><td>Iodine, I₂, combines with iodide, I⁻.</td></tr>
             </tbody>
             <tbody>
-              <tr class="family"><th colspan="4" scope="rowgroup">Chromium and manganese</th></tr>
+              <tr class="family"><th colspan="4" scope="rowgroup">Chromium compounds</th></tr>
               <tr data-core><th scope="row">Chromate</th><td>CrO₄<sup>2−</sup></td><td>−2</td><td>Yellow in solution. Potassium chromate is K₂CrO₄.</td></tr>
               <tr data-core><th scope="row">Dichromate</th><td>Cr₂O₇<sup>2−</sup></td><td>−2</td><td>Orange in solution. Potassium dichromate is K₂Cr₂O₇.</td></tr>
+              <tr><th scope="row">Chromite (formal unit)</th><td>CrO₂<sup>−</sup></td><td>−1</td><td>For charge counting in solid NaCrO₂. Chromium is +3. The mineral chromite is FeCr₂O₄.</td></tr>
+              <tr><th scope="row">Perchromate</th><td>[Cr(O₂)₄]<sup>3−</sup></td><td>−3</td><td>Older name for tetraperoxochromate(V) in K₃[Cr(O₂)₄]. Four peroxide groups contribute −8 and Cr contributes +5.</td></tr>
+            </tbody>
+            <tbody>
+              <tr class="family"><th colspan="4" scope="rowgroup">Manganese oxyanions</th></tr>
               <tr data-core><th scope="row">Permanganate</th><td>MnO₄<sup>−</sup></td><td>−1</td><td>Purple in solution. One K⁺ ion in KMnO₄.</td></tr>
               <tr><th scope="row">Manganate</th><td>MnO₄<sup>2−</sup></td><td>−2</td><td>Green in solution. Two K⁺ ions in K₂MnO₄.</td></tr>
+              <tr><th scope="row">Hypomanganate</th><td>MnO₄<sup>3−</sup></td><td>−3</td><td>Also called manganate(V). Three K⁺ ions balance the anion in K₃MnO₄.</td></tr>
             </tbody>
             <tbody>
               <tr class="family"><th colspan="4" scope="rowgroup">Aluminium and zinc in solid salts</th></tr>
@@ -398,7 +415,7 @@
 
           <h3>“Purple one, green two”</h3>
           <p>Purple permanganate, MnO₄⁻, needs one K⁺ in KMnO₄. Green manganate, MnO₄²⁻, needs two in K₂MnO₄.
-            Here both ions have four oxygens, so the chlorine pattern would give the wrong answer.</p>
+            The less common hypomanganate, MnO₄³⁻, needs three in K₃MnO₄. All three have four oxygen atoms.</p>
 
           <h3>“Add a proton, lose a minus”</h3>
           <p>Each H⁺ raises the charge by one. Follow phosphate from left to right.</p>
@@ -422,6 +439,14 @@
             <a href="https://openstax.org/books/chemistry-2e/pages/2-6-ionic-and-molecular-compounds">common ions</a>,
             <a href="https://openstax.org/books/chemistry-2e/pages/2-7-chemical-nomenclature">nomenclature</a> and
             <a href="https://openstax.org/books/chemistry-2e/pages/19-2-coordination-chemistry-of-transition-metals">coordination compounds</a>.</p>
+          <p>Compare the <a href="https://openstax.org/books/chemistry-2e/pages/2-6-ionic-and-molecular-compounds">chlorine oxyanions</a>,
+            <a href="https://ncert.nic.in/textbook/pdf/lech104.pdf#page=17">NCERT’s chromium and manganese compounds</a> and
+            <a href="https://publications.iupac.org/books/rbook/Red_Book_2005.pdf#page=325">IUPAC’s manganate names</a>.
+            For the extra examples, see <a href="https://www.sciencedirect.com/science/article/pii/0043164881900223">solid sodium chromite</a>,
+            <a href="https://research.ibm.com/publications/chemical-bonding-in-the-perchromate-ion">the perchromate complex</a>,
+            <a href="https://handbookofmineralogy.org/pdfs/manganite.pdf">manganite</a> and the different uses of “hypomanganite” in
+            <a href="https://sites.lsa.umich.edu/jbuss/wp-content/uploads/sites/811/2020/08/inorganic-synthesis02-2.pdf#page=270">Inorganic Syntheses</a> and
+            <a href="https://www.usitc.gov/publications/docs/pubs/201/pub1682.pdf#page=58">a USITC report</a>.</p>
           <a href="#top">Back to top ↑</a>
         </footer>
       </article>
