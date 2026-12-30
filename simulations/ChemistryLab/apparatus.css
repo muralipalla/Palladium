@@ -1,0 +1,145 @@
+/* All positions are relative to the 520 × 435 laboratory drawing. */
+.ta-scene {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 520 / 435;
+  overflow: hidden;
+  background: #081c31;
+  border-radius: 15px;
+  color: #effaff;
+  container-type: inline-size;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.ta-scene.ta-reading { aspect-ratio: 224 / 225; }
+
+.ta-scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ta-scene text {
+  font-size: 16px;
+  font-weight: 650;
+  fill: #effaff;
+}
+
+.ta-scene .ta-secondary {
+  fill: #b4d1eb;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.ta-scene .ta-scale {
+  font-size: 13px;
+  fill: #d7edfd;
+}
+
+.ta-scene .ta-number {
+  font-size: 18px;
+  font-weight: 750;
+  fill: #062440;
+}
+
+.ta-scene .ta-emphasis {
+  font-size: 19px;
+  font-weight: 700;
+  fill: #8bf7ee;
+}
+
+.ta-scene .ta-leader {
+  fill: none;
+  stroke: #8db5cb;
+  stroke-width: 1.25;
+}
+
+.ta-scene button.ta-valve,
+.ta-scene button.ta-lens {
+  position: absolute;
+  display: block;
+  appearance: none;
+  border-radius: 14px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ta-scene button.ta-valve {
+  left: 27%;
+  width: 67%;
+  top: 52.5%;
+  height: 14.7%;
+  min-height: 40px;
+}
+
+.ta-scene button.ta-lens {
+  right: 3.5%;
+  top: 1%;
+  width: 43%;
+  background: radial-gradient(ellipse, #081c31 49%, #081c3100 70%);
+  transition: width 180ms ease, background-color 180ms;
+  cursor: zoom-in;
+}
+
+.ta-scene button.ta-lens[aria-expanded="true"] {
+  width: 55%;
+  top: 2.5%;
+  right: 2%;
+  background: #071b30;
+  box-shadow: 0 0 0 1px #67e8f977, 0 12px 45px #0007;
+  cursor: zoom-out;
+}
+
+.ta-scene.ta-enlarged .ta-scale { visibility: hidden; }
+.ta-scene.ta-enlarged button.ta-valve { width: 16%; }
+
+.ta-scene button.ta-valve:focus-visible,
+.ta-scene button.ta-lens:focus-visible {
+  outline: 3px solid #67e8f9;
+  outline-offset: -2px;
+}
+
+.ta-scene .ta-key {
+  transform: rotate(0deg);
+  transition: transform 160ms ease-out;
+}
+
+.ta-scene[data-stopcock="slow"] .ta-key { transform: rotate(42deg) scale(.9); }
+.ta-scene[data-stopcock="fast"] .ta-key { transform: rotate(90deg) scale(.62); }
+.ta-scene[data-stopcock="closed"] .ta-flow-label { fill: #ffd38b; }
+.ta-scene .ta-flow-label { fill: #86f5d0; }
+.ta-scene .ta-plus { display: block; }
+.ta-scene [aria-expanded="true"] .ta-plus { display: none; }
+
+@media (hover: hover) {
+  .ta-scene .ta-lens:hover .ta-ring,
+  .ta-scene:has(.ta-valve:hover) .ta-hub {
+    stroke: #9dfff3;
+    stroke-width: 3;
+  }
+}
+
+@container (max-width: 420px) {
+  .ta-scene .ta-secondary { font-size: 17px; }
+  .ta-scene .ta-emphasis { font-size: 20px; }
+  .ta-scene .ta-scale { font-size: 15px; }
+  .ta-scene .ta-number { font-size: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ta-scene .ta-key,
+  .ta-scene button.ta-lens { transition: none; }
+}
