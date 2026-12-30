@@ -1,0 +1,575 @@
+// Keep formulae as TeX and mark just the maths in running text with \( ... \).
+(() => {
+  const t = String.raw;
+  const formula = (label, tex) => ({ label, tex });
+
+  window.MathematicsNotes = [
+    {
+      id: "trigonometry",
+      title: "Trigonometry",
+      topics: [
+        {
+          id: "radians",
+          title: "Degrees, radians and the unit circle",
+          intro: t`Use radians for arc length, sector area and calculus. A full turn is \(2\pi\) radians.`,
+          entries: [
+            formula("Degrees to radians", t`\theta_{\rm rad}=\theta_{\rm deg}\cdot\frac{\pi}{180}`),
+            formula("Radians to degrees", t`\theta_{\rm deg}=\theta_{\rm rad}\cdot\frac{180}{\pi}`),
+            formula("Unit circle point", t`(x,y)=(\cos\theta,\sin\theta)`),
+            formula("Arc length", t`s=r\theta\quad(\theta\ge 0)`),
+            formula("Sector area", t`A=\tfrac12 r^2\theta\quad(0\le\theta\le2\pi)`)
+          ],
+          example: t`For a circle of radius 6 cm, \(60^\circ=\pi/3\) gives an arc of length \(6\cdot\pi/3=2\pi\) cm.`
+        },
+        {
+          id: "standard-angles",
+          title: "Exact values at standard angles",
+          intro: t`For sine, take the square roots of \(0,1,2,3,4\) and divide by 2. Reverse that list for cosine. A dash means undefined.`,
+          entries: [
+            formula("Common angles", t`\begin{array}{cc|ccc}
+              \text{deg}&\text{rad}&\sin&\cos&\tan\\ \hline
+              0&0&0&1&0\\[3pt]
+              30&\pi/6&1/2&\sqrt3/2&1/\sqrt3\\[3pt]
+              45&\pi/4&1/\sqrt2&1/\sqrt2&1\\[3pt]
+              60&\pi/3&\sqrt3/2&1/2&\sqrt3\\[3pt]
+              90&\pi/2&1&0&\text{—}
+            \end{array}`)
+          ],
+          example: t`At \(30^\circ\), divide sine by cosine to get \(\tan 30^\circ=\frac{1/2}{\sqrt3/2}=\frac{\sqrt3}{3}\).`
+        },
+        {
+          id: "pythagorean-identities",
+          title: "Ratios and Pythagorean identities",
+          intro: t`Divide the unit circle identity by \(\cos^2 x\) or \(\sin^2 x\) to obtain the other two identities. Only divide by a nonzero value.`,
+          entries: [
+            formula("Tangent", t`\tan x=\frac{\sin x}{\cos x}`),
+            formula("Cotangent", t`\cot x=\frac{\cos x}{\sin x}`),
+            formula("Secant", t`\sec x=\frac1{\cos x}`),
+            formula("Cosecant", t`\csc x=\operatorname{cosec}x=\frac1{\sin x}`),
+            formula("Unit circle", t`\sin^2 x+\cos^2 x=1`),
+            formula("Tangent and secant", t`1+\tan^2 x=\sec^2 x`),
+            formula("Cotangent and cosecant", t`1+\cot^2 x=\csc^2 x`)
+          ],
+          example: t`If \(\tan x=3/4\), then \(\sec^2 x=1+9/16=25/16\). In quadrant III, cosine is negative, so \(\sec x=-5/4\).`
+        },
+        {
+          id: "related-angles",
+          title: "Related angles and periods",
+          intro: "Reduce the angle to one turn. Use the quadrant to choose the sign. In formulas with two signs, take the upper signs together or the lower signs together.",
+          entries: [
+            formula("Odd functions", t`\sin(-x)=-\sin x,\quad\tan(-x)=-\tan x`),
+            formula("Even function", t`\cos(-x)=\cos x`),
+            formula("Quarter turn · sine", t`\sin(\tfrac\pi2\pm x)=\cos x`),
+            formula("Quarter turn · cosine", t`\cos(\tfrac\pi2\pm x)=\mp\sin x`),
+            formula("Quarter turn · tangent", t`\tan(\tfrac\pi2\pm x)=\mp\cot x`),
+            formula("Half turn · sine", t`\sin(\pi\pm x)=\mp\sin x`),
+            formula("Half turn · cosine", t`\cos(\pi\pm x)=-\cos x`),
+            formula("Half turn · tangent", t`\tan(\pi\pm x)=\pm\tan x`),
+            formula("Full turn", t`\begin{aligned}\sin(2\pi+x)&=\sin x\\\cos(2\pi+x)&=\cos x\end{aligned}`)
+          ],
+          example: t`Write \(150^\circ=180^\circ-30^\circ\). In quadrant II, \(\cos150^\circ=-\cos30^\circ=-\sqrt3/2\).`
+        },
+        {
+          id: "sum-difference",
+          title: "Sums and differences of angles",
+          intro: "Split an unfamiliar angle into two standard angles. The cosine formula changes the sign between the two products.",
+          entries: [
+            formula("Sine", t`\sin(A\pm B)=\sin A\cos B\pm\cos A\sin B`),
+            formula("Cosine", t`\cos(A\pm B)=\cos A\cos B\mp\sin A\sin B`),
+            formula("Tangent, where defined", t`\tan(A\pm B)=\frac{\tan A\pm\tan B}{1\mp\tan A\tan B}`)
+          ],
+          example: t`Split \(75^\circ\) into \(45^\circ+30^\circ\). Then \(\sin75^\circ=\frac{\sqrt2}{2}\frac{\sqrt3}{2}+\frac{\sqrt2}{2}\frac12=\frac{\sqrt6+\sqrt2}{4}\).`
+        },
+        {
+          id: "multiple-angles",
+          title: "Double and triple angles",
+          intro: "Choose the form of cosine that uses the function you already know. For tangent, check that both sides exist.",
+          entries: [
+            formula("Double angle · sine", t`\sin 2x=2\sin x\cos x`),
+            formula("Double angle · cosine", t`\begin{aligned}\cos 2x&=\cos^2 x-\sin^2 x\\&=2\cos^2 x-1\\&=1-2\sin^2 x\end{aligned}`),
+            formula("Double angle · tangent", t`\tan 2x=\frac{2\tan x}{1-\tan^2 x}`),
+            formula("Triple angle · sine", t`\sin 3x=3\sin x-4\sin^3 x`),
+            formula("Triple angle · cosine", t`\cos 3x=4\cos^3 x-3\cos x`),
+            formula("Triple angle · tangent", t`\tan 3x=\frac{3\tan x-\tan^3 x}{1-3\tan^2 x}`)
+          ],
+          example: t`If \(\sin x=3/5\), use the sine form to get \(\cos 2x=1-2(3/5)^2=7/25\).`
+        },
+        {
+          id: "half-angles",
+          title: "Half angles and power reduction",
+          intro: t`To take a square root, choose the sign from the quadrant of \(x/2\). In the tangent identities, use a fraction whose denominator is nonzero.`,
+          entries: [
+            formula("Half angle · sine", t`\sin\tfrac x2=\pm\sqrt{\tfrac{1-\cos x}{2}}`),
+            formula("Half angle · cosine", t`\cos\tfrac x2=\pm\sqrt{\tfrac{1+\cos x}{2}}`),
+            formula("Half angle · tangent", t`\tan\tfrac x2=\frac{\sin x}{1+\cos x}=\frac{1-\cos x}{\sin x}`),
+            formula("Squared sine", t`\sin^2 x=\tfrac12(1-\cos 2x)`),
+            formula("Squared cosine", t`\cos^2 x=\tfrac12(1+\cos 2x)`)
+          ],
+          example: t`Since \(15^\circ\) is in quadrant I, take the positive root. Then \(\sin15^\circ=\sqrt{(1-\cos30^\circ)/2}=\frac{\sqrt{2-\sqrt3}}2\).`
+        },
+        {
+          id: "product-to-sum",
+          title: "Products into sums",
+          intro: "Replace two factors with a sum or difference before integrating. For a sine times a cosine, write the sine first.",
+          entries: [
+            formula("Two sines", t`2\sin A\sin B=\cos(A-B)-\cos(A+B)`),
+            formula("Two cosines", t`2\cos A\cos B=\cos(A-B)+\cos(A+B)`),
+            formula("Sine and cosine", t`2\sin A\cos B=\sin(A+B)+\sin(A-B)`)
+          ],
+          example: t`For \(A=2x\) and \(B=5x\), the difference is negative. Thus \(2\sin2x\cos5x=\sin7x-\sin3x\).`
+        },
+        {
+          id: "sum-to-product",
+          title: "Sums into products",
+          intro: t`First find the half-sum \(p=(A+B)/2\) and half-difference \(q=(A-B)/2\). Both are angles.`,
+          entries: [
+            formula("Sum of sines", t`\sin A+\sin B=2\sin p\cos q`),
+            formula("Difference of sines", t`\sin A-\sin B=2\cos p\sin q`),
+            formula("Sum of cosines", t`\cos A+\cos B=2\cos p\cos q`),
+            formula("Difference of cosines", t`\cos A-\cos B=-2\sin p\sin q`)
+          ],
+          example: t`For \(5x\) and \(x\), the half-sum is \(3x\) and the half-difference is \(2x\). Hence \(\cos5x-\cos x=-2\sin3x\sin2x\).`
+        },
+        {
+          id: "trig-equations",
+          title: "General solutions of equations",
+          intro: t`Use any integer \(n\) to include all turns. For a restricted interval, keep only the solutions inside it.`,
+          entries: [
+            formula("Equal sines", t`\sin x=\sin a\iff x=n\pi+(-1)^n a`),
+            formula("Equal cosines", t`\cos x=\cos a\iff x=2n\pi\pm a`),
+            formula("Equal tangents, where defined", t`\tan x=\tan a\iff x=n\pi+a`)
+          ],
+          example: t`On \(0\le x<2\pi\), write \(\sin x=1/2=\sin(\pi/6)\). The solutions in quadrants I and II are \(\pi/6\) and \(5\pi/6\).`
+        },
+        {
+          id: "principal-values",
+          title: "Inverse trigonometric functions",
+          intro: t`Each inverse returns just one principal angle. The notation \(\sin^{-1}x\) means \(\arcsin x\). The reciprocal of \(\sin x\) is \(\csc x\).`,
+          entries: [
+            formula("Inverse sine", t`\arcsin:[-1,1]\to[-\tfrac\pi2,\tfrac\pi2]`),
+            formula("Inverse cosine", t`\arccos:[-1,1]\to[0,\pi]`),
+            formula("Inverse tangent", t`\arctan:\mathbb R\to(-\tfrac\pi2,\tfrac\pi2)`),
+            formula("Inverse cotangent", t`\cot^{-1}:\mathbb R\to(0,\pi)`),
+            formula("Inverse secant, |x| ≥ 1", t`\sec^{-1}x=\arccos(1/x)`),
+            formula("Inverse cosecant, |x| ≥ 1", t`\csc^{-1}x=\arcsin(1/x)`),
+            formula("Complementary angles", t`\arcsin x+\arccos x=\tfrac\pi2,\quad |x|\le1`)
+          ],
+          example: t`Since \(\sin(5\pi/6)=1/2\), the principal value of \(\arcsin(\sin(5\pi/6))\) is \(\pi/6\).`
+        }
+      ]
+    },
+    {
+      id: "algebra",
+      title: "Algebraic identities",
+      topics: [
+        {
+          id: "squares",
+          title: "Squares and conjugate factors",
+          intro: "Read the identities from left to right to expand, or from right to left to factorise. Check the sign of the middle term.",
+          entries: [
+            formula("Square of a sum", t`(a+b)^2=a^2+2ab+b^2`),
+            formula("Square of a difference", t`(a-b)^2=a^2-2ab+b^2`),
+            formula("Difference of squares", t`a^2-b^2=(a-b)(a+b)`),
+            formula("Sum of squares", t`a^2+b^2=(a+b)^2-2ab`),
+            formula("Three terms", t`\begin{aligned}(a+b+c)^2={}&a^2+b^2+c^2\\&+2(ab+bc+ca)\end{aligned}`),
+            formula("Common first term", t`(x+a)(x+b)=x^2+(a+b)x+ab`)
+          ],
+          example: t`The middle term of \(9x^2-12x+4\) is \(-2(3x)(2)\). This makes the expression \((3x-2)^2\).`
+        },
+        {
+          id: "cubes",
+          title: "Cubes and their factors",
+          intro: "For a sum or difference of cubes, the linear factor keeps the original sign. The middle term of the quadratic factor takes the opposite sign.",
+          entries: [
+            formula("Cube of a sum", t`(a+b)^3=a^3+3a^2b+3ab^2+b^3`),
+            formula("Cube of a difference", t`(a-b)^3=a^3-3a^2b+3ab^2-b^3`),
+            formula("Sum of cubes", t`a^3+b^3=(a+b)(a^2-ab+b^2)`),
+            formula("Difference of cubes", t`a^3-b^3=(a-b)(a^2+ab+b^2)`),
+            formula("Three cubes", t`\begin{aligned}&a^3+b^3+c^3-3abc\\&=(a+b+c)\\&\quad\cdot(a^2+b^2+c^2-ab-bc-ca)\end{aligned}`),
+            formula("When a + b + c = 0", t`a^3+b^3+c^3=3abc`)
+          ],
+          example: t`Write \(8x^3+27=(2x)^3+3^3\). The factors are \((2x+3)(4x^2-6x+9)\).`
+        },
+        {
+          id: "polynomial-factors",
+          title: "Factors and remainders",
+          intro: t`When dividing a polynomial by \(x-r\), substitute \(x=r\) to find the remainder. In the power identities, \(n\) is a positive integer.`,
+          entries: [
+            formula("Remainder theorem", t`P(x)=(x-r)Q(x)+P(r)`),
+            formula("Factor theorem", t`(x-r)\mid P(x)\iff P(r)=0`),
+            formula("Difference of powers", t`a^n-b^n=(a-b)\sum_{k=0}^{n-1}a^{n-1-k}b^k`),
+            formula("Sum of odd powers", t`a^n+b^n=(a+b)\sum_{k=0}^{n-1}a^{n-1-k}(-b)^k`)
+          ],
+          example: t`For \(P(x)=x^3-4x^2+x+6\), \(P(2)=8-16+2+6=0\). Dividing gives \(P(x)=(x-2)(x^2-2x-3)\).`
+        },
+        {
+          id: "indices",
+          title: "Exponents, radicals and surds",
+          intro: t`Take \(a,b>0\) for arbitrary real exponents and let \(n\) be a positive integer. A square root always gives the nonnegative value.`,
+          entries: [
+            formula("Product", t`a^p a^q=a^{p+q}`),
+            formula("Quotient", t`\frac{a^p}{a^q}=a^{p-q}`),
+            formula("Power of a power", t`(a^p)^q=a^{pq}`),
+            formula("Power of a product", t`(ab)^p=a^pb^p`),
+            formula("Zero and negative powers", t`a^0=1,\quad a^{-p}=\frac1{a^p}`),
+            formula("Fractional powers", t`a^{m/n}=\sqrt[n]{a^m}`),
+            formula("Square root of a square", t`\sqrt{x^2}=|x|,\quad x\in\mathbb R`),
+            formula("Rationalise, a ≠ b", t`\frac1{\sqrt a-\sqrt b}=\frac{\sqrt a+\sqrt b}{a-b}`)
+          ],
+          example: t`First take the cube root, then square and invert. This gives \(27^{-2/3}=1/(\sqrt[3]{27})^2=1/9\).`
+        },
+        {
+          id: "logarithms",
+          title: "Laws of logarithms",
+          intro: t`For real logarithms use \(x,y>0\) and a base \(b>0\), \(b\ne1\). A logarithm turns a product into a sum. Keep any sum inside a logarithm together.`,
+          entries: [
+            formula("Definition", t`\log_b x=p\iff b^p=x`),
+            formula("Two reference values", t`\log_b 1=0,\quad \log_b b=1`),
+            formula("Product", t`\log_b(xy)=\log_b x+\log_b y`),
+            formula("Quotient", t`\log_b(x/y)=\log_b x-\log_b y`),
+            formula("Power", t`\log_b(x^p)=p\log_b x`),
+            formula("Change of base", t`\log_b x=\frac{\ln x}{\ln b},\quad\ln x=\log_e x`),
+            formula("Inverse operations", t`b^{\log_b x}=x,\quad\log_b(b^p)=p`)
+          ],
+          example: t`Combine the two logarithms first. Then \(\log_2 24-\log_2 3=\log_2(24/3)=\log_2 8=3\).`
+        },
+        {
+          id: "quadratics",
+          title: "Quadratics and completing the square",
+          intro: t`Write \(P(x)=ax^2+bx+c\), with real coefficients and \(a\ne0\). The sign of the discriminant tells you how many distinct real roots there are.`,
+          entries: [
+            formula("Discriminant", t`\Delta=b^2-4ac`),
+            formula("Roots", t`\alpha,\beta=\frac{-b\pm\sqrt{\Delta}}{2a}`),
+            formula("Number of real roots", t`\begin{cases}2&\Delta>0\\1&\Delta=0\\0&\Delta<0\end{cases}`),
+            formula("Sum and product", t`\alpha+\beta=-\frac ba,\quad\alpha\beta=\frac ca`),
+            formula("Factored form", t`P(x)=a(x-\alpha)(x-\beta)`),
+            formula("Completed square", t`P(x)=a\left(x+\frac b{2a}\right)^2-\frac{\Delta}{4a}`),
+            formula("Vertex", t`\left(-\frac b{2a},-\frac{\Delta}{4a}\right)`)
+          ],
+          example: t`Add and subtract \(3^2\) to get \(x^2+6x+4=(x+3)^2-5\). The minimum value is \(-5\) at \(x=-3\).`
+        },
+        {
+          id: "binomial",
+          title: "Binomial theorem",
+          intro: t`For an integer \(n\ge0\), the expansion has \(n+1\) terms. Start the index at \(r=0\), so the term numbered \(r+1\) contains \(b^r\).`,
+          entries: [
+            formula("Coefficient", t`\binom nr=\frac{n!}{r!(n-r)!},\quad 0\le r\le n`),
+            formula("Expansion", t`(a+b)^n=\sum_{r=0}^{n}\binom nr a^{n-r}b^r`),
+            formula("General term", t`T_{r+1}=\binom nr a^{n-r}b^r`),
+            formula("Symmetry", t`\binom nr=\binom n{n-r}`),
+            formula("Sum of coefficients in (1 + x)ⁿ", t`\sum_{r=0}^{n}\binom nr=2^n`)
+          ],
+          example: t`To find the coefficient of \(x^2\) in \((2+x)^5\), set \(r=2\). It is \(\binom52 2^3=80\).`
+        },
+        {
+          id: "progressions",
+          title: "Arithmetic and geometric progressions",
+          intro: t`Let \(a\) be the first term, \(T_n\) the term at position \(n\) and \(S_n\) the sum of the first \(n\) terms. Look for a common difference \(d\) or a common ratio \(r\).`,
+          entries: [
+            formula("Arithmetic term", t`T_n=a+(n-1)d`),
+            formula("Arithmetic sum", t`S_n=\tfrac n2[2a+(n-1)d]`),
+            formula("Geometric term", t`T_n=ar^{n-1}`),
+            formula("Geometric sum, r ≠ 1", t`S_n=\frac{a(1-r^n)}{1-r}`),
+            formula("Geometric sum, r = 1", t`S_n=na`),
+            formula("Infinite geometric series", t`S_\infty=\frac{a}{1-r},\quad |r|<1`)
+          ],
+          example: t`In \(12+6+3+\cdots\), each term is half the previous term. Since \(|r|=1/2<1\), the sum is \(12/(1-1/2)=24\).`
+        }
+      ]
+    },
+    {
+      id: "calculus",
+      title: "Calculus",
+      topics: [
+        {
+          id: "standard-limits",
+          title: "Standard limits",
+          intro: t`Use radians in trigonometric limits. Match the entire argument of the sine or tangent with the denominator, multiplying and dividing by a constant if needed.`,
+          entries: [
+            formula("Sine", t`\lim_{x\to0}\frac{\sin x}{x}=1`),
+            formula("Tangent", t`\lim_{x\to0}\frac{\tan x}{x}=1`),
+            formula("Cosine", t`\lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12`),
+            formula("Exponential, a > 0", t`\lim_{x\to0}\frac{a^x-1}{x}=\ln a`),
+            formula("Natural logarithm", t`\lim_{x\to0}\frac{\ln(1+x)}{x}=1`),
+            formula("Power", t`\lim_{x\to0}\frac{(1+x)^r-1}{x}=r`),
+            formula("Euler’s number", t`\lim_{x\to0}(1+x)^{1/x}=e`)
+          ],
+          example: t`To evaluate \(\lim_{x\to0}\sin(3x)/x\), rewrite the expression as \(3\sin(3x)/(3x)\). The limit is \(3\cdot1=3\).`
+        },
+        {
+          id: "first-principles",
+          title: "Continuity and the derivative",
+          intro: "A derivative measures instantaneous change. At an interior point, the two one-sided slopes must agree and be finite. Differentiability implies continuity.",
+          entries: [
+            formula("Continuity at a", t`\lim_{x\to a}f(x)=f(a)`),
+            formula("Derivative at a", t`f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}h`),
+            formula("Tangent line", t`y-f(a)=f'(a)(x-a)`),
+            formula("Second derivative", t`f''(x)=\frac{d}{dx}f'(x)`)
+          ],
+          example: t`For \(f(x)=x^2\), the difference quotient at \(a=3\) is \(((3+h)^2-9)/h=6+h\) for \(h\ne0\). Its limit is 6.`
+        },
+        {
+          id: "power-rule",
+          title: "Derivatives of powers and sums",
+          intro: t`A prime denotes differentiation with respect to \(x\). Bring down the power, then subtract one from the exponent. Rewrite roots and reciprocals as powers first.`,
+          entries: [
+            formula("Constant", t`(c)'=0`),
+            formula("Power, where differentiable", t`(x^n)'=nx^{n-1},\quad n\ne0`),
+            formula("Reciprocal", t`\left(\frac1x\right)'=-\frac1{x^2},\quad x\ne0`),
+            formula("Square root", t`(\sqrt x)'=\frac1{2\sqrt x},\quad x>0`),
+            formula("Constant multiple", t`(cu)'=cu'`),
+            formula("Sum or difference", t`(u\pm v)'=u'\pm v'`)
+          ],
+          example: t`For \(x>0\), rewrite \(y=3\sqrt x-2/x+5\) as \(3x^{1/2}-2x^{-1}+5\). Then \(y'=3/(2\sqrt x)+2/x^2\).`,
+          grades: ["d1", "d2", "d3"]
+        },
+        {
+          id: "trig-derivatives",
+          title: "Derivatives of trigonometric functions",
+          intro: "Use radians and work where each function is defined. The three names starting with “co” give derivatives with a minus sign.",
+          entries: [
+            formula("Sine", t`(\sin x)'=\cos x`),
+            formula("Cosine", t`(\cos x)'=-\sin x`),
+            formula("Tangent", t`(\tan x)'=\sec^2 x`),
+            formula("Cotangent", t`(\cot x)'=-\csc^2 x`),
+            formula("Secant", t`(\sec x)'=\sec x\tan x`),
+            formula("Cosecant", t`(\csc x)'=-\csc x\cot x`)
+          ],
+          example: t`For \(y=2\cos x-3\cot x\), the two minus signs in the second term cancel. Hence \(y'=-2\sin x+3\csc^2 x\).`,
+          grades: ["d4"]
+        },
+        {
+          id: "exponential-derivatives",
+          title: "Exponential and logarithmic derivatives",
+          intro: t`Check whether the variable is in the exponent or in a logarithm. Here \(a\) is a constant with \(a>0\) and \(a\ne1\).`,
+          entries: [
+            formula("Natural exponential", t`(e^x)'=e^x`),
+            formula("Other bases", t`(a^x)'=a^x\ln a`),
+            formula("Natural logarithm, x > 0", t`(\ln x)'=\frac1x`),
+            formula("Logarithm of a modulus, x ≠ 0", t`(\ln|x|)'=\frac1x`),
+            formula("Other logarithms, x > 0", t`(\log_a x)'=\frac1{x\ln a}`)
+          ],
+          example: t`For \(x>0\), differentiate \(2^x+\log_2 x\) term by term. The result is \(2^x\ln2+1/(x\ln2)\).`,
+          grades: ["d5", "d6"]
+        },
+        {
+          id: "chain-rule",
+          title: "Chain rule",
+          intro: t`Name the inner function \(u=g(x)\). Differentiate the outside with respect to \(u\), keep \(u\) in place and multiply by \(u'\).`,
+          entries: [
+            formula("Composite function", t`\frac{d}{dx}f(g(x))=f'(g(x))g'(x)`),
+            formula("Power of a function", t`(u^n)'=nu^{n-1}u'`),
+            formula("Sine of a function", t`(\sin u)'=(\cos u)u'`),
+            formula("Exponential", t`(e^u)'=e^u u'`),
+            formula("Logarithm, u ≠ 0", t`(\ln|u|)'=\frac{u'}u`)
+          ],
+          example: t`Set \(u=1+x^2\) in \(y=\sin(1+x^2)\). Since \(u'=2x\), the derivative is \(y'=2x\cos(1+x^2)\).`,
+          grades: ["d7", "d8"]
+        },
+        {
+          id: "product-quotient",
+          title: "Product and quotient rules",
+          intro: t`For a product, differentiate one factor at a time and add. For instance, \((x\sin x)'=\sin x+x\cos x\). In a quotient, start with the numerator’s derivative and square the original denominator.`,
+          entries: [
+            formula("Product", t`(uv)'=u'v+uv'`),
+            formula("Quotient, v ≠ 0", t`\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}`),
+            formula("Reciprocal, v ≠ 0", t`\left(\frac1v\right)'=-\frac{v'}{v^2}`)
+          ],
+          example: t`For \(y=x/e^x\), both \(v\) and \(v'\) equal \(e^x\). Hence \(y'=(e^x-xe^x)/e^{2x}=(1-x)e^{-x}\).`,
+          grades: ["d9", "d10"]
+        },
+        {
+          id: "inverse-trig-derivatives",
+          title: "Inverse trigonometric derivatives",
+          intro: t`Use principal inverse functions in radians, with \(\cot^{-1}x\in(0,\pi)\). For an inner function \(u(x)\), replace \(x\) by \(u\) and multiply by \(u'\).`,
+          entries: [
+            formula("Inverse sine, |x| < 1", t`(\arcsin x)'=\frac1{\sqrt{1-x^2}}`),
+            formula("Inverse cosine, |x| < 1", t`(\arccos x)'=-\frac1{\sqrt{1-x^2}}`),
+            formula("Inverse tangent", t`(\arctan x)'=\frac1{1+x^2}`),
+            formula("Inverse cotangent", t`(\cot^{-1} x)'=-\frac1{1+x^2}`),
+            formula("Inverse secant, |x| > 1", t`(\sec^{-1}x)'=\frac1{|x|\sqrt{x^2-1}}`),
+            formula("Inverse cosecant, |x| > 1", t`(\csc^{-1}x)'=-\frac1{|x|\sqrt{x^2-1}}`)
+          ],
+          example: t`For \(y=\arctan(3x)\), the inner derivative is 3. Thus \(y'=3/(1+9x^2)\).`,
+          grades: ["d11"]
+        },
+        {
+          id: "log-differentiation",
+          title: "Logarithmic differentiation",
+          intro: t`Take logarithms when both base and exponent vary. For products and quotients use \(\ln|y|\) on intervals where all factors are nonzero. Multiply by \(y\) at the end.`,
+          entries: [
+            formula("Logarithmic derivative", t`(\ln|y|)'=\frac{y'}y`),
+            formula("Variable power, u > 0", t`y=u^v\implies\ln y=v\ln u`),
+            formula("After the product rule", t`y'=u^v\left(v'\ln u+v\frac{u'}u\right)`),
+            formula("Product of nonzero factors", t`\frac{(uv)'}{uv}=\frac{u'}u+\frac{v'}v`)
+          ],
+          example: t`For \(y=x^x\) with \(x>0\), take \(\ln y=x\ln x\). Then \(y'/y=1+\ln x\), giving \(y'=x^x(1+\ln x)\).`,
+          grades: ["d12"]
+        },
+        {
+          id: "implicit-parametric",
+          title: "Implicit and parametric derivatives",
+          intro: t`In an implicit equation, treat \(y\) as a function of \(x\). If both coordinates depend on \(t\), differentiate each one with respect to \(t\).`,
+          entries: [
+            formula("Positive integer power of y", t`\frac{d}{dx}(y^n)=ny^{n-1}\frac{dy}{dx}`),
+            formula("Circle, y ≠ 0", t`x^2+y^2=r^2\implies\frac{dy}{dx}=-\frac xy`),
+            formula("Parametric slope, dx/dt ≠ 0", t`\frac{dy}{dx}=\frac{dy/dt}{dx/dt}`),
+            formula("Second derivative, dx/dt ≠ 0", t`\frac{d^2y}{dx^2}=\frac{\frac d{dt}\left(\frac{dy}{dx}\right)}{dx/dt}`)
+          ],
+          example: t`When \(x=t^2\) and \(y=t^3\), the slope is \(3t^2/(2t)=3t/2\) for \(t\ne0\). At \(t=2\), the slope is 3.`
+        },
+        {
+          id: "power-integrals",
+          title: "Antiderivatives of powers and sums",
+          intro: t`An antiderivative \(F\) satisfies \(F'=f\). Add an arbitrary constant \(C\) once per indefinite integral, on each interval of definition. Check by differentiating.`,
+          entries: [
+            formula("Constant", t`\int k\,dx=kx+C`),
+            formula("Power, n ≠ −1", t`\int x^n\,dx=\frac{x^{n+1}}{n+1}+C`),
+            formula("Exceptional power, x ≠ 0", t`\int\frac{dx}{x}=\ln|x|+C`),
+            formula("Reciprocal root, x > 0", t`\int\frac{dx}{\sqrt x}=2\sqrt x+C`),
+            formula("Linearity, F′ = f and G′ = g", t`\int(af+bg)\,dx=aF+bG+C`)
+          ],
+          example: t`For \(x>0\), rewrite \(3/\sqrt x\) as \(3x^{-1/2}\). Raise each power by one to get \(\int(3/\sqrt x-2x)\,dx=6\sqrt x-x^2+C\).`,
+          grades: ["i1", "i2", "i3"]
+        },
+        {
+          id: "exponential-integrals",
+          title: "Integrals of exponentials",
+          intro: t`The derivative of \(a^x\) introduces a factor of \(\ln a\), so divide by that factor when integrating. Use \(a>0\), \(a\ne1\) and \(k\ne0\).`,
+          entries: [
+            formula("Natural exponential", t`\int e^x\,dx=e^x+C`),
+            formula("Other bases", t`\int a^x\,dx=\frac{a^x}{\ln a}+C`),
+            formula("Scaled exponent", t`\int e^{kx}\,dx=\frac{e^{kx}}{k}+C`),
+            formula("Scaled exponent in base a", t`\int a^{kx}\,dx=\frac{a^{kx}}{k\ln a}+C`)
+          ],
+          example: t`Since \((5^x)'=5^x\ln 5\), dividing by \(\ln 5\) gives \(\int 3\cdot5^x\,dx=3\cdot5^x/\ln5+C\).`,
+          grades: ["i4"]
+        },
+        {
+          id: "trig-integrals",
+          title: "Standard trigonometric integrals",
+          intro: "Work in radians on an interval where the integrand is defined. Read each formula backwards to check the derivative and its sign.",
+          entries: [
+            formula("Sine", t`\int\sin x\,dx=-\cos x+C`),
+            formula("Cosine", t`\int\cos x\,dx=\sin x+C`),
+            formula("Secant squared", t`\int\sec^2 x\,dx=\tan x+C`),
+            formula("Cosecant squared", t`\int\csc^2 x\,dx=-\cot x+C`),
+            formula("Secant times tangent", t`\int\sec x\tan x\,dx=\sec x+C`),
+            formula("Cosecant times cotangent", t`\int\csc x\cot x\,dx=-\csc x+C`),
+            formula("Tangent", t`\int\tan x\,dx=-\ln|\cos x|+C`),
+            formula("Cotangent", t`\int\cot x\,dx=\ln|\sin x|+C`),
+            formula("Secant", t`\int\sec x\,dx=\ln|\sec x+\tan x|+C`),
+            formula("Cosecant", t`\int\csc x\,dx=\ln|\csc x-\cot x|+C`)
+          ],
+          example: t`The derivative of \(\cot x\) is \(-\csc^2 x\). Thus \(\int 4\csc^2 x\,dx=-4\cot x+C\).`,
+          grades: ["i5"]
+        },
+        {
+          id: "linear-substitution",
+          title: "Substitution with a linear expression",
+          intro: t`For \(u=ax+b\), write \(du=a\,dx\). Divide by the nonzero constant \(a\) to compensate for the inner derivative.`,
+          entries: [
+            formula("General form, F′ = f", t`\int f(ax+b)\,dx=\frac{F(ax+b)}a+C`),
+            formula("Power, n ≠ −1", t`\int (ax+b)^n\,dx=\frac{(ax+b)^{n+1}}{a(n+1)}+C`),
+            formula("Cosine", t`\int\cos(ax+b)\,dx=\frac{\sin(ax+b)}a+C`),
+            formula("Reciprocal, ax + b ≠ 0", t`\int\frac{dx}{ax+b}=\frac1a\ln|ax+b|+C`)
+          ],
+          example: t`For \(\int(3x-2)^4\,dx\), put \(u=3x-2\). Then \(dx=du/3\), giving \(u^5/15+C=(3x-2)^5/15+C\).`,
+          grades: ["i6"]
+        },
+        {
+          id: "log-integrals",
+          title: "Logarithmic integrals",
+          intro: "Differentiate the denominator. If the numerator is a constant multiple of that derivative, factor out the constant and use a logarithm. Exclude zeros of the denominator.",
+          entries: [
+            formula("Logarithmic form", t`\int\frac{f'(x)}{f(x)}\,dx=\ln|f(x)|+C`),
+            formula("Quadratic denominator", t`\int\frac{x}{x^2+a}\,dx=\tfrac12\ln|x^2+a|+C`),
+            formula("Logarithm in the denominator, x > 0 and x ≠ 1", t`\int\frac{dx}{x\ln x}=\ln|\ln x|+C`)
+          ],
+          example: t`The derivative of \(x^2+4\) is \(2x\), half the numerator \(4x\). So \(\int\frac{4x}{x^2+4}\,dx=2\ln(x^2+4)+C\).`,
+          grades: ["i7"]
+        },
+        {
+          id: "substitution",
+          title: "Substitution and the reverse chain rule",
+          intro: t`Choose an inner expression \(u=g(x)\) whose derivative accounts for the remaining factor. Replace every \(x\) and \(dx\), integrate in \(u\), then substitute back.`,
+          entries: [
+            formula("Change of variable", t`du=g'(x)\,dx`),
+            formula("Reverse chain rule, F′ = f", t`\int f(g(x))g'(x)\,dx=F(g(x))+C`),
+            formula("Power, n ≠ −1", t`\int u^nu'\,dx=\frac{u^{n+1}}{n+1}+C`),
+            formula("Exponential", t`\int e^u u'\,dx=e^u+C`),
+            formula("Cosine", t`\int (\cos u)u'\,dx=\sin u+C`)
+          ],
+          example: t`For \(\int x\cos(x^2)\,dx\), put \(u=x^2\) and \(x\,dx=du/2\). Then \(\tfrac12\int\cos u\,du=\tfrac12\sin(x^2)+C\).`,
+          grades: ["i8"]
+        },
+        {
+          id: "inverse-trig-integrals",
+          title: "Inverse trigonometric integrals",
+          intro: t`Use \(a>0\). A sum of squares suggests inverse tangent. A square root of a difference of squares suggests inverse sine. Complete the square first if needed.`,
+          entries: [
+            formula("Inverse tangent", t`\int\frac{dx}{a^2+x^2}=\frac1a\arctan\frac xa+C`),
+            formula("Inverse sine, |x| < a", t`\int\frac{dx}{\sqrt{a^2-x^2}}=\arcsin\frac xa+C`),
+            formula("Inverse secant, |x| > a", t`\int\frac{dx}{x\sqrt{x^2-a^2}}=\frac1a\sec^{-1}\frac{|x|}{a}+C`)
+          ],
+          example: t`Complete the square to get \(x^2+4x+13=(x+2)^2+9\). With \(u=x+2\), \(\int\frac{dx}{x^2+4x+13}=\frac13\arctan\frac{x+2}3+C\).`,
+          grades: ["i9"]
+        },
+        {
+          id: "integrating-trig-identities",
+          title: "Integration using trigonometric identities",
+          intro: "Reduce even powers with double angles. For a product with different angles, first convert the product into a sum.",
+          entries: [
+            formula("Sine squared", t`\int\sin^2 x\,dx=\frac x2-\frac{\sin 2x}4+C`),
+            formula("Cosine squared", t`\int\cos^2 x\,dx=\frac x2+\frac{\sin 2x}4+C`),
+            formula("Tangent squared", t`\tan^2 x=\sec^2 x-1`),
+            formula("Cotangent squared", t`\cot^2 x=\csc^2 x-1`),
+            formula("Sine and cosine", t`2\sin A\cos B=\sin(A+B)+\sin(A-B)`)
+          ],
+          example: t`Write \(\sin^2(3x)=(1-\cos6x)/2\). Integrating term by term gives \(\int\sin^2(3x)\,dx=x/2-\sin(6x)/12+C\).`,
+          grades: ["i10"]
+        },
+        {
+          id: "by-parts",
+          title: "Integration by parts",
+          intro: t`Choose \(u\) so its derivative is simpler, and choose \(dv\) so you can integrate it to find \(v\). Check that the new integral is easier.`,
+          entries: [
+            formula("Product rule in reverse", t`\int u\,dv=uv-\int v\,du`),
+            formula("With functions of x", t`\int uv'\,dx=uv-\int u'v\,dx`),
+            formula("Logarithm, x > 0", t`\int\ln x\,dx=x\ln x-x+C`)
+          ],
+          example: t`In \(\int xe^x\,dx\), take \(u=x\) and \(dv=e^x\,dx\). This gives \(du=dx\) and \(v=e^x\), so the answer is \(xe^x-\int e^x\,dx=(x-1)e^x+C\).`,
+          grades: ["i11"]
+        },
+        {
+          id: "partial-fractions",
+          title: "Integration by partial fractions",
+          intro: "Divide polynomials first if the numerator has equal or higher degree. Factor the denominator, include a term for every power of a repeated factor, then clear denominators to find the constants.",
+          entries: [
+            formula("Distinct linear factors, a ≠ b", t`\frac{px+q}{(x-a)(x-b)}=\frac A{x-a}+\frac B{x-b}`),
+            formula("Repeated linear factor", t`\frac{px+q}{(x-a)^2}=\frac A{x-a}+\frac B{(x-a)^2}`),
+            formula("Linear factor, x ≠ a", t`\int\frac{A}{x-a}\,dx=A\ln|x-a|+C`),
+            formula("Squared factor, x ≠ a", t`\int\frac{B}{(x-a)^2}\,dx=-\frac B{x-a}+C`)
+          ],
+          example: t`For \(\int\frac{dx}{x(x+1)}\), write \(1=A(x+1)+Bx\). Setting \(x=0,-1\) gives \(A=1,B=-1\), so the integral is \(\ln|x|-\ln|x+1|+C\).`,
+          grades: ["i12"]
+        },
+        {
+          id: "definite-integrals",
+          title: "Definite integrals and area",
+          intro: t`For continuous \(f\) with \(F'=f\), subtract the value of \(F\) at the lower limit from its value at the upper limit. For geometric area, split at sign changes.`,
+          entries: [
+            formula("Fundamental theorem", t`\int_a^b f(x)\,dx=F(b)-F(a)`),
+            formula("Variable upper limit", t`\frac d{dx}\int_a^x f(t)\,dt=f(x)`),
+            formula("Reversing limits", t`\int_a^b f(x)\,dx=-\int_b^a f(x)\,dx`),
+            formula("Splitting at c", t`\int_a^b f\,dx=\int_a^c f\,dx+\int_c^b f\,dx`),
+            formula("Even function", t`\int_{-a}^a f(x)\,dx=2\int_0^a f(x)\,dx`),
+            formula("Odd function", t`\int_{-a}^a f(x)\,dx=0`),
+            formula("Area between curves, a < b", t`A=\int_a^b |f(x)-g(x)|\,dx`)
+          ],
+          example: t`On \([-1,1]\), the odd function \(f(x)=x\) gives a signed integral of 0. The area between the line and the axis is \(2\int_0^1 x\,dx=1\).`
+        }
+      ]
+    }
+  ];
+})();

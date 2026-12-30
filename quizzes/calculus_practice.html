@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06162f">
+  <meta name="description" content="Study derivatives and elementary integration in 24 graded exercises with hints, step-by-step solutions, printable assignments and random mixed practice.">
+  <title>Graded Calculus Practice | Palladium</title>
+  <link rel="canonical" href="https://muralipalla.github.io/Palladium/quizzes/calculus_practice.html">
+  <link rel="stylesheet" href="../css/style.css?v=midnight-1">
+  <link rel="stylesheet" href="../css/subject-collections.css?v=midnight">
+  <link rel="stylesheet" href="../styles/quiz-timer.css?v=midnight-1">
+  <link rel="stylesheet" href="../css/practice-rewards.css?v=midnight-1">
+  <link rel="stylesheet" href="../css/maths-study.css">
+  <script defer src="../js/site-analytics.js"></script>
+  <script defer src="../js/math-display.js"></script>
+  <script defer src="../vendor/mathjax/tex-svg.js"></script>
+  <script defer src="../assets/data/question_banks/maths_derivatives.js"></script>
+  <script defer src="../assets/data/question_banks/maths_integration.js"></script>
+  <script defer src="../js/calculus-sets.js"></script>
+</head>
+<body class="collection-page midnight-theme study practice" data-subject="mathematics">
+  <main class="collection-shell">
+    <nav class="collection-breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Palladium</a><span aria-hidden="true">/</span>
+      <a href="maths_skill_builders.html#calculus">Mathematics Quizzes</a><span aria-hidden="true">/</span>
+      <a class="back-link" href="calculus_skill_builder.html">Calculus</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Practice</span>
+      <a class="notes-link" href="../mathematics/notes.html#calculus" target="_blank" rel="noopener">Calculus notes ↗</a>
+    </nav>
+
+    <div id="catalog">
+      <header class="collection-header">
+        <div>
+          <h1>Calculus practice</h1>
+          <p>Build one skill at a time. Each grade has 24 questions with hints and worked solutions. Start anywhere or mix grades for revision.</p>
+        </div>
+        <svg class="plot" viewBox="0 0 280 132" aria-hidden="true">
+          <defs>
+            <pattern id="grid" width="20" height="20" x="60" y="11" patternUnits="userSpaceOnUse">
+              <path d="M20 0H0V20" fill="none" stroke="#93c5fd" stroke-opacity=".2"/>
+            </pattern>
+            <pattern id="stripes" width="6" height="6" patternUnits="userSpaceOnUse">
+              <path d="M0 6L6 0" stroke="#5eead4" stroke-width="2"/>
+            </pattern>
+          </defs>
+          <rect width="280" height="132" fill="url(#grid)"/>
+          <g stroke-linecap="round" fill="none">
+            <path stroke="#7497c2" d="M2 111H278l-6-3m6 3-6 3M60 130V2l-3 6m3-6 3 6"/>
+            <path d="M100 107Q160 95 220 47V111H100Z" fill="url(#stripes)" fill-opacity=".55" stroke="#5eead4" stroke-dasharray="3 4"/>
+            <path stroke="#93c5fd" stroke-width="3" d="M0 102Q130 141 260 11"/>
+            <path stroke="#ffd584" stroke-width="2" d="M100 132L278 7.4"/>
+            <circle cx="200" cy="62" r="4.5" fill="#ffd584" stroke="#06162f" stroke-width="2"/>
+          </g>
+          <g font-family="Georgia,serif" font-style="italic" font-size="19">
+            <text x="145" y="101" fill="#99f6e4">∫</text>
+            <text x="173" y="42" fill="#ffd584">f′(x)</text>
+          </g>
+        </svg>
+      </header>
+      <nav class="track-nav" aria-label="Practice mode">
+        <a href="#derivatives">Derivatives</a>
+        <a href="#integration">Integration</a>
+        <a href="#mixed">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg>
+          Mixed practice
+        </a>
+      </nav>
+      <section id="grades">
+        <div class="row-head">
+          <h2 id="trackName">Choose a grade</h2>
+          <span id="trackScore"></span>
+        </div>
+        <div id="gradeList">Loading exercises…</div>
+      </section>
+      <form id="mix" hidden>
+        <div class="row-head">
+          <h2>Choose skills to mix</h2>
+          <button class="text-btn" type="button" id="toggleAll">Clear all</button>
+        </div>
+        <p class="intro">Questions are drawn at random without repeats. Each selected grade gets a turn before any grade is drawn again.</p>
+        <div id="mixOptions"></div>
+        <div class="mix-footer">
+          <label for="size">Questions</label>
+          <select id="size">
+            <option>10</option><option>12</option><option>20</option><option selected>24</option>
+          </select>
+          <span id="mixCount" role="status"></span>
+          <button type="submit" class="primary-btn">Start mixed quiz →</button>
+        </div>
+      </form>
+      <noscript>Enable JavaScript to take these quizzes.</noscript>
+    </div>
+
+    <section id="attempt" hidden>
+      <div class="row-head">
+        <a class="study-link" id="back" href="#derivatives">← All grades</a>
+        <button type="button" id="printSheet" class="text-btn">Print worksheet</button>
+      </div>
+      <p class="kicker" id="mode"></p>
+      <h1 id="skill"></h1>
+      <div class="quiz-layout">
+        <section class="question-panel">
+          <div class="row-head">
+            <span id="progress"></span><span>1 mark</span>
+          </div>
+          <h2 tabindex="-1" id="instruction"></h2>
+          <div id="problem"></div>
+          <div id="answers" role="group" aria-labelledby="instruction"></div>
+          <details id="hint">
+            <summary>Hint</summary>
+            <div id="tip"></div>
+            <details id="rule">
+              <summary>Show the formula</summary>
+              <div></div>
+            </details>
+          </details>
+          <div id="feedback" hidden role="status"></div>
+          <div class="question-nav">
+            <button type="button" class="plain-btn" id="prev">Previous</button>
+            <button type="button" class="text-btn" id="check">Check answer</button>
+            <button type="button" class="primary-btn" id="next">Next →</button>
+          </div>
+        </section>
+        <aside class="quiz-map">
+          <strong id="answered" aria-live="polite"></strong>
+          <progress id="meter" aria-label="Questions answered"></progress>
+          <nav id="numbers" aria-label="Jump to question"></nav>
+          <button type="button" class="plain-btn" id="submit">Submit quiz</button>
+          <p class="fine">Check an answer to lock it and see the solution, or wait until you submit.</p>
+          <details>
+            <summary>Stopwatch and timing</summary>
+            <div data-quiz-timer></div>
+          </details>
+        </aside>
+      </div>
+      <p class="fine">Use radians. Work on intervals where the expressions are defined. In an indefinite integral, C is an arbitrary constant.</p>
+    </section>
+
+    <section id="results" hidden>
+      <div class="row-head">
+        <a class="study-link" id="return" href="#derivatives">← All grades</a>
+        <button type="button" class="text-btn" id="printKey">Print solutions</button>
+      </div>
+      <div class="result-panel">
+        <p class="kicker" id="summary"></p>
+        <h1 id="score" tabindex="-1"></h1>
+        <p id="breakdown"></p>
+        <div class="actions">
+          <button class="primary-btn" type="button" id="retry">Retry missed questions</button>
+          <button class="plain-btn" type="button" id="again">Repeat grade</button>
+          <a class="study-link" id="continue" href="#mixed">Mixed practice →</a>
+        </div>
+      </div>
+      <div data-practice-result hidden></div>
+      <div id="skills"></div>
+      <div class="row-head">
+        <h2>Worked solutions</h2>
+        <label><input id="missed" type="checkbox"> Missed only</label>
+      </div>
+      <div id="review"></div>
+    </section>
+  </main>
+  <section id="printout"></section>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.2/dist/umd/supabase.min.js"></script>
+  <script defer src="../js/supabase-client.js"></script>
+  <script defer src="../js/quiz-timer.js?v=stopwatch-1"></script>
+  <script defer src="../js/progress-store.js?v=focus-rewards-1"></script>
+  <script defer src="../js/practice-rewards.js?v=mugambo-comic-1"></script>
+  <script defer src="../js/calculus-practice.js"></script>
+</body>
+</html>

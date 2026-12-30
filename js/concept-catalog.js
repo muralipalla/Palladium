@@ -53,6 +53,31 @@ async function readCollection(page, subject, kind) {
   return Array.from(doc.querySelectorAll(".collection-link"), link => linkedEntry(link, page, subject, kind));
 }
 
+// The notes and grade headings are built from local data rather than static links.
+async function readMathStudy() {
+  await Promise.all([
+    import("../mathematics/formulas.js"),
+    import("../assets/data/question_banks/maths_derivatives.js"),
+    import("../assets/data/question_banks/maths_integration.js")
+  ]);
+  const subject = "Mathematics";
+  const entries = window.MathematicsNotes.flatMap(group => group.topics.map(topic => ({
+    href: new URL("mathematics/notes.html#" + topic.id, root).href,
+    title: topic.title, subject, kind: "Notes", context: group.title,
+    description: topic.entries.map(entry => entry.label).join(" · "),
+    keywords: "formulas formulae identities"
+  })));
+  for (const grade of [...window.CalculusDerivatives, ...window.CalculusIntegration]) {
+    const track = grade.id.startsWith("d") ? "Derivatives" : "Integration";
+    entries.push({
+      href: new URL("quizzes/calculus_practice.html#" + grade.id, root).href,
+      title: grade.title, subject, kind: "Quiz", context: track + " · Grade " + grade.id.slice(1),
+      description: grade.goal, keywords: "calculus practice exercises " + (track === "Derivatives" ? "differentiation" : "integrals")
+    });
+  }
+  return entries;
+}
+
 async function readSections(page, selector, parent) {
   const doc = await readPage(page);
   return Array.from(doc.querySelectorAll(selector)).flatMap(section => {
@@ -124,7 +149,7 @@ export async function loadCatalog() {
     }
   }
 
-  const collections = [];
+  const collections = [readMathStudy()];
   const examURL = new URL("exam-preparation/", root);
   const examPage = await readPage(examURL);
   for (const link of examPage.querySelectorAll("[data-exam-subject]")) {

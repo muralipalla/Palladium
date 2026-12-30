@@ -68,6 +68,9 @@
     "exponents-v1": "Exponents · 30 marks",
     "logarithms-properties-v1": "Logarithms and Properties · 30 marks",
     "calculus-domain-range-v1": "Calculus · Domain and Range",
+    "calculus-derivatives-v1": "Calculus · Derivatives",
+    "calculus-integration-v1": "Calculus · Integration",
+    "calculus-mixed-v1": "Calculus · Mixed practice",
     "calculus-inverse-functions-v1": "Calculus · Inverse Functions",
     "calculus-functional-equations-v1": "Calculus · Functional Equations",
     "units-and-dimensions-v1": "Units and Dimensions",
@@ -325,7 +328,8 @@
     item.className = "progress-item";
 
     const title = document.createElement("strong");
-    title.textContent = quizLabels[attempt.quiz_id] || attempt.quiz_id;
+    title.textContent = (quizLabels[attempt.quiz_id] || attempt.quiz_id) +
+      (attempt.details?.calculusGrade ? " · Grade " + attempt.details.calculusGrade : "");
 
     const score = document.createElement("span");
     score.className = "progress-score";

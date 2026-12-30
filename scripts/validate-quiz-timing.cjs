@@ -264,7 +264,8 @@ function literal(text, name) {
 
 function testPagesAndQuestionIntegrity() {
   const pages = fs.readdirSync(path.join(root, 'quizzes')).filter(file => file.endsWith('.html') && read('quizzes/' + file).includes('../js/progress-store.js'));
-  assert.equal(pages.length, 36);
+  assert.equal(pages.length, 37);
+  assert.ok(pages.includes("calculus_practice.html"));
   assert.ok(pages.includes("ring-formulas.html"));
   assert.ok(pages.includes("ring-names.html"));
   assert.ok(pages.includes("functional-group-formulas.html"));
