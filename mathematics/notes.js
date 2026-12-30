@@ -7,6 +7,9 @@
   const trackFor = id => tracks.find(track => id?.startsWith(track.prefix));
   const find = id => document.getElementById(id);
   const search = find("search");
+  const filter = find("calculusFilter");
+  const sections = new Map(Object.entries(window.CalculusTracks).map(([key, track]) => ["calculus-" + key, track.title]));
+  for (const [id, name] of sections) filter.add(new Option(name, id));
   const categories = document.querySelectorAll(".note-categories a");
   const contents = find("topics");
   const jump = find("jump");
@@ -88,13 +91,19 @@
   function render() {
     const hash = location.hash.slice(1);
     const target = topics.find(t => t.id === hash || t.grades?.includes(hash));
-    const section = target?.group || notes.find(group => group.id === hash) || notes[0];
+    const sectionId = sections.has(hash) ? "calculus" : hash;
+    const section = target?.group || notes.find(group => group.id === sectionId) || notes[0];
+    // Grade links open the corresponding set of notes, ready to read or print.
+    const selected = sections.has(hash) ? hash : target?.grades?.includes(hash)
+      ? [...sections.keys()].find(id => sections.get(id) === target.section) : null;
     const query = normalise(search.value);
+    filter.hidden = section.id !== "calculus" || !!query;
+    filter.value = selected || "calculus";
     // A search for definite integrals should not also select every indefinite integral.
     const terms = query.split(" ").map(term => term === "definite" ? " definite" : term);
     visible = topics.filter(topic => query
       ? terms.every(term => topic.keywords.includes(term))
-      : topic.group === section);
+      : topic.group === section && (!selected || topic.section === sections.get(selected)));
     for (const link of categories) {
       if (!query && link.hash === "#" + section.id) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
@@ -104,7 +113,7 @@
       : "";
     find("printNotes").disabled = !visible.length;
     document.querySelector(".contents").hidden = !visible.length;
-    const title = query ? "Search results" : section.title;
+    const title = query ? "Search results" : sections.get(selected) || section.title;
     contents.replaceChildren(element("h2", "", title));
     jump.replaceChildren(new Option("↑ Back to all notes", "top"));
     const top = element("a", "study-link", "↑ Back to all notes");
@@ -112,7 +121,7 @@
     contents.append(top);
     let options = jump;
     for (const topic of visible) {
-      if ((query || topic.group.id === "calculus") && options.label !== topic.section) {
+      if ((query || (topic.group.id === "calculus" && !selected)) && options.label !== topic.section) {
         contents.append(element("h3", "", topic.section));
         options = element("optgroup");
         options.label = topic.section;
@@ -158,7 +167,7 @@
       return;
     }
     const target = find(id);
-    if (search.value) {
+    if (search.value || (!filter.hidden && filter.value !== "calculus")) {
       target.scrollIntoView({ behavior: "instant" });
       target.focus({ preventScroll: true });
     } else if (location.hash === "#" + id) target.scrollIntoView();
@@ -168,7 +177,7 @@
   function navigate() {
     search.value = "";
     render();
-    if ([...categories].some(link => link.hash === location.hash) || !location.hash) {
+    if (sections.has(location.hash.slice(1)) || [...categories].some(link => link.hash === location.hash) || !location.hash) {
       window.scrollTo({ top: 0, behavior: "instant" });
     }
   }
@@ -179,6 +188,7 @@
       if (location.hash === link.hash) navigate();
     });
     jump.addEventListener("change", () => goToTopic(jump.value));
+    filter.addEventListener("change", () => { location.hash = filter.value; });
     contents.addEventListener("click", event => {
       const link = event.target.closest("a");
       if (!link?.getAttribute("href").startsWith("#") || event.ctrlKey || event.metaKey) return;

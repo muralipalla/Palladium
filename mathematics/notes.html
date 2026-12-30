@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#06162f">
-  <meta name="description" content="Search trigonometric formulas, algebraic identities, standard limits, derivatives and integrals. See worked examples and try related questions.">
+  <meta name="description" content="Search trigonometric formulas, algebraic identities and calculus notes. Review derivatives, standard integral forms and examples combining multiple integration techniques.">
   <title>Mathematics Notes | Trigonometry, Algebra and Calculus | Palladium</title>
   <link rel="canonical" href="https://muralipalla.github.io/Palladium/mathematics/notes.html">
   <link rel="stylesheet" href="../css/style.css?v=midnight-1">
   <link rel="stylesheet" href="../css/subject-collections.css?v=midnight">
-  <link rel="stylesheet" href="../css/maths-study.css?v=3">
+  <link rel="stylesheet" href="../css/maths-study.css?v=4">
   <script defer src="../js/site-analytics.js"></script>
   <script defer src="../js/math-display.js"></script>
   <script defer src="../vendor/mathjax/tex-svg.js"></script>
-  <script defer src="../js/calculus-tracks.js"></script>
-  <script defer src="formulas.js?v=2"></script>
-  <script defer src="notes.js?v=2"></script>
+  <script defer src="../js/calculus-tracks.js?v=2"></script>
+  <script defer src="formulas.js?v=3"></script>
+  <script defer src="notes.js?v=3"></script>
 </head>
 <body class="collection-page midnight-theme study notes" data-subject="mathematics">
   <main class="collection-shell">
@@ -64,6 +64,9 @@
     <div class="note-tools">
       <label for="search">Search all notes</label>
       <input type="search" id="search" placeholder="Try double angle or product rule" autocomplete="off">
+      <select id="calculusFilter" aria-label="Filter calculus notes by topic" hidden>
+        <option value="calculus">All calculus notes</option>
+      </select>
       <button class="plain-btn" id="printNotes" type="button">Print notes</button>
     </div>
     <p id="found" role="status"></p>

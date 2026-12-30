@@ -62,6 +62,8 @@
     "calculus-applications-v1": "Calculus · Applications of derivatives",
     "calculus-integration-v1": "Calculus · Integration",
     "calculus-definite-integrals-v1": "Calculus · Definite integrals",
+    "calculus-standard-integrals-v1": "Calculus · Standard integrals",
+    "calculus-multi-concept-v1": "Calculus · Multi-concept integrals",
     "calculus-mixed-v1": "Calculus · Mixed practice",
     "calculus-inverse-functions-v1": "Calculus · Inverse Functions",
     "calculus-functional-equations-v1": "Calculus · Functional Equations"

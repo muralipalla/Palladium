@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#06162f">
-  <meta name="description" content="Practise derivatives, applications of derivatives, elementary integration and definite integrals in 48 graded exercises with hints, worked solutions and printable assignments.">
+  <meta name="description" content="Practise derivatives, applications, elementary integration, definite integrals, standard forms and multi-concept integrals in 72 grades with worked solutions and printable assignments.">
   <title>Graded Calculus Practice | Palladium</title>
   <link rel="canonical" href="https://muralipalla.github.io/Palladium/quizzes/calculus_practice.html">
   <link rel="stylesheet" href="../css/style.css?v=midnight-1">
   <link rel="stylesheet" href="../css/subject-collections.css?v=midnight">
   <link rel="stylesheet" href="../styles/quiz-timer.css?v=midnight-1">
   <link rel="stylesheet" href="../css/practice-rewards.css?v=midnight-1">
-  <link rel="stylesheet" href="../css/maths-study.css?v=3">
+  <link rel="stylesheet" href="../css/maths-study.css?v=4">
   <script defer src="../js/site-analytics.js"></script>
   <script defer src="../js/math-display.js"></script>
   <script defer src="../vendor/mathjax/tex-svg.js"></script>
@@ -19,7 +19,9 @@
   <script defer src="../assets/data/question_banks/maths_integration.js"></script>
   <script defer src="../assets/data/question_banks/maths_derivative_applications.js"></script>
   <script defer src="../assets/data/question_banks/maths_definite_integrals.js"></script>
-  <script defer src="../js/calculus-tracks.js"></script>
+  <script defer src="../assets/data/question_banks/maths_standard_integrals.js"></script>
+  <script defer src="../assets/data/question_banks/maths_multistep_integrals.js"></script>
+  <script defer src="../js/calculus-tracks.js?v=2"></script>
   <script defer src="../js/calculus-sets.js?v=2"></script>
 </head>
 <body class="collection-page midnight-theme study practice" data-subject="mathematics">
@@ -36,7 +38,7 @@
       <header class="collection-header">
         <div>
           <h1>Calculus practice</h1>
-          <p>Build one skill at a time. Each grade has 24 questions with hints and worked solutions. Start anywhere or mix grades for revision.</p>
+          <p>Each grade has 24 questions with hints and worked solutions. Practise a single skill, combine techniques or mix grades for revision.</p>
         </div>
         <svg class="plot" viewBox="0 0 280 132" aria-hidden="true">
           <defs>
@@ -66,6 +68,8 @@
         <a href="#applications">Applications of derivatives</a>
         <a href="#integration">Elementary integration</a>
         <a href="#definite-integrals">Definite integrals</a>
+        <a href="#standard-integrals">Standard integrals</a>
+        <a href="#multi-concept">Multi-concept integrals</a>
         <a href="#mixed">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg>
           Mixed practice
@@ -74,8 +78,12 @@
       <section id="grades">
         <div class="row-head">
           <h2 id="trackName">Choose a grade</h2>
-          <span id="trackScore"></span>
+          <div class="track-actions">
+            <span id="trackScore"></span>
+            <a class="study-link" id="trackMix">Mix these grades →</a>
+          </div>
         </div>
+        <p id="trackIntro" class="intro" hidden></p>
         <div id="gradeList">Loading exercises…</div>
       </section>
       <form id="mix" hidden>
@@ -88,7 +96,7 @@
         <div class="mix-footer">
           <label for="size">Questions</label>
           <select id="size">
-            <option>10</option><option>12</option><option>20</option><option selected>24</option><option>48</option>
+            <option>10</option><option>12</option><option>20</option><option selected>24</option><option>48</option><option>72</option>
           </select>
           <span id="mixCount" role="status"></span>
           <button type="submit" class="primary-btn">Start mixed quiz →</button>
@@ -173,6 +181,6 @@
   <script defer src="../js/progress-store.js?v=focus-rewards-1"></script>
   <script defer src="../js/practice-rewards.js?v=mugambo-comic-1"></script>
   <script defer src="../js/calculus-graphs.js"></script>
-  <script defer src="../js/calculus-practice.js?v=2"></script>
+  <script defer src="../js/calculus-practice.js?v=3"></script>
 </body>
 </html>
