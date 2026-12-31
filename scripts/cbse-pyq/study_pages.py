@@ -142,6 +142,7 @@ def annual_page(site, papers, catalog):
     html = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#06162f"><title>CBSE Class 12 complete question papers, 2022–2026 | Palladium</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <meta name="description" content="Download one English-medium main examination paper for each year in five CBSE Class 12 subjects. Includes the printed set, paper code and marks.">
 <link rel="canonical" href="{BASE}cbse-pyqs/annual/"><link rel="stylesheet" href="../../css/style.css?v=midnight-1"><link rel="stylesheet" href="../pyqs.css"><link rel="stylesheet" href="../chapter-pdfs/library.css"></head>
 <body class="midnight-theme pyq-page cbse-library">{header}<main class="pyq-shell">

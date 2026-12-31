@@ -62,6 +62,7 @@ def subject_page(subject, papers, questions, header):
     return f'''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#06162f">
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
 <title>{title}</title><meta name="description" content="{escape(desc, quote=True)}">
 <link rel="canonical" href="{canonical}">
 <link rel="stylesheet" href="../../../css/style.css?v=midnight-1"><link rel="stylesheet" href="../../pyqs.css?v=20261225-2"><link rel="stylesheet" href="../library.css?v=chapter-index-1">

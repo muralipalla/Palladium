@@ -1,6 +1,7 @@
 	<!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta charset="UTF-8">
   <meta name="description" content="Palladium is an interactive learning lab for exploring science, practising mathematics, and building vocabulary through playful simulations and quizzes.">
   <meta name="theme-color" content="#06162f">
@@ -32,7 +33,7 @@
 
 <body class="home-page">
   <header class="site-header">
-    <nav class="top-nav">
+    <nav class="top-nav" aria-label="Main navigation">
       <a class="brand palladium-brand" href="index.html" aria-label="Palladium learning lab — Home">
         <span class="palladium-mark" aria-hidden="true">
           <span class="palladium-number">46</span>
@@ -52,13 +53,19 @@
         <a href="#exam-preparation">CBSE</a>
         <a href="#jee">JEE</a>
         <a href="rewards.html">My rewards</a>
-        <span id="authNav" class="auth-nav" aria-live="polite">
-          <span id="signedInIndicator" class="signed-in-indicator" hidden></span>
-          <a id="scoresLink" href="scores.html" hidden>My scores</a>
-          <a id="adminLink" href="admin.html" hidden>Users</a>
-          <a id="adminResultsLink" href="admin-results.html" hidden>Quiz results</a>
-          <a id="accountLink" href="account.html">Account</a>
-        </span>
+        <div class="auth-nav">
+          <a id="signInLink" href="account.html">Sign in</a>
+          <details id="profileMenu" class="profile-menu" hidden>
+            <summary>Profile</summary>
+            <div class="profile-menu-panel">
+              <span id="signedInIndicator" class="signed-in-indicator"></span>
+              <a id="scoresLink" href="scores.html">My scores</a>
+              <a id="adminLink" href="admin.html" hidden>Users</a>
+              <a id="adminResultsLink" href="admin-results.html" hidden>Quiz results</a>
+              <a href="account.html">Account</a>
+            </div>
+          </details>
+        </div>
       </div>
     </nav>
 
@@ -156,7 +163,7 @@
             <small>Study equivalent weight, normality and the naming of organic molecules.</small>
           </a>
           <a class="app-link" data-collection="notes" href="chemistry/notes.html" id="chemistry-notes">
-            <span>Notes</span>
+            <span>Chemistry Notes</span>
             <small>Revise common ions and their charges with mnemonics for Class 12 and JEE.</small>
           </a>
           <a class="app-link" data-collection="quizzes" href="chemistry/quizzes.html" id="chemistry-practice">
@@ -192,14 +199,14 @@
 
       <article class="subject-card english" id="english">
         <div class="subject-heading">
-          <div class="subject-icon">Aa</div>
+          <div class="subject-icon" aria-hidden="true">Aa</div>
           <div>
             <h2>English</h2>
             <p>Vocabulary and language practice</p>
           </div>
         </div>
 
-        <div class="link-grid">
+        <nav class="link-grid subject-destinations" aria-label="English collections">
           <a class="app-link" href="quizzes/advanced_vocabulary_trainer.html">
             <span>Advanced Vocabulary</span>
             <small>300 challenging words · adaptive review</small>
@@ -211,15 +218,15 @@
           </a>
 
           <a class="app-link" href="quizzes/cbse-xi-vocabulary.html">
-            <span>CBSE-XI-Vocabulary</span>
+            <span>Class XI Vocabulary</span>
             <small>Hornbill and Snapshots · words and expressions</small>
           </a>
 
           <a class="app-link" href="quizzes/cbse-xii-vocabulary.html">
-            <span>CBSE-XII-Vocabulary</span>
+            <span>Class XII Vocabulary</span>
             <small>Flamingo and Vistas · words and expressions</small>
           </a>
-        </div>
+        </nav>
       </article>
     </section>
     <section class="subject-card exam-preparation" id="exam-preparation" aria-labelledby="exam-preparation-title">

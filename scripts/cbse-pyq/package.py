@@ -63,7 +63,7 @@ def prepare_site_links(repository,publish):
         link=re.search(r'          <a class="app-link" data-collection="pyqs" href="cbse-pyqs/\?subject='+subject+r'">.*?</a>',source,re.S)[0]
         pattern=r'(<article[^>]*\bid="'+card+r'"[^>]*>)(.*?)(</article>)'
         def insert(match):
-            body=match[2];closing='        </nav>' if card!='english' else '        </div>'
+            body=match[2];closing='        </nav>'
             if 'data-collection="pyqs"' not in body:body=body.rsplit(closing,1)[0]+link+'\n'+closing+body.rsplit(closing,1)[1]
             return match[1]+body+match[3]
         home,count=re.subn(pattern,insert,home,flags=re.S);assert count==1

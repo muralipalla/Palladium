@@ -2,11 +2,13 @@
   "use strict";
 
   const client = window.supabaseClient;
+  const signInLink = document.getElementById("signInLink");
+  const profileMenu = document.getElementById("profileMenu");
   const indicator = document.getElementById("signedInIndicator");
-  const scoresLink = document.getElementById("scoresLink");
   const adminLink = document.getElementById("adminLink");
   const adminResultsLink = document.getElementById("adminResultsLink");
-  const accountLink = document.getElementById("accountLink");
+  let renderVersion = 0;
+  let currentUserId = null;
 
   function displayName(user) {
     const metadata = user?.user_metadata || {};
@@ -14,24 +16,41 @@
   }
 
   async function render(session) {
+    const version = ++renderVersion;
     const user = session?.user;
-    indicator.hidden = !user;
-    scoresLink.hidden = !user;
+    if (currentUserId !== (user?.id || null)) profileMenu.open = false;
+    currentUserId = user?.id || null;
+    signInLink.hidden = !!user;
+    profileMenu.hidden = !user;
     adminLink.hidden = true;
     adminResultsLink.hidden = true;
-    accountLink.textContent = user ? "Account" : "Sign in";
 
     if (!user) return;
     indicator.textContent = `Signed in as ${displayName(user)}`;
 
     const { data, error } = await client.rpc("is_site_admin");
-    if (!error && data === true) {
+    if (version === renderVersion && !error && data === true) {
       adminLink.hidden = false;
       adminResultsLink.hidden = false;
     }
   }
 
+  document.addEventListener("click", (event) => {
+    if (profileMenu.open && !profileMenu.contains(event.target)) profileMenu.open = false;
+  });
+  document.addEventListener("focusin", (event) => {
+    if (profileMenu.open && !profileMenu.contains(event.target)) profileMenu.open = false;
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && profileMenu.open) {
+      profileMenu.open = false;
+      profileMenu.querySelector("summary").focus();
+    }
+  });
+
   if (!client) return;
   client.auth.onAuthStateChange((_event, session) => { void render(session); });
-  void client.auth.getSession().then(({ data }) => render(data.session));
+  void client.auth.getSession().then(({ data }) => {
+    if (renderVersion === 0) void render(data.session);
+  });
 })();
